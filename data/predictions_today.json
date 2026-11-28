@@ -1,29 +1,29 @@
 {
   "date": "2026-11-29",
-  "generated_at_local": "2026-11-29T03:34:31+07:00",
-  "generated_at_utc": "2026-11-28T20:34:31Z",
+  "generated_at_local": "2026-11-29T03:39:22+07:00",
+  "generated_at_utc": "2026-11-28T20:39:22Z",
   "top_lo_to": [
     {
       "number": "07",
-      "probability": 0.23884394773295228,
+      "probability": 0.23884397571390273,
       "baseline": 0.23765728565289646,
-      "lift": 0.001186662080055828,
+      "lift": 0.0011866900610062736,
       "contribution_reasons": {
-        "double_hit": 0.5797,
+        "double_hit": 0.5796,
         "special_set": 0.2105,
         "geometric": -0.1053,
-        "pattern_memory": 0.1045
+        "pattern_memory": 0.1046
       },
       "gan_days": 7,
       "gan_flagged": false
     },
     {
       "number": "74",
-      "probability": 0.23877736508313707,
+      "probability": 0.23877729482080223,
       "baseline": 0.23765728565289646,
-      "lift": 0.001120079430240617,
+      "lift": 0.0011200091679057778,
       "contribution_reasons": {
-        "double_hit": 0.6945,
+        "double_hit": 0.6946,
         "special_set": 0.1701,
         "pattern_memory": 0.1354,
         "geometric": 0.0
@@ -33,13 +33,13 @@
     },
     {
       "number": "77",
-      "probability": 0.23865145939867435,
+      "probability": 0.23865139364199425,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009941737457778987,
+      "lift": 0.0009941079890977977,
       "contribution_reasons": {
         "double_hit": 0.5533,
         "special_set": 0.3796,
-        "pattern_memory": 0.0493,
+        "pattern_memory": 0.0492,
         "geometric": 0.0179
       },
       "gan_days": 0,
@@ -47,13 +47,13 @@
     },
     {
       "number": "25",
-      "probability": 0.2386447453601334,
+      "probability": 0.23864474672397662,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009874597072369318,
+      "lift": 0.0009874610710801646,
       "contribution_reasons": {
         "double_hit": 0.5668,
         "pattern_memory": 0.3668,
-        "special_set": -0.0663,
+        "special_set": -0.0664,
         "geometric": 0.0
       },
       "gan_days": 3,
@@ -61,12 +61,12 @@
     },
     {
       "number": "65",
-      "probability": 0.2386220591372651,
+      "probability": 0.23862200623463295,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009647734843686584,
+      "lift": 0.0009647205817364946,
       "contribution_reasons": {
-        "double_hit": 0.752,
-        "pattern_memory": -0.1348,
+        "double_hit": 0.7519,
+        "pattern_memory": -0.1349,
         "special_set": 0.1132,
         "geometric": 0.0
       },
@@ -75,12 +75,12 @@
     },
     {
       "number": "66",
-      "probability": 0.23862127594123494,
+      "probability": 0.23862123789402762,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009639902883384899,
+      "lift": 0.0009639522411311607,
       "contribution_reasons": {
-        "double_hit": 0.6857,
-        "special_set": 0.1966,
+        "double_hit": 0.6858,
+        "special_set": 0.1965,
         "pattern_memory": 0.1177,
         "geometric": 0.0
       },
@@ -89,9 +89,9 @@
     },
     {
       "number": "43",
-      "probability": 0.23861401822198253,
+      "probability": 0.23861396506411128,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009567325690860717,
+      "lift": 0.000956679411214828,
       "contribution_reasons": {
         "double_hit": 0.4159,
         "special_set": 0.3721,
@@ -103,13 +103,13 @@
     },
     {
       "number": "75",
-      "probability": 0.23858405574245167,
+      "probability": 0.23858403945902462,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009267700895552178,
+      "lift": 0.0009267538061281666,
       "contribution_reasons": {
         "double_hit": 0.4635,
-        "special_set": 0.4213,
-        "pattern_memory": 0.1152,
+        "special_set": 0.4212,
+        "pattern_memory": 0.1153,
         "geometric": 0.0
       },
       "gan_days": 4,
@@ -117,13 +117,13 @@
     },
     {
       "number": "20",
-      "probability": 0.238575221718082,
+      "probability": 0.23857521635205578,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009179360651855317,
+      "lift": 0.000917930699159325,
       "contribution_reasons": {
         "double_hit": 0.5835,
         "special_set": 0.4111,
-        "pattern_memory": 0.0053,
+        "pattern_memory": 0.0054,
         "geometric": 0.0
       },
       "gan_days": 3,
@@ -131,9 +131,9 @@
     },
     {
       "number": "54",
-      "probability": 0.2385638488811475,
+      "probability": 0.23856381774137678,
       "baseline": 0.23765728565289646,
-      "lift": 0.0009065632282510561,
+      "lift": 0.0009065320884803219,
       "contribution_reasons": {
         "double_hit": 0.5545,
         "special_set": 0.4379,
