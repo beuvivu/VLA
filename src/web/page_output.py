@@ -341,7 +341,7 @@ def _attach_shell(path: Path, html: str) -> str:
     write_stylesheet_text(assets / "app-shell.css", _SHELL_CSS_NGUON.read_text(encoding="utf-8"))
     (assets / "app-shell.js").write_text(_SHELL_JS_NGUON.read_text(encoding="utf-8"), encoding="utf-8")
     if path.name == "live.html":
-        for name in ("live-predictions", "live-scorecard"):
+        for name in ("live-predictions", "live-scorecard", "live-weekday"):
             (assets / f"{name}.js").write_text(
                 (ASSETS / f"{name}.js").read_text(encoding="utf-8"), encoding="utf-8"
             )

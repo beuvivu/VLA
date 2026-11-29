@@ -810,6 +810,73 @@ def _render_daily_forecast(repo_root: Path, anchor_date: str) -> str:
     )
 
 
+WEEKDAY_SUMMARY = Path("data") / "stats" / "weekday" / "weekday_loto_summary.json"
+
+
+def _vn_pct(value: Any, digits: int = 1) -> str:
+    x = _to_float(value, default=np.nan)
+    if not np.isfinite(x):
+        return "—"
+    return f"{100 * x:.{digits}f}".replace(".", ",") + "%"
+
+
+def _vn_p(value: Any) -> str:
+    x = _to_float(value, default=np.nan)
+    if not np.isfinite(x):
+        return "—"
+    return "< 0,001" if x < 0.001 else f"{x:.3f}".replace(".", ",")
+
+
+def _render_weekday_loto(repo_root: Path) -> str:
+    summary = read_json_or_empty(repo_root / WEEKDAY_SUMMARY)
+    weekdays = summary.get("weekdays") if isinstance(summary, Mapping) else None
+    if not isinstance(weekdays, list) or len(weekdays) != 7:
+        return "<div class='empty'>Chưa có dữ liệu LOTO theo thứ.</div>"
+    next_weekday = (summary.get("next_draw") or {}).get("weekday")
+    rows = []
+    for entry in weekdays:
+        is_next = entry.get("index") == next_weekday
+        name = html.escape(str(entry.get("name", "")))
+        badge = '<span class="app-weekday-badge">Kỳ tới</span>' if is_next else ""
+        draws = int(entry.get("draws") or 0)
+        chips = []
+        for item in entry.get("top", []):
+            number = _fmt2(item.get("number"))
+            if not number:
+                continue
+            chips.append(
+                "<li>"
+                f"<button class='num-link app-weekday-num' data-mode='loto' data-number='{number}'>{number}</button>"
+                f"<span class='app-weekday-rate'>{_vn_pct(item.get('rate'))}</span>"
+                f"<span class='app-weekday-count'>{int(item.get('hit_draws') or 0)}/{draws} kỳ</span>"
+                "</li>"
+            )
+        row_class = " class='is-next'" if is_next else ""
+        rows.append(
+            f"<tr{row_class}><th scope='row'>{name}{badge}</th>"
+            f"<td class='numeric' data-label='Số kỳ'>{draws}</td>"
+            f"<td><ol class='app-weekday-top'>{''.join(chips)}</ol></td>"
+            f"<td class='numeric' data-label='Con đầu khi quay công bằng'>{_vn_pct(entry.get('fair_top_median'))}"
+            f"<small>95%: {_vn_pct(entry.get('fair_top_p95'))}</small></td>"
+            f"<td class='numeric' data-label='p sau hiệu chỉnh'>{_vn_p(entry.get('top_p_holm'))}</td></tr>"
+        )
+    note = str(summary.get("note", ""))
+    verdict = html.escape(str(summary.get("verdict", "")))
+    return f"""
+        <article class="card app-weekday-card">
+          <div class="table-wrap"><table class="stat-table app-weekday-table">
+            <caption>Năm con LOTO về nhiều nhất của từng thứ trong tuần, so với mức chọn bừa</caption>
+            <thead><tr><th scope="col">Thứ</th><th scope="col" class="numeric">Số kỳ</th>
+            <th scope="col">5 con về nhiều nhất · tỉ lệ kỳ có về</th>
+            <th scope="col" class="numeric">Con đầu khi quay công bằng</th>
+            <th scope="col" class="numeric">p sau hiệu chỉnh</th></tr></thead>
+            <tbody>{''.join(rows)}</tbody>
+          </table></div>
+          <p class="app-weekday-verdict">{verdict}</p>
+          <p class="app-weekday-note">{html.escape(note)}</p>
+        </article>"""
+
+
 _LANDING_CSS = """\
     /* Thẻ dự báo lấp phần dưới hai bảng phụ, giữ nguyên bảng giải bên trái. */
     #app-daily-results .tr-day-extra { display: contents; }
@@ -1370,6 +1437,36 @@ _LANDING_CSS = """\
     .app-number-selected { box-shadow: none; background: var(--ui-brand-soft); color: var(--ui-brand-ink); }
     .app-number-selected[data-mode="de"] { background: var(--ui-special-bg); color: var(--ui-special-ink); }
     .app-pair-feedback { margin: 8px 0 16px; color: var(--ui-brand-ink); font-size: 13px; min-height: 1.5em; }
+    .app-weekday-card { padding: 16px; }
+    .app-weekday-table { width: 100%; min-width: 760px; }
+    .app-weekday-table caption { text-align: left; padding: 0 0 8px; font-size: 12px; color: var(--ui-ink-soft); }
+    .app-weekday-table th[scope='row'] { white-space: nowrap; font-weight: 700; }
+    .app-weekday-table td, .app-weekday-table th { vertical-align: middle; }
+    .app-weekday-table td.numeric small { display: block; font-size: 11px; color: var(--ui-ink-soft); }
+    .app-weekday-table tr.is-next { background: var(--ui-brand-soft); }
+    .app-weekday-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 50px; font-size: 10px; font-weight: 700; color: var(--ui-brand-ink); border: 1px solid var(--ui-brand-border); }
+    .app-weekday-top { display: grid; grid-template-columns: repeat(5, minmax(84px, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .app-weekday-top li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 6px; padding: 6px 8px; border: 1px solid var(--ui-border); border-radius: 8px; background: var(--ui-surface); }
+    .app-weekday-num { font-weight: 800; font-size: 15px; }
+    .app-weekday-rate { justify-self: end; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ui-ink); }
+    .app-weekday-count { grid-column: 1 / -1; font-size: 11px; color: var(--ui-ink-soft); font-variant-numeric: tabular-nums; }
+    .app-weekday-verdict { margin: 12px 0 4px; font-weight: 600; color: var(--ui-ink); }
+    .app-weekday-note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ui-ink-soft); }
+    .app-weekday-card .table-wrap { max-height: none; }
+    @media (max-width: 760px) {
+      .app-weekday-card { padding: 12px; }
+      .app-weekday-card .app-weekday-table { min-width: 0; }
+      .app-weekday-table thead { display: none; }
+      .app-weekday-table, .app-weekday-table tbody, .app-weekday-table tr,
+      .app-weekday-table th, .app-weekday-table td { display: block; width: auto; }
+      .app-weekday-table caption { display: block; padding: 12px 12px 4px; }
+      .app-weekday-table tr { padding: 12px; border-top: 1px solid var(--ui-border); }
+      .app-weekday-table th[scope='row'] { padding: 0 0 8px; background: none; border: 0; }
+      .app-weekday-card .app-weekday-table td { padding: 4px 0; border: 0; text-align: left; }
+      .app-weekday-table td[data-label]::before { content: attr(data-label) ": "; font-size: 12px; color: var(--ui-ink-soft); }
+      .app-weekday-table td.numeric small { display: inline; margin-left: 6px; }
+      .app-weekday-top { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 4px 0; }
+    }
     .stat-table.dense th, .stat-table.dense td {
       padding: 7px 8px;
       font-size: 12px;
@@ -2342,6 +2439,17 @@ def _render_html(
           {_render_matrix_card(title="LOTO tháng hiện tại", subtitle="Cộng dồn LOTO trong tháng hiện tại.", values=_current_period_matrix(repo_root, "loto", "month"), palette="green", mode="loto")}
           {_render_matrix_card(title="LOTO năm hiện tại", subtitle="Cộng dồn LOTO trong năm hiện tại.", values=_current_period_matrix(repo_root, "loto", "year"), palette="green", mode="loto")}
         </div>
+      </section>
+
+      <section id="theo-thu" class="section">
+        <div class="section-title">
+          <div>
+            <div class="section-kicker">LOTO theo thứ</div>
+            <h2>Số LOTO về nhiều nhất theo thứ trong tuần</h2>
+            <p>Mỗi thứ là năm con có mặt ở nhiều kỳ nhất, đặt cạnh mức con đầu bảng vẫn đạt khi kỳ quay hoàn toàn ngẫu nhiên.</p>
+          </div>
+        </div>
+        {_render_weekday_loto(repo_root)}
       </section>
 
       <section id="tan-suat-de" class="section">

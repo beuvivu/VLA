@@ -238,6 +238,19 @@ def ml_summary_evidence(mode: str) -> Section:
     ]))
 
 
+def _theo_thu(f: dict[str, str]) -> Evidence:
+    return _ev([_ket_qua(f), _LOTO], [
+        "Mỗi kỳ trong sổ kết quả được xếp vào thứ của chính ngày quay, từ Thứ Hai tới Chủ Nhật.",
+        "Với từng thứ và từng số 00–99: đếm số kỳ số ấy có mặt ít nhất một lần trong 27 giải; "
+        "tỉ lệ = số kỳ có về ÷ số kỳ của thứ ấy.",
+        "Mức nền khi quay công bằng là 1 − 0,99²⁷ ≈ 23,8% cho mọi số và mọi thứ.",
+        "Con đầu bảng là con cao nhất trong 100 con nên thường vượt nền ngay cả khi quay công bằng; "
+        "mốc so sánh lấy từ các lịch sử giả lập công bằng có cùng số kỳ mỗi thứ.",
+        "p của con đầu mỗi thứ hiệu chỉnh Holm cho 7 thứ; q hiệu chỉnh Benjamini–Hochberg trên 700 ô; "
+        "ước lượng sau co là Bayes thực nghiệm với một hệ số co chung cho mọi ô.",
+    ])
+
+
 def _thong_ke(f: dict[str, str], *extra: str) -> Evidence:
     return _ev(
         [_ket_qua(f), _LOTO, _DAC_BIET],
@@ -398,6 +411,7 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
             "Mẫu số: 26 vị trí. Nếu chỉ do ngẫu nhiên, mỗi vị trí về với xác suất khoảng 23,8%, tức khoảng 6,2 trên 26.",
         ])),
         _sec("#tan-suat-cap, #tan-suat-loto, #tan-suat-de", "Tần suất", _thong_ke(f, "Đếm số lần mỗi số (hoặc cặp) về trong khung thời gian của bảng.")),
+        _sec("#theo-thu", "LOTO theo thứ", _theo_thu(f)),
         _sec("#gan-nhip", "Gan và nhịp", _thong_ke(f, "Gan = số kỳ kể từ lần về gần nhất; nhịp = khoảng cách giữa hai lần về liên tiếp.")),
         _sec("#cap-lon", "Cặp lộn", _thong_ke(f, "Cặp lộn là hai số đảo chữ số (12 ↔ 21); số kép (11, 22…) xét riêng.")),
         _sec("#dau-duoi-tong", "Đầu · đuôi · tổng", _thong_ke(f, "Đầu = chữ số hàng chục, đuôi = hàng đơn vị, tổng = (đầu + đuôi) mod 10.")),
@@ -611,6 +625,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                 "không phải kết quả.",
                 _GHI_CHU_CAU_KEO,
             )),
+            _sec("#live-weekday", "LOTO theo thứ", _theo_thu(f)),
             _sec("#live-scorecard", "Đối chiếu phỏng đoán với kết quả", _ev(
                 [_LIVE, {
                     "title": "Sổ phỏng đoán đóng băng của kỳ",

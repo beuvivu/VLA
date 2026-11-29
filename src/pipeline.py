@@ -160,6 +160,7 @@ def main() -> None:
         "src/stats/statistical_signal.py",
         "src/stats/descriptive_extensions.py",
         "src/stats/xsmb_venue_effects.py",
+        "src/stats/weekday_loto.py",
         "src/forecast/cage_bayes.py",
     ]:
         _run(_py(script), allow_fail=soft_fail)
