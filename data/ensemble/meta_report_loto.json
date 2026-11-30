@@ -7,15 +7,15 @@
   "component_cols": [],
   "quality_pass": false,
   "meta_trust": 0.0,
-  "history_days": 92,
+  "history_days": 93,
   "minimum_history_days": 100,
   "tier_maturity_days": {
-    "five_component": 56,
-    "four_with_cau": 56,
-    "four_with_stat": 92,
-    "core_three": 92
+    "five_component": 57,
+    "four_with_cau": 57,
+    "four_with_stat": 93,
+    "core_three": 93
   },
   "trained_through_target_date": null,
-  "evaluated_at_utc": "2026-11-29T11:39:58Z",
-  "reason": "Stacked ML history is not mature for any supported tier: five_component=56, four_with_cau=56, four_with_stat=92, core_three=92"
+  "evaluated_at_utc": "2026-11-30T11:40:46Z",
+  "reason": "Stacked ML history is not mature for any supported tier: five_component=57, four_with_cau=57, four_with_stat=93, core_three=93"
 }
