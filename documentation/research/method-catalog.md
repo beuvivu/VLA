@@ -32,8 +32,7 @@ hai nháy và ít nhất hai nháy.
 **Rủi ro rò rỉ:** trung bình nếu ngày mục tiêu lọt vào cửa sổ; VLA chỉ dùng ngày
 nhỏ hơn ngày chốt.
 
-**Tương đương trong VLA:** `frequency_stats.compute_frequency_stats`;
-`advanced_stats.compute_frequency` là lớp tương thích.
+**Tương đương trong VLA:** `frequency_stats.compute_frequency_stats`.
 
 **Trạng thái triển khai:** đã triển khai. **Độ tin cậy nghiên cứu:** cao.
 **Bằng chứng dự báo:** chưa kiểm định.
@@ -242,8 +241,7 @@ tạo thành hai nháy.
 
 **Rủi ro rò rỉ:** cao khi tìm mẫu.
 
-**Tương đương trong VLA:** `dynamic_cau.evaluate_pattern(target_type="loto_2_nhay")`;
-mô tả `advanced_stats.compute_daily_nhay_stats`.
+**Tương đương trong VLA:** `dynamic_cau.evaluate_pattern(target_type="loto_2_nhay")`.
 
 **Trạng thái triển khai:** đã triển khai. **Độ tin cậy nghiên cứu:** trung bình.
 **Bằng chứng dự báo:** chưa kiểm định.

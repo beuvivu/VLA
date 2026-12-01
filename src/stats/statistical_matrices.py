@@ -219,19 +219,6 @@ def _current_period_snapshot(freq_tables: dict[PeriodKind, pd.DataFrame], latest
     return pd.concat(rows, ignore_index=True).sort_values(["period_kind", "rank_in_period", "number"])
 
 
-def _period_matrix(sparse_df: pd.DataFrame, *, period: PeriodKind, last_n: int | None = None) -> pd.DataFrame:
-    df = _prepare_sparse(sparse_df)
-    if df.empty:
-        return pd.DataFrame()
-
-    df["period_key"] = _period_series(df["date"], period)
-    mat = df.groupby("period_key", sort=True)[NUMBER_COLS].sum().astype(int)
-    mat.columns = [_fmt2(c) for c in mat.columns]
-    if last_n is not None and len(mat) > last_n:
-        mat = mat.tail(last_n)
-    return mat
-
-
 def _rhythm_from_sparse(sparse_df: pd.DataFrame, *, mode: str) -> pd.DataFrame:
     df = _prepare_sparse(sparse_df)
     if df.empty:
@@ -289,19 +276,17 @@ def _rhythm_from_sparse(sparse_df: pd.DataFrame, *, mode: str) -> pd.DataFrame:
     return out.sort_values(["current_gap", "hit_count"], ascending=[False, True]).reset_index(drop=True)
 
 
-def _special_boards(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def _special_boards(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     raw = _prepare_raw(raw_df)
     if raw.empty or "special" not in raw.columns:
-        return pd.DataFrame(), pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
+        return pd.DataFrame(), pd.DataFrame()
 
     df = raw[["date", "special"]].copy()
     df["special_2d"] = (df["special"].astype(int) % 100).map(_fmt2)
-    df["special_full"] = df["special"].astype(int).map(lambda x: f"{x:05d}")
     df["week_key"] = _period_series(df["date"], "week")
     df["weekday"] = pd.to_datetime(df["date"]).dt.day_of_week.map({0: "T2", 1: "T3", 2: "T4", 3: "T5", 4: "T6", 5: "T7", 6: "CN"})
     df["month_key"] = _period_series(df["date"], "month")
     df["day"] = pd.to_datetime(df["date"]).dt.day.map(lambda d: f"{d:02d}")
-    df["year"] = _period_series(df["date"], "year")
 
     week_board = (
         df.pivot_table(index="week_key", columns="weekday", values="special_2d", aggfunc="last")
@@ -317,17 +302,7 @@ def _special_boards(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, p
         .sort_index()
         .reset_index()
     )
-
-    year_freq_rows: list[pd.DataFrame] = []
-    month_freq_rows: list[pd.DataFrame] = []
-    for period, key_col, rows in [("year", "year", year_freq_rows), ("month", "month_key", month_freq_rows)]:
-        counts = df.groupby([key_col, "special_2d"], sort=True).size().reset_index(name="freq")
-        counts["period_kind"] = period
-        counts = counts.rename(columns={key_col: "period_key", "special_2d": "number_str"})
-        counts["number"] = counts["number_str"].astype(int)
-        counts["rank_in_period"] = counts.groupby("period_key")["freq"].rank(method="dense", ascending=False).astype(int)
-        rows.append(counts[["period_kind", "period_key", "number", "number_str", "freq", "rank_in_period"]])
-    return week_board, month_board, year_freq_rows[0], month_freq_rows[0]
+    return week_board, month_board
 
 
 def _special_group_frequency(raw_df: pd.DataFrame, *, period: PeriodKind) -> pd.DataFrame:
@@ -443,12 +418,10 @@ def _reverse_pair_frequency(sparse_df: pd.DataFrame, *, period: PeriodKind) -> p
     return out.sort_values(["period_key", "rank_in_period", "pair"]).reset_index(drop=True)
 
 
-def _first_prize_stats(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    sparse = _first_prize_sparse_from_raw(raw_df)
-    freq = _period_frequency_from_sparse(sparse, period="year", mode="prize1")
-    rhythm = _rhythm_from_sparse(sparse, mode="prize1")
+def _first_prize_overdue(raw_df: pd.DataFrame) -> pd.DataFrame:
+    rhythm = _rhythm_from_sparse(_first_prize_sparse_from_raw(raw_df), mode="prize1")
     overdue = rhythm[["mode", "number", "number_str", "last_seen", "current_gap", "hit_count", "mean_gap", "max_gap"]].copy()
-    return freq, overdue.sort_values("current_gap", ascending=False, kind="stable")
+    return overdue.sort_values("current_gap", ascending=False, kind="stable")
 
 
 def _conditional_tables(raw_df: pd.DataFrame, sparse_df: pd.DataFrame, *, top: int) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -630,14 +603,7 @@ def _manifest(*, out_dir: Path, as_of: str, files: list[str]) -> None:
     (out_dir / "statistics_manifest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def generate_statistics(
-    *,
-    freq_days: int = 99,
-    top_conditional: int = 500,
-    recent_days: int = 31,
-    recent_weeks: int = 26,
-    recent_months: int = 24,
-) -> list[Path]:
+def generate_statistics(*, top_conditional: int = 500) -> list[Path]:
     paths = RepoPaths.from_module()
     out = StatsOutputs.from_paths(paths)
     _ensure_dir(out.data_dir)
@@ -662,27 +628,11 @@ def generate_statistics(
         p = period
         freq_loto[p] = _period_frequency_from_sparse(sparse_loto, period=p, mode="loto")
         freq_de[p] = _period_frequency_from_sparse(sparse_de, period=p, mode="de")
-        created.append(_dump_table(freq_loto[p], out_dir=out.data_dir, name=f"period_frequency_loto_{period}"))
-        created.append(_dump_table(freq_de[p], out_dir=out.data_dir, name=f"period_frequency_de_{period}"))
 
     snapshot_loto = _current_period_snapshot(freq_loto, latest_date, mode="loto")
     snapshot_de = _current_period_snapshot(freq_de, latest_date, mode="de")
     created.append(_dump_table(snapshot_loto, out_dir=out.data_dir, name="period_snapshot_loto_current"))
     created.append(_dump_table(snapshot_de, out_dir=out.data_dir, name="period_snapshot_de_current"))
-
-    matrix_specs = [
-        ("day", recent_days, f"last{recent_days}"),
-        ("week", recent_weeks, f"last{recent_weeks}"),
-        ("month", recent_months, f"last{recent_months}"),
-        ("year", None, "all"),
-    ]
-    for period, last_n, suffix in matrix_specs:
-        p = period
-        m_loto = _period_matrix(sparse_loto, period=p, last_n=last_n)
-        m_de = _period_matrix(sparse_de, period=p, last_n=last_n)
-        created.append(_dump_table(m_loto.reset_index(), out_dir=out.data_dir, name=f"period_matrix_loto_{period}_{suffix}"))
-        created.append(_dump_table(m_de.reset_index(), out_dir=out.data_dir, name=f"period_matrix_de_{period}_{suffix}"))
-
 
     rhythm_loto = _rhythm_from_sparse(sparse_loto, mode="loto")
     rhythm_de = _rhythm_from_sparse(sparse_de, mode="de")
@@ -693,16 +643,9 @@ def generate_statistics(
     pair_frames: list[pd.DataFrame] = []
     special_group_frames: list[pd.DataFrame] = []
     for period in ["day", "week", "month", "year"]:
-        p = period
-        hht = _head_tail_total_by_period(two, period=p)
-        pair = _reverse_pair_frequency(sparse_loto, period=p)
-        sg = _special_group_frequency(raw, period=p)
-        created.append(_dump_table(hht, out_dir=out.data_dir, name=f"head_tail_total_loto_{period}"))
-        created.append(_dump_table(pair, out_dir=out.data_dir, name=f"reverse_pair_frequency_{period}"))
-        created.append(_dump_table(sg, out_dir=out.data_dir, name=f"special_group_frequency_{period}"))
-        hht_frames.append(hht)
-        pair_frames.append(pair)
-        special_group_frames.append(sg)
+        hht_frames.append(_head_tail_total_by_period(two, period=period))
+        pair_frames.append(_reverse_pair_frequency(sparse_loto, period=period))
+        special_group_frames.append(_special_group_frequency(raw, period=period))
 
     current_keys = {p: _period_series(pd.Series([latest_date]), p).iloc[0] for p in ["day", "week", "month", "year"]}
     hht_current = pd.concat(
@@ -721,14 +664,11 @@ def generate_statistics(
     created.append(_dump_table(pair_current, out_dir=out.data_dir, name="reverse_pair_frequency_current"))
     created.append(_dump_table(sg_current, out_dir=out.data_dir, name="special_group_frequency_current"))
 
-    week_board, month_board, special_year_freq, special_month_freq = _special_boards(raw)
+    week_board, month_board = _special_boards(raw)
     created.append(_dump_table(week_board, out_dir=out.data_dir, name="special_week_board"))
     created.append(_dump_table(month_board, out_dir=out.data_dir, name="special_month_board"))
-    created.append(_dump_table(special_year_freq, out_dir=out.data_dir, name="special_year_frequency"))
-    created.append(_dump_table(special_month_freq, out_dir=out.data_dir, name="special_month_frequency"))
 
-    first_freq, first_overdue = _first_prize_stats(raw)
-    created.append(_dump_table(first_freq, out_dir=out.data_dir, name="first_prize_year_frequency"))
+    first_overdue = _first_prize_overdue(raw)
     created.append(_dump_table(first_overdue, out_dir=out.data_dir, name="first_prize_overdue"))
 
     cond_de_loto, cond_de_de, cond_loto_loto = _conditional_tables(raw, sparse_loto, top=top_conditional)
@@ -776,22 +716,12 @@ def generate_statistics(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate daily/weekly/monthly/yearly statistical matrices for XSMB.")
-    parser.add_argument("--freq-days", type=int, default=99, help="Compatibility option; retained for scheduling.")
+    parser = argparse.ArgumentParser()
     parser.add_argument("--top-conditional", type=int, default=500)
-    parser.add_argument("--recent-days", type=int, default=31)
-    parser.add_argument("--recent-weeks", type=int, default=26)
-    parser.add_argument("--recent-months", type=int, default=24)
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    generate_statistics(
-        freq_days=args.freq_days,
-        top_conditional=args.top_conditional,
-        recent_days=args.recent_days,
-        recent_weeks=args.recent_weeks,
-        recent_months=args.recent_months,
-    )
+    generate_statistics(top_conditional=args.top_conditional)
 
 
 if __name__ == "__main__":

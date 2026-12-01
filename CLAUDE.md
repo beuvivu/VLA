@@ -118,7 +118,10 @@ bằng địa chỉ cố định (Worker đọc `xsmb.json`, trang Live đọc `
 hai lệnh `--backfill-from-git`) phải hỏi cả chỗ cũ qua `paths.legacy_data_path` — commit trước ngày gom
 giữ tệp ở đó; `fun_draw_ledger.show_data_at` làm việc ấy. Bảng thống kê ghi MỘT bản CSV: bản JSON ghi kèm (52 tệp,
 64 MB trong `data/stats/advanced`) không ai đọc và đã bỏ 04-11-2026; JSON chỉ dành cho manifest/chẩn đoán
-(`tests/stats/test_no_json_twins.py` quét MỌI thư mục dưới `data/stats`: đến 15-11-2026 sáu bản `number_significance_*.json` còn sót). `images/` nằm ngoài `docs/`, chỉ README nhúng nó: ba ảnh `README.j2` dùng là
+(`tests/stats/test_no_json_twins.py` quét MỌI thư mục dưới `data/stats`: đến 15-11-2026 sáu bản `number_significance_*.json` còn sót).
+Từ 01-12-2026 `data/stats/advanced` chỉ giữ bảng có người đọc: 37 bảng (16 MB) không trang, kịch bản hay workflow nào đọc đã gỡ
+cùng mã ghi (cả `stats.advanced_stats`, và bảng theo kỳ, ma trận kỳ, tần suất năm/tháng của `statistical_matrices`); bảng ghi
+thêm vào đó phải có trình đọc trong `src/`, `scripts/` hoặc workflow (`tests/stats/test_advanced_tables_are_read.py`). `images/` nằm ngoài `docs/`, chỉ README nhúng nó: ba ảnh `README.j2` dùng là
 tất cả; 19 ảnh khác vẽ và commit lại mỗi lượt chốt mà không ai xem đã gỡ (`tests/stats/test_images_are_used.py`).
 Dung lượng kho (06-11-2026): `repo-growth.yml` chạy mỗi thứ Hai, đo gói mỏng 7 ngày bằng `scripts/ops/repo_growth.py`,
 đỏ khi quá 40 MB/tuần. Bảng nguồn tăng chia CHÍNH gói ấy, theo chỉ mục của gói, chứ không cộng `objectsize:disk`
@@ -569,7 +572,8 @@ Luật phải giữ:
   ghi; `eligible` cần cả `ledger_consistent` lẫn `engine_consistent`. Luật gộp dùng tham số THEO KỲ của Max 3D trên dòng gộp ≈ 312
   kỳ/năm (theo thời gian chuyển ≈ 5 năm/lần): đó là luật v1, đừng nói nó «chuyển như engine». BOCPD Dirichlet
   (bộ máy XSMB) thua tilt thưa của engine trên Max 3D: đừng thay. `documentation/research/2026-11-25-hoc-chuyen-giao-max3d.md`.
-- Crawler cũ `src/vietlott_results.py` đã nghỉ; `data/vietlott/vietlott.sqlite3` chỉ còn là lưu trữ, không được ghi.
+- Crawler cũ `src/vietlott_results.py` đã nghỉ; kho lưu trữ `data/vietlott/` (sqlite, không mã nào đọc) đã gỡ 01-12-2026 và
+  `tests/repo/test_data_layout.py` chặn nó quay lại. Dữ liệu Vietlott nằm ở `vietlott/data/`.
 - `multi-agent-summary.json` được commit, nên làm mới trên CÙNG dữ liệu phải giữ nguyên tệp. Phép so ở
   `service._publish_multi_agent_summary` bỏ qua `generated_at` và nhiễu dấu phẩy động (`_same_up_to_float_noise`,
   ngưỡng 10⁻⁹): `np.exp`/`np.dot` lệch bit cuối giữa các CPU của runner, và tuần 03 → 10-11-2026 có 40/64 commit chạm

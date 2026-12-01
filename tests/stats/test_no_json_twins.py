@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from stats import advanced_stats, significance_stats, statistical_matrices
+from stats import significance_stats, statistical_matrices
 
 ROOT = Path(__file__).resolve().parents[2]
 STATS = ROOT / "data" / "stats"
@@ -32,10 +32,8 @@ def test_the_committed_advanced_tables_have_no_json_twin() -> None:
 def test_each_table_writer_writes_only_the_csv(tmp_path: Path) -> None:
     frame = pd.DataFrame({"number": [0, 7, 42], "count": [3, 1, 2]})
     returned = statistical_matrices._dump_table(frame, out_dir=tmp_path / "a", name="bang")
-    advanced_stats._dump_table(frame, out_dir=tmp_path / "b", name="bang")
     assert returned == tmp_path / "a" / "bang.csv"
     assert sorted(p.name for p in (tmp_path / "a").iterdir()) == ["bang.csv"]
-    assert sorted(p.name for p in (tmp_path / "b").iterdir()) == ["bang.csv"]
     assert pd.read_csv(tmp_path / "a" / "bang.csv", dtype=str)["number"].tolist() == ["00", "07", "42"]
 
 

@@ -150,7 +150,6 @@ def main() -> None:
 
     for script in [
         "src/stats/analyze.py",
-        "src/stats/advanced_stats.py",
         "src/stats/statistical_matrices.py",
         "src/stats/pair_stats.py",
         "src/stats/cycle_stats.py",
