@@ -1,0 +1,432 @@
+{
+  "alpha": 0.05,
+  "baseline_rate": 0.2376572857,
+  "draws": 4282,
+  "family_p": 0.1004497751,
+  "first": "2015-01-01",
+  "kappa": 1000000.0,
+  "min_q": 0.1046979083,
+  "next_draw": {
+    "date": "2026-12-01",
+    "weekday": 1
+  },
+  "note": "Tỉ lệ = số kỳ con ấy có mặt ít nhất một lần ÷ số kỳ quay rơi vào thứ ấy, đếm trên 4 282 kỳ từ 01/01/2015 đến 30/11/2026; thứ lấy theo ngày quay. Mức nền khi quay công bằng: 23,8% (1 − 0,99²⁷). Chọn con cao nhất trong 100 con thì con ấy thường cao hơn nền ngay cả khi quay công bằng: cột «Con đầu khi quay công bằng» là trung vị và mức 95% trên 2 000 lịch sử giả lập. Cột p là xác suất con đầu cao như thế nếu quay công bằng, đã hiệu chỉnh Holm cho 7 thứ. Ước lượng sau khi co về nền: 23,8%.",
+  "posterior_range": [
+    0.2376270955,
+    0.2376968152
+  ],
+  "schema_version": 1,
+  "seed": 20261129,
+  "simulations": 2000,
+  "stat_version": 1,
+  "through": "2026-11-30",
+  "verdict": "Chưa thứ nào có con số khác chọn bừa: con về nhiều nhất của mỗi thứ nằm trong dải mà kỳ quay công bằng vẫn tạo ra (p gộp = 0,100, q nhỏ nhất = 0,10).",
+  "weekdays": [
+    {
+      "draws": 612,
+      "fair_top_median": 0.2810457516,
+      "fair_top_p95": 0.295751634,
+      "first": "2015-01-05",
+      "index": 0,
+      "last": "2026-11-30",
+      "name": "Thứ Hai",
+      "top": [
+        {
+          "hit_draws": 185,
+          "nhay": 209,
+          "number": "19",
+          "p_value": 0.0001495684,
+          "posterior_rate": 0.2376968152,
+          "q_value": 0.1046979083,
+          "rate": 0.3022875817
+        },
+        {
+          "hit_draws": 165,
+          "nhay": 189,
+          "number": "31",
+          "p_value": 0.0365699263,
+          "posterior_rate": 0.2376768274,
+          "q_value": 0.9479986677,
+          "rate": 0.2696078431
+        },
+        {
+          "hit_draws": 165,
+          "nhay": 188,
+          "number": "52",
+          "p_value": 0.0365699263,
+          "posterior_rate": 0.2376768274,
+          "q_value": 0.9479986677,
+          "rate": 0.2696078431
+        },
+        {
+          "hit_draws": 164,
+          "nhay": 188,
+          "number": "91",
+          "p_value": 0.0446090947,
+          "posterior_rate": 0.237675828,
+          "q_value": 0.9479986677,
+          "rate": 0.2679738562
+        },
+        {
+          "hit_draws": 164,
+          "nhay": 186,
+          "number": "46",
+          "p_value": 0.0446090947,
+          "posterior_rate": 0.237675828,
+          "q_value": 0.9479986677,
+          "rate": 0.2679738562
+        }
+      ],
+      "top_p": 0.0184907546,
+      "top_p_holm": 0.1294352824
+    },
+    {
+      "draws": 611,
+      "fair_top_median": 0.2798690671,
+      "fair_top_p95": 0.2962356792,
+      "first": "2015-01-06",
+      "index": 1,
+      "last": "2026-11-24",
+      "name": "Thứ Ba",
+      "top": [
+        {
+          "hit_draws": 174,
+          "nhay": 203,
+          "number": "66",
+          "p_value": 0.0041194772,
+          "posterior_rate": 0.2376860595,
+          "q_value": 0.8053134313,
+          "rate": 0.2847790507
+        },
+        {
+          "hit_draws": 173,
+          "nhay": 202,
+          "number": "71",
+          "p_value": 0.00537504,
+          "posterior_rate": 0.2376850601,
+          "q_value": 0.8053134313,
+          "rate": 0.2831423895
+        },
+        {
+          "hit_draws": 169,
+          "nhay": 191,
+          "number": "06",
+          "p_value": 0.0144818644,
+          "posterior_rate": 0.2376810625,
+          "q_value": 0.9479986677,
+          "rate": 0.2765957447
+        },
+        {
+          "hit_draws": 163,
+          "nhay": 177,
+          "number": "26",
+          "p_value": 0.0515194865,
+          "posterior_rate": 0.2376750662,
+          "q_value": 0.9479986677,
+          "rate": 0.2667757774
+        },
+        {
+          "hit_draws": 162,
+          "nhay": 185,
+          "number": "62",
+          "p_value": 0.0620753266,
+          "posterior_rate": 0.2376740668,
+          "q_value": 0.9479986677,
+          "rate": 0.2651391162
+        }
+      ],
+      "top_p": 0.3273363318,
+      "top_p_holm": 1.0
+    },
+    {
+      "draws": 611,
+      "fair_top_median": 0.2815057283,
+      "fair_top_p95": 0.294599018,
+      "first": "2015-01-07",
+      "index": 2,
+      "last": "2026-11-25",
+      "name": "Thứ Tư",
+      "top": [
+        {
+          "hit_draws": 173,
+          "nhay": 202,
+          "number": "49",
+          "p_value": 0.00537504,
+          "posterior_rate": 0.2376850601,
+          "q_value": 0.8053134313,
+          "rate": 0.2831423895
+        },
+        {
+          "hit_draws": 168,
+          "nhay": 199,
+          "number": "79",
+          "p_value": 0.0182191695,
+          "posterior_rate": 0.2376800631,
+          "q_value": 0.9479986677,
+          "rate": 0.2749590835
+        },
+        {
+          "hit_draws": 166,
+          "nhay": 194,
+          "number": "59",
+          "p_value": 0.0282158737,
+          "posterior_rate": 0.2376780644,
+          "q_value": 0.9479986677,
+          "rate": 0.271685761
+        },
+        {
+          "hit_draws": 166,
+          "nhay": 188,
+          "number": "50",
+          "p_value": 0.0282158737,
+          "posterior_rate": 0.2376780644,
+          "q_value": 0.9479986677,
+          "rate": 0.271685761
+        },
+        {
+          "hit_draws": 165,
+          "nhay": 192,
+          "number": "10",
+          "p_value": 0.0347353382,
+          "posterior_rate": 0.237677065,
+          "q_value": 0.9479986677,
+          "rate": 0.2700490998
+        }
+      ],
+      "top_p": 0.4222888556,
+      "top_p_holm": 1.0
+    },
+    {
+      "draws": 612,
+      "fair_top_median": 0.2810457516,
+      "fair_top_p95": 0.2941176471,
+      "first": "2015-01-01",
+      "index": 3,
+      "last": "2026-11-26",
+      "name": "Thứ Năm",
+      "top": [
+        {
+          "hit_draws": 171,
+          "nhay": 198,
+          "number": "75",
+          "p_value": 0.009540686,
+          "posterior_rate": 0.2376828238,
+          "q_value": 0.9479986677,
+          "rate": 0.2794117647
+        },
+        {
+          "hit_draws": 167,
+          "nhay": 195,
+          "number": "96",
+          "p_value": 0.0240530327,
+          "posterior_rate": 0.2376788262,
+          "q_value": 0.9479986677,
+          "rate": 0.272875817
+        },
+        {
+          "hit_draws": 164,
+          "nhay": 181,
+          "number": "58",
+          "p_value": 0.0446090947,
+          "posterior_rate": 0.237675828,
+          "q_value": 0.9479986677,
+          "rate": 0.2679738562
+        },
+        {
+          "hit_draws": 161,
+          "nhay": 179,
+          "number": "34",
+          "p_value": 0.0775824369,
+          "posterior_rate": 0.2376728299,
+          "q_value": 0.9479986677,
+          "rate": 0.2630718954
+        },
+        {
+          "hit_draws": 157,
+          "nhay": 178,
+          "number": "94",
+          "p_value": 0.1470805454,
+          "posterior_rate": 0.2376688323,
+          "q_value": 0.9479986677,
+          "rate": 0.2565359477
+        }
+      ],
+      "top_p": 0.6301849075,
+      "top_p_holm": 1.0
+    },
+    {
+      "draws": 612,
+      "fair_top_median": 0.2810457516,
+      "fair_top_p95": 0.295751634,
+      "first": "2015-01-02",
+      "index": 4,
+      "last": "2026-11-27",
+      "name": "Thứ Sáu",
+      "top": [
+        {
+          "hit_draws": 168,
+          "nhay": 187,
+          "number": "02",
+          "p_value": 0.0192972101,
+          "posterior_rate": 0.2376798256,
+          "q_value": 0.9479986677,
+          "rate": 0.2745098039
+        },
+        {
+          "hit_draws": 166,
+          "nhay": 184,
+          "number": "11",
+          "p_value": 0.029765272,
+          "posterior_rate": 0.2376778268,
+          "q_value": 0.9479986677,
+          "rate": 0.2712418301
+        },
+        {
+          "hit_draws": 165,
+          "nhay": 188,
+          "number": "84",
+          "p_value": 0.0365699263,
+          "posterior_rate": 0.2376768274,
+          "q_value": 0.9479986677,
+          "rate": 0.2696078431
+        },
+        {
+          "hit_draws": 163,
+          "nhay": 181,
+          "number": "76",
+          "p_value": 0.0540281588,
+          "posterior_rate": 0.2376748287,
+          "q_value": 0.9479986677,
+          "rate": 0.2663398693
+        },
+        {
+          "hit_draws": 161,
+          "nhay": 186,
+          "number": "68",
+          "p_value": 0.0775824369,
+          "posterior_rate": 0.2376728299,
+          "q_value": 0.9479986677,
+          "rate": 0.2630718954
+        }
+      ],
+      "top_p": 0.8730634683,
+      "top_p_holm": 1.0
+    },
+    {
+      "draws": 612,
+      "fair_top_median": 0.2810457516,
+      "fair_top_p95": 0.295751634,
+      "first": "2015-01-03",
+      "index": 5,
+      "last": "2026-11-28",
+      "name": "Thứ Bảy",
+      "top": [
+        {
+          "hit_draws": 173,
+          "nhay": 193,
+          "number": "43",
+          "p_value": 0.0057522388,
+          "posterior_rate": 0.2376848225,
+          "q_value": 0.8053134313,
+          "rate": 0.2826797386
+        },
+        {
+          "hit_draws": 168,
+          "nhay": 193,
+          "number": "14",
+          "p_value": 0.0192972101,
+          "posterior_rate": 0.2376798256,
+          "q_value": 0.9479986677,
+          "rate": 0.2745098039
+        },
+        {
+          "hit_draws": 165,
+          "nhay": 184,
+          "number": "75",
+          "p_value": 0.0365699263,
+          "posterior_rate": 0.2376768274,
+          "q_value": 0.9479986677,
+          "rate": 0.2696078431
+        },
+        {
+          "hit_draws": 162,
+          "nhay": 186,
+          "number": "77",
+          "p_value": 0.064972307,
+          "posterior_rate": 0.2376738293,
+          "q_value": 0.9479986677,
+          "rate": 0.2647058824
+        },
+        {
+          "hit_draws": 161,
+          "nhay": 183,
+          "number": "45",
+          "p_value": 0.0775824369,
+          "posterior_rate": 0.2376728299,
+          "q_value": 0.9479986677,
+          "rate": 0.2630718954
+        }
+      ],
+      "top_p": 0.4352823588,
+      "top_p_holm": 1.0
+    },
+    {
+      "draws": 612,
+      "fair_top_median": 0.2810457516,
+      "fair_top_p95": 0.295751634,
+      "first": "2015-01-04",
+      "index": 6,
+      "last": "2026-11-29",
+      "name": "Chủ Nhật",
+      "top": [
+        {
+          "hit_draws": 170,
+          "nhay": 194,
+          "number": "69",
+          "p_value": 0.0121536299,
+          "posterior_rate": 0.2376818244,
+          "q_value": 0.9479986677,
+          "rate": 0.2777777778
+        },
+        {
+          "hit_draws": 169,
+          "nhay": 189,
+          "number": "13",
+          "p_value": 0.0153700621,
+          "posterior_rate": 0.237680825,
+          "q_value": 0.9479986677,
+          "rate": 0.2761437908
+        },
+        {
+          "hit_draws": 164,
+          "nhay": 194,
+          "number": "49",
+          "p_value": 0.0446090947,
+          "posterior_rate": 0.237675828,
+          "q_value": 0.9479986677,
+          "rate": 0.2679738562
+        },
+        {
+          "hit_draws": 164,
+          "nhay": 175,
+          "number": "64",
+          "p_value": 0.0446090947,
+          "posterior_rate": 0.237675828,
+          "q_value": 0.9479986677,
+          "rate": 0.2679738562
+        },
+        {
+          "hit_draws": 163,
+          "nhay": 188,
+          "number": "10",
+          "p_value": 0.0540281588,
+          "posterior_rate": 0.2376748287,
+          "q_value": 0.9479986677,
+          "rate": 0.2663398693
+        }
+      ],
+      "top_p": 0.7381309345,
+      "top_p_holm": 1.0
+    }
+  ]
+}
