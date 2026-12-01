@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-11-30T11:37:43Z",
-  "anchor_date": "2026-11-30",
+  "generated_at_utc": "2026-12-01T15:05:11Z",
+  "anchor_date": "2026-12-01",
   "modes": {
     "loto": {
       "mode": "loto",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2568,
+      "train_days": 2569,
       "validation_days": 856,
       "holdout_days": 857,
       "fdr_significant_train": 0,
@@ -16,21 +16,21 @@
       "minimum_effect_gate": 0.004,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.04906780324044438,
-        "null_max_skill_mean": 0.04398837776147552,
-        "null_max_skill_p95": 0.052726288780779194,
+        "observed_max_skill": 0.049051408067722624,
+        "null_max_skill_mean": 0.04414005303502868,
+        "null_max_skill_p95": 0.05232797710537952,
         "p_value": 0.140625,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },
       "gate_pass": false,
       "note": "No strategy is promoted automatically. gate_pass only means the searched family warrants further review; the production ensemble remains unchanged unless a separate validated promotion is implemented.",
-      "cut_rows": 190
+      "cut_rows": 189
     },
     "de": {
       "mode": "de",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2568,
+      "train_days": 2569,
       "validation_days": 856,
       "holdout_days": 857,
       "fdr_significant_train": 0,
@@ -39,15 +39,15 @@
       "minimum_effect_gate": 0.0005,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.010994791666666668,
-        "null_max_skill_mean": 0.011679451294406652,
-        "null_max_skill_p95": 0.013993824404761905,
-        "p_value": 0.65625,
+        "observed_max_skill": 0.010999628114540723,
+        "null_max_skill_mean": 0.011679239936956562,
+        "null_max_skill_p95": 0.014019821494979549,
+        "p_value": 0.640625,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },
       "gate_pass": false,
       "note": "No strategy is promoted automatically. gate_pass only means the searched family warrants further review; the production ensemble remains unchanged unless a separate validated promotion is implemented.",
-      "cut_rows": 192
+      "cut_rows": 193
     }
   }
 }
