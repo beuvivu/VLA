@@ -34,7 +34,7 @@ def _reader_texts() -> dict[str, str]:
 def test_the_rule_flags_a_table_no_reader_names(tmp_path: Path) -> None:
     for name in ("doc.csv", "bo_quen.csv", "ghi_chu.json"):
         (tmp_path / name).write_text("x", encoding="utf-8")
-    readers = {"src/pages/a.py": 'read_csv(ADV / "doc.csv")', "scripts/b.sh": "cat ghi_chu.json"}
+    readers = {"trang": 'read_csv(ADV / "doc.csv")', "kich_ban": "cat ghi_chu.json"}
     assert unread_tables(tmp_path, readers) == ["bo_quen.csv"]
 
 
