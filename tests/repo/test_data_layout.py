@@ -17,7 +17,6 @@ ROOT_DIRS = {
     "ml": "đã mang tên gói ml",
     "excel": "bản xuất Excel của sổ chuẩn",
     "regions": "sổ chuẩn XSMT/XSMN",
-    "vietlott": "lưu trữ sqlite cũ, không còn được ghi",
 }
 EXEMPT = {
     "tests/privacy_helpers.py": "vẫn chặn tiền tố cũ cho bản sao còn sót",

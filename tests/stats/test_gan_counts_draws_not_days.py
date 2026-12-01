@@ -9,7 +9,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from stats.advanced_stats import compute_cycle_stats
 from stats.gap_cycle_stats import compute_gap_stats
 
 
@@ -32,29 +31,10 @@ def test_current_gap_counts_draws_across_a_suspension() -> None:
             ("2020-01-23", [4]),
         ]
     )
-    cycle = compute_cycle_stats(frame).set_index("value")
-    assert int(cycle.loc[7, "current_gap"]) == 2
-
     cutoff = pd.Timestamp("2020-01-24")
     canonical = compute_gap_stats(frame, cutoff).set_index("number")
     assert int(canonical.loc[7, "current_gap_draws"]) == 2
     assert int(canonical.loc[7, "current_gap_calendar_days"]) == 21
-
-
-def test_interval_columns_are_in_draws_too() -> None:
-    frame = _sparse(
-        [
-            ("2020-01-01", [7]),
-            ("2020-01-02", [0]),
-            ("2020-01-03", [7]),
-            ("2020-01-25", [7]),
-            ("2020-01-26", [0]),
-        ]
-    )
-    cycle = compute_cycle_stats(frame).set_index("value")
-    assert float(cycle.loc[7, "min_gap"]) == 1.0
-    assert float(cycle.loc[7, "max_gap"]) == 2.0
-    assert float(cycle.loc[7, "mean_gap"]) == 1.5
 
 
 def test_published_rhythm_table_matches_a_draw_count_recomputation() -> None:

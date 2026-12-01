@@ -114,8 +114,8 @@ của NhanAZ, lệch một kỳ là loại cả lượt. Khoảng hở lịch s�
 Cửa sổ đối chiếu neo theo ngày mới nhất của BẢN SAO (không theo ngày của kho: sau lần nhập đầu nó ra 0); kỳ
 đăng lại mới hơn bản sao là «chờ xác minh», không phải lỗi; `not_advancing` theo nhịp nguồn vừa làm kho tiến
 (bản sao ~00:00/~12:00 UTC → `runner.MIRROR_GRACE` 13 giờ; nguồn khác 20 phút).
-Crawler Vietlott cũ (`src/vietlott_results.py`) đã nghỉ; `data/vietlott/vietlott.sqlite3`
-giữ nguyên làm lưu trữ, không còn được ghi.
+Crawler Vietlott cũ (`src/vietlott_results.py`) đã nghỉ; kho lưu trữ `data/vietlott/` không mã nào
+đọc và đã gỡ 01-12-2026 (lịch sử git còn giữ).
 
 ## Phòng thử thách mô hình `src/research/vla/`
 

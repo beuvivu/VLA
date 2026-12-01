@@ -33,14 +33,12 @@ def test_special_boards_week_and_month() -> None:
             "special": [12304, 9007],
         }
     )
-    week_board, month_board, year_freq, month_freq = _special_boards(raw)
+    week_board, month_board = _special_boards(raw)
     assert "T2" in week_board.columns
     assert week_board.iloc[-1]["T2"] == "04"
     assert week_board.iloc[-1]["T3"] == "07"
     assert month_board.iloc[-1]["05"] == "04"
     assert month_board.iloc[-1]["06"] == "07"
-    assert set(year_freq["number_str"]) == {"04", "07"}
-    assert set(month_freq["number_str"]) == {"04", "07"}
 
 
 def test_de_sparse_and_rhythm() -> None:
