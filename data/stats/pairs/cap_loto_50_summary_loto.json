@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T15:06:57Z",
+  "generated_at": "2026-12-02T11:39:43Z",
   "mode": "loto",
   "history_start": "2015-01-01",
-  "history_end": "2026-12-01",
-  "history_days": 4283,
+  "history_end": "2026-12-02",
+  "history_days": 4284,
   "pair_count": 50,
   "reverse_pair_count": 45,
   "kep_bong_pair_count": 5,
@@ -15,13 +15,13 @@
     "33-88",
     "44-99"
   ],
-  "kep_bong_mean_member_rate_gap_365d": 0.018082191780821922,
-  "kep_bong_mean_member_balance_365d": 0.9248659645017355,
-  "kep_bong_mean_phi": -0.012503717555137272,
-  "reverse_mean_member_rate_gap_365d": 0.028310502283105023,
-  "reverse_mean_member_balance_365d": 0.8932237358714546,
+  "kep_bong_mean_member_rate_gap_365d": 0.017534246575342465,
+  "kep_bong_mean_member_balance_365d": 0.928126089701957,
+  "kep_bong_mean_phi": -0.012611850166893316,
+  "reverse_mean_member_rate_gap_365d": 0.027275494672754953,
+  "reverse_mean_member_balance_365d": 0.8970351643848384,
   "current_cau_scores_aligned": true,
   "predictive_policy": "pair relations provide shared evidence/candidate features; production predictive weight requires leakage-safe validation and must not force equal probabilities",
-  "kep_bong_mean_current_cau_score_gap": 9.27878,
-  "kep_bong_mean_current_cau_score_balance": 0.8469380108653933
+  "kep_bong_mean_current_cau_score_gap": 12.1309,
+  "kep_bong_mean_current_cau_score_balance": 0.7698134847716758
 }

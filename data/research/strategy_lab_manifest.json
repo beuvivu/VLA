@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-01T15:05:13Z",
-  "anchor_date": "2026-12-01",
+  "generated_at_utc": "2026-12-02T11:36:59Z",
+  "anchor_date": "2026-12-02",
   "strategy_count": 20,
   "modes": {
     "loto": {
       "research_gate_pass_count": 0,
-      "best_holdout_lift": 1.0312689035173455
+      "best_holdout_lift": 1.0299141920400605
     },
     "de": {
       "research_gate_pass_count": 2,
-      "best_holdout_lift": 1.588564105091928
+      "best_holdout_lift": 1.5887553842666062
     }
   },
   "production_integration": false,
