@@ -95,6 +95,18 @@ def test_a_ranking_that_carries_information_is_reported_in_its_direction() -> No
     assert bad["value"] < 0.4 and "KÉM hơn" in page.ranking_reading(bad)
 
 
+def _nan_as_none(rows: list[dict]) -> list[dict]:
+    return [{key: None if isinstance(value, float) and value != value else value for key, value in row.items()}
+            for row in rows]
+
+
+def test_nan_as_none_keeps_every_real_difference() -> None:
+    nan = float("nan")
+    assert _nan_as_none([{"mean": 0.1, "stderr": nan}]) == _nan_as_none([{"mean": 0.1, "stderr": float("nan")}])
+    assert _nan_as_none([{"mean": 0.1, "stderr": nan}]) != _nan_as_none([{"mean": 0.2, "stderr": nan}])
+    assert _nan_as_none([{"mean": 0.1, "stderr": nan}]) != _nan_as_none([{"mean": 0.1, "stderr": 0.0}])
+
+
 def test_build_writes_the_new_blocks_from_the_published_series(tmp_path: Path) -> None:
     import shutil
 
@@ -110,7 +122,7 @@ def test_build_writes_the_new_blocks_from_the_published_series(tmp_path: Path) -
     report = json.loads(mq.build(data).read_text(encoding="utf-8"))
     for mode, block in report["modes"].items():
         assert block["source"] == "published"
-        assert block["by_month"] == by_period(*graded_series(data, mode))
+        assert _nan_as_none(block["by_month"]) == _nan_as_none(by_period(*graded_series(data, mode)))
         assert {"ece", "ece_expected", "ece_upper95", "p_value"} <= set(block["calibration_error"])
         assert block["ranking"]["metric"] == ("mrr" if mode == "de" else "auc")
 
