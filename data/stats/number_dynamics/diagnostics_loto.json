@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "mode": "loto",
-  "history_days": 4284,
+  "history_days": 4285,
   "calendar_contiguous": true,
   "calendar_start": "2015-01-01",
-  "calendar_end": "2026-12-02",
-  "active_numbers_last_draw": 26,
+  "calendar_end": "2026-12-03",
+  "active_numbers_last_draw": 24,
   "transition_prior_strength": 1000000.0,
   "component_prior_strengths": {
     "transition_median": 1000000.0,
@@ -15,10 +15,10 @@
       1000000.0,
       1000000.0
     ],
-    "hazard": 41.62561143525933,
+    "hazard": 41.62997795944134,
     "lag_median": 1000000.0,
-    "regime_recent": 305.324161512564,
-    "regime_long": 2052.944776262794
+    "regime_recent": 282.78391032246174,
+    "regime_long": 1829.393389923714
   },
   "component_priors_learned": {
     "transition": true,
@@ -29,18 +29,18 @@
   },
   "transition_pool": {
     "kind": "arithmetic",
-    "t_statistic": 5.309232676006108,
-    "holdout_days": 1071,
-    "brier_arithmetic": 0.18141740727857614,
-    "brier_logodds": 0.18154368982483798
+    "t_statistic": 5.262917252396859,
+    "holdout_days": 1072,
+    "brier_arithmetic": 0.1814182823125402,
+    "brier_logodds": 0.1815434773049312
   },
-  "transition_active_mean_trials": 1021.3461538461538,
-  "regime_js_divergence_30_vs_180": 0.009628683625864155,
-  "entropy_recent": 4.551899785207604,
-  "entropy_long": 4.595653539636256,
-  "global_dynamics_reliability": 0.7635122682720605,
+  "transition_active_mean_trials": 1020.2916666666666,
+  "regime_js_divergence_30_vs_180": 0.009374991898502508,
+  "entropy_recent": 4.551867224901141,
+  "entropy_long": 4.595546950942637,
+  "global_dynamics_reliability": 0.7644468372914751,
   "hazard_nonzero_bins": 44,
-  "generated_at_utc": "2026-12-02T11:35:46Z",
+  "generated_at_utc": "2026-12-03T11:35:55Z",
   "interpretation": "Higher-order Bayesian dynamics are shrinkage-regularized statistical evidence computed only on a verified daily-contiguous calendar. They do not imply deterministic numerical laws.",
-  "anchor_date": "2026-12-02"
+  "anchor_date": "2026-12-03"
 }
