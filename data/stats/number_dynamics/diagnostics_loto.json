@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "mode": "loto",
-  "history_days": 4285,
+  "history_days": 4286,
   "calendar_contiguous": true,
   "calendar_start": "2015-01-01",
-  "calendar_end": "2026-12-03",
-  "active_numbers_last_draw": 24,
+  "calendar_end": "2026-12-04",
+  "active_numbers_last_draw": 22,
   "transition_prior_strength": 1000000.0,
   "component_prior_strengths": {
     "transition_median": 1000000.0,
@@ -15,10 +15,10 @@
       1000000.0,
       1000000.0
     ],
-    "hazard": 41.62997795944134,
+    "hazard": 41.6260435879044,
     "lag_median": 1000000.0,
-    "regime_recent": 282.78391032246174,
-    "regime_long": 1829.393389923714
+    "regime_recent": 1054.4740098927925,
+    "regime_long": 1871.8358125084442
   },
   "component_priors_learned": {
     "transition": true,
@@ -29,18 +29,18 @@
   },
   "transition_pool": {
     "kind": "arithmetic",
-    "t_statistic": 5.262917252396859,
+    "t_statistic": 5.18467665139192,
     "holdout_days": 1072,
-    "brier_arithmetic": 0.1814182823125402,
-    "brier_logodds": 0.1815434773049312
+    "brier_arithmetic": 0.18141332410866667,
+    "brier_logodds": 0.18153572296046536
   },
-  "transition_active_mean_trials": 1020.2916666666666,
-  "regime_js_divergence_30_vs_180": 0.009374991898502508,
-  "entropy_recent": 4.551867224901141,
-  "entropy_long": 4.595546950942637,
-  "global_dynamics_reliability": 0.7644468372914751,
+  "transition_active_mean_trials": 1025.8636363636363,
+  "regime_js_divergence_30_vs_180": 0.009142766347096033,
+  "entropy_recent": 4.555369949698806,
+  "entropy_long": 4.595532293742798,
+  "global_dynamics_reliability": 0.7653035755560142,
   "hazard_nonzero_bins": 44,
-  "generated_at_utc": "2026-12-03T11:35:55Z",
+  "generated_at_utc": "2026-12-04T15:03:21Z",
   "interpretation": "Higher-order Bayesian dynamics are shrinkage-regularized statistical evidence computed only on a verified daily-contiguous calendar. They do not imply deterministic numerical laws.",
-  "anchor_date": "2026-12-03"
+  "anchor_date": "2026-12-04"
 }

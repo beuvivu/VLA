@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-03T11:37:42Z",
-  "anchor_date": "2026-12-03",
+  "generated_at_utc": "2026-12-04T15:04:23Z",
+  "anchor_date": "2026-12-04",
   "modes": {
     "loto": {
       "mode": "loto",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2570,
+      "train_days": 2571,
       "validation_days": 857,
       "holdout_days": 857,
       "fdr_significant_train": 0,
@@ -16,10 +16,10 @@
       "minimum_effect_gate": 0.004,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.048050906185734765,
-        "null_max_skill_mean": 0.044195960202271685,
-        "null_max_skill_p95": 0.05187246512109598,
-        "p_value": 0.1875,
+        "observed_max_skill": 0.04704631254581956,
+        "null_max_skill_mean": 0.04436449079900354,
+        "null_max_skill_p95": 0.05277671923529126,
+        "p_value": 0.265625,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },
       "gate_pass": false,
@@ -30,7 +30,7 @@
       "mode": "de",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2570,
+      "train_days": 2571,
       "validation_days": 857,
       "holdout_days": 857,
       "fdr_significant_train": 0,
@@ -39,15 +39,15 @@
       "minimum_effect_gate": 0.0005,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.010996654275092938,
-        "null_max_skill_mean": 0.01166602938573199,
-        "null_max_skill_p95": 0.014018698884758363,
-        "p_value": 0.671875,
+        "observed_max_skill": 0.010995912300260128,
+        "null_max_skill_mean": 0.011683566031392117,
+        "null_max_skill_p95": 0.014015050167224081,
+        "p_value": 0.703125,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },
       "gate_pass": false,
       "note": "No strategy is promoted automatically. gate_pass only means the searched family warrants further review; the production ensemble remains unchanged unless a separate validated promotion is implemented.",
-      "cut_rows": 194
+      "cut_rows": 193
     }
   }
 }

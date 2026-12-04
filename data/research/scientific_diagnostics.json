@@ -1,87 +1,87 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-03T11:37:33Z",
+  "generated_at_utc": "2026-12-04T15:04:17Z",
   "start_date": "2015-01-01",
-  "end_date": "2026-12-03",
-  "draw_days": 4285,
+  "end_date": "2026-12-04",
+  "draw_days": 4286,
   "permutations": 127,
   "primary_tests": [
     {
       "name": "de_suffix_uniformity",
-      "statistic": 86.41190198366394,
-      "p_value": 0.8126432958009223,
-      "q_value_fdr": 0.8541211933600975,
+      "statistic": 86.23518432104527,
+      "p_value": 0.8163224202242115,
+      "q_value_fdr": 0.8661432244593247,
       "fdr_05": false
     },
     {
       "name": "all_prize_suffix_uniformity",
-      "statistic": 92.33653139720818,
-      "p_value": 0.6689235802956481,
-      "q_value_fdr": 0.8541211933600975,
+      "statistic": 92.73185738234737,
+      "p_value": 0.6582041602457528,
+      "q_value_fdr": 0.8661432244593247,
       "fdr_05": false
     },
     {
       "name": "de_runs_independence",
-      "statistic": -0.183862666381064,
-      "p_value": 0.8541211933600975,
-      "q_value_fdr": 0.8541211933600975,
+      "statistic": -0.16855939131089634,
+      "p_value": 0.8661432244593247,
+      "q_value_fdr": 0.8661432244593247,
       "fdr_05": false
     },
     {
       "name": "weekday_vs_de_tail",
-      "statistic": 46.084087749295314,
-      "p_value": 0.8125,
-      "q_value_fdr": 0.8541211933600975,
+      "statistic": 46.179502353880935,
+      "p_value": 0.7109375,
+      "q_value_fdr": 0.8661432244593247,
       "fdr_05": false
     },
     {
       "name": "loto_repeat_dependency",
-      "statistic": 0.001163240429751855,
-      "p_value": 0.4296875,
-      "q_value_fdr": 0.8541211933600975,
+      "statistic": 0.0011593279998842188,
+      "p_value": 0.5078125,
+      "q_value_fdr": 0.8661432244593247,
       "fdr_05": false
     }
   ],
-  "de_entropy_ratio": 0.9977798535232725,
-  "all_prize_entropy_ratio": 0.999913386008233,
+  "de_entropy_ratio": 0.9977845031142926,
+  "all_prize_entropy_ratio": 0.9999130312556767,
   "weekday_test": {
-    "statistic": 46.084087749295314,
-    "p_value_asymptotic": 0.7695763774481484,
-    "p_value_permutation": 0.8125,
-    "min_expected_cell": 58.27211201866978,
+    "statistic": 46.179502353880935,
+    "p_value_asymptotic": 0.7664660809921723,
+    "p_value_permutation": 0.7109375,
+    "min_expected_cell": 58.25851609892674,
     "method": "weekday labels permuted; DE tail distribution preserved"
   },
   "loto_repeat_test": {
-    "effect": 0.001163240429751855,
-    "p_value": 0.4296875,
-    "null_mean": 3.6550543051021713e-05,
-    "null_std": 0.001431268965970956,
+    "effect": 0.0011593279998842188,
+    "p_value": 0.5078125,
+    "null_mean": 9.182025611600975e-05,
+    "null_std": 0.0014824345928262622,
     "method": "two-sided day-level circular-shift permutation"
   },
   "coverage": [
     {
       "window_days": 7,
-      "observed_mean_distinct": 85.06099555971021,
+      "observed_mean_distinct": 85.06098130841121,
       "observed_min_distinct": 75,
       "observed_max_distinct": 95,
-      "expected_from_empirical_marginals": 85.10620833567486,
-      "mean_minus_expected": -0.045212775964657226
+      "expected_from_empirical_marginals": 85.10556568495855,
+      "mean_minus_expected": -0.04458437654733416
     },
     {
       "window_days": 14,
-      "observed_mean_distinct": 97.7312734082397,
+      "observed_mean_distinct": 97.73180435291364,
       "observed_min_distinct": 92,
       "observed_max_distinct": 100,
-      "expected_from_empirical_marginals": 97.77506769540581,
-      "mean_minus_expected": -0.04379428716610789
+      "expected_from_empirical_marginals": 97.77485436394132,
+      "mean_minus_expected": -0.04305001102767392
     },
     {
       "window_days": 30,
-      "observed_mean_distinct": 99.97321428571429,
+      "observed_mean_distinct": 99.97322057787174,
       "observed_min_distinct": 99,
       "observed_max_distinct": 100,
-      "expected_from_empirical_marginals": 99.97082909857191,
-      "mean_minus_expected": 0.0023851871423801185
+      "expected_from_empirical_marginals": 99.97082160927003,
+      "mean_minus_expected": 0.002398968601710294
     }
   ],
   "acf_significant_lags_fdr05": [],
