@@ -5,10 +5,10 @@
   "modes": {
     "loto": {
       "mode": "loto",
-      "days": 309,
+      "days": 310,
       "first_day": "2025-12-28",
-      "last_day": "2026-12-04",
-      "base_rate": 0.23779935275080907,
+      "last_day": "2026-12-05",
+      "base_rate": 0.2377741935483871,
       "configured_weights": {
         "w_ml": 0.25,
         "w_cau": 0.3,
@@ -17,442 +17,442 @@
         "w_stable": 0.125
       },
       "decision_share": {
-        "ml": 0.7318510673123301,
-        "cau": 0.003860429702658307,
-        "stat": 0.10390057756919122,
-        "active": 0.03569156813618842,
-        "stable": 0.12469635727963198
+        "ml": 0.7285979785276767,
+        "cau": 0.0045505593692543944,
+        "stat": 0.10489542935384553,
+        "active": 0.03627701058720414,
+        "stable": 0.12567902216201907
       },
       "skill_contribution": [
         {
           "component": "ml",
           "label": "Học máy (GBM)",
-          "days_active": 309,
-          "days_total": 309,
-          "days_comparable": 97,
-          "logloss_delta": -4.433812843878253e-06,
-          "logloss_ci_low": -4.355913331899911e-05,
-          "logloss_ci_high": 3.095221333934601e-05,
-          "logloss_relative": 8.078626143605048e-06,
-          "brier_delta": -1.5646503193736708e-06,
+          "days_active": 310,
+          "days_total": 310,
+          "days_comparable": 98,
+          "logloss_delta": -3.9612675604433605e-06,
+          "logloss_ci_low": -4.254028874664024e-05,
+          "logloss_ci_high": 3.243785934820615e-05,
+          "logloss_relative": 7.21886936575915e-06,
+          "brier_delta": -1.3934075643558904e-06,
           "distinguishable_from_zero": false,
           "materially_useful": false
         },
         {
           "component": "cau",
           "label": "Cầu kèo AI/ML",
-          "days_active": 61,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": -9.209006547137831e-07,
-          "logloss_ci_low": -3.319275220892921e-06,
-          "logloss_ci_high": 1.52589089093639e-06,
-          "logloss_relative": 1.678872427503967e-06,
-          "brier_delta": -3.324025806803638e-07,
+          "days_active": 62,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": -7.441064644037939e-07,
+          "logloss_ci_low": -3.0951817022006443e-06,
+          "logloss_ci_high": 1.6816072190490108e-06,
+          "logloss_relative": 1.3566345628681468e-06,
+          "brier_delta": -2.68157804044247e-07,
           "distinguishable_from_zero": false,
           "materially_useful": false
         },
         {
           "component": "stat",
           "label": "Tín hiệu thống kê",
-          "days_active": 97,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": -4.879954962197661e-06,
-          "logloss_ci_low": -2.51078187516232e-05,
-          "logloss_ci_high": 1.363789813209391e-05,
-          "logloss_relative": 8.89653166338681e-06,
-          "brier_delta": -1.8313061006393147e-06,
+          "days_active": 98,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": -5.263783034438877e-06,
+          "logloss_ci_low": -2.4690606513269704e-05,
+          "logloss_ci_high": 1.4317476544093895e-05,
+          "logloss_relative": 9.596785322487979e-06,
+          "brier_delta": -1.970365748545223e-06,
           "distinguishable_from_zero": false,
           "materially_useful": false
         },
         {
           "component": "active",
           "label": "Cầu đang chạy",
-          "days_active": 97,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": 6.2931446104576305e-06,
-          "logloss_ci_low": 9.938069292288524e-07,
-          "logloss_ci_high": 1.2306337693432422e-05,
-          "logloss_relative": 1.1472884631704646e-05,
-          "brier_delta": 2.300364975016975e-06,
+          "days_active": 98,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": 6.3309778011521435e-06,
+          "logloss_ci_low": 9.468943317295355e-07,
+          "logloss_ci_high": 1.2056112131300037e-05,
+          "logloss_relative": 1.154246564525638e-05,
+          "brier_delta": 2.3140650398921446e-06,
           "distinguishable_from_zero": true,
           "materially_useful": false
         },
         {
           "component": "stable",
           "label": "Cầu ổn định",
-          "days_active": 97,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": 2.9792414550422656e-06,
-          "logloss_ci_low": -1.998278492150582e-06,
-          "logloss_ci_high": 9.25300446807725e-06,
-          "logloss_relative": 5.4313853596963874e-06,
-          "brier_delta": 1.1002048103304309e-06,
+          "days_active": 98,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": 3.0271821061744753e-06,
+          "logloss_ci_low": -2.111208401644131e-06,
+          "logloss_ci_high": 9.006163476551311e-06,
+          "logloss_relative": 5.51907565622722e-06,
+          "brier_delta": 1.1175652102676881e-06,
           "distinguishable_from_zero": false,
           "materially_useful": false
         }
       ],
       "latest_day_drivers": [
         {
-          "number": "04",
-          "deviation_from_base": 0.002307232402062336,
+          "number": "34",
+          "deviation_from_base": 0.002173759741441965,
           "drivers": [
             {
               "component": "ml",
               "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.009547724776521061
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.01243920737045272
             },
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.006652478492767678
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.011244557503620857
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0021870513146102946,
-              "share_of_magnitude": 0.9479111478563595
+              "signed_contribution": 0.002035520120296991,
+              "share_of_magnitude": 0.936405289641958
             },
             {
               "component": "active",
               "label": "Cầu đang chạy",
-              "signed_contribution": 4.0872852553813094e-05,
-              "share_of_magnitude": 0.017715099925468544
+              "signed_contribution": 4.2510927880014954e-05,
+              "share_of_magnitude": 0.01955640592175808
             },
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.193060099532894e-05,
-              "share_of_magnitude": 0.018173548948883077
+              "signed_contribution": 4.424587865592064e-05,
+              "share_of_magnitude": 0.02035453956221036
             }
           ]
         },
         {
           "number": "14",
-          "deviation_from_base": 0.0022410370647451107,
+          "deviation_from_base": 0.0019515757629271569,
           "drivers": [
             {
               "component": "ml",
               "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.00982974370076662
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.01385539250435319
             },
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.006848978169079112
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.012524733538931803
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00212179458603482,
-              "share_of_magnitude": 0.9467913848520604
+              "signed_contribution": 0.0018131555873259044,
+              "share_of_magnitude": 0.9290726098208778
             },
             {
               "component": "active",
               "label": "Cầu đang chạy",
-              "signed_contribution": 4.025289680975597e-05,
-              "share_of_magnitude": 0.01796172738193164
+              "signed_contribution": 4.281293614781176e-05,
+              "share_of_magnitude": 0.02193762443718654
             },
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.161194799763568e-05,
-              "share_of_magnitude": 0.018568165896162232
+              "signed_contribution": 4.4124424844402266e-05,
+              "share_of_magnitude": 0.022609639698650645
             }
           ]
         },
         {
-          "number": "34",
-          "deviation_from_base": 0.002175137167756174,
+          "number": "04",
+          "deviation_from_base": 0.0019201810631940056,
           "drivers": [
             {
               "component": "ml",
               "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.010127554389173184
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.014081926291034523
             },
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.007056480924543215
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.012729511232155396
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.002054660808999459,
-              "share_of_magnitude": 0.9446120637619391
+              "signed_contribution": 0.0017816766224433012,
+              "share_of_magnitude": 0.9278690726590555
             },
             {
               "component": "active",
               "label": "Cầu đang chạy",
-              "signed_contribution": 4.1280810153716124e-05,
-              "share_of_magnitude": 0.01897848593902726
+              "signed_contribution": 4.2925128604858614e-05,
+              "share_of_magnitude": 0.022354729680261236
             },
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.1817914700099934e-05,
-              "share_of_magnitude": 0.019225414985317185
-            }
-          ]
-        },
-        {
-          "number": "24",
-          "deviation_from_base": 0.0018021325618456944,
-          "drivers": [
-            {
-              "component": "ml",
-              "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.012223751147252706
-            },
-            {
-              "component": "cau",
-              "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.008517028246144425
-            },
-            {
-              "component": "stat",
-              "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0016825183771294217,
-              "share_of_magnitude": 0.9336263118214971
-            },
-            {
-              "component": "active",
-              "label": "Cầu đang chạy",
-              "signed_contribution": 4.072460001561598e-05,
-              "share_of_magnitude": 0.022598004651726046
-            },
-            {
-              "component": "stable",
-              "label": "Cầu ổn định",
-              "signed_contribution": 4.151195079775752e-05,
-              "share_of_magnitude": 0.02303490413337969
-            }
-          ]
-        },
-        {
-          "number": "52",
-          "deviation_from_base": 0.0017872447376813165,
-          "drivers": [
-            {
-              "component": "ml",
-              "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.012325575510683487
-            },
-            {
-              "component": "cau",
-              "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.008587975451223985
-            },
-            {
-              "component": "stat",
-              "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0016669042267054347,
-              "share_of_magnitude": 0.9326670217913157
-            },
-            {
-              "component": "active",
-              "label": "Cầu đang chạy",
-              "signed_contribution": 4.1176737171740724e-05,
-              "share_of_magnitude": 0.023039226975238657
-            },
-            {
-              "component": "stable",
-              "label": "Cầu ổn định",
-              "signed_contribution": 4.1786139901241887e-05,
-              "share_of_magnitude": 0.02338020027153817
+              "signed_contribution": 4.4096497536807305e-05,
+              "share_of_magnitude": 0.022964760137493354
             }
           ]
         },
         {
           "number": "06",
-          "deviation_from_base": 0.0017239589901846002,
+          "deviation_from_base": 0.001536056877170739,
           "drivers": [
             {
               "component": "ml",
               "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.012778041760728855
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.017603415992735207
             },
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.00890323610940006
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.015912800349373552
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0016044754755252966,
-              "share_of_magnitude": 0.9306923683570284
+              "signed_contribution": 0.0013963818930506522,
+              "share_of_magnitude": 0.9090691326630079
             },
             {
               "component": "active",
               "label": "Cầu đang chạy",
-              "signed_contribution": 4.0620495367686e-05,
-              "share_of_magnitude": 0.023562332746289046
+              "signed_contribution": 4.3639974151323674e-05,
+              "share_of_magnitude": 0.028410389484863397
             },
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.148538538871829e-05,
-              "share_of_magnitude": 0.02406402102655358
+              "signed_contribution": 4.455219535972471e-05,
+              "share_of_magnitude": 0.02900426151001995
+            }
+          ]
+        },
+        {
+          "number": "52",
+          "deviation_from_base": 0.0015327001544647994,
+          "drivers": [
+            {
+              "component": "ml",
+              "label": "Học máy (GBM)",
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.017641968729872205
+            },
+            {
+              "component": "cau",
+              "label": "Cầu kèo AI/ML",
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.015947650517615677
+            },
+            {
+              "component": "stat",
+              "label": "Tín hiệu thống kê",
+              "signed_contribution": 0.0013926772205686444,
+              "share_of_magnitude": 0.908642970062824
+            },
+            {
+              "component": "active",
+              "label": "Cầu đang chạy",
+              "signed_contribution": 4.375341371667951e-05,
+              "share_of_magnitude": 0.02854662315340973
+            },
+            {
+              "component": "stable",
+              "label": "Cầu ổn định",
+              "signed_contribution": 4.478670557043693e-05,
+              "share_of_magnitude": 0.029220787536278364
+            }
+          ]
+        },
+        {
+          "number": "24",
+          "deviation_from_base": 0.001499757539665167,
+          "drivers": [
+            {
+              "component": "ml",
+              "label": "Học máy (GBM)",
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.018029479754024212
+            },
+            {
+              "component": "cau",
+              "label": "Cầu kèo AI/ML",
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.016297945344657026
+            },
+            {
+              "component": "stat",
+              "label": "Tín hiệu thống kê",
+              "signed_contribution": 0.001360844491260993,
+              "share_of_magnitude": 0.907376329353085
+            },
+            {
+              "component": "active",
+              "label": "Cầu đang chạy",
+              "signed_contribution": 4.314994597246283e-05,
+              "share_of_magnitude": 0.028771281244631318
+            },
+            {
+              "component": "stable",
+              "label": "Cầu ổn định",
+              "signed_contribution": 4.4280287822672654e-05,
+              "share_of_magnitude": 0.029524964303602425
             }
           ]
         },
         {
           "number": "48",
-          "deviation_from_base": 0.0016149146383226801,
+          "deviation_from_base": 0.0014071444451118596,
           "drivers": [
             {
               "component": "ml",
               "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.01364085719926525
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.01921611408926024
             },
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.00950441191645791
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.017370616425776468
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0014950179941223551,
-              "share_of_magnitude": 0.925756667655911
+              "signed_contribution": 0.0012691326070077003,
+              "share_of_magnitude": 0.9019206318273969
             },
             {
               "component": "active",
               "label": "Cầu đang chạy",
-              "signed_contribution": 4.0604813651368143e-05,
-              "share_of_magnitude": 0.025143628454282915
+              "signed_contribution": 4.254255637090726e-05,
+              "share_of_magnitude": 0.03023325467310172
             },
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.191419664605761e-05,
-              "share_of_magnitude": 0.02595443477408286
+              "signed_contribution": 4.398646712421364e-05,
+              "share_of_magnitude": 0.031259382984464665
             }
           ]
         },
         {
           "number": "63",
-          "deviation_from_base": 0.001613186688571896,
+          "deviation_from_base": 0.0013954497200788516,
           "drivers": [
             {
               "component": "ml",
               "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.01365546847517332
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.01937715691813702
             },
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.00951459247790113
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.017516192851662907
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.001493398576629096,
-              "share_of_magnitude": 0.9257444207844011
+              "signed_contribution": 0.0012557192321371704,
+              "share_of_magnitude": 0.8998670565258449
             },
             {
               "component": "active",
               "label": "Cầu đang chạy",
-              "signed_contribution": 4.064637375530977e-05,
-              "share_of_magnitude": 0.02519632355216912
+              "signed_contribution": 4.37409586608456e-05,
+              "share_of_magnitude": 0.031345420785475496
             },
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.176410428459107e-05,
-              "share_of_magnitude": 0.025889194710355272
+              "signed_contribution": 4.450671467179715e-05,
+              "share_of_magnitude": 0.031894172918879686
+            }
+          ]
+        },
+        {
+          "number": "53",
+          "deviation_from_base": 0.001336421657809056,
+          "drivers": [
+            {
+              "component": "ml",
+              "label": "Học máy (GBM)",
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.020233021546259364
+            },
+            {
+              "component": "cau",
+              "label": "Cầu kèo AI/ML",
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.01828986103964541
+            },
+            {
+              "component": "stat",
+              "label": "Tín hiệu thống kê",
+              "signed_contribution": 0.001198734280025976,
+              "share_of_magnitude": 0.8969731020306823
+            },
+            {
+              "component": "active",
+              "label": "Cầu đang chạy",
+              "signed_contribution": 4.20294698708773e-05,
+              "share_of_magnitude": 0.031449258267619566
+            },
+            {
+              "component": "stable",
+              "label": "Cầu ổn định",
+              "signed_contribution": 4.417509330316427e-05,
+              "share_of_magnitude": 0.03305475711579337
             }
           ]
         },
         {
           "number": "17",
-          "deviation_from_base": 0.0015420365014498576,
+          "deviation_from_base": 0.001320905629051715,
           "drivers": [
             {
               "component": "ml",
               "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.014285537307094075
+              "signed_contribution": 2.703984819733829e-05,
+              "share_of_magnitude": 0.020470688899062634
             },
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.009953599618494824
+              "signed_contribution": 2.4442966411700184e-05,
+              "share_of_magnitude": 0.018504703041691113
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0014228588826674883,
-              "share_of_magnitude": 0.922714138951759
+              "signed_contribution": 0.0011812168484170828,
+              "share_of_magnitude": 0.894247720986006
             },
             {
               "component": "active",
               "label": "Cầu đang chạy",
-              "signed_contribution": 4.023418785167876e-05,
-              "share_of_magnitude": 0.026091592393467773
+              "signed_contribution": 4.365985214031115e-05,
+              "share_of_magnitude": 0.03305296849378618
             },
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.156579702779134e-05,
-              "share_of_magnitude": 0.026955131729184255
-            }
-          ]
-        },
-        {
-          "number": "40",
-          "deviation_from_base": 0.0013756513231068816,
-          "drivers": [
-            {
-              "component": "ml",
-              "label": "Học máy (GBM)",
-              "signed_contribution": 2.2028819970362767e-05,
-              "share_of_magnitude": 0.016013374610516207
-            },
-            {
-              "component": "cau",
-              "label": "Cầu kèo AI/ML",
-              "signed_contribution": 1.5348813932536397e-05,
-              "share_of_magnitude": 0.011157488583568837
-            },
-            {
-              "component": "stat",
-              "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0012554613689335248,
-              "share_of_magnitude": 0.9126305102502935
-            },
-            {
-              "component": "active",
-              "label": "Cầu đang chạy",
-              "signed_contribution": 4.082129401485057e-05,
-              "share_of_magnitude": 0.029674157491199497
-            },
-            {
-              "component": "stable",
-              "label": "Cầu ổn định",
-              "signed_contribution": 4.199102625560697e-05,
-              "share_of_magnitude": 0.03052446906442183
+              "signed_contribution": 4.454611388528262e-05,
+              "share_of_magnitude": 0.03372391857945409
             }
           ]
         }
@@ -460,9 +460,9 @@
     },
     "de": {
       "mode": "de",
-      "days": 309,
+      "days": 310,
       "first_day": "2025-12-28",
-      "last_day": "2026-12-04",
+      "last_day": "2026-12-05",
       "base_rate": 0.01,
       "configured_weights": {
         "w_ml": 0.25,
@@ -472,80 +472,80 @@
         "w_stable": 0.125
       },
       "decision_share": {
-        "ml": 0.07297631033243455,
-        "cau": 1.4988095907651145e-06,
-        "stat": 0.017921977315136776,
-        "active": 0.1549729448386784,
-        "stable": 0.7541272687041595
+        "ml": 0.0729712042405414,
+        "cau": 1.526711144585093e-06,
+        "stat": 0.017990116073512308,
+        "active": 0.15496210151029288,
+        "stable": 0.7540750514645089
       },
       "skill_contribution": [
         {
           "component": "ml",
           "label": "Học máy (GBM)",
-          "days_active": 309,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": 0.2191602188106947,
-          "logloss_ci_low": 0.16051358533898552,
-          "logloss_ci_high": 0.2821487956950379,
-          "logloss_relative": 0.046856500090689826,
-          "brier_delta": 0.00016992576345763026,
+          "days_active": 310,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": 0.2184571359328161,
+          "logloss_ci_low": 0.15947819850558823,
+          "logloss_ci_high": 0.28478219074842137,
+          "logloss_relative": 0.046708387109365875,
+          "brier_delta": 0.00016937840202945593,
           "distinguishable_from_zero": true,
           "materially_useful": true
         },
         {
           "component": "cau",
           "label": "Cầu kèo AI/ML",
-          "days_active": 61,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": 1.6398074124297488e-05,
-          "logloss_ci_low": -0.00017556947657458146,
-          "logloss_ci_high": 0.00019220424539426252,
-          "logloss_relative": 3.5059116378961612e-06,
-          "brier_delta": 4.3141930138726875e-09,
+          "days_active": 62,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": 2.1341461204695035e-05,
+          "logloss_ci_low": -0.00015858698879460701,
+          "logloss_ci_high": 0.00018949084072259362,
+          "logloss_relative": 4.563024353367753e-06,
+          "brier_delta": 5.311673999739983e-09,
           "distinguishable_from_zero": false,
           "materially_useful": false
         },
         {
           "component": "stat",
           "label": "Tín hiệu thống kê",
-          "days_active": 97,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": -0.001599277803966006,
-          "logloss_ci_low": -0.0035214674767202548,
-          "logloss_ci_high": 6.102379892689511e-05,
-          "logloss_relative": 0.0003419259251210174,
-          "brier_delta": -3.259977171716156e-07,
+          "days_active": 98,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": -0.001605639586587988,
+          "logloss_ci_low": -0.003363101586633825,
+          "logloss_ci_high": 0.0001713417239162752,
+          "logloss_relative": 0.0003433022915375871,
+          "brier_delta": -3.272619421909606e-07,
           "distinguishable_from_zero": false,
           "materially_useful": false
         },
         {
           "component": "active",
           "label": "Cầu đang chạy",
-          "days_active": 307,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": 0.0008095755091550547,
-          "logloss_ci_low": -0.01201431665207904,
-          "logloss_ci_high": 0.012757406173108695,
-          "logloss_relative": 0.00017308741122817753,
-          "brier_delta": -4.31928129559722e-05,
+          "days_active": 308,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": 0.0008086286464347822,
+          "logloss_ci_low": -0.0113509323786715,
+          "logloss_ci_high": 0.012672399292847287,
+          "logloss_relative": 0.00017289313843707073,
+          "brier_delta": -4.305314479205822e-05,
           "distinguishable_from_zero": false,
           "materially_useful": false
         },
         {
           "component": "stable",
           "label": "Cầu ổn định",
-          "days_active": 309,
-          "days_total": 309,
-          "days_comparable": 309,
-          "logloss_delta": -0.0383717089547152,
-          "logloss_ci_low": -0.06268958785824492,
-          "logloss_ci_high": -0.009867695912761557,
-          "logloss_relative": 0.008203879307446642,
-          "brier_delta": 2.2830886818406964e-05,
+          "days_active": 310,
+          "days_total": 310,
+          "days_comparable": 310,
+          "logloss_delta": -0.03824636344431887,
+          "logloss_ci_low": -0.06631493680412412,
+          "logloss_ci_high": -0.0109611156585907,
+          "logloss_relative": 0.008177466676264308,
+          "brier_delta": 2.275755559560122e-05,
           "distinguishable_from_zero": true,
           "materially_useful": true
         }
@@ -553,7 +553,7 @@
       "latest_day_drivers": [
         {
           "number": "54",
-          "deviation_from_base": 0.0002566493634110211,
+          "deviation_from_base": 0.00024561410335062397,
           "drivers": [
             {
               "component": "ml",
@@ -564,14 +564,14 @@
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
+              "signed_contribution": 3.994164528182964e-08,
+              "share_of_magnitude": 0.00016261951059386577
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0002570058967802269,
-              "share_of_magnitude": 0.9986146642732634
+              "signed_contribution": 0.00024535584881264647,
+              "share_of_magnitude": 0.9989485353876083
             },
             {
               "component": "active",
@@ -582,50 +582,14 @@
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": -3.5653336920575714e-07,
-              "share_of_magnitude": 0.0013853357267365823
-            }
-          ]
-        },
-        {
-          "number": "51",
-          "deviation_from_base": 0.0002221499721309945,
-          "drivers": [
-            {
-              "component": "ml",
-              "label": "Học máy (GBM)",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "cau",
-              "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "stat",
-              "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00022170053623247582,
-              "share_of_magnitude": 0.9979768806891695
-            },
-            {
-              "component": "active",
-              "label": "Cầu đang chạy",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "stable",
-              "label": "Cầu ổn định",
-              "signed_contribution": 4.494358985186915e-07,
-              "share_of_magnitude": 0.002023119310830586
+              "signed_contribution": 2.18312892695657e-07,
+              "share_of_magnitude": 0.0008888451017977848
             }
           ]
         },
         {
           "number": "04",
-          "deviation_from_base": 0.0002027088778457396,
+          "deviation_from_base": 0.0001988257677432681,
           "drivers": [
             {
               "component": "ml",
@@ -636,14 +600,14 @@
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
+              "signed_contribution": -1.2809431473859156e-09,
+              "share_of_magnitude": 6.4424579222309065e-06
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0002025052780518826,
-              "share_of_magnitude": 0.9989956049482355
+              "signed_contribution": 0.00019873320794867972,
+              "share_of_magnitude": 0.9995215888950011
             },
             {
               "component": "active",
@@ -654,14 +618,14 @@
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 2.0359979385699452e-07,
-              "share_of_magnitude": 0.001004395051764496
+              "signed_contribution": 9.384073773577827e-08,
+              "share_of_magnitude": 0.0004719686470766664
             }
           ]
         },
         {
-          "number": "83",
-          "deviation_from_base": 0.00019508393239193764,
+          "number": "51",
+          "deviation_from_base": 0.0001679245098555247,
           "drivers": [
             {
               "component": "ml",
@@ -672,14 +636,14 @@
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
+              "signed_contribution": 4.30663176948301e-08,
+              "share_of_magnitude": 0.0002564623695009298
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00019460026601654905,
-              "share_of_magnitude": 0.9975207267484394
+              "signed_contribution": 0.0001673789260261023,
+              "share_of_magnitude": 0.9967510172881148
             },
             {
               "component": "active",
@@ -690,14 +654,14 @@
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 4.836663753885872e-07,
-              "share_of_magnitude": 0.0024792732515605985
+              "signed_contribution": 5.025175117275796e-07,
+              "share_of_magnitude": 0.002992520342384354
             }
           ]
         },
         {
           "number": "39",
-          "deviation_from_base": 0.00018900704474658243,
+          "deviation_from_base": 0.00014117089853082023,
           "drivers": [
             {
               "component": "ml",
@@ -708,14 +672,14 @@
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
+              "signed_contribution": 4.963715814938763e-09,
+              "share_of_magnitude": 3.5161041451153556e-05
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.0001883578325708988,
-              "share_of_magnitude": 0.9965651429736173
+              "signed_contribution": 0.00014090613120398937,
+              "share_of_magnitude": 0.9981244907442942
             },
             {
               "component": "active",
@@ -726,14 +690,86 @@
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 6.492121756836253e-07,
-              "share_of_magnitude": 0.0034348570263826855
+              "signed_contribution": 2.598036110159057e-07,
+              "share_of_magnitude": 0.001840348214254553
+            }
+          ]
+        },
+        {
+          "number": "29",
+          "deviation_from_base": 0.00014008375667378452,
+          "drivers": [
+            {
+              "component": "ml",
+              "label": "Học máy (GBM)",
+              "signed_contribution": 0.0,
+              "share_of_magnitude": 0.0
+            },
+            {
+              "component": "cau",
+              "label": "Cầu kèo AI/ML",
+              "signed_contribution": 3.022986678011957e-08,
+              "share_of_magnitude": 0.00021579851581590852
+            },
+            {
+              "component": "stat",
+              "label": "Tín hiệu thống kê",
+              "signed_contribution": 0.00014005304018548833,
+              "share_of_magnitude": 0.9997807276944484
+            },
+            {
+              "component": "active",
+              "label": "Cầu đang chạy",
+              "signed_contribution": 0.0,
+              "share_of_magnitude": 0.0
+            },
+            {
+              "component": "stable",
+              "label": "Cầu ổn định",
+              "signed_contribution": 4.866215160860554e-10,
+              "share_of_magnitude": 3.4737897358025555e-06
+            }
+          ]
+        },
+        {
+          "number": "83",
+          "deviation_from_base": 0.00013684831374678464,
+          "drivers": [
+            {
+              "component": "ml",
+              "label": "Học máy (GBM)",
+              "signed_contribution": 0.0,
+              "share_of_magnitude": 0.0
+            },
+            {
+              "component": "cau",
+              "label": "Cầu kèo AI/ML",
+              "signed_contribution": -2.279183371409199e-08,
+              "share_of_magnitude": 0.0001662444022054738
+            },
+            {
+              "component": "stat",
+              "label": "Tín hiệu thống kê",
+              "signed_contribution": 0.00013697333330196725,
+              "share_of_magnitude": 0.999088103156769
+            },
+            {
+              "component": "active",
+              "label": "Cầu đang chạy",
+              "signed_contribution": 0.0,
+              "share_of_magnitude": 0.0
+            },
+            {
+              "component": "stable",
+              "label": "Cầu ổn định",
+              "signed_contribution": -1.0222772146850634e-07,
+              "share_of_magnitude": 0.0007456524410254797
             }
           ]
         },
         {
           "number": "21",
-          "deviation_from_base": 0.000175111194975691,
+          "deviation_from_base": 0.00012920438636528146,
           "drivers": [
             {
               "component": "ml",
@@ -744,14 +780,14 @@
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
+              "signed_contribution": 2.298753272109155e-09,
+              "share_of_magnitude": 1.7791603960025102e-05
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00017440969903688918,
-              "share_of_magnitude": 0.9959939971919031
+              "signed_contribution": 0.0001286601471164172,
+              "share_of_magnitude": 0.9957877649190205
             },
             {
               "component": "active",
@@ -762,14 +798,14 @@
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 7.014959388018313e-07,
-              "share_of_magnitude": 0.004006002808096954
+              "signed_contribution": 5.419404955921657e-07,
+              "share_of_magnitude": 0.004194443477019528
             }
           ]
         },
         {
           "number": "38",
-          "deviation_from_base": 0.00017368696082423207,
+          "deviation_from_base": 0.0001277276210969627,
           "drivers": [
             {
               "component": "ml",
@@ -780,14 +816,14 @@
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
+              "signed_contribution": -2.19032711863687e-08,
+              "share_of_magnitude": 0.00017083586559799835
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00017294603880661753,
-              "share_of_magnitude": 0.9957341529030245
+              "signed_contribution": 0.00012796999548130537,
+              "share_of_magnitude": 0.9981095865820385
             },
             {
               "component": "active",
@@ -798,86 +834,14 @@
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 7.409220176145433e-07,
-              "share_of_magnitude": 0.004265847096975474
-            }
-          ]
-        },
-        {
-          "number": "68",
-          "deviation_from_base": 0.0001217614339501961,
-          "drivers": [
-            {
-              "component": "ml",
-              "label": "Học máy (GBM)",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "cau",
-              "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "stat",
-              "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00012160762377083357,
-              "share_of_magnitude": 0.9987367906703083
-            },
-            {
-              "component": "active",
-              "label": "Cầu đang chạy",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "stable",
-              "label": "Cầu ổn định",
-              "signed_contribution": 1.5381017936253252e-07,
-              "share_of_magnitude": 0.001263209329691742
-            }
-          ]
-        },
-        {
-          "number": "32",
-          "deviation_from_base": 0.00011959211403588644,
-          "drivers": [
-            {
-              "component": "ml",
-              "label": "Học máy (GBM)",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "cau",
-              "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "stat",
-              "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00011982727885108646,
-              "share_of_magnitude": 0.9980413124369377
-            },
-            {
-              "component": "active",
-              "label": "Cầu đang chạy",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
-            },
-            {
-              "component": "stable",
-              "label": "Cầu ổn định",
-              "signed_contribution": -2.3516481520002158e-07,
-              "share_of_magnitude": 0.0019586875630622854
+              "signed_contribution": -2.2047111315629322e-07,
+              "share_of_magnitude": 0.0017195775523634875
             }
           ]
         },
         {
           "number": "91",
-          "deviation_from_base": 0.00011640561530627979,
+          "deviation_from_base": 0.00012245438223957477,
           "drivers": [
             {
               "component": "ml",
@@ -888,14 +852,14 @@
             {
               "component": "cau",
               "label": "Cầu kèo AI/ML",
-              "signed_contribution": 0.0,
-              "share_of_magnitude": 0.0
+              "signed_contribution": 6.011426460263147e-09,
+              "share_of_magnitude": 4.909115011092168e-05
             },
             {
               "component": "stat",
               "label": "Tín hiệu thống kê",
-              "signed_contribution": 0.00011620201551242257,
-              "share_of_magnitude": 0.998250945254475
+              "signed_contribution": 0.0001224417090764266,
+              "share_of_magnitude": 0.9998965070672329
             },
             {
               "component": "active",
@@ -906,8 +870,44 @@
             {
               "component": "stable",
               "label": "Cầu ổn định",
-              "signed_contribution": 2.0359979385721136e-07,
-              "share_of_magnitude": 0.001749054745525044
+              "signed_contribution": 6.6617366878928e-09,
+              "share_of_magnitude": 5.44017826561691e-05
+            }
+          ]
+        },
+        {
+          "number": "42",
+          "deviation_from_base": 0.00010595420543391376,
+          "drivers": [
+            {
+              "component": "ml",
+              "label": "Học máy (GBM)",
+              "signed_contribution": 0.0,
+              "share_of_magnitude": 0.0
+            },
+            {
+              "component": "cau",
+              "label": "Cầu kèo AI/ML",
+              "signed_contribution": 3.5654590999426025e-08,
+              "share_of_magnitude": 0.00033513454989988426
+            },
+            {
+              "component": "stat",
+              "label": "Tín hiệu thống kê",
+              "signed_contribution": 0.0001061358904925789,
+              "share_of_magnitude": 0.997621986156746
+            },
+            {
+              "component": "active",
+              "label": "Cầu đang chạy",
+              "signed_contribution": 0.0,
+              "share_of_magnitude": 0.0
+            },
+            {
+              "component": "stable",
+              "label": "Cầu ổn định",
+              "signed_contribution": -2.173396496645691e-07,
+              "share_of_magnitude": 0.0020428792933540156
             }
           ]
         }

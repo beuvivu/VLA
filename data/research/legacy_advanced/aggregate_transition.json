@@ -1,17 +1,17 @@
 {
   "name": "aggregate_loto_transition_independence",
   "table": {
-    "prev_hit_next_hit": 24425,
-    "prev_hit_next_miss": 77691,
-    "prev_miss_next_hit": 77689,
-    "prev_miss_next_miss": 248695
+    "prev_hit_next_hit": 24430,
+    "prev_hit_next_miss": 77708,
+    "prev_miss_next_hit": 77707,
+    "prev_miss_next_miss": 248755
   },
-  "statistic": 0.5695602874499891,
-  "p_value": 0.4504336993450564,
-  "expected_min": 24334.826660443407,
-  "p_next_given_hit": 0.2391887657174194,
-  "p_next_given_absent": 0.23802943771753518,
-  "effect": 0.0011593279998842188,
-  "lift": 1.0048705236251492,
+  "statistic": 0.5688688230178954,
+  "p_value": 0.4507087663968181,
+  "expected_min": 24339.87145590294,
+  "p_next_given_hit": 0.23918619906401142,
+  "p_next_given_absent": 0.23802770307110782,
+  "effect": 0.001158495992903602,
+  "lift": 1.0048670636987054,
   "method": "2x2 chi-square with Yates continuity correction; all 00..99 transitions pooled"
 }
