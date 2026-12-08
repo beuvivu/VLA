@@ -44,39 +44,90 @@ class MetaInvariants(unittest.TestCase):
                      for i in range(len(logits[0]))]
         return float(mixture[subsets.index(tuple(outcome))]), expert_probabilities, marginals
 
-    def test_temperatures_and_context_are_scored_from_frozen_forecast(self):
+    def test_slots_are_scored_and_updated_from_the_frozen_forecast(self):
         from vlm.multi_agent.meta import MetaLearner
 
         meta = MetaLearner(4, 2)
         logits = [[6, 2, -2, -6], [2, 4, -4, -2], [-3, 1, 3, -1], [0, 0, 0, 0]]
-        frozen_weights = [.1, .2, .3, .4]
+        rng = np.random.default_rng(3)
+        frozen = rng.random(len(meta.slots))
+        frozen /= frozen.sum()
         outcome = (0, 1)
-        candidates = [self.oracle(logits, temp, frozen_weights, outcome)
-                      for temp in meta.temperatures]
-        previous_temperature_losses = np.array([4., 1., 8.])
-        previous_expert_losses = np.array([[1., 2., 3., 4.], [5., 6., 7., 8.]])
-        meta.count = 20
-        meta.temperature_losses = previous_temperature_losses.copy()
-        meta.losses = previous_expert_losses.copy()
-        self.assertEqual(meta.temperature(), 2.)
-        pending = {'weights': frozen_weights, 'logits': logits, 'temperature': 4., 'context': 1,
-                   'public': {'mode': 'adaptive', 'marginals': candidates[2][2]}}
+        slot_probability = np.array([self.oracle([logits[agent]], temperature, [1.], outcome)[0]
+                                     for agent, temperature in meta.slots])
+        mixture = float(frozen @ slot_probability)
+        pending = {'weights': frozen.tolist(), 'logits': logits, 'temperature': 1., 'context': 1,
+                   'public': {'mode': 'adaptive', 'marginals': [.5] * 4}}
         summary = meta.update(pending, outcome)
-        expected_losses = np.array([-math.log(candidate[0]) for candidate in candidates])
-        np.testing.assert_allclose(meta.temperature_losses,
-                                   .98 * previous_temperature_losses + expected_losses)
-        np.testing.assert_allclose(meta.losses[0], previous_expert_losses[0])
-        np.testing.assert_allclose(meta.losses[1],
-                                   .98 * previous_expert_losses[1] - np.log(candidates[2][1]))
-        self.assertAlmostEqual(summary['log_loss'], expected_losses[2], places=12)
-        self.assertAlmostEqual(summary['shadow_log_gain'], math.log(6) - expected_losses[2], places=12)
+        self.assertAlmostEqual(summary['log_loss'], -math.log(mixture), places=12)
+        self.assertAlmostEqual(summary['shadow_log_gain'], math.log(6) + math.log(mixture), places=12)
+        expected = (1 - meta.share) * frozen * slot_probability / mixture + meta.share * meta.prior
+        np.testing.assert_allclose(meta.weights(), expected, rtol=1e-12)
+        self.assertAlmostEqual(meta.agent_weights().sum(), 1., places=12)
+
+    def test_the_mixture_never_loses_more_than_its_bound_to_the_uniform_law(self):
+        from vlm.multi_agent.meta import MetaLearner, fixed_share_bound
+
+        meta = MetaLearner(6, 2)
+        confident = [[8, 8, -8, -8, -8, -8], [-8, -8, 8, 8, -8, -8], [8, -8, 8, -8, -8, -8], [0] * 6]
+        loss = 0.
+        for cycle in range(400):
+            outcome = (4, 5) if cycle % 2 else (3, 5)
+            pending = {'weights': meta.weights().tolist(), 'logits': confident, 'temperature': 1.,
+                       'context': 0, 'public': {'mode': 'adaptive', 'marginals': [1 / 3] * 6}}
+            loss += meta.update(pending, outcome)['log_loss']
+        self.assertLessEqual(loss - 400 * meta.uniform_log_loss, fixed_share_bound(400) + 1e-9)
+        self.assertAlmostEqual(fixed_share_bound(400), math.log(2) + 399 * -math.log1p(-2e-4), places=12)
+        self.assertLessEqual(loss - 400 * meta.uniform_log_loss, math.log(2) + 399 * -math.log1p(-2e-4) + 1e-9)
+        self.assertGreater(meta.agent_weights()[-1], .99)
+
+    def test_a_correct_agent_takes_the_weight_and_the_e_value_grows(self):
+        from vlm.multi_agent.meta import MetaLearner
+        from vlm.multi_agent.models import SubsetDistribution
+
+        meta = MetaLearner(6, 2)
+        truth = [1.5, 1., 0., 0., 0., -1.]
+        logits = [truth, [0, 0, 1.5, 1.5, 0, 0], [-1, 0, 0, 0, 1, 1.5], [0] * 6]
+        exact = SubsetDistribution(truth, 2)
+        subsets = [(i, j) for i in range(6) for j in range(i + 1, 6)]
+        mass = np.array([math.exp(exact.log_prob(s)) for s in subsets])
+        rng = np.random.default_rng(11)
+        for _ in range(500):
+            outcome = subsets[rng.choice(len(subsets), p=mass / mass.sum())]
+            pending = {'weights': meta.weights().tolist(), 'logits': logits, 'temperature': 1.,
+                       'context': 0, 'public': {'mode': 'adaptive', 'marginals': exact.marginals.tolist()}}
+            meta.update(pending, outcome)
+        self.assertGreater(meta.agent_weights()[0], .9)
+        self.assertLess(meta.temperature(), 2.)
+        self.assertGreater(meta.log_e_value, math.log(20))
+
+    def test_an_overconfident_agent_is_tempered_instead_of_discarded(self):
+        from vlm.multi_agent.meta import MetaLearner
+        from vlm.multi_agent.models import SubsetDistribution
+
+        meta = MetaLearner(6, 2)
+        truth = np.array([1.5, 1., 0., 0., 0., -1.])
+        logits = [(8 * truth).tolist(), [0] * 6, [0] * 6, [0] * 6]
+        exact = SubsetDistribution(truth, 2)
+        subsets = [(i, j) for i in range(6) for j in range(i + 1, 6)]
+        mass = np.array([math.exp(exact.log_prob(s)) for s in subsets])
+        rng = np.random.default_rng(5)
+        for _ in range(500):
+            outcome = subsets[rng.choice(len(subsets), p=mass / mass.sum())]
+            pending = {'weights': meta.weights().tolist(), 'logits': logits, 'temperature': 1.,
+                       'context': 0, 'public': {'mode': 'adaptive', 'marginals': exact.marginals.tolist()}}
+            meta.update(pending, outcome)
+        best = int(np.argmax(meta.weights()))
+        self.assertEqual(meta.slots[best], (0, 8.))
+        self.assertGreater(meta.log_e_value, math.log(20))
 
     def test_evidence_accumulator_survives_diagnostic_retention_and_adverse_cycles(self):
         from vlm.multi_agent.meta import MetaLearner
 
         meta = MetaLearner(3, 1)
         row = [math.log(.6), math.log(.3), math.log(.1)]
-        pending = {'weights': [.25] * 4, 'logits': [row[:] for _ in range(4)],
+        frozen = [.25 if temperature == 1. else 0. for _, temperature in meta.slots]
+        pending = {'weights': frozen, 'logits': [row[:] for _ in range(4)],
                    'temperature': 1., 'context': 0,
                    'public': {'mode': 'adaptive', 'marginals': [.6, .3, .1]}}
         for _ in range(300):

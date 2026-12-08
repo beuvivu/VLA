@@ -17,7 +17,7 @@ def test_multi_agent_is_available_and_changes_the_actual_set_law():
     for t in range(12):
         component.observe(np.array([1, 1, 0, 0, 0]), t + 1, '2026-01-02')
     law = component.law()
-    assert len(law.mixture) == len(component.names) + 3
+    assert len(law.mixture) == len(component.names) - 1 + component.multi_agent.slots
     assert sum(law.probability(list(s)) for s in combinations(range(1, 6), 2)) == pytest.approx(1)
     assert law.marginals().sum() == pytest.approx(2)
     diagnostics = component.metrics()['multi_agent']

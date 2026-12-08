@@ -6,17 +6,22 @@ from collections.abc import Sequence
 from numbers import Integral
 
 import numpy as np
+from scipy.special import logsumexp
 
 from .models import SubsetDistribution
 
 
 EXPERT_NAMES = ('statistical', 'bayesian_markov_graph', 'temporal_neural', 'uniform')
+POLICY = 2
+TEMPERATURES = (1., 2., 4., 8., 16., 32., 64.)
+SHARE = 2e-4
+UNIFORM_PRIOR = .5
 
 
 def mixture_log_prob(distributions: Sequence[SubsetDistribution], weights: Sequence[float],
                      outcome: Sequence[int]) -> float:
     values = np.array([math.log(float(w)) + d.log_prob(outcome)
-                       for w, d in zip(weights, distributions, strict=True)])
+                       for w, d in zip(weights, distributions, strict=True) if float(w) > 0])
     return min(0.0, float(np.logaddexp.reduce(values)))
 
 
@@ -25,19 +30,29 @@ def mixture_marginals(distributions: Sequence[SubsetDistribution], weights: Sequ
                start=np.zeros(len(distributions[0].marginals)))
 
 
+def fixed_share_bound(cycles: int, share: float = SHARE, uniform_prior: float = UNIFORM_PRIOR) -> float:
+    return math.log(1 / uniform_prior) + max(0, cycles - 1) * -math.log1p(-share)
+
+
 class MetaLearner:
 
     def __init__(self, n: int, k: int) -> None:
         self.n, self.k = n, k
-        self.temperatures = (1.0, 2.0, 4.0)
-        self.eta, self.discount, self.floor = .3, .98, .03
-        self.losses = np.zeros((2, 4))
-        self.temperature_losses = np.zeros(3)
+        self.temperatures = TEMPERATURES
+        self.share = SHARE
+        agents = len(EXPERT_NAMES) - 1
+        self.slots = tuple((agent, temperature) for agent in range(agents) for temperature in self.temperatures)
+        self.slots += ((agents, 1.),)
+        self.prior = np.full(len(self.slots), (1 - UNIFORM_PRIOR) / (len(self.slots) - 1))
+        self.prior[-1] = UNIFORM_PRIOR
+        self.log_weights = np.log(self.prior)
         self.count = 0
         self.log_e_value = 0.0
         self.records: list[dict] = []
-        self.expert_brier = np.zeros(4)
+        self.expert_brier = np.zeros(len(EXPERT_NAMES))
+        self.agent_log_loss = np.zeros(len(EXPERT_NAMES))
         self.alpha, self.minimum_evidence = .05, 64
+        self._cache: tuple[bytes, list[SubsetDistribution]] | None = None
 
     @property
     def uniform_log_loss(self) -> float:
@@ -49,14 +64,34 @@ class MetaLearner:
         distance = np.abs(history[-20:].mean(axis=0) - history[-40:-20].mean(axis=0)).sum() / (2 * self.k)
         return int(distance > .25)
 
-    def weights(self, context: int) -> np.ndarray:
-        scores = -self.eta * self.losses[context]
-        soft = np.exp(scores - scores.max())
-        soft /= soft.sum()
-        return (1 - self.floor) * soft + self.floor / 4
+    def weights(self) -> np.ndarray:
+        return np.exp(self.log_weights - logsumexp(self.log_weights))
 
-    def temperature(self) -> float:
-        return self.temperatures[int(np.argmin(self.temperature_losses))] if self.count >= 16 else 1.0
+    def agent_weights(self, weights: Sequence[float] | None = None) -> np.ndarray:
+        values = self.weights() if weights is None else np.asarray(weights, dtype=float)
+        out = np.zeros(len(EXPERT_NAMES))
+        np.add.at(out, [agent for agent, _ in self.slots], values)
+        return out
+
+    def temperature(self, weights: Sequence[float] | None = None) -> float:
+        values = (self.weights() if weights is None else np.asarray(weights, dtype=float))[:-1]
+        if values.sum() <= 0:
+            return 1.
+        logs = np.log([temperature for _, temperature in self.slots[:-1]])
+        return float(np.exp(values @ logs / values.sum()))
+
+    def slot_logits(self, logits: Sequence[Sequence[float]]) -> np.ndarray:
+        rows = np.asarray(logits, dtype=float)
+        if rows.shape != (len(EXPERT_NAMES), self.n):
+            raise ValueError('Meta-learner needs one logit row per expert.')
+        return np.stack([rows[agent] / temperature for agent, temperature in self.slots])
+
+    def distributions(self, logits: Sequence[Sequence[float]]) -> list[SubsetDistribution]:
+        rows = self.slot_logits(logits)
+        key = rows.tobytes()
+        if self._cache is None or self._cache[0] != key:
+            self._cache = (key, [SubsetDistribution(row, self.k) for row in rows])
+        return list(self._cache[1])
 
     def evidence(self) -> dict:
         recent = self.records[-64:]
@@ -67,6 +102,7 @@ class MetaLearner:
                 'log_e_threshold': math.log(1 / self.alpha), 'alpha': self.alpha,
                 'minimum_cycles': self.minimum_evidence, 'recent_shadow_mean_log_gain': gain,
                 'adaptive_enabled': bool(enabled),
+                'loss_bound_vs_uniform_nats': fixed_share_bound(self.count, self.share),
                 'null_hypothesis': 'Every next k-subset is conditionally uniform.',
                 'interpretation': 'Evidence against the null; not future accuracy or profit.'}
 
@@ -95,23 +131,30 @@ class MetaLearner:
     def update(self, pending: dict, outcome: Sequence[int]) -> dict:
         target = np.zeros(self.n)
         target[list(outcome)] = 1
-        weights = pending['weights']
-        base_logits = pending['logits']
-        candidate_losses = []
-        candidates = []
-        for temp in self.temperatures:
-            distributions = [SubsetDistribution(np.array(v) / temp, self.k) for v in base_logits]
-            candidates.append(distributions)
-            candidate_losses.append(-mixture_log_prob(distributions, weights, outcome))
-        chosen = self.temperatures.index(pending['temperature'])
-        shadow_loss = candidate_losses[chosen]
-        distributions = candidates[chosen]
-        expert_losses = np.array([-d.log_prob(outcome) for d in distributions])
-        context = pending['context']
-        self.losses[context] = self.discount * self.losses[context] + expert_losses
-        self.temperature_losses = self.discount * self.temperature_losses + candidate_losses
-        self.expert_brier = .98 * self.expert_brier + .02 * np.array([
-            float(np.mean((d.marginals - target) ** 2)) for d in distributions])
+        weights = np.asarray(pending['weights'], dtype=float)
+        if weights.shape != (len(self.slots),) or not np.isfinite(weights).all() or (weights < 0).any():
+            raise ValueError('Frozen meta-learner weights do not match the slot contract.')
+        weights = weights / weights.sum()
+        distributions = self.distributions(pending['logits'])
+        slot_log_prob = np.array([d.log_prob(outcome) for d in distributions])
+        with np.errstate(divide='ignore'):
+            joint = np.log(weights) + slot_log_prob
+        mixture = float(logsumexp(joint))
+        shadow_loss = -min(0.0, mixture)
+        posterior = np.exp(joint - mixture)
+        self.log_weights = np.log((1 - self.share) * posterior + self.share * self.prior)
+        agent_of = np.array([agent for agent, _ in self.slots])
+        agent_marginals = np.zeros((len(EXPERT_NAMES), self.n))
+        for agent in range(len(EXPERT_NAMES)):
+            mask = agent_of == agent
+            local = weights[mask]
+            if local.sum() > 0:
+                local = local / local.sum()
+                self.agent_log_loss[agent] -= float(logsumexp(np.log(np.maximum(local, 1e-300)) + slot_log_prob[mask]))
+                agent_marginals[agent] = mixture_marginals([d for d, m in zip(distributions, mask, strict=True) if m], local)
+            else:
+                agent_marginals[agent] = np.full(self.n, self.k / self.n)
+        self.expert_brier = .98 * self.expert_brier + .02 * np.mean((agent_marginals - target) ** 2, axis=1)
         issued = pending['public']
         actual_loss = shadow_loss if issued['mode'] == 'adaptive' else self.uniform_log_loss
         brier = float(np.mean((np.array(issued['marginals']) - target) ** 2))
@@ -123,27 +166,31 @@ class MetaLearner:
         self.records.append(record)
         self.records = self.records[-256:]
         return {'log_loss': float(actual_loss), 'brier': brier, 'shadow_log_gain': float(gain),
-                'updated_weights': dict(zip(EXPERT_NAMES, self.weights(context).tolist(), strict=True)),
+                'updated_weights': dict(zip(EXPERT_NAMES, self.agent_weights().tolist(), strict=True)),
                 'confidence_matrix': {
-                    name: {'discounted_log_loss': float(self.losses[context, j]),
+                    name: {'cumulative_log_loss': float(self.agent_log_loss[j]),
                            'ewma_brier': float(self.expert_brier[j])}
                     for j, name in enumerate(EXPERT_NAMES)},
                 'next_temperature': self.temperature(), 'evidence': self.evidence()}
 
     def state_dict(self) -> dict:
-        return {'losses': self.losses.tolist(), 'temperature_losses': self.temperature_losses.tolist(),
+        return {'policy': POLICY, 'log_weights': self.log_weights.tolist(),
                 'count': self.count, 'log_e_value': self.log_e_value, 'records': copy.deepcopy(self.records),
-                'expert_brier': self.expert_brier.tolist()}
+                'expert_brier': self.expert_brier.tolist(), 'agent_log_loss': self.agent_log_loss.tolist()}
 
     def load_state_dict(self, state: dict) -> None:
         try:
-            losses = np.array(state['losses'], dtype=float)
-            temperatures = np.array(state['temperature_losses'], dtype=float)
+            if state.get('policy') != POLICY:
+                raise ValueError('Meta-learner checkpoint is from an older policy; refit from history.')
+            log_weights = np.array(state['log_weights'], dtype=float)
             brier = np.array(state['expert_brier'], dtype=float)
+            agent_loss = np.array(state['agent_log_loss'], dtype=float)
             count, log_e = state['count'], float(state['log_e_value'])
             records = copy.deepcopy(state['records'])
-            if (losses.shape != (2, 4) or temperatures.shape != (3,) or brier.shape != (4,)
-                    or not all(np.isfinite(a).all() and (a >= 0).all() for a in (losses, temperatures, brier))
+            if (log_weights.shape != (len(self.slots),) or brier.shape != (len(EXPERT_NAMES),)
+                    or agent_loss.shape != (len(EXPERT_NAMES),)
+                    or not np.isfinite(log_weights).all() or not np.isclose(logsumexp(log_weights), 0., atol=1e-9)
+                    or not all(np.isfinite(a).all() and (a >= 0).all() for a in (brier, agent_loss))
                     or (brier > 1).any() or not math.isfinite(log_e)
                     or isinstance(count, bool) or not isinstance(count, Integral) or count < 0
                     or not isinstance(records, list) or len(records) != min(count, 256)):
@@ -159,7 +206,7 @@ class MetaLearner:
                         or not np.isin(target, (0, 1)).all() or target.sum() != self.k
                         or record['log_loss'] < -1e-10 or not 0 <= record['brier'] <= 1):
                     raise ValueError('Invalid prospective diagnostic record.')
-        except (KeyError, TypeError, OverflowError) as error:
+        except (KeyError, TypeError, OverflowError, AttributeError) as error:
             raise ValueError('Malformed meta-learner checkpoint.') from error
-        self.losses, self.temperature_losses, self.expert_brier = losses, temperatures, brier
+        self.log_weights, self.expert_brier, self.agent_log_loss = log_weights, brier, agent_loss
         self.count, self.log_e_value, self.records = int(count), log_e, records

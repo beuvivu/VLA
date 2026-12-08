@@ -75,3 +75,41 @@ def test_upgrade_ignores_older_snapshot_before_resetting_checkpoint(tmp_path):
     assert learned == 0 and restored.last_id == model.last_id
     assert summary['note'] == 'stale_snapshot_ignored'
     assert path.read_bytes() == original
+
+
+def test_only_products_with_the_nested_group_change_their_live_policy():
+    import hashlib
+
+    from vlm.forecast.pipeline import VERSION
+    from vlm.multi_agent.meta import POLICY
+
+    def expected(recipe, config):
+        payload = {'recipe': recipe, 'config': config.model_dump(mode='json')}
+        return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+    config = _config(multi_agent=True)
+    assert MLForecaster('max3d', config).policy_id() == expected(f'ml-v{VERSION}-patterns-v1', config)
+    assert MLForecaster('mega645', config).policy_id() == expected(f'ml-v{VERSION}-patterns-v1-meta-v{POLICY}', config)
+    assert MLForecaster('mega645', _config()).policy_id() == expected(f'ml-v{VERSION}-patterns-v1', _config())
+
+
+def test_a_checkpoint_from_the_retired_meta_policy_is_refused_and_rebuilt(tmp_path):
+    import gzip
+
+    series = mega_series(12)
+    model = MLForecaster('mega645', _config(multi_agent=True))
+    model.update(series.head(10))
+    path = tmp_path / 'ml' / 'mega645.json.gz'
+    model.save(path)
+    data = json.loads(gzip.decompress(path.read_bytes()))
+    meta = data['components']['main']['multi_agent']['meta']
+    meta.pop('policy')
+    path.write_bytes(gzip.compress(json.dumps(data).encode(), mtime=0))
+    with pytest.raises(ValueError):
+        MLForecaster.load(path)
+
+    rebuilt, _, _ = refresh_snapshot('mega645', series, tmp_path, config=_config(multi_agent=True), issue=False)
+
+    assert 'checkpoint_recovered' in rebuilt.warnings
+    assert rebuilt.components['main'].multi_agent.meta.count == _config().bootstrap
+    assert list((tmp_path / 'ml').glob('mega645.json.gz.*.invalid'))

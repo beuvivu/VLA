@@ -22,6 +22,7 @@ from vlm.forecast.models import GRU, OnlineLogistic, TreeExpert
 from vlm.forecast.adaptation import RunningFeatureStats
 from vlm.forecast.recovery import NumericalModelError, RecoveryLog, auto_patch_and_retry, require_finite
 from vlm.forecast.multi_agent import MultiAgentExpert
+from vlm.multi_agent.meta import POLICY as META_POLICY
 from vlm.forecast.bayes_expert import NAME as BAYES_NAME, BayesMixtureExpert
 from vlm.forecast.patterns import PatternExperts
 
@@ -189,7 +190,8 @@ class MLComponent:
         law = self.law(draw_date, next_id=draw_id)
         ll = law.expert_log_likelihood(row, bonus)
         if self.multi_agent is not None:
-            ll = np.r_[ll[:-4], self.multi_agent.group_log_likelihood(ll[-4:])]
+            nested = self.multi_agent.slots
+            ll = np.r_[ll[:-nested], self.multi_agent.group_log_likelihood(ll[-nested:])]
             with np.errstate(divide='ignore'):
                 parent_log_mix = np.log(self.weights)
         else:
@@ -524,7 +526,10 @@ class MLForecaster:
         return True
 
     def policy_id(self) -> str:
-        payload = {'recipe':f'ml-v{VERSION}-patterns-v1', 'config':self.config.model_dump(mode='json')}
+        recipe = f'ml-v{VERSION}-patterns-v1'
+        if any(c.multi_agent is not None for c in self.components.values()):
+            recipe += f'-meta-v{META_POLICY}'
+        payload = {'recipe':recipe, 'config':self.config.model_dump(mode='json')}
         return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
     def pending_policy_matches(self, pending: dict) -> bool:

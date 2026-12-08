@@ -154,12 +154,26 @@ def test_a_real_change_is_read_once_until_the_file_is_written_again(tmp_path: Pa
     assert (repo / "data/a.json").read_bytes() == committed
 
 
+def stamp_key_is_live(key: str, data_texts: list[str], writer_texts: list[str]) -> bool:
+    return any(f'"{key}"' in text for text in data_texts) or any(f'"{key}":' in text for text in writer_texts)
+
+
+def test_the_live_stamp_rule_accepts_a_writer_and_rejects_a_stale_key() -> None:
+    writer = 'report = {"trained_at_utc": now}'
+    assert stamp_key_is_live("trained_at_utc", [], [writer])
+    assert stamp_key_is_live("generated_at", ['{"generated_at": "x"}'], [])
+    assert not stamp_key_is_live("obsolete_at_utc", ['{"generated_at": "x"}'], [writer, 'KEYS = {"obsolete_at_utc"}'])
+
+
 @pytest.mark.parametrize("key", sorted(S.WRITE_STAMP_KEYS))
-def test_every_stamp_key_is_written_by_a_tracked_data_file(key: str) -> None:
+def test_every_stamp_key_is_written_by_a_tracked_data_file_or_a_writer(key: str) -> None:
     tracked = _git(ROOT, "ls-files", "data/*.json", "data/**/*.json").split()
-    pattern = f'"{key}"'
-    assert any(pattern in (ROOT / path).read_text(encoding="utf-8", errors="replace")
-               for path in tracked if (ROOT / path).stat().st_size < 5_000_000), key
+    data_texts = [(ROOT / path).read_text(encoding="utf-8", errors="replace")
+                  for path in tracked if (ROOT / path).stat().st_size < 5_000_000]
+    writers = [path for path in _git(ROOT, "ls-files", "src/**/*.py").split() if path != "src/core/atomic_io.py"]
+    writer_texts = [(ROOT / path).read_text(encoding="utf-8") for path in writers]
+    assert len(writer_texts) > 100, "tập trình ghi rỗng thì phép kiểm không thể đỏ"
+    assert stamp_key_is_live(key, data_texts, writer_texts), key
 
 
 def test_the_pipeline_restores_stamp_only_files_right_after_each_successful_step(monkeypatch) -> None:

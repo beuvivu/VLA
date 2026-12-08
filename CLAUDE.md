@@ -548,6 +548,12 @@ Luật phải giữ:
   H ≥ 4 chỉ báo cáo, không dùng để đề bạt; chấm ĐÚNG vé đã phát (`Law.top(PUBLISHED_TOP_N)`, legacy là 6 số π cao nhất).
 - Vé công bố `coverage-v1/v2`: năm vé rời nhau; xác suất TỪNG vé không đổi — đừng nói "tăng xác suất trúng"; lần ghi theo
   luật cũ giữ luật cũ (không chấm lại kỳ cũ bằng quy tắc mới).
+- Lớp meta của hệ ba tác tử (`vlm.multi_agent.meta`, chính sách `POLICY` = 2, 08-12-2026): hỗn hợp Bayes η = 1 có fixed-share
+  (`SHARE` = 2·10⁻⁴) trên 3 tác tử × 7 nhiệt độ, phân phối nền giữ ½ trọng số ban đầu; chấm và cập nhật từ trọng số ĐÃ KHOÁ trong
+  dự báo. Cận `fixed_share_bound`: không kém nền quá ln 2 + (T − 1)·(−ln(1 − SHARE)) nat. Đừng quay lại Hedge chiết khấu, sàn
+  trọng số hay nhiệt độ argmin: bản cũ thua nền 2,8 log₁₀/1 000 kỳ trên Mega, bản mới 0,19. Đổi `TEMPERATURES`, `SHARE`,
+  `UNIFORM_PRIOR` thì tăng `POLICY`: nó nằm trong mã chính sách live (đuôi `-meta-v…`) của sản phẩm có bộ số, nên bằng chứng live
+  bắt đầu lại; Max 3D/Max 3D Pro không có hệ ba tác tử và giữ nguyên mã. `documentation/qa/2026-12-08-meta-learner-vietlott.md`.
 - `bayes_mixture` (checkpoint ML version 5): đừng thay bằng Dirichlet đầy đủ. Challenger `vlm.forecast.patterns` mặc định
   TẮT, khoá tuỳ chọn — đừng tăng `VERSION` vì nó; muốn bật mặc định phải qua phép đo trước.
 - Keno/Bingo18: bản sao chỉ nhập qua cổng hồ sơ `product_store._vet_fast_mirror` (lệch một kỳ là loại cả lượt); khoảng hở
