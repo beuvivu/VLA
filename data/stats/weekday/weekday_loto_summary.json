@@ -1,26 +1,26 @@
 {
   "alpha": 0.05,
   "baseline_rate": 0.2376572857,
-  "draws": 4289,
-  "family_p": 0.1094452774,
+  "draws": 4290,
+  "family_p": 0.1149425287,
   "first": "2015-01-01",
   "kappa": 1000000.0,
   "min_q": 0.114925114,
   "next_draw": {
-    "date": "2026-12-08",
-    "weekday": 1
+    "date": "2026-12-09",
+    "weekday": 2
   },
-  "note": "Tỉ lệ = số kỳ con ấy có mặt ít nhất một lần ÷ số kỳ quay rơi vào thứ ấy, đếm trên 4 289 kỳ từ 01/01/2015 đến 07/12/2026; thứ lấy theo ngày quay. Mức nền khi quay công bằng: 23,8% (1 − 0,99²⁷). Chọn con cao nhất trong 100 con thì con ấy thường cao hơn nền ngay cả khi quay công bằng: cột «Con đầu khi quay công bằng» là trung vị và mức 95% trên 2 000 lịch sử giả lập. Cột p là xác suất con đầu cao như thế nếu quay công bằng, đã hiệu chỉnh Holm cho 7 thứ. Ước lượng sau khi co về nền: 23,8%.",
+  "note": "Tỉ lệ = số kỳ con ấy có mặt ít nhất một lần ÷ số kỳ quay rơi vào thứ ấy, đếm trên 4 290 kỳ từ 01/01/2015 đến 08/12/2026; thứ lấy theo ngày quay. Mức nền khi quay công bằng: 23,8% (1 − 0,99²⁷). Chọn con cao nhất trong 100 con thì con ấy thường cao hơn nền ngay cả khi quay công bằng: cột «Con đầu khi quay công bằng» là trung vị và mức 95% trên 2 000 lịch sử giả lập. Cột p là xác suất con đầu cao như thế nếu quay công bằng, đã hiệu chỉnh Holm cho 7 thứ. Ước lượng sau khi co về nền: 23,8%.",
   "posterior_range": [
-    0.237626858,
+    0.2376276199,
     0.2376965777
   ],
   "schema_version": 1,
   "seed": 20261129,
   "simulations": 2000,
   "stat_version": 1,
-  "through": "2026-12-07",
-  "verdict": "Chưa thứ nào có con số khác chọn bừa: con về nhiều nhất của mỗi thứ nằm trong dải mà kỳ quay công bằng vẫn tạo ra (p gộp = 0,109, q nhỏ nhất = 0,11).",
+  "through": "2026-12-08",
+  "verdict": "Chưa thứ nào có con số khác chọn bừa: con về nhiều nhất của mỗi thứ nằm trong dải mà kỳ quay công bằng vẫn tạo ra (p gộp = 0,115, q nhỏ nhất = 0,11).",
   "weekdays": [
     {
       "draws": 613,
@@ -46,7 +46,7 @@
           "number": "31",
           "p_value": 0.0313824476,
           "posterior_rate": 0.2376775893,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2707993475
         },
         {
@@ -55,7 +55,7 @@
           "number": "52",
           "p_value": 0.0384804933,
           "posterior_rate": 0.2376765899,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2691680261
         },
         {
@@ -64,7 +64,7 @@
           "number": "91",
           "p_value": 0.0468476039,
           "posterior_rate": 0.2376755905,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2675367047
         },
         {
@@ -73,69 +73,69 @@
           "number": "46",
           "p_value": 0.0468476039,
           "posterior_rate": 0.2376755905,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2675367047
         }
       ],
-      "top_p": 0.0169915042,
-      "top_p_holm": 0.1189405297
+      "top_p": 0.0164917541,
+      "top_p_holm": 0.1154422789
     },
     {
-      "draws": 612,
-      "fair_top_median": 0.2810457516,
-      "fair_top_p95": 0.2958333333,
+      "draws": 613,
+      "fair_top_median": 0.2805872757,
+      "fair_top_p95": 0.295269168,
       "first": "2015-01-06",
       "index": 1,
-      "last": "2026-12-01",
+      "last": "2026-12-08",
       "name": "Thứ Ba",
       "top": [
         {
-          "hit_draws": 174,
-          "nhay": 203,
+          "hit_draws": 175,
+          "nhay": 204,
           "number": "66",
-          "p_value": 0.0044178709,
-          "posterior_rate": 0.2376858219,
+          "p_value": 0.003617775,
+          "posterior_rate": 0.2376865838,
           "q_value": 0.8613081819,
-          "rate": 0.2843137255
+          "rate": 0.2854812398
         },
         {
           "hit_draws": 174,
           "nhay": 203,
           "number": "71",
-          "p_value": 0.0044178709,
-          "posterior_rate": 0.2376858219,
+          "p_value": 0.0047349931,
+          "posterior_rate": 0.2376855844,
           "q_value": 0.8613081819,
-          "rate": 0.2843137255
+          "rate": 0.2838499184
         },
         {
           "hit_draws": 169,
           "nhay": 191,
           "number": "06",
-          "p_value": 0.0153700621,
-          "posterior_rate": 0.237680825,
-          "q_value": 0.9450636146,
-          "rate": 0.2761437908
+          "p_value": 0.0163033775,
+          "posterior_rate": 0.2376805875,
+          "q_value": 0.9429682329,
+          "rate": 0.2756933116
         },
         {
-          "hit_draws": 163,
-          "nhay": 177,
+          "hit_draws": 164,
+          "nhay": 179,
           "number": "26",
-          "p_value": 0.0540281588,
-          "posterior_rate": 0.2376748287,
-          "q_value": 0.9450636146,
-          "rate": 0.2663398693
+          "p_value": 0.0468476039,
+          "posterior_rate": 0.2376755905,
+          "q_value": 0.9429682329,
+          "rate": 0.2675367047
         },
         {
           "hit_draws": 162,
           "nhay": 185,
           "number": "62",
-          "p_value": 0.064972307,
-          "posterior_rate": 0.2376738293,
-          "q_value": 0.9450636146,
-          "rate": 0.2647058824
+          "p_value": 0.0679691963,
+          "posterior_rate": 0.2376735917,
+          "q_value": 0.9429682329,
+          "rate": 0.264274062
         }
       ],
-      "top_p": 0.375812094,
+      "top_p": 0.2963518241,
       "top_p_holm": 1.0
     },
     {
@@ -162,7 +162,7 @@
           "number": "79",
           "p_value": 0.0192972101,
           "posterior_rate": 0.2376798256,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2745098039
         },
         {
@@ -171,7 +171,7 @@
           "number": "59",
           "p_value": 0.0240530327,
           "posterior_rate": 0.2376788262,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.272875817
         },
         {
@@ -180,7 +180,7 @@
           "number": "50",
           "p_value": 0.029765272,
           "posterior_rate": 0.2376778268,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2712418301
         },
         {
@@ -189,11 +189,11 @@
           "number": "10",
           "p_value": 0.0365699263,
           "posterior_rate": 0.2376768274,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2696078431
         }
       ],
-      "top_p": 0.4507746127,
+      "top_p": 0.4427786107,
       "top_p_holm": 1.0
     },
     {
@@ -220,7 +220,7 @@
           "number": "96",
           "p_value": 0.025410588,
           "posterior_rate": 0.2376785887,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2724306688
         },
         {
@@ -229,7 +229,7 @@
           "number": "58",
           "p_value": 0.0468476039,
           "posterior_rate": 0.2376755905,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2675367047
         },
         {
@@ -238,7 +238,7 @@
           "number": "34",
           "p_value": 0.0810066222,
           "posterior_rate": 0.2376725924,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2626427406
         },
         {
@@ -247,11 +247,11 @@
           "number": "06",
           "p_value": 0.1315078968,
           "posterior_rate": 0.2376695942,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2577487765
         }
       ],
-      "top_p": 0.5737131434,
+      "top_p": 0.5867066467,
       "top_p_holm": 1.0
     },
     {
@@ -269,7 +269,7 @@
           "number": "02",
           "p_value": 0.020427466,
           "posterior_rate": 0.2376795881,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2740619902
         },
         {
@@ -278,7 +278,7 @@
           "number": "11",
           "p_value": 0.0313824476,
           "posterior_rate": 0.2376775893,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2707993475
         },
         {
@@ -287,7 +287,7 @@
           "number": "84",
           "p_value": 0.0384804933,
           "posterior_rate": 0.2376765899,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2691680261
         },
         {
@@ -296,7 +296,7 @@
           "number": "76",
           "p_value": 0.0566291154,
           "posterior_rate": 0.2376745911,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2659053834
         },
         {
@@ -305,11 +305,11 @@
           "number": "68",
           "p_value": 0.0679691963,
           "posterior_rate": 0.2376735917,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.264274062
         }
       ],
-      "top_p": 0.8845577211,
+      "top_p": 0.884057971,
       "top_p_holm": 1.0
     },
     {
@@ -336,7 +336,7 @@
           "number": "14",
           "p_value": 0.020427466,
           "posterior_rate": 0.2376795881,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2740619902
         },
         {
@@ -345,7 +345,7 @@
           "number": "75",
           "p_value": 0.0313824476,
           "posterior_rate": 0.2376775893,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2707993475
         },
         {
@@ -354,7 +354,7 @@
           "number": "77",
           "p_value": 0.0679691963,
           "posterior_rate": 0.2376735917,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.264274062
         },
         {
@@ -363,17 +363,17 @@
           "number": "62",
           "p_value": 0.0679691963,
           "posterior_rate": 0.2376735917,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.264274062
         }
       ],
-      "top_p": 0.4742628686,
+      "top_p": 0.4627686157,
       "top_p_holm": 1.0
     },
     {
       "draws": 613,
       "fair_top_median": 0.2805872757,
-      "fair_top_p95": 0.295269168,
+      "fair_top_p95": 0.2937194127,
       "first": "2015-01-04",
       "index": 6,
       "last": "2026-12-06",
@@ -385,7 +385,7 @@
           "number": "69",
           "p_value": 0.0129180385,
           "posterior_rate": 0.2376815868,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.277324633
         },
         {
@@ -394,7 +394,7 @@
           "number": "13",
           "p_value": 0.0163033775,
           "posterior_rate": 0.2376805875,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2756933116
         },
         {
@@ -403,7 +403,7 @@
           "number": "49",
           "p_value": 0.0384804933,
           "posterior_rate": 0.2376765899,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2691680261
         },
         {
@@ -412,7 +412,7 @@
           "number": "64",
           "p_value": 0.0468476039,
           "posterior_rate": 0.2376755905,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2675367047
         },
         {
@@ -421,11 +421,11 @@
           "number": "10",
           "p_value": 0.0566291154,
           "posterior_rate": 0.2376745911,
-          "q_value": 0.9450636146,
+          "q_value": 0.9429682329,
           "rate": 0.2659053834
         }
       ],
-      "top_p": 0.7426286857,
+      "top_p": 0.7296351824,
       "top_p_holm": 1.0
     }
   ]
