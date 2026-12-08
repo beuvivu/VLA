@@ -161,6 +161,10 @@ def inclusion_probabilities(w: np.ndarray, k: int) -> np.ndarray:
     return pi
 
 
+def top_k(score: np.ndarray, k: int) -> np.ndarray:
+    return np.sort(np.argsort(-np.asarray(score), kind="stable")[:k])
+
+
 def match_distribution(w: np.ndarray, ticket: np.ndarray, k: int) -> np.ndarray:
     n = w.shape[1]
     s = len(ticket)
@@ -280,7 +284,7 @@ class Component:
         for t in range(t_len):
             score = v[:j_ad] @ p_ad[t] + v[j_ad:] @ m_tilt
             if is_set:
-                pick = np.argpartition(-score, k - 1)[:k]
+                pick = top_k(score, k)
                 hits[t] = target[t, pick].sum()
             else:
                 pick = score.reshape(big_l, big_a).argmax(axis=1)
@@ -315,7 +319,7 @@ class Component:
     def picks(self, st: dict, preds: np.ndarray) -> np.ndarray:
         score = st["v"] @ preds
         if isinstance(self.spec, SetSpec):
-            return np.sort(np.argpartition(-score, self.spec.k - 1)[: self.spec.k])
+            return top_k(score, self.spec.k)
         return score.reshape(self.spec.positions, self.spec.alphabet).argmax(axis=1)
 
     def forecast(self, st: dict, window: dict | None = None) -> ComponentForecast:

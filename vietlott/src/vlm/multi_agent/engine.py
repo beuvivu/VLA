@@ -10,7 +10,7 @@ import numpy as np
 
 from .memory import KnowledgeBaseManager
 from .meta import EXPERT_NAMES, MetaLearner, mixture_log_prob, mixture_marginals
-from .models import AlgorithmEnsemble, SubsetDistribution
+from .models import AlgorithmEnsemble
 from .store import StateStore
 
 
@@ -23,7 +23,7 @@ class PredictiveEngine:
         if isinstance(seed, bool) or not isinstance(seed, Integral) or seed < 0:
             raise ValueError('seed must be a nonnegative integer.')
         self.n, self.k, self.seed = int(n), int(k), int(seed)
-        self.store = StateStore(database, {'n': self.n, 'k': self.k, 'seed': self.seed, 'schema': 1})
+        self.store = StateStore(database, {'n': self.n, 'k': self.k, 'seed': self.seed, 'schema': 2})
         self._lock = asyncio.Lock()
         self._closed = False
         try:
@@ -40,7 +40,7 @@ class PredictiveEngine:
         self.next_cycle = 0
         self.pending: dict | None = None
         if state:
-            if state.get('schema') != 1:
+            if state.get('schema') != 2:
                 raise ValueError('Unsupported checkpoint schema.')
             self.knowledge.load_state_dict(state['knowledge'])
             self.ensemble.load_state_dict(state['ensemble'])
@@ -57,7 +57,7 @@ class PredictiveEngine:
                     raise ValueError('Pending forecast differs from its immutable ledger.')
 
     def _state(self) -> dict:
-        return {'schema': 1, 'next_cycle': self.next_cycle, 'pending': self.pending,
+        return {'schema': 2, 'next_cycle': self.next_cycle, 'pending': self.pending,
                 'knowledge': self.knowledge.state_dict(), 'ensemble': self.ensemble.state_dict(),
                 'meta': self.meta.state_dict()}
 
@@ -98,9 +98,15 @@ class PredictiveEngine:
                     raise ValueError('Ensemble expert names differ from the model contract.')
                 logits = [list(by_name[name].logits) for name in EXPERT_NAMES[:-1]] + [[0.] * self.n]
                 context = self.meta.context(history)
-                weights = self.meta.weights(context)
-                temp = self.meta.temperature()
-                distributions = [SubsetDistribution(np.array(v) / temp, self.k) for v in logits]
+                weights = self.meta.weights()
+                temp = self.meta.temperature(weights)
+                distributions = self.meta.distributions(logits)
+                agent_weights = self.meta.agent_weights(weights)
+                agent_of = np.array([agent for agent, _ in self.meta.slots])
+                agent_marginals = [
+                    mixture_marginals([d for d, a in zip(distributions, agent_of, strict=True) if a == j],
+                                      weights[agent_of == j] / weights[agent_of == j].sum())
+                    for j in range(len(EXPERT_NAMES))]
                 shadow_marginals = mixture_marginals(distributions, weights)
                 evidence = self.meta.evidence()
                 mode = 'adaptive' if evidence['adaptive_enabled'] else 'uniform_baseline'
@@ -110,8 +116,8 @@ class PredictiveEngine:
                                    if mode == 'adaptive' else -self.meta.uniform_log_loss)
                 probability = math.exp(log_probability)
                 explanations = [
-                    {'expert': name, 'weight': float(weights[j]),
-                     'selected_label_marginals': {str(i): float(distributions[j].marginals[i])
+                    {'expert': name, 'weight': float(agent_weights[j]),
+                     'selected_label_marginals': {str(i): float(agent_marginals[j][i])
                                                   for i in selected},
                      'evidence': by_name[name].evidence if name in by_name else {'assumption': 'uniform'}}
                     for j, name in enumerate(EXPERT_NAMES)]
@@ -127,7 +133,7 @@ class PredictiveEngine:
                     'confidence_event': 'The entire selected unordered subset exactly matches the next outcome.',
                     'expected_matches': float(marginals[selected].sum()),
                     'selection_objective': 'maximize_expected_overlap_not_joint_MAP',
-                    'expert_weights': dict(zip(EXPERT_NAMES, weights.tolist(), strict=True)),
+                    'expert_weights': dict(zip(EXPERT_NAMES, agent_weights.tolist(), strict=True)),
                     'temperature': temp, 'context': 'shift' if context else 'stable', 'mode': mode,
                     'uniform_set_probability': math.exp(-self.meta.uniform_log_loss),
                     'evidence': evidence, 'calibration': self.meta.diagnostics(),

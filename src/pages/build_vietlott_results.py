@@ -726,6 +726,13 @@ def multi_agent_markup(data: dict | None, *, section_id: str = "app-multi-agent"
     context = "Biến động" if main.get("context") == "shift" else "Ổn định"
     matches = main.get("memory_matches") or []
     support = sum(int(item.get("support", 0)) for item in matches)
+    gain, bound = main.get("log10_gain_vs_uniform"), main.get("log10_loss_bound_vs_uniform")
+    measured = ""
+    if isinstance(gain, (int, float)) and isinstance(bound, (int, float)):
+        direction = "hơn" if gain > 0 else "kém"
+        measured = (f'<p>Chấm hồi cứu trên các kỳ đã học: nhóm {direction} phân phối nền '
+                    f'<strong>{format(abs(float(gain)), ".3f").replace(".", ",")}</strong> log₁₀; '
+                    f'theo thiết kế, nhóm không thể kém quá {format(float(bound), ".3f").replace(".", ",")} log₁₀.</p>')
     return (f'<section class="vl-section" id="{esc(section_id)}" aria-labelledby="{esc(section_id)}-title">'
             '<div class="vl-section-heading"><div><span class="vl-kicker">BỘ MÁY TỰ HỌC</span>'
             f'<h2 id="{esc(section_id)}-title">Ba lớp phân tích · một vòng phản hồi</h2></div>'
@@ -735,15 +742,18 @@ def multi_agent_markup(data: dict | None, *, section_id: str = "app-multi-agent"
             '<div class="vl-cols"><div class="vl-table-wrap"><table class="vl-table">'
             '<caption>Trọng số bên trong nhóm đa thuật toán</caption><thead><tr><th scope="col">Lớp phân tích</th>'
             f'<th scope="col">Trọng số nội bộ</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<div><p>Bối cảnh: <strong>{context}</strong> · Nhiệt độ xác suất: '
-            f'<strong>{format(float(main["temperature"]), "g").replace(".", ",")}</strong>.</p>'
+            f'<div><p>Bối cảnh: <strong>{context}</strong> · Nhiệt độ hiệu dụng: '
+            f'<strong>{format(float(main["temperature"]), ".3g").replace(".", ",")}</strong>.</p>{measured}'
             f'<p>Bộ nhớ gần: {int(main["short_window"])} kỳ · Lịch sử giữ lại: '
             f'{vn_int(int(main["retained_observations"]))} kỳ.</p>'
             f'<p>Truy hồi {len(matches)} ngữ cảnh tương tự, có {vn_int(support)} quan sát hỗ trợ. '
             f'Sổ live đã chấm {vn_int(int(confidence.get("scored_live", 0)))} kỳ.</p></div></div>'
             '<details><summary>Cách mô hình cập nhật và giới hạn xác suất</summary>'
             '<p>Các lớp đọc cùng dữ liệu quá khứ; dự báo được khoá trước kỳ quay. Kết quả thực tế được chấm '
-            'trước khi cập nhật bộ nhớ, neural và trọng số. Nhiệt độ được chọn từ các kỳ đã chấm.</p>'
+            'trước khi cập nhật bộ nhớ, neural và trọng số. Mỗi lớp được làm phẳng ở bảy mức nhiệt độ; '
+            'trọng số của từng cặp lớp × nhiệt độ cập nhật theo Bayes từ xác suất đã khoá, phân phối nền giữ '
+            'một nửa trọng số ban đầu và một phần chia sẻ cố định, nên khi các lớp chỉ là nhiễu thì nhóm tự '
+            'quay về phân phối nền.</p>'
             '<p>Trọng số nội bộ không phải xác suất trúng. Các số đo hồi cứu không mở cổng tin cậy live. '
             'Trạng thái học mới không sửa bộ số hay phân phối của các kỳ đã khoá.</p></details></section>')
 

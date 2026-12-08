@@ -686,4 +686,4 @@ def test_decimals_on_the_page_use_a_comma() -> None:
             "short_window": 30, "retained_observations": 512}
     agents = b.multi_agent_markup({"components": {"main": main}, "confidence": {"scored_live": 1},
                                    "last_id": 1419, "last_date": "2026-11-03"})
-    assert "Nhiệt độ xác suất: <strong>0,75</strong>." in agents and "0.75" not in agents
+    assert "Nhiệt độ hiệu dụng: <strong>0,75</strong>." in agents and "0.75" not in agents

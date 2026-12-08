@@ -260,3 +260,12 @@ def test_ledger_only_takes_forecasts_made_before_their_draw() -> None:
     assert ok(P.KENO, keno_day, datetime(2026, 10, 2, 23, 30, tzinfo=vn))
     assert not ok(P.KENO, ["2026-10-01"] * 100 + ["2026-10-02"] * 60, datetime(2026, 10, 2, 23, 30, tzinfo=vn))
     assert not ok(P.KENO, keno_day, datetime(2026, 10, 3, 6, 10, tzinfo=vn))
+
+
+def test_tied_scores_pick_the_lowest_numbers_on_every_machine():
+    from vietlott_engine.forecast.engine import top_k
+
+    score = np.zeros(45)
+    score[[3, 10]] = 1.0
+    assert top_k(score, 6).tolist() == [0, 1, 2, 3, 4, 10]
+    assert top_k(np.zeros(80), 20).tolist() == list(range(20))

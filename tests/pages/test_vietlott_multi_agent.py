@@ -70,3 +70,15 @@ def test_page_workflow_cannot_publish_a_stale_cached_summary(tmp_path):
     target.write_text(json.dumps({'products': {'mega645': {'last_id': 1569}}}))
     subprocess.run(['bash', '-e', '-c', fixes[0]], cwd=tmp_path, check=True)
     assert json.loads(target.read_text())['products']['mega645']['last_id'] == 1576
+
+
+def test_the_section_prints_the_measured_gain_and_the_design_bound_only_when_reported():
+    old = BeautifulSoup(b.multi_agent_markup(diagnostic()), 'html.parser').get_text(' ', strip=True)
+    assert 'log₁₀' not in old
+    data = diagnostic()
+    data['components']['main'].update({'log10_gain_vs_uniform': -0.19, 'log10_loss_bound_vs_uniform': 0.3881})
+    text = BeautifulSoup(b.multi_agent_markup(data), 'html.parser').get_text(' ', strip=True)
+    assert 'nhóm kém phân phối nền 0,190 log₁₀' in text
+    assert 'không thể kém quá 0,388 log₁₀' in text
+    data['components']['main']['log10_gain_vs_uniform'] = 6.2
+    assert 'nhóm hơn phân phối nền 6,200 log₁₀' in BeautifulSoup(b.multi_agent_markup(data), 'html.parser').get_text(' ', strip=True)

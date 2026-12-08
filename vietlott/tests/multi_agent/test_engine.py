@@ -116,7 +116,7 @@ class EngineContractTests(unittest.TestCase):
         from vlm.multi_agent.meta import MetaLearner
         meta = MetaLearner(5, 2)
         state = meta.state_dict()
-        for key, value in [('losses', [[0]]), ('count', -1), ('log_e_value', float('nan'))]:
+        for key, value in [('log_weights', [[0]]), ('log_weights', [0.] * len(meta.slots)), ('policy', 1), ('count', -1), ('log_e_value', float('nan'))]:
             bad = copy.deepcopy(state)
             bad[key] = value
             with self.assertRaises(ValueError):
