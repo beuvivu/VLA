@@ -77,3 +77,37 @@ def test_results_sync_only_follows_xsmb_runs_of_this_repository_main(event: str,
         workflow_run=SimpleNamespace(head_branch=branch, head_repository=SimpleNamespace(full_name=repo)),
     ))
     assert eval(expression, {"__builtins__": {}}, {"github": github}) is allowed
+
+
+def _fires_once_a_day(cron: str) -> bool:
+    minute, hour, *rest = cron.split()
+    return minute.isdigit() and hour.isdigit() and rest == ["*", "*", "*"]
+
+
+def _largest_gap_minutes(crons: list[str]) -> int:
+    slots = sorted(int(c.split()[1]) * 60 + int(c.split()[0]) for c in crons)
+    return max(b - a for a, b in zip(slots, [*slots[1:], slots[0] + 24 * 60]))
+
+
+@pytest.mark.parametrize("cron,once", [
+    ("13 5 * * *", True),
+    ("*/10 23,0-15 * * *", False),
+    ("17 16-22 * * *", False),
+    ("13,43 * * * *", False),
+    ("13 5 * * 1-5", False),
+])
+def test_a_daily_slot_is_one_minute_of_one_hour_every_day(cron: str, once: bool) -> None:
+    assert _fires_once_a_day(cron) is once
+
+
+def test_the_gap_rule_wraps_around_midnight() -> None:
+    assert _largest_gap_minutes(["13 0 * * *", "43 23 * * *"]) == 23 * 60 + 30
+    assert _largest_gap_minutes([f"{m} {h} * * *" for h in range(24) for m in (13, 43)]) == 30
+
+
+def test_results_sync_schedule_is_one_daily_line_per_half_hour_slot() -> None:
+    crons = [entry["cron"] for entry in _workflow("vlm-results.yml")[True]["schedule"]]
+    assert crons and all(_fires_once_a_day(c) for c in crons)
+    assert len(set(crons)) == len(crons)
+    assert _largest_gap_minutes(crons) <= 30
+    assert not [c for c in crons if int(c.split()[0]) in (0, 30)]

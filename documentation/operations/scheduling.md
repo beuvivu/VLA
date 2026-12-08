@@ -117,6 +117,61 @@ Ba thay đổi (13-10-2026):
 
 `tests/repo/test_finalization_timing.py` chạy nguyên các khối ấy lấy từ YAML.
 
+### Đo lại 08-12-2026 — lịch Vietlott: mỗi dòng cron giữ tối đa một sự kiện chờ
+
+`vlm-results.yml` từng đặt hai dòng lịch, tổng cộng 109 mốc mỗi ngày:
+
+- `*/10 23,0-15 * * *`: mỗi 10 phút, từ 06:00 đến 22:59 giờ VN;
+- `17 16-22 * * *`: mỗi giờ về đêm.
+
+Số lượt `schedule` thật trong 13 ngày trọn 25-11 → 07-12-2026. Không workflow nào đổi lịch trong khoảng này. Đếm
+theo từng ngày UTC thì nhiễu, vì độ trễ 13 giờ đẩy lượt sang ngày hôm sau, nên bảng dùng tổng:
+
+| Workflow | Dòng cron | Mốc mỗi ngày | Lượt trong 13 ngày | Trung bình mỗi ngày | Tỉ lệ mốc nổ |
+|---|---:|---:|---:|---:|---:|
+| `vlm-results.yml` | 2 | 109 | 43 | 3,3 | 3% |
+| `update-data.yml` | 9 | 9 | 99 | 7,6 | 85% |
+| `live-results.yml` | 9 | 9 | 107 | 8,2 | 91% |
+| `vietlott-results.yml` | 5 | 5 | 56 | 4,3 | 86% |
+| `vlm-update.yml` | 2 | 2 | 24 | 1,8 | 92% |
+
+Hai điều rút ra:
+
+- **Một dòng cron giữ tối đa một sự kiện chờ, dù nó khớp bao nhiêu mốc.**
+  - Dòng chỉ một giờ cố định thì gần như ngày nào cũng nổ đúng một lần, kể cả khi trễ.
+  - Dòng khớp dày đặc chỉ nổ khoảng một lần sau mỗi chu kỳ trễ. Với độ trễ khoảng 13 giờ, mỗi dòng như thế nổ khoảng
+    24/13 ≈ 1,8 lần mỗi ngày, hai dòng khoảng 3,7. Số đo là 3,3 lượt cho 109 mốc.
+  - Các dòng khác nhau không bị gộp với nhau. Ví dụ ngày 08-12: chín dòng của `update-data.yml` (11:33 → 13:09 UTC
+    ngày 07-12) nổ đủ chín lượt lúc 00:43 → 02:55 UTC, trễ 13 giờ 10 đến 13 giờ 46 phút; chín sự kiện cùng chờ.
+  - GitHub không công bố cơ chế này; đây là suy ra từ số đo.
+- **Độ trễ trôi theo thời gian:** tháng 10 đo được 4–8 giờ, nay khoảng 10–13 giờ. Vì vậy không thể đặt mốc để lượt
+  chạy rơi đúng một giờ định trước trong ngày.
+
+Từ 08-12-2026 `vlm-results.yml` có **48 dòng cron, mỗi dòng một giờ cố định**: `13 H * * *` và `43 H * * *`, với
+H = 0…23.
+
+- Các mốc cách nhau 30 phút suốt 24 giờ. Với độ trễ bất kỳ, các lượt vẫn rơi cách nhau khoảng 30 phút.
+- Với tỉ lệ nổ 85–92% của các dòng cố định ở bảng trên, kỳ vọng khoảng 41–44 lượt mỗi ngày thay vì 3,3.
+- Phút :13 và :43 tránh hai phút dồn nhất là :00 và :30.
+- `tests/repo/test_vietlott_page_refresh.py` buộc hai điều:
+  - mỗi dòng khớp đúng một lần mỗi ngày;
+  - khoảng cách lớn nhất giữa hai mốc liền nhau, tính vòng qua nửa đêm, không quá 30 phút.
+
+Hệ quả cần biết:
+
+- **Pages triển khai nhiều hơn.** Mỗi lượt `vlm-results.yml` kết thúc đều kích hoạt `vietlott-results.yml`.
+  Workflow này dựng lại trang Vietlott và triển khai Pages kể cả khi trang không đổi (khoảng 3 phút, gói `docs/`
+  41 MB). Số lần triển khai tăng từ khoảng 20 lên khoảng 60 mỗi ngày, tức khoảng 2–3 lần mỗi giờ.
+- **Lượt `vlm-update.yml` có thể bị huỷ khi đang chờ.**
+  - `vlm-update.yml` dùng chung nhóm concurrency `vlm-vietlott-update` với `vlm-results.yml`.
+  - Khi đã có một lượt đang chạy, GitHub chỉ giữ một lượt chờ, và lượt chờ mới thay lượt chờ cũ.
+  - Vì vậy nếu `vlm-update.yml` đang chờ sau một lượt `vlm-results.yml` mà lại có lượt `vlm-results.yml` khác tới,
+    lượt `vlm-update.yml` bị huỷ. Dòng lịch còn lại của nó chạy lại sau khoảng 12 giờ.
+  - Từ 24-11 đến 08-12-2026, 0/28 lượt `vlm-update.yml` bị huỷ.
+- **Bộ lập lịch ngoài vẫn là cách duy nhất để chạy đúng giờ.** Từ 24-11 đến 08-12-2026 không có lượt
+  `repository_dispatch` nào tới bất kỳ workflow nào. Mọi lượt `workflow_dispatch` đều do `github-actions[bot]` gọi.
+  Nghĩa là các mốc ở mục dưới chưa được đặt, hoặc đang hỏng.
+
 ## Cách chạy đúng giờ chắc chắn
 
 Gọi từ một bộ lập lịch bên ngoài. Cả hai workflow nay nhận
