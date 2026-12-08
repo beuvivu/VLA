@@ -585,6 +585,11 @@ Luật phải giữ:
   ngưỡng 10⁻⁹): `np.exp`/`np.dot` lệch bit cuối giữa các CPU của runner, và tuần 03 → 10-11-2026 có 40/64 commit chạm
   tệp chỉ mang kiểu lệch ấy. Chỉ số thực được nới; số nguyên, khoá, độ dài danh sách phải trùng tuyệt đối.
 
+- Lịch `vlm-results.yml` (08-12-2026): 48 dòng cron, mỗi dòng MỘT giờ cố định, cách nhau 30 phút suốt 24 giờ. Mỗi dòng
+  cron của GitHub giữ tối đa một sự kiện chờ, nên dòng khớp dày đặc chỉ nổ khoảng một lần mỗi chu kỳ trễ (10–13 giờ):
+  hai dòng cũ (`*/10` + hằng giờ đêm, 109 mốc/ngày) chỉ nổ ~3 lần/ngày. Đừng quay lại `*/N`; muốn đúng giờ thì dùng bộ lập
+  lịch ngoài (`documentation/operations/scheduling.md`, `tests/repo/test_vietlott_page_refresh.py`).
+
 Số đo, lý do và lịch sử từng điểm: `documentation/architecture/claude-md-chi-tiet.md`, mục «Vietlott».
 
 ## Phòng thử thách mô hình `src/research/vla/` và Lô VIP
