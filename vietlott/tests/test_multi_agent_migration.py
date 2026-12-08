@@ -113,3 +113,45 @@ def test_a_checkpoint_from_the_retired_meta_policy_is_refused_and_rebuilt(tmp_pa
     assert 'checkpoint_recovered' in rebuilt.warnings
     assert rebuilt.components['main'].multi_agent.meta.count == _config().bootstrap
     assert list((tmp_path / 'ml').glob('mega645.json.gz.*.invalid'))
+
+
+def test_a_pending_issue_of_the_retired_policy_is_reused_scored_and_kept_out_of_live_evidence(tmp_path, monkeypatch):
+    import gzip
+    from datetime import datetime
+
+    import vlm.forecast.service as service
+
+    series = mega_series(11)
+    series.dates[-1] = '2026-01-04'
+    model = MLForecaster('mega645', _config(multi_agent=True))
+    model.update(series.head(10))
+    assert model.issue('2026-01-04T18:00:00+07:00', '2026-01-04T17:00:00+07:00')
+    path = tmp_path / 'ml' / 'mega645.json.gz'
+    model.save(path)
+    data = json.loads(gzip.decompress(path.read_bytes()))
+    data['components']['main']['multi_agent']['meta'].pop('policy')
+    path.write_bytes(gzip.compress(json.dumps(data).encode(), mtime=0))
+    old = _event(tmp_path, {'event': 'issue', 'product': 'mega645', 'target_id': 11,
+                            'history_sha256': model.prefix_hash,
+                            'pending': {**deepcopy(model.pending), 'model_policy': 'retired-meta-policy'}})
+    ledger = tmp_path / 'ml-ledger.jsonl'
+    before = ledger.read_bytes()
+    clock = {'now': datetime.fromisoformat('2026-01-04T17:00:00+07:00')}
+    monkeypatch.setattr(service, 'now_vn', lambda: clock['now'])
+    monkeypatch.setattr(service, 'record_window',
+                        lambda *a: (True, 'test window', datetime.fromisoformat('2026-01-04T18:00:00+07:00')))
+
+    rebuilt, _, summary = refresh_snapshot('mega645', series.head(10), tmp_path, config=_config(multi_agent=True))
+
+    assert 'checkpoint_recovered' in rebuilt.warnings and summary['issued']
+    assert rebuilt.policy_id() != 'retired-meta-policy'
+    assert rebuilt.pending == old['pending']
+    assert ledger.read_bytes() == before
+
+    clock['now'] = datetime.fromisoformat('2026-01-05T09:00:00+07:00')
+    scored, _, _ = refresh_snapshot('mega645', series, tmp_path, config=_config(multi_agent=True), issue=False)
+
+    score = json.loads(ledger.read_text().splitlines()[-1])
+    assert score['event'] == 'score' and score['target_id'] == 11
+    assert score['model_policy'] == 'retired-meta-policy' and score['counts_toward_live'] is False
+    assert scored.live_scored == 0 and scored.live_log_e == 0
