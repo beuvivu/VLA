@@ -95,8 +95,14 @@ dùng lại giữa bước dự báo và bước chấm, và bước dự báo k
 - **Max 3D và Max 3D Pro giữ nguyên mã chính sách** (`7dbe0994…`) và bằng chứng live, vì hai sản phẩm này không có hệ
   ba tác tử.
 - **Checkpoint ML cũ của ba sản phẩm có bộ số bị từ chối rõ ràng** («older policy»). `refresh_snapshot` đổi tên chúng
-  thành `.invalid` và dựng lại từ 1 000 kỳ gần nhất, kèm cảnh báo `checkpoint_recovered`. Dự báo đang chờ kết quả của
-  chính sách cũ (tối đa một kỳ mỗi sản phẩm) không được chấm.
+  thành `.invalid` và dựng lại từ 1 000 kỳ gần nhất, kèm cảnh báo `checkpoint_recovered`.
+- **Dự báo đang chờ của chính sách cũ (tối đa một kỳ mỗi sản phẩm) được chấm nhưng không tính vào bằng chứng live.**
+  - Sổ `ml-ledger.jsonl` chỉ giữ một dòng phát hành cho mỗi (sản phẩm, kỳ, mã băm lịch sử). Vì vậy mô hình dựng lại nhận
+    lại đúng dự báo đã ghi trước kỳ quay, kể cả mã chính sách cũ trong đó, và không ghi dòng phát hành mới.
+  - Khi kỳ ấy có kết quả, dự báo được chấm và dòng chấm vẫn vào sổ. Dòng ấy mang `counts_toward_live: false` vì
+    `model_policy` của nó khác mã chính sách hiện tại, nên không cộng vào e-value live của chính sách mới.
+  - Từ kỳ sau, dự báo mang mã chính sách mới.
+  - Khi gộp ngày 08-12-2026, ba dự báo như thế đang chờ: kỳ 1600 của Mega, 1435 của Power và 1057 của Lotto.
 - **CSDL của engine độc lập `vlm.multi_agent`** đổi lược đồ 1 → 2. CSDL cũ báo `Unsupported checkpoint schema`.
 - `multi-agent-summary.json` có thêm `meta_policy`, `log10_gain_vs_uniform` và `log10_loss_bound_vs_uniform`. Trang
   Vietlott in hai số sau ngay khi tệp có chúng.
@@ -113,5 +119,6 @@ Mỗi phép kiểm đều được thử đột biến, và đỏ đúng khi ph�
 | `test_a_correct_agent_takes_the_weight_and_the_e_value_grows` | — |
 | `test_only_products_with_the_nested_group_change_their_live_policy` | bỏ đuôi `-meta-v2` |
 | `test_a_checkpoint_from_the_retired_meta_policy_is_refused_and_rebuilt` | chấp nhận checkpoint cũ |
+| `test_a_pending_issue_of_the_retired_policy_is_reused_scored_and_kept_out_of_live_evidence` | không nhận lại dự báo đã ghi trong sổ; tính dự báo của chính sách cũ vào bằng chứng live |
 | `test_tied_scores_pick_the_lowest_numbers_on_every_machine` | `argpartition` |
 | `test_the_section_prints_the_measured_gain_and_the_design_bound_only_when_reported` | đảo «hơn/kém» |
