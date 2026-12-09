@@ -56,8 +56,9 @@ def _rebase(root: Path, branch: str) -> None:
 def push_generated_site(root: Path, branch: str) -> None:
     root = root.resolve()
     _git(root, "check-ref-format", f"refs/heads/{branch}")
-    if _git(root, "status", "--porcelain").stdout:
-        raise RuntimeError("Cây làm việc chưa sạch; cần commit trước khi đẩy gói trang.")
+    dirty = sorted(line[3:] for line in _git(root, "status", "--porcelain").stdout.splitlines() if line[3:])
+    if dirty:
+        raise RuntimeError("Cây làm việc chưa sạch; cần commit trước khi đẩy gói trang: " + ", ".join(dirty))
     for state in ("rebase-merge", "rebase-apply", "MERGE_HEAD"):
         location = _git(root, "rev-parse", "--git-path", state).stdout.strip()
         if (root / location).exists():

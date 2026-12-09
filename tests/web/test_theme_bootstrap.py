@@ -28,13 +28,32 @@ def test_theme_script_is_local_synchronous_and_precedes_styles(tmp_path: Path) -
     assert page.read_text() == once
 
 
-def test_critical_styles_have_matching_light_and_dark_tokens() -> None:
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _extractor():
     import importlib.util
 
-    root = Path(__file__).resolve().parents[2]
-    spec = importlib.util.spec_from_file_location("critical_extractor", root / "scripts/web/extract_critical_css.py")
+    spec = importlib.util.spec_from_file_location("critical_extractor", ROOT / "scripts/web/extract_critical_css.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
+
+
+def test_the_committed_critical_styles_are_exactly_what_the_extractor_writes() -> None:
+    outputs = _extractor().render((ROOT / "docs/assets/ui.css").read_text(encoding="utf-8"))
+    assert {path.relative_to(ROOT).as_posix() for path in outputs} == {
+        "docs/assets/critical.css", "src/web/critical_css_generated.py"}
+    for path, text in outputs.items():
+        assert path.read_text(encoding="utf-8") == text, path.relative_to(ROOT).as_posix()
+    from web.page_output import strip_css
+
+    css = outputs[ROOT / "docs/assets/critical.css"]
+    assert strip_css(css) == css
+
+
+def test_critical_styles_have_matching_light_and_dark_tokens() -> None:
+    module = _extractor()
     css = (':root{--ui-bg:#ffffff;--ui-ink:#111111;--ui-surface:#eeeeee;}'
            ':root.dark,:root[data-ui-theme="dark"]{--ui-bg:#121418;--ui-ink:#eeeeee;--ui-surface:#222222;}'
            '@media(prefers-color-scheme:dark){:root:not([data-ui-theme="light"]){'

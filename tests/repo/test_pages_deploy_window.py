@@ -13,7 +13,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "ops" / "pages_deploy_window.py"
-WORKFLOW = ROOT / ".github" / "workflows" / "vietlott-results.yml"
+WORKFLOWS = ROOT / ".github" / "workflows"
 
 _spec = importlib.util.spec_from_file_location("pages_deploy_window", SCRIPT)
 window = importlib.util.module_from_spec(_spec)
@@ -131,44 +131,79 @@ def test_main_reads_the_ledger_and_forecasts_of_the_given_ref(tmp_path: Path, mo
     assert _outputs(out)["deploy"] == "false"
 
 
-def _steps() -> list[dict]:
-    return yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]["build"]["steps"]
+DEPLOYERS = {
+    "vietlott-results.yml": ("build", "Ghi trang",
+                             ("Chốt phiên bản và kiểm tra tài nguyên", "Đóng gói GitHub Pages", "Đánh dấu đã đóng gói")),
+    "regional-results.yml": ("sync", "Ghi dữ liệu và trang nếu thay đổi",
+                             ("Chốt phiên bản và kiểm tra tài nguyên", "Đóng gói GitHub Pages đã cập nhật",
+                              "Triển khai trang Miền Trung/Miền Nam")),
+}
+UNGATED_DEPLOYERS = {
+    "update-data.yml": "chính chuỗi chốt kỳ XSMB",
+    "pages.yml": "chỉ chạy khi người đẩy docs/; lượt đẩy bằng GITHUB_TOKEN không kích hoạt workflow khác",
+}
 
 
-def _step(name: str) -> dict:
-    return next(step for step in _steps() if step.get("name") == name)
+def _document(workflow: str) -> dict:
+    return yaml.safe_load((WORKFLOWS / workflow).read_text(encoding="utf-8"))
 
 
-def _index(name: str) -> int:
-    return next(i for i, step in enumerate(_steps()) if step.get("name") == name)
+def _steps(workflow: str = "vietlott-results.yml") -> list[dict]:
+    return _document(workflow)["jobs"][DEPLOYERS[workflow][0]]["steps"]
+
+
+def _step(name: str, workflow: str = "vietlott-results.yml") -> dict:
+    return next(step for step in _steps(workflow) if step.get("name") == name)
+
+
+def _index(name: str, workflow: str) -> int:
+    return next(i for i, step in enumerate(_steps(workflow)) if step.get("name") == name)
 
 
 SYNC = "Lấy docs/ của nhánh mặc định mới nhất"
 YIELD = "Nhường lần triển khai khi XSMB đang chốt kỳ"
 
 
-def test_the_package_is_taken_from_the_newest_branch_after_this_run_pushed() -> None:
-    order = [_index("Ghi trang"), _index(SYNC), _index(YIELD), _index("Chốt phiên bản và kiểm tra tài nguyên"),
-             _index("Đóng gói GitHub Pages"), _index("Đánh dấu đã đóng gói")]
+def test_every_workflow_that_deploys_pages_is_gated_or_named_as_part_of_the_xsmb_chain() -> None:
+    deployers = {path.name for path in WORKFLOWS.glob("*.yml")
+                 if "actions/deploy-pages@" in path.read_text(encoding="utf-8")}
+    assert deployers == set(DEPLOYERS) | set(UNGATED_DEPLOYERS)
+
+
+@pytest.mark.parametrize("workflow", sorted(DEPLOYERS))
+def test_the_package_is_taken_from_the_newest_branch_after_this_run_pushed(workflow: str) -> None:
+    _, commit, gated = DEPLOYERS[workflow]
+    order = [_index(name, workflow) for name in (commit, SYNC, YIELD, *gated)]
     assert order == sorted(order)
-    sync = _step(SYNC)["run"]
+    assert _step(SYNC, workflow) == _step(SYNC) and _step(YIELD, workflow) == _step(YIELD)
+    sync = _step(SYNC, workflow)["run"]
     assert 'git fetch --no-tags --depth=1 origin "${GITHUB_REF_NAME}"' in sync
     assert "git restore --source=FETCH_HEAD --staged --worktree -- docs" in sync
-    run = _step(YIELD)["run"]
-    assert _step(YIELD)["id"] == "window"
+    run = _step(YIELD, workflow)["run"]
+    assert _step(YIELD, workflow)["id"] == "window"
     assert "scripts/ops/pages_deploy_window.py --ref FETCH_HEAD" in run
     assert "path=data/xsmb.csv" in run and window.LEDGER == "data/xsmb.csv"
 
 
+@pytest.mark.parametrize("workflow", sorted(DEPLOYERS))
 @pytest.mark.parametrize("deploy,packaged", [("true", True), ("false", False), ("", False)])
-def test_packaging_and_the_deploy_job_follow_the_window_decision(deploy: str, packaged: bool) -> None:
+def test_packaging_and_the_deploy_follow_the_window_decision(workflow: str, deploy: str, packaged: bool) -> None:
     github = SimpleNamespace(ref_name="main", event=SimpleNamespace(repository=SimpleNamespace(default_branch="main")))
     steps = SimpleNamespace(window=SimpleNamespace(outputs=SimpleNamespace(deploy=deploy)))
-    for name in ("Chốt phiên bản và kiểm tra tài nguyên", "Đóng gói GitHub Pages", "Đánh dấu đã đóng gói"):
-        expression = _step(name)["if"].replace("&&", " and ").replace("||", " or ")
+    gated = DEPLOYERS[workflow][2]
+    for name in gated:
+        expression = _step(name, workflow)["if"].replace("&&", " and ").replace("||", " or ")
         assert eval(expression, {"__builtins__": {}}, {"github": github, "steps": steps}) is packaged
-    document = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    assert document["jobs"]["deploy"]["if"] == "needs.build.outputs.published == 'true'"
+    jobs = _document(workflow)["jobs"]
+    deploying = [(job, step.get("name")) for job, body in jobs.items() for step in body.get("steps", [])
+                 if "actions/deploy-pages@" in step.get("uses", "") or "actions/upload-pages-artifact@" in step.get(
+                     "uses", "")]
+    assert deploying
+    for job, name in deploying:
+        if job == DEPLOYERS[workflow][0]:
+            assert name in gated
+        else:
+            assert jobs[job]["if"] == f"needs.{DEPLOYERS[workflow][0]}.outputs.published == 'true'"
 
 
 def _bash(block: str, cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
