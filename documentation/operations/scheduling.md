@@ -111,6 +111,10 @@ Ba thay đổi (13-10-2026):
    (`scripts/ops/pages_deploy_window.py`). `deploy-pages` của XSMB lấy commit mới nhất nên mang luôn
    trang Vietlott vừa commit. Cửa sổ kéo quá 60 phút thì pipeline XSMB đã kẹt; workflow Vietlott triển
    khai trở lại để trang của nó không đứng yên vô hạn (`tests/repo/test_pages_deploy_window.py`).
+   Từ 09-12-2026 `regional-results.yml` đi qua đúng hai bước ấy, trùng từng chữ với bản của trang Vietlott. Phép kiểm buộc
+   mọi workflow có `actions/deploy-pages` phải hoặc qua cửa sổ, hoặc được khai tên kèm lý do: `update-data.yml` là chính
+   chuỗi XSMB; `pages.yml` chỉ chạy khi người đẩy `docs/`, vì lượt đẩy bằng `GITHUB_TOKEN` không kích hoạt workflow khác
+   (`documentation/qa/2026-12-09-dong-bo-mien-hong.md`).
 5. **Nguồn dự phòng còn hiện kỳ trước không chặn nguồn sau.** `Lottery.fetch`
    bỏ nguồn trả kết quả trùng khít kỳ đã lưu và hỏi nguồn kế tiếp; chỉ kết
    luận "không quay" khi mọi nguồn có kết quả đều trùng khít.

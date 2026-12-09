@@ -153,9 +153,12 @@ def test_conflict_outside_manifest_stops_without_changing_remote(writers):
 def test_dirty_tree_is_rejected_before_fetch_or_push(writers):
     remote, first, _ = writers
     (first / "docs/left.html").write_text("Chưa commit", encoding="utf-8")
+    (first / "src/web/site_assets.py").write_text("ngoài gói trang", encoding="utf-8")
+    (first / "docs/moi.html").write_text("Chưa theo dõi", encoding="utf-8")
     before = git(remote, "rev-parse", "main").stdout
-    with pytest.raises(RuntimeError, match="chưa sạch"):
+    with pytest.raises(RuntimeError, match="chưa sạch") as caught:
         PUSH.push_generated_site(first, "main")
+    assert str(caught.value).endswith(": docs/left.html, docs/moi.html, src/web/site_assets.py")
     assert git(remote, "rev-parse", "main").stdout == before
     assert (first / "docs/left.html").read_text() == "Chưa commit"
 

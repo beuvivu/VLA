@@ -11,6 +11,10 @@ shell, cấu hình). Giải thích đặt trong `documentation/`, mô tả PR v�
 mà ruff còn cần, chỉ thị `eslint-disable`, dòng shebang, và mốc mà mã tìm theo chuỗi
 (`<!-- SNAPSHOT:BEGIN -->` của `README.j2`). Lệnh không đọc `__doc__`
 (`argparse.ArgumentParser()` không mô tả). `tests/repo/test_no_source_comments.py` canh.
+Trình sinh ghi vào vùng ấy cũng phải sinh mã không chú thích, và tệp sinh phải trùng từng byte đầu ra của trình sinh
+(`tests/web/test_theme_bootstrap.py`). Đợt gỡ 28-11 sửa `src/web/critical_css_generated.py` mà quên trình sinh: mỗi lượt
+`regional-results.yml` để lại tệp bẩn và bước đẩy từ chối, nên sổ miền đứng yên 11 lượt
+(`documentation/qa/2026-12-09-dong-bo-mien-hong.md`).
 
 ## Bảo mật — tuyệt đối
 
@@ -566,7 +570,9 @@ Luật phải giữ:
 - Triển khai Pages (18-11-2026): `vietlott-results.yml` đóng gói `docs/` của nhánh mặc định MỚI NHẤT và NHƯỜNG khi XSMB
   đang chốt kỳ (sổ chuẩn có kỳ D, chưa có dự báo kỳ sau D; trần 60 phút), vì trang `publish-results` vừa triển khai chưa
   có trong git và mọi lần triển khai tải lên nguyên `docs/` — ngày 18-11 nó đè trang kết quả mới bằng trang hôm qua 2,5 phút
-  (`scripts/ops/pages_deploy_window.py`, `documentation/operations/scheduling.md`). Sổ đăng ký mô hình XSMB không chép
+  (`scripts/ops/pages_deploy_window.py`, `documentation/operations/scheduling.md`). Từ 09-12-2026 `regional-results.yml`
+  qua đúng hai bước ấy; workflow triển khai Pages mới phải qua cửa sổ hoặc được khai tên trong
+  `tests/repo/test_pages_deploy_window.py`. Sổ đăng ký mô hình XSMB không chép
   engine: engine giữ sổ riêng, gộp vào thì lỗi bên này chặn được pipeline bên kia.
 - Học chuyển giao Max 3D ↔ Max 3D Pro (`vlm.forecast.transfer`, 25-11-2026): mỗi sản phẩm trộn fixed-share (tốc độ chuyển
   CỦA ENGINE, không chỉnh) giữa luật riêng của engine và cùng `Component` học kỳ của cả hai sản phẩm theo thời gian; chấm theo NGÀY

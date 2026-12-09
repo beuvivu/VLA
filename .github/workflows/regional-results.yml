@@ -12,6 +12,9 @@ on:
       - 'src/evaluation/forecast_metrics.py'
       - 'src/research/regional_cage_test.py'
       - 'scripts/ops/push_generated_site.py'
+      - 'scripts/ops/pages_deploy_window.py'
+      - 'scripts/web/refresh_navigation.py'
+      - 'scripts/web/extract_critical_css.py'
       - '.github/workflows/regional-results.yml'
   workflow_dispatch:
     inputs:
@@ -116,10 +119,30 @@ jobs:
           git commit -m "data: sync XSMT/XSMN from xskt.com.vn"
           python3 scripts/ops/push_generated_site.py --branch main
 
+      - name: Lấy docs/ của nhánh mặc định mới nhất
+        if: github.ref_name == github.event.repository.default_branch
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF_NAME}"
+          git restore --source=FETCH_HEAD --staged --worktree -- docs
+
+      - name: Nhường lần triển khai khi XSMB đang chốt kỳ
+        id: window
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          CANONICAL_AT="$(gh api "repos/${GITHUB_REPOSITORY}/commits?sha=${GITHUB_REF_NAME}&path=data/xsmb.csv&per_page=1" \
+            --jq '.[0].commit.committer.date' 2>/dev/null || true)"
+          python3 scripts/ops/pages_deploy_window.py --ref FETCH_HEAD --canonical-at "${CANONICAL_AT}"
+
       - name: Chốt phiên bản và kiểm tra tài nguyên
+        if: github.ref_name == github.event.repository.default_branch && steps.window.outputs.deploy == 'true'
         run: python3 src/web/site_assets.py --refresh docs --check
 
       - name: Đóng gói GitHub Pages đã cập nhật
+        if: github.ref_name == github.event.repository.default_branch && steps.window.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           name: regional-pages-${{ github.run_attempt }}
@@ -127,6 +150,7 @@ jobs:
 
       - name: Triển khai trang Miền Trung/Miền Nam
         id: deployment
+        if: github.ref_name == github.event.repository.default_branch && steps.window.outputs.deploy == 'true'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: regional-pages-${{ github.run_attempt }}
