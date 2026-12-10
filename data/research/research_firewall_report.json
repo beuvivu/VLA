@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-09T11:39:04Z",
-  "anchor_date": "2026-12-09",
+  "generated_at_utc": "2026-12-10T14:29:57Z",
+  "anchor_date": "2026-12-10",
   "modes": {
     "loto": {
       "mode": "loto",
@@ -9,7 +9,7 @@
       "hypotheses": 1458,
       "train_days": 2574,
       "validation_days": 858,
-      "holdout_days": 858,
+      "holdout_days": 859,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
       "minimum_lift_gate": 1.03,
@@ -32,7 +32,7 @@
       "hypotheses": 1458,
       "train_days": 2574,
       "validation_days": 858,
-      "holdout_days": 858,
+      "holdout_days": 859,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
       "minimum_lift_gate": 1.03,
@@ -47,7 +47,7 @@
       },
       "gate_pass": false,
       "note": "No strategy is promoted automatically. gate_pass only means the searched family warrants further review; the production ensemble remains unchanged unless a separate validated promotion is implemented.",
-      "cut_rows": 192
+      "cut_rows": 193
     }
   }
 }
