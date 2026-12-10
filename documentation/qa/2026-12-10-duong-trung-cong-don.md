@@ -97,3 +97,22 @@ Soi trên Chromium ở chế độ sáng, tối và bề rộng 390 px: không t
 
 Bước `board_record` trên 51 kỳ chạy khoảng 9 giây CPU. Tệp `record.json` tăng từ 11,6 KB lên 76,0 KB, thêm khoảng
 1,3 KB mỗi kỳ.
+
+## Bổ sung tối 10-12-2026: biểu đồ phải thấy được
+
+Sau khi gộp, chủ dự án báo «trang cộng dồn chưa có trên live». Tệp trên Pages trùng từng byte với `main`, và thẻ script
+mang mã phiên bản, nên không phải lỗi triển khai hay bộ nhớ đệm. Biểu đồ nằm trong khối «Thành tích qua các kỳ đã quay»
+đang đóng, đặt ở cuối bảng đối chiếu: cách đầu trang 10 444 px trên máy tính (trang dài 11 199 px) và 26 495 px trên
+điện thoại. Phải cuộn hết bảng rồi bấm mở mới thấy.
+
+Sửa trong `src/web/assets/live-scorecard.js`:
+
+- Khối đứng ngay dưới câu tóm tắt của bảng đối chiếu, mở sẵn, tải `record.json` khi vào trang (một lần). Trên máy tính
+  biểu đồ bắt đầu ở 873 px.
+- Bảng chấm 25 danh sách và đoạn phương pháp thu vào «Bảng chấm từng danh sách» dưới biểu đồ, để không đẩy bảng đối chiếu
+  trong giờ quay xuống thêm khoảng 1 500 px. Tệp cũ chưa có đường thì vẫn in bảng như trước.
+- Tải hỏng thì có nút «Thử lại». Trước đó phải đóng rồi mở lại khối, cách này không còn hợp khi khối mở sẵn.
+
+Phép kiểm `tests/frontend/live-scorecard.test.mjs` canh vị trí, trạng thái mở, số lần tải, bảng thu gọn và nút thử lại.
+Năm đột biến đều đỏ: khối đóng mặc định, khối đặt cuối, không tải khi vào trang, bảng không thu gọn, nút không gắn.
+

@@ -55,7 +55,7 @@ test('Mỗi danh sách là hai hàng song song, mỗi nhóm một tbody gắn th
   const urls = [];
   const { api, d } = setup(t, async (url) => { urls.push(url); return ok(board()); });
   await api.update({ draw_date: '2026-10-22', prizes: {} });
-  assert.deepEqual(urls, ['https://example.test/board/2026-10-22.json']);
+  assert.deepEqual(urls.filter((u) => !u.endsWith('/record.json')), ['https://example.test/board/2026-10-22.json']);
   const table = d.getElementById('live-scorecard-table');
   const groups = [...table.children].filter((n) => n.tagName === 'TBODY');
   assert.equal(groups.length, 3, 'tbody lồng trong tbody làm lệch cột');
@@ -148,7 +148,7 @@ test('Đổi kỳ trong lúc đang đọc JSON của sổ cũ: sổ cũ không �
 
 test('Chưa có sổ: báo rõ và không gọi lại trong khoảng chờ', async (t) => {
   let calls = 0;
-  const { api, d } = setup(t, async () => { calls++; return { ok: false, status: 404 }; });
+  const { api, d } = setup(t, async (url) => { if (!url.endsWith('/record.json')) calls++; return { ok: false, status: 404 }; });
   await api.update({ draw_date: '2026-10-22', prizes: {} });
   await api.update({ draw_date: '2026-10-22', prizes: {} });
   assert.equal(calls, 1);
@@ -781,14 +781,15 @@ function closeRecord(d) {
 }
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-test('Thành tích nhiều kỳ: chỉ tải khi mở, một lần, in từng danh sách và kết luận TỪ tệp', async (t) => {
+test('Thành tích nhiều kỳ: mở sẵn ngay dưới câu tóm tắt, tải một lần, in từng danh sách và kết luận TỪ tệp', async (t) => {
   const urls = [];
   const { api, d } = setup(t, async (url) => { urls.push(url); return ok(url.endsWith('/record.json') ? RECORD : board()); });
-  await api.update({ draw_date: '2026-10-22', status: 'complete_verified', prizes: prizes(FULL) });
   const details = d.getElementById('live-record');
-  assert.ok(details && !details.open);
-  assert.equal(urls.filter((u) => u.endsWith('/record.json')).length, 0, 'chưa mở thì chưa tải');
-  openRecord(d);
+  assert.ok(details && details.open, 'mở sẵn, không phải bấm mới thấy');
+  assert.equal(details.previousElementSibling.id, 'live-scorecard-summary');
+  assert.equal(details.nextElementSibling.id, 'live-scorecard-table', 'đứng trên bảng đối chiếu dài');
+  assert.equal(urls.filter((u) => u.endsWith('/record.json')).length, 1, 'tải ngay khi vào trang');
+  await api.update({ draw_date: '2026-10-22', status: 'complete_verified', prizes: prizes(FULL) });
   await settle(); await settle(); await settle();
   assert.equal(details.querySelector('summary').textContent, 'Thành tích qua 14 kỳ đã quay (21/10/2026 → 03/11/2026)');
   const rows = [...details.querySelectorAll('tbody tr')];
@@ -815,14 +816,18 @@ test('Thành tích nhiều kỳ: tệp hỏng hay thiếu thì báo, và lần m
     calls += 1;
     return calls === 1 ? { ok: false, status: 404 } : ok({ ...RECORD, lists: 'hỏng' });
   });
-  const details = openRecord(d);
+  const details = d.getElementById('live-record');
   await settle(); await settle(); await settle();
   assert.match(details.querySelector('.live-record-status').textContent, /Chưa đọc được thành tích/);
   assert.equal(details.querySelector('table'), null);
   closeRecord(d); await settle();
   openRecord(d); await settle(); await settle(); await settle();
-  assert.equal(calls, 2, 'lần mở sau thử lại');
+  assert.equal(calls, 1, 'đóng mở khối không tải lại');
+  details.querySelector('button.live-record-retry').click();
+  await settle(); await settle(); await settle();
+  assert.equal(calls, 2, 'nút thử lại tải lại');
   assert.match(details.querySelector('.live-record-status').textContent, /Chưa đọc được thành tích/);
+  assert.ok(details.querySelector('button.live-record-retry'));
 });
 
 const PATHS = {
@@ -853,7 +858,13 @@ test('Thành tích nhiều kỳ: biểu đồ trúng cộng dồn vẽ đường
   const { d, details } = await openWith(t, PATHS);
   const figure = details.querySelector('figure.live-record-chart');
   assert.ok(figure, 'có biểu đồ');
-  assert.equal(figure.nextElementSibling.className, 'live-scorecard-scroll', 'biểu đồ đứng trước bảng');
+  const more = figure.nextElementSibling;
+  assert.equal(more.tagName, 'DETAILS', 'bảng từng danh sách thu gọn ngay dưới biểu đồ');
+  assert.equal(more.className, 'live-record-more');
+  assert.ok(!more.open);
+  assert.equal(more.querySelector('summary').textContent, 'Bảng chấm từng danh sách (2 danh sách)');
+  assert.equal(more.querySelectorAll('.live-scorecard-scroll tbody tr').length, 2);
+  assert.ok(more.querySelector('.live-record-note'));
   const pick = figure.querySelector('select#live-record-pick');
   assert.deepEqual([...pick.options].map((o) => o.textContent),
     ['Gộp mọi danh sách', 'Cầu Kèo · Top 10 LOTO (Trang chủ · Live)', 'Biết trước']);

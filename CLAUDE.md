@@ -491,7 +491,8 @@ suy từ `PRIZES`, nhãn phải trùng `position_bridges.positions()`): Sổ k�
 liên kết tới đó, soi đường dùng kỳ gốc), ô «cầu đẹp nhất» trang chủ tô khi đưa chuột/Tab tới cầu (`data-bridge-a/b`).
 Thành tích nhiều kỳ (04-11-2026): `src/evaluation/board_record.py` (bước pipeline ngay sau `prediction_board`) cộng mọi
 kỳ có đủ 27 giải vào `data/evaluation/board_record/record.json`; trang Live hiện nó trong khối «Thành tích qua các kỳ đã
-quay» (chỉ tải khi mở). Chấm theo KỲ trên 20 000 kỳ quay công bằng MÔ PHỎNG — các mục trong một danh sách không độc lập,
+quay», MỞ SẴN ngay dưới câu tóm tắt của bảng đối chiếu và tải khi vào trang; bảng chấm từng danh sách thu gọn dưới biểu đồ
+(đến 10-12-2026 khối đóng và nằm cuối bảng, cách đầu trang 10 000 px, nên chủ dự án báo không thấy biểu đồ). Chấm theo KỲ trên 20 000 kỳ quay công bằng MÔ PHỎNG — các mục trong một danh sách không độc lập,
 nên đừng dùng nhị thức —, p hai phía, Holm trên mọi danh sách; phép kiểm chung cộng mọi danh sách của cùng một kỳ trên
 cùng một kỳ mô phỏng. Luật trúng trùng `judge` của trang Live; trung bình mô phỏng phải khớp `base` của sổ
 (`tests/evaluation/test_board_record.py`). Hạt giống cố định: tệp chỉ đổi khi có kỳ mới. Câu kết luận in TỪ p của tệp.

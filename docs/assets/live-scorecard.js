@@ -924,10 +924,11 @@
 
   var record = el('details', 'live-record');
   record.id = 'live-record';
+  record.open = true;
   var recordTitle = el('summary', 'live-record-summary', 'Thành tích qua các kỳ đã quay');
   var recordBody = el('div', 'live-record-body');
   record.append(recordTitle, recordBody);
-  root.appendChild(record);
+  summary.after(record);
   var recordLoad = null;
 
   function pValue(p) {
@@ -1095,7 +1096,10 @@
   function renderRecord(data) {
     if (!validRecord(data)) {
       recordLoad = null;
-      recordBody.replaceChildren(el('p', 'live-record-status', 'Chưa đọc được thành tích các kỳ; mở lại để thử lần nữa.'));
+      var retry = el('button', 'live-record-retry', 'Thử lại');
+      retry.type = 'button';
+      retry.addEventListener('click', loadRecord);
+      recordBody.replaceChildren(el('p', 'live-record-status', 'Chưa đọc được thành tích các kỳ.'), retry);
       return;
     }
     recordTitle.textContent = 'Thành tích qua ' + data.draws + ' kỳ đã quay (' + dayLabel(data.first) + ' → ' +
@@ -1158,21 +1162,26 @@
       ' danh sách; «chưa khác chọn bừa» nghĩa là chênh lệch nằm trong dao động ngẫu nhiên của chừng ấy kỳ.');
     var chart = recordChart(data);
     if (chart) {
-      recordBody.replaceChildren(lead, chart.node, scroll, note);
+      var more = el('details', 'live-record-more');
+      more.append(el('summary', 'live-record-more-summary', 'Bảng chấm từng danh sách (' + data.lists.length +
+        ' danh sách)'), scroll, note);
+      recordBody.replaceChildren(lead, chart.node, more);
       chart.show();
     } else {
       recordBody.replaceChildren(lead, scroll, note);
     }
   }
 
-  record.addEventListener('toggle', function () {
-    if (!record.open || recordLoad) return;
+  function loadRecord() {
+    if (recordLoad) return;
     recordBody.replaceChildren(el('p', 'live-record-status', 'Đang tải thành tích các kỳ…'));
     recordLoad = fetch(root.dataset.recordUrl || dataUrl(d('r')), { cache: 'no-store' })
       .then(function (response) { return response.ok ? response.json() : null; })
       .catch(function () { return null; })
       .then(renderRecord);
-  });
+  }
+
+  loadRecord();
 
   window.LiveScorecard = { update: update, reveal: reveal, judge: judge, outcome: outcome, closedDays: closedDays };
 })();
