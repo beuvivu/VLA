@@ -41,8 +41,16 @@ dao động ngẫu nhiên không».
   Nhờ vậy, một danh sách công bằng ra ngoài dải ở bất kỳ kỳ nào với xác suất khoảng 5%. Dải từng điểm 95% thì sau đủ
   nhiều kỳ đường công bằng nào cũng chạm, nên không dùng được. Dải bất đối xứng theo đúng phân phối: danh sách Đặc
   Biệt kỳ vọng 0,1 mục mỗi kỳ, nên đường của nó lệch hẳn về một phía.
-- Dải rút từ cùng `rng` nhưng SAU mọi p, nên mọi p, p Holm và kết luận của bảng giữ nguyên từng chữ (đã so với tệp
-  trước thay đổi).
+- Mỗi kỳ quay có dòng ngẫu nhiên riêng, hạt giống là `(SEED, ngày kỳ quay)` (`board_record.band_picks`). Mọi danh
+  sách của một kỳ dùng chung chỉ số kỳ mô phỏng của kỳ ấy, nên kỳ mới không đổi bước giả lập nào của kỳ cũ. Thêm một
+  kỳ chỉ có thể làm k nhỏ đi, tức dải ở mọi kỳ đã qua chỉ nới ra. Một danh sách đang ở trong dải ở kỳ cũ không bỗng ra
+  ngoài ở kỳ ấy.
+
+  Bản đầu rút dải từ `rng` chung, sau mọi p. Khi gộp lượt pipeline tối 10-12, kỳ thứ 51 đổi toàn bộ chuỗi rút, và
+  «Cầu LOTO theo đường đang chạy» bỗng ra ngoài dải ở kỳ 23-10, vượt cận trên đúng 1 mục, dù bản 50 kỳ không có điểm
+  ấy. Tối nào một danh sách sát mép cũng có thể đổi như thế.
+- Dải không dùng `rng` chính, nên mọi p, p Holm và kết luận của bảng giữ nguyên từng chữ (đã so với tệp của `main`
+  cùng 51 kỳ).
 - Trang Live (`src/web/assets/live-scorecard.js`), trong khối «Thành tích qua các kỳ đã quay»:
   - biểu đồ SVG dựng bằng `createElementNS`, ô chọn danh sách (mặc định gộp mọi danh sách);
   - chú giải và câu tóm tắt in TỪ tệp;
@@ -50,13 +58,15 @@ dao động ngẫu nhiên không».
   - không tooltip; SVG `aria-hidden`, nội dung đọc qua câu tóm tắt `aria-live`;
   - đường hỏng thì bỏ đúng danh sách ấy; đường của cả họ hỏng hoặc tệp cũ thì chỉ in bảng như trước.
 
-## Số đo trên dữ liệu thật (50 kỳ, đến 09-12-2026)
+## Số đo trên dữ liệu thật (51 kỳ, đến 10-12-2026)
 
-- Gộp mọi danh sách: trúng 2 300 so với 2 287,5 (hơn 12,5 mục), dải ở kỳ cuối từ −143,5 đến +141,5, đường nằm trong
-  dải suốt 50 kỳ.
-- Cầu Kèo LOTO +5,2 (dải −23,8 … +25,2), ML LOTO −1,8, tổ hợp LOTO −1,8: cả ba nằm trong dải suốt 50 kỳ.
+- Gộp mọi danh sách: trúng 2 342 so với 2 332,6 (hơn 9,4 mục), dải ở kỳ cuối từ −148,6 đến +141,4, đường nằm trong
+  dải suốt 51 kỳ.
+- Cầu Kèo LOTO +5,8 (dải −24,2 … +26,8), ML LOTO −3,2, tổ hợp LOTO −0,2: cả ba nằm trong dải suốt 51 kỳ.
 - Chỉ Cầu LOTO bạch thủ từng ra ngoài dải: ở dưới cận dưới bốn kỳ từ 24-10, đã trở lại trong dải. Chọn bừa kỳ vọng
   1,2 trên 25 danh sách ra ngoài dải; thực tế có 1.
+- So bản 50 kỳ với bản 51 kỳ: mọi `excess` cũ giữ nguyên, cận dưới mọi kỳ cũ không tăng, cận trên không giảm, tập kỳ
+  ở ngoài dải giữ nguyên.
 
 ## Kiểm thử và đột biến
 
@@ -71,6 +81,9 @@ dao động ngẫu nhiên không».
   - Đột biến bỏ phần kỳ vọng: đỏ.
   - Đột biến chỉ xét cận trên: đỏ.
 - Vẽ dải không đổi p nào. Đột biến rút dải trước khi tính p: đỏ.
+- Thêm một kỳ chỉ nới dải của các kỳ đã hiện, không thêm kỳ ở ngoài dải. Đột biến quay lại rút từ `rng` chung: đỏ.
+- Mỗi ngày kỳ quay một dòng rút riêng, phụ thuộc hạt giống. Đột biến cho các ngày cách nhau 3 ngày dùng chung dòng,
+  và đột biến bỏ hạt giống: đỏ cả hai.
 
 `tests/frontend/live-scorecard.test.mjs`:
 
@@ -82,5 +95,5 @@ dao động ngẫu nhiên không».
 Soi trên Chromium ở chế độ sáng, tối và bề rộng 390 px: không tràn ngang, không lỗi tập lệnh. Lỗi 404 duy nhất là
 `data/live.json`, tệp không có trong kho khi soi cục bộ.
 
-Bước `board_record` trên 50 kỳ chạy khoảng 8 giây CPU. Tệp `record.json` tăng từ 11,6 KB lên 74,7 KB, thêm khoảng
+Bước `board_record` trên 51 kỳ chạy khoảng 9 giây CPU. Tệp `record.json` tăng từ 11,6 KB lên 76,0 KB, thêm khoảng
 1,3 KB mỗi kỳ.

@@ -498,7 +498,9 @@ cùng một kỳ mô phỏng. Luật trúng trùng `judge` của trang Live; tru
 Từ 10-12-2026 mỗi danh sách (và cả họ) mang `path`: mục trúng trừ kỳ vọng cộng dồn theo kỳ, cùng dải chọn bừa 95% PHỦ SUỐT
 mọi kỳ (phân vị từng kỳ, cắt cùng số đuôi, chọn để 95% đường mô phỏng nằm trọn trong dải), vẽ thành biểu đồ trong khối ấy. Đừng
 thay bằng dải từng điểm: đường công bằng nào cũng chạm dải từng điểm 95% sau đủ kỳ, và một đợt sụt trong dải bị đọc là «mô hình
-kém đi». Dải rút từ cùng `rng` SAU mọi p, nên vẽ dải không đổi p nào. Chỉ đếm danh sách ra ngoài dải so với `band_exits_expected`.
+kém đi». Mỗi kỳ quay một dòng rút riêng (`band_picks`, hạt giống theo ngày), không dùng `rng` chính: vẽ dải không đổi p
+nào, và kỳ mới chỉ nới dải của kỳ cũ. Rút từ `rng` chung thì mỗi tối một danh sách sát mép có thể bỗng ra ngoài dải ở kỳ đã
+qua. Chỉ đếm danh sách ra ngoài dải so với `band_exits_expected`.
 `documentation/qa/2026-12-10-duong-trung-cong-don.md`.
 
 ## Nguồn kết quả XSMB — một chính, hai dự phòng (13-10-2026)

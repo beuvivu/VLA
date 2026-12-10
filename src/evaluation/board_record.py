@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -94,9 +95,14 @@ def _round(value: float) -> float:
     return float(round(value, 6))
 
 
-def chance_band(per_draw: list[np.ndarray], bases: list[float], rng: np.random.Generator, *,
-                replicates: int = BAND_REPLICATES, level: float = BAND_LEVEL) -> tuple[np.ndarray, np.ndarray, float]:
-    picks = rng.integers(0, len(per_draw[0]), size=(replicates, len(per_draw)))
+def band_picks(day: str, simulations: int, replicates: int, seed: int) -> np.ndarray:
+    stream = np.random.default_rng([seed, date.fromisoformat(day).toordinal()])
+    return stream.integers(0, simulations, size=replicates)
+
+
+def chance_band(per_draw: list[np.ndarray], bases: list[float], picks: np.ndarray, *,
+                level: float = BAND_LEVEL) -> tuple[np.ndarray, np.ndarray, float]:
+    replicates = picks.shape[0]
     steps = np.stack([per_draw[d][picks[:, d]] - bases[d] for d in range(len(per_draw))], axis=1)
     paths = np.cumsum(steps, axis=1)
     ordered = np.sort(paths, axis=0, kind="stable")
@@ -116,9 +122,9 @@ def chance_band(per_draw: list[np.ndarray], bases: list[float], rng: np.random.G
 
 
 def _path(at: list[int], observed: list[int], bases: list[float], per_draw: list[np.ndarray],
-          dates: list[str], rng: np.random.Generator, replicates: int) -> dict[str, Any]:
+          dates: list[str], picks: np.ndarray) -> dict[str, Any]:
     excess = np.cumsum(np.asarray(observed, dtype=float) - np.asarray(bases, dtype=float))
-    lower, upper, cover = chance_band(per_draw, bases, rng, replicates=replicates)
+    lower, upper, cover = chance_band(per_draw, bases, picks[:, at])
     outside = (excess < lower - 1e-9) | (excess > upper + 1e-9)
     first = int(np.argmax(outside)) if outside.any() else None
     return {
@@ -213,15 +219,17 @@ def build_record(boards: list[dict], draws: dict[str, list[str]], *, simulations
         family.update(p=_round(p), verdict=_verdict(p, family_observed, family_expected))
 
     dates = [board["target_date"] for board in boards]
+    picks = np.zeros((band_replicates, 0), dtype=np.int64)
+    if dates:
+        picks = np.stack([band_picks(day, simulations, band_replicates, seed) for day in dates], axis=1)
     exits_expected = 0.0
     for row in rows:
         trace = traces[row["id"]]
-        row["path"] = _path(trace["at"], trace["observed"], trace["bases"], sims[row["id"]], dates, rng,
-                            band_replicates)
+        row["path"] = _path(trace["at"], trace["observed"], trace["bases"], sims[row["id"]], dates, picks)
         exits_expected += 1 - row["path"]["cover"]
     if family_sims:
         family["path"] = _path(family_trace["at"], family_trace["observed"], family_trace["bases"], family_sims,
-                               dates, rng, band_replicates)
+                               dates, picks)
         family["band_exits"] = sum(not row["path"]["inside"] for row in rows)
         family["band_exits_expected"] = _round(exits_expected)
     return {
@@ -232,7 +240,8 @@ def build_record(boards: list[dict], draws: dict[str, list[str]], *, simulations
         "dates": dates,
         "method": {"unit": "kỳ", "null": "kỳ quay công bằng mô phỏng", "simulations": simulations,
                    "replicates": replicates, "seed": seed, "alpha": ALPHA, "adjust": "Holm",
-                   "band": {"level": BAND_LEVEL, "replicates": band_replicates, "kind": "phủ suốt mọi kỳ"}},
+                   "band": {"level": BAND_LEVEL, "replicates": band_replicates, "kind": "phủ suốt mọi kỳ",
+                            "stream": "theo ngày kỳ quay"}},
         "family": family,
         "lists": rows,
     }

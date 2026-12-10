@@ -178,7 +178,8 @@ def test_the_band_holds_the_level_on_every_draw_at_once() -> None:
     rng = np.random.default_rng(3)
     per_draw = [rng.integers(0, 4, 5_000) for _ in range(30)]
     bases = [1.5] * 30
-    lower, upper, cover = board_record.chance_band(per_draw, bases, np.random.default_rng(4), replicates=4_000)
+    picks = np.random.default_rng(4).integers(0, 5_000, size=(4_000, 30))
+    lower, upper, cover = board_record.chance_band(per_draw, bases, picks)
     assert board_record.BAND_LEVEL <= cover < board_record.BAND_LEVEL + 0.01
     fresh = np.cumsum(np.stack([d[np.random.default_rng(9).integers(0, 5_000, 4_000)] for d in per_draw], axis=1)
                       - 1.5, axis=1)
@@ -233,3 +234,31 @@ def test_drawing_the_band_does_not_move_any_p_value() -> None:
     strip = lambda record: [{k: v for k, v in row.items() if k != "path"} for row in record["lists"]]
     assert strip(one) == strip(two)
     assert one["family"]["p"] == two["family"]["p"]
+
+
+def test_a_new_draw_only_widens_the_band_of_the_draws_already_shown() -> None:
+    rng = np.random.default_rng(31)
+    boards, results = _history(rng, 14, {"loto": _random_loto, "touch": _random_touch})
+    before = board_record.build_record(boards[:-1], results, simulations=2_000, replicates=200,
+                                       band_replicates=1_000)
+    after = board_record.build_record(boards, results, simulations=2_000, replicates=200, band_replicates=1_000)
+    pairs = [(before["family"]["path"], after["family"]["path"])]
+    old_rows = {row["id"]: row["path"] for row in before["lists"]}
+    pairs += [(old_rows[row["id"]], row["path"]) for row in after["lists"]]
+    for old, new in pairs:
+        shown = len(old["at"])
+        assert new["at"][:shown] == old["at"] and new["excess"][:shown] == old["excess"]
+        assert all(n <= o for n, o in zip(new["lower"], old["lower"], strict=False))
+        assert all(n >= o for n, o in zip(new["upper"], old["upper"], strict=False))
+        assert {k for k in new["outside"] if k < shown} <= set(old["outside"])
+    assert any(n < o for old, new in pairs for n, o in zip(new["lower"], old["lower"], strict=False)) or any(
+        n > o for old, new in pairs for n, o in zip(new["upper"], old["upper"], strict=False))
+
+
+def test_each_draw_date_has_its_own_band_stream() -> None:
+    days = [f"2026-01-{d:02d}" for d in range(1, 31)]
+    picks = np.stack([board_record.band_picks(day, 2_000, 4_000, 7) for day in days])
+    same = (picks[:, None, :] == picks[None, :, :]).mean(axis=2)
+    assert same[~np.eye(len(days), dtype=bool)].max() < 0.01
+    assert np.array_equal(board_record.band_picks("2026-01-05", 2_000, 4_000, 7), picks[4])
+    assert (board_record.band_picks("2026-01-05", 2_000, 4_000, 8) != picks[4]).mean() > 0.99
