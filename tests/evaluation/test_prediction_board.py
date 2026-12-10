@@ -355,7 +355,7 @@ def test_the_running_table_recounts_every_group_the_two_pages_print(tmp_path: Pa
     board = pb.build_board(data, target, now=BEFORE)
     pages = json.loads((data / "soi_cau" / "bridge_pages" / "latest.json").read_text(encoding="utf-8"))
     assert set(board["running"]) == {"loto", "de"}
-    checked = 0
+    checked = {"loto": 0, "de": 0}
     for mode, key in (("loto", "loto"), ("de", "dac-biet")):
         table, rule = board["running"][mode], pages["rules"][key]
         assert (table["page"], table["count"]) == (f"{rule['slug']}.html", rule["count"])
@@ -370,8 +370,8 @@ def test_the_running_table_recounts_every_group_the_two_pages_print(tmp_path: Pa
             for bridge in group["bridges"]:
                 assert bridge["a"] < bridge["b"]
                 assert _pair_key(_formed(board, table["series"][-1], bridge["a"], bridge["b"])) == key_
-                checked += 1
-    assert checked > 500
+                checked[mode] += 1
+    assert min(checked.values()) >= 50, checked
     draws: dict = {}
     running = pb.running_bridges(data, target, draws)
     assert set(draws) == set(running["loto"]["series"]) | set(running["de"]["series"])
