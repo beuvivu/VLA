@@ -658,6 +658,10 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                     "Khối «Thành tích qua các kỳ đã quay» cộng mọi kỳ đã có đủ 27 giải: mỗi danh sách trúng bao "
                     "nhiêu mục so với chọn bừa, chấm theo kỳ trên 20.000 kỳ quay công bằng mô phỏng, p hai phía "
                     "hiệu chỉnh Holm trên mọi danh sách.",
+                    "Biểu đồ trong khối ấy vẽ số mục trúng trừ số mục chọn bừa kỳ vọng, cộng dồn qua các kỳ, cùng "
+                    "dải chứa trọn 95% đường của các chuỗi kỳ quay công bằng mô phỏng trên mọi kỳ cùng lúc: một "
+                    "danh sách ra ngoài dải là dấu hiệu ở mức 5% cho riêng nó, còn với nhiều danh sách thì vài danh "
+                    "sách ra ngoài dải vẫn là bình thường; một đợt trúng ít trong dải không phải là mô hình kém đi.",
                     "Tỉ lệ trúng của một kỳ là một mẫu rất nhỏ; so sánh có ý nghĩa cần nhiều kỳ, như trang "
                     "Chất lượng mô hình đã làm.",
                 ],

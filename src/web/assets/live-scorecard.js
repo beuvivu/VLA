@@ -943,6 +943,155 @@
       validDate(data.first) && validDate(data.last);
   }
 
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function svg(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs).forEach(function (key) { node.setAttribute(key, String(attrs[key])); });
+    return node;
+  }
+
+  function validPath(path, dates) {
+    if (!path || !Array.isArray(path.at) || !path.at.length || typeof path.inside !== 'boolean') return false;
+    var n = path.at.length;
+    var series = [path.excess, path.lower, path.upper];
+    if (!series.every(function (s) { return Array.isArray(s) && s.length === n && s.every(Number.isFinite); })) return false;
+    if (!path.at.every(function (i, k) { return Number.isInteger(i) && i >= 0 && i < dates.length && (k === 0 || i > path.at[k - 1]); })) return false;
+    if (!Array.isArray(path.outside) || !path.outside.every(function (k) { return Number.isInteger(k) && k >= 0 && k < n; })) return false;
+    return path.inside === (path.outside.length === 0) && (path.inside || validDate(path.first_outside));
+  }
+
+  function signed(value, digits) {
+    var text = number(Math.abs(value), digits);
+    if (text === number(0, digits)) return text;
+    return (value > 0 ? '+' : '−') + text;
+  }
+
+  function niceStep(span) {
+    var raw = span / 4;
+    var power = Math.pow(10, Math.floor(Math.log10(raw)));
+    var unit = raw / power;
+    return (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 5 ? 5 : 10) * power;
+  }
+
+  function plotPath(chart, path, dates) {
+    var width = Math.max(320, Math.round(chart.clientWidth || 640));
+    var height = 220, left = 52, right = 16, top = 12, bottom = 30;
+    var values = path.excess.concat(path.lower, path.upper, [0]);
+    var low = Math.min.apply(null, values), high = Math.max.apply(null, values);
+    if (high - low < 1) { high += 0.5; low -= 0.5; }
+    var step = niceStep(high - low);
+    var first = Math.floor(low / step), last = Math.ceil(high / step);
+    low = first * step;
+    high = last * step;
+    var n = path.at.length;
+    function x(k) { return n === 1 ? (left + width - right) / 2 : left + k * (width - left - right) / (n - 1); }
+    function y(v) { return top + (high - v) * (height - top - bottom) / (high - low); }
+    function points(series) {
+      return series.map(function (v, k) { return x(k).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+    }
+    var plot = svg('svg', { class: 'live-record-svg', viewBox: '0 0 ' + width + ' ' + height, 'aria-hidden': 'true', focusable: 'false' });
+    var digits = step < 1 ? 1 : 0;
+    for (var i = first; i <= last; i++) {
+      var at = y(i * step);
+      plot.appendChild(svg('line', { class: 'live-record-grid', x1: left, x2: width - right, y1: at.toFixed(1), y2: at.toFixed(1) }));
+      var tick = svg('text', { class: 'live-record-tick', x: left - 8, y: at.toFixed(1), 'text-anchor': 'end', 'dominant-baseline': 'middle' });
+      tick.textContent = signed(i * step, digits);
+      plot.appendChild(tick);
+    }
+    plot.appendChild(svg('polygon', { class: 'live-record-band', points: points(path.upper) + ' ' +
+      points(path.lower).split(' ').reverse().join(' ') }));
+    plot.appendChild(svg('polyline', { class: 'live-record-edge', points: points(path.upper) }));
+    plot.appendChild(svg('polyline', { class: 'live-record-edge', points: points(path.lower) }));
+    plot.appendChild(svg('line', { class: 'live-record-zero', x1: left, x2: width - right, y1: y(0).toFixed(1), y2: y(0).toFixed(1) }));
+    plot.appendChild(svg('polyline', { class: 'live-record-line', points: points(path.excess) }));
+    path.outside.forEach(function (k) {
+      plot.appendChild(svg('circle', { class: 'live-record-out', cx: x(k).toFixed(1), cy: y(path.excess[k]).toFixed(1), r: 4 }));
+    });
+    plot.appendChild(svg('circle', { class: 'live-record-dot', cx: x(n - 1).toFixed(1), cy: y(path.excess[n - 1]).toFixed(1), r: 4 }));
+    var marks = n === 1 ? [[0, 'middle']] : n === 2 ? [[0, 'start'], [1, 'end']] :
+      [[0, 'start'], [Math.floor((n - 1) / 2), 'middle'], [n - 1, 'end']];
+    marks.forEach(function (mark) {
+      var label = svg('text', { class: 'live-record-tick', x: x(mark[0]).toFixed(1), y: height - 8, 'text-anchor': mark[1] });
+      label.textContent = dayLabel(dates[path.at[mark[0]]]).slice(0, 5);
+      plot.appendChild(label);
+    });
+    chart.replaceChildren(plot);
+  }
+
+  function chartCaption(name, hits, expected, path, dates, family) {
+    var n = path.at.length, end = n - 1, gap = path.excess[end];
+    var text = name + ': sau ' + n + ' kỳ trúng ' + hits + ' mục, chọn bừa kỳ vọng ' + number(expected, 1) + ' (' +
+      (number(Math.abs(gap), 1) === number(0, 1) ? 'bằng kỳ vọng' : (gap > 0 ? 'hơn ' : 'kém ') + number(Math.abs(gap), 1) + ' mục') +
+      '). Dải chọn bừa ở kỳ cuối: từ ' + signed(path.lower[end], 1) + ' đến ' + signed(path.upper[end], 1) + ' mục. ';
+    if (path.inside) {
+      text += 'Đường nằm trong dải suốt ' + n + ' kỳ.';
+    } else {
+      text += 'Đường ra ngoài dải ở ' + path.outside.length + ' kỳ, lần đầu kỳ ' + dayLabel(path.first_outside) + '; kỳ cuối ' +
+        (path.outside.indexOf(end) >= 0 ? 'vẫn ở ngoài dải.' : 'đã trở lại trong dải.');
+    }
+    if (family) {
+      text += ' Chọn bừa, trung bình ' + number(family.band_exits_expected, 1) + ' trong ' + family.lists +
+        ' danh sách ra ngoài dải ít nhất một kỳ; thực tế có ' + family.band_exits + '.';
+    }
+    return text;
+  }
+
+  function recordChart(data) {
+    var dates = data.dates;
+    var family = data.family;
+    if (!Array.isArray(dates) || !dates.every(validDate) || !validPath(family.path, dates) ||
+        !Number.isFinite(family.band_exits_expected) || !Number.isInteger(family.band_exits)) return null;
+    var choices = [{ id: '', name: 'Gộp mọi danh sách', hits: family.hits, expected: family.expected, path: family.path, family: family }];
+    data.lists.forEach(function (row) {
+      if (validPath(row.path, dates)) {
+        choices.push({ id: row.id, name: row.title + (row.group ? ' (' + row.group + ')' : ''), hits: row.hits,
+          expected: row.expected, path: row.path, family: null });
+      }
+    });
+    var figure = el('figure', 'live-record-chart');
+    figure.appendChild(el('h3', 'live-record-chart-title', 'Trúng cộng dồn so với kỳ vọng chọn bừa'));
+    var pickRow = el('div', 'live-record-pick');
+    var pickLabel = el('label', '', 'Danh sách');
+    pickLabel.htmlFor = 'live-record-pick';
+    var pick = el('select');
+    pick.id = 'live-record-pick';
+    choices.forEach(function (choice, index) {
+      var option = el('option', '', choice.name);
+      option.value = String(index);
+      pick.appendChild(option);
+    });
+    pickRow.append(pickLabel, pick);
+    var chart = el('div', 'live-record-plot');
+    var legend = el('ul', 'live-record-legend');
+    var caption = el('figcaption', 'live-record-caption');
+    caption.setAttribute('aria-live', 'polite');
+    var method = data.method || {};
+    var band = method.band || {};
+    var how = el('p', 'live-record-note', 'Trục dọc là số mục trúng trừ số mục chọn bừa kỳ vọng, cộng dồn qua các kỳ: 0 là đúng mức chọn bừa. ' +
+      'Dải chứa trọn ' + Math.round(100 * (band.level || 0.95)) + '% đường của ' + Number(band.replicates || 0).toLocaleString('vi-VN') +
+      ' chuỗi kỳ quay công bằng mô phỏng trên mọi kỳ cùng lúc, với đúng các danh sách đã công bố: đường của một danh sách ra ngoài dải dù chỉ một kỳ ' +
+      'là dấu hiệu ở mức ' + Math.round(100 * (1 - (band.level || 0.95))) + '% cho riêng danh sách ấy, còn với nhiều danh sách thì vài danh sách ra ngoài dải vẫn là bình thường.');
+    figure.append(pickRow, chart, legend, caption, how);
+
+    function legendItem(className, text) {
+      var item = el('li');
+      item.append(el('span', 'live-record-key ' + className), text);
+      return item;
+    }
+
+    function show() {
+      var choice = choices[Number(pick.value)] || choices[0];
+      plotPath(chart, choice.path, dates);
+      legend.replaceChildren(legendItem('live-record-key-line', 'Mục trúng trừ kỳ vọng, cộng dồn'),
+        legendItem('live-record-key-band', 'Dải chọn bừa ' + Math.round(100 * (band.level || 0.95)) + '%'));
+      if (choice.path.outside.length) legend.appendChild(legendItem('live-record-key-out', 'Kỳ đường ở ngoài dải'));
+      caption.textContent = chartCaption(choice.name, choice.hits, choice.expected, choice.path, dates, choice.family);
+    }
+    pick.addEventListener('change', show);
+    return { node: figure, show: show };
+  }
+
   function renderRecord(data) {
     if (!validRecord(data)) {
       recordLoad = null;
@@ -1007,7 +1156,13 @@
       'trùng nhau. «Chọn bừa» là số mục trúng kỳ vọng khi mọi số như nhau; «Kỳ có trúng» là số kỳ có ít nhất một mục ' +
       'trúng so với kỳ vọng. p hai phía, hiệu chỉnh ' + (method.adjust || 'Holm') + ' trên ' + data.lists.length +
       ' danh sách; «chưa khác chọn bừa» nghĩa là chênh lệch nằm trong dao động ngẫu nhiên của chừng ấy kỳ.');
-    recordBody.replaceChildren(lead, scroll, note);
+    var chart = recordChart(data);
+    if (chart) {
+      recordBody.replaceChildren(lead, chart.node, scroll, note);
+      chart.show();
+    } else {
+      recordBody.replaceChildren(lead, scroll, note);
+    }
   }
 
   record.addEventListener('toggle', function () {

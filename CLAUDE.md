@@ -495,6 +495,13 @@ quay» (chỉ tải khi mở). Chấm theo KỲ trên 20 000 kỳ quay công b�
 nên đừng dùng nhị thức —, p hai phía, Holm trên mọi danh sách; phép kiểm chung cộng mọi danh sách của cùng một kỳ trên
 cùng một kỳ mô phỏng. Luật trúng trùng `judge` của trang Live; trung bình mô phỏng phải khớp `base` của sổ
 (`tests/evaluation/test_board_record.py`). Hạt giống cố định: tệp chỉ đổi khi có kỳ mới. Câu kết luận in TỪ p của tệp.
+Từ 10-12-2026 mỗi danh sách (và cả họ) mang `path`: mục trúng trừ kỳ vọng cộng dồn theo kỳ, cùng dải chọn bừa 95% PHỦ SUỐT
+mọi kỳ (phân vị từng kỳ, cắt cùng số đuôi, chọn để 95% đường mô phỏng nằm trọn trong dải), vẽ thành biểu đồ trong khối ấy. Đừng
+thay bằng dải từng điểm: đường công bằng nào cũng chạm dải từng điểm 95% sau đủ kỳ, và một đợt sụt trong dải bị đọc là «mô hình
+kém đi». Mỗi kỳ quay một dòng rút riêng (`band_picks`, hạt giống theo ngày), không dùng `rng` chính: vẽ dải không đổi p
+nào, và kỳ mới chỉ nới dải của kỳ cũ. Rút từ `rng` chung thì mỗi tối một danh sách sát mép có thể bỗng ra ngoài dải ở kỳ đã
+qua. Chỉ đếm danh sách ra ngoài dải so với `band_exits_expected`.
+`documentation/qa/2026-12-10-duong-trung-cong-don.md`.
 
 ## Nguồn kết quả XSMB — một chính, hai dự phòng (13-10-2026)
 

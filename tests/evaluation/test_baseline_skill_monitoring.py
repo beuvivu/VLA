@@ -203,16 +203,18 @@ def _quality_headers(page: Path) -> list[str]:
     return [th.get_text(strip=True) for th in table.find_all("th")] if table else []
 
 
-def _build_quality_page(docs_dir: Path) -> str:
+def _build_quality_page(docs_dir: Path, history: pd.DataFrame) -> str:
     data_dir = docs_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
-    for relative in ("evaluation/prob_eval/ensemble_history.csv", "evaluation/history/pred_loto.csv",
-                     "evaluation/history/pred_de.csv", "ensemble/weights_loto.json",
-                     "ensemble/weights_de.json"):
+    for relative in ("evaluation/history/pred_loto.csv", "evaluation/history/pred_de.csv",
+                     "ensemble/weights_loto.json", "ensemble/weights_de.json"):
         source = ROOT / "data" / relative
         target = data_dir / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source.read_bytes())
+    ledger = data_dir / "evaluation/prob_eval/ensemble_history.csv"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    history.to_csv(ledger, index=False)
     subprocess.run(
         [sys.executable, "src/evaluation/model_quality.py", "--data-dir", str(data_dir)],
         cwd=ROOT, check=True,
@@ -230,28 +232,24 @@ def test_quality_page_shows_skill_only_when_the_data_supports_it(tmp_path: Path)
     if not history.exists():
         pytest.skip("kho chưa có lịch sử đánh giá")
 
-    original = history.read_text(encoding="utf-8")
-    try:
-        frame = pd.read_csv(history)
-        frame["baseline_logloss"] = [
-            baseline_rate("loto") if m == "loto" else 4.60517 for m in frame["mode"]
-        ]
-        frame["baseline_brier"] = 0.18
-        frame["logloss_skill"] = (frame["baseline_logloss"] - frame["logloss"]) / frame[
-            "baseline_logloss"
-        ]
-        frame["brier_skill"] = 0.0
-        frame.to_csv(history, index=False)
-        page = _build_quality_page(tmp_path / "co-doi-chung")
-        assert "Kỹ năng theo thời gian" in page
-        assert "Chưa đủ lịch sử" not in page
+    before = history.read_bytes()
+    frame = pd.read_csv(history)
+    frame["baseline_logloss"] = [
+        baseline_rate("loto") if m == "loto" else 4.60517 for m in frame["mode"]
+    ]
+    frame["baseline_brier"] = 0.18
+    frame["logloss_skill"] = (frame["baseline_logloss"] - frame["logloss"]) / frame[
+        "baseline_logloss"
+    ]
+    frame["brier_skill"] = 0.0
+    page = _build_quality_page(tmp_path / "co-doi-chung", frame)
+    assert "Kỹ năng theo thời gian" in page
+    assert "Chưa đủ lịch sử" not in page
 
-        frame.drop(columns=list(BASELINE_COLUMNS)).to_csv(history, index=False)
-        page = _build_quality_page(tmp_path / "thieu-doi-chung")
-        assert "Chưa đủ lịch sử" in page
-        assert "Độ phân giải" in page, "phần phân rã không phụ thuộc đối chứng"
-    finally:
-        history.write_text(original, encoding="utf-8")
+    page = _build_quality_page(tmp_path / "thieu-doi-chung", frame.drop(columns=list(BASELINE_COLUMNS)))
+    assert "Chưa đủ lịch sử" in page
+    assert "Độ phân giải" in page, "phần phân rã không phụ thuộc đối chứng"
+    assert history.read_bytes() == before, "phép kiểm không được ghi vào sổ thật của kho"
 
 
 def _label_frame(mode: str, days: list[str]) -> pd.DataFrame:
