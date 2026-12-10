@@ -22,6 +22,8 @@ SIMULATIONS = 20_000
 REPLICATES = 20_000
 SEED = 20261104
 ALPHA = 0.05
+BAND_LEVEL = 0.95
+BAND_REPLICATES = 10_000
 DRAWS_PER_DAY = 27
 PRIZE_COLUMNS = list(PRIZE_FIELDS)
 
@@ -92,8 +94,48 @@ def _round(value: float) -> float:
     return float(round(value, 6))
 
 
+def chance_band(per_draw: list[np.ndarray], bases: list[float], rng: np.random.Generator, *,
+                replicates: int = BAND_REPLICATES, level: float = BAND_LEVEL) -> tuple[np.ndarray, np.ndarray, float]:
+    picks = rng.integers(0, len(per_draw[0]), size=(replicates, len(per_draw)))
+    steps = np.stack([per_draw[d][picks[:, d]] - bases[d] for d in range(len(per_draw))], axis=1)
+    paths = np.cumsum(steps, axis=1)
+    ordered = np.sort(paths, axis=0, kind="stable")
+
+    def cover(trim: int) -> float:
+        lower, upper = ordered[trim], ordered[replicates - 1 - trim]
+        return float(((paths >= lower) & (paths <= upper)).all(axis=1).mean())
+
+    low, high = 0, (replicates - 1) // 2
+    while low < high:
+        middle = (low + high + 1) // 2
+        if cover(middle) >= level:
+            low = middle
+        else:
+            high = middle - 1
+    return ordered[low], ordered[replicates - 1 - low], cover(low)
+
+
+def _path(at: list[int], observed: list[int], bases: list[float], per_draw: list[np.ndarray],
+          dates: list[str], rng: np.random.Generator, replicates: int) -> dict[str, Any]:
+    excess = np.cumsum(np.asarray(observed, dtype=float) - np.asarray(bases, dtype=float))
+    lower, upper, cover = chance_band(per_draw, bases, rng, replicates=replicates)
+    outside = (excess < lower - 1e-9) | (excess > upper + 1e-9)
+    first = int(np.argmax(outside)) if outside.any() else None
+    return {
+        "at": at,
+        "excess": [float(round(v, 3)) for v in excess],
+        "lower": [float(round(v, 3)) for v in lower],
+        "upper": [float(round(v, 3)) for v in upper],
+        "inside": not bool(outside.any()),
+        "outside": [int(k) for k in np.flatnonzero(outside)],
+        "first_outside": dates[at[first]] if first is not None else None,
+        "cover": _round(cover),
+    }
+
+
 def build_record(boards: list[dict], draws: dict[str, list[str]], *, simulations: int = SIMULATIONS,
-                 replicates: int = REPLICATES, seed: int = SEED) -> dict[str, Any]:
+                 replicates: int = REPLICATES, seed: int = SEED,
+                 band_replicates: int = BAND_REPLICATES) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
     sim_counts, sim_special = fair_draws(rng, simulations)
 
@@ -102,10 +144,14 @@ def build_record(boards: list[dict], draws: dict[str, list[str]], *, simulations
     family_sims: list[np.ndarray] = []
     family_observed = 0
     family_expected = 0.0
-    for board in boards:
+    traces: dict[str, dict[str, list]] = {}
+    family_trace: dict[str, list] = {"at": [], "observed": [], "bases": []}
+    for index, board in enumerate(boards):
         target = board["target_date"]
         counts, special = outcome(draws[target])
         day_family = np.zeros(simulations, dtype=np.int64)
+        day_observed = 0
+        day_base = 0.0
         for entry in board["lists"]:
             items = entry["items"]
             if not items:
@@ -131,10 +177,19 @@ def build_record(boards: list[dict], draws: dict[str, list[str]], *, simulations
             seen["days_hit"] += int(observed > 0)
             seen["days_expected"] += float((simulated > 0).mean())
             sims.setdefault(entry["id"], []).append(simulated)
+            trace = traces.setdefault(entry["id"], {"at": [], "observed": [], "bases": []})
+            trace["at"].append(index)
+            trace["observed"].append(observed)
+            trace["bases"].append(base)
             day_family += simulated
+            day_observed += observed
+            day_base += base
             family_observed += observed
             family_expected += base
         family_sims.append(day_family)
+        family_trace["at"].append(index)
+        family_trace["observed"].append(day_observed)
+        family_trace["bases"].append(day_base)
 
     def null_total(per_draw: list[np.ndarray]) -> np.ndarray:
         picks = rng.integers(0, simulations, size=(replicates, len(per_draw)))
@@ -158,13 +213,26 @@ def build_record(boards: list[dict], draws: dict[str, list[str]], *, simulations
         family.update(p=_round(p), verdict=_verdict(p, family_observed, family_expected))
 
     dates = [board["target_date"] for board in boards]
+    exits_expected = 0.0
+    for row in rows:
+        trace = traces[row["id"]]
+        row["path"] = _path(trace["at"], trace["observed"], trace["bases"], sims[row["id"]], dates, rng,
+                            band_replicates)
+        exits_expected += 1 - row["path"]["cover"]
+    if family_sims:
+        family["path"] = _path(family_trace["at"], family_trace["observed"], family_trace["bases"], family_sims,
+                               dates, rng, band_replicates)
+        family["band_exits"] = sum(not row["path"]["inside"] for row in rows)
+        family["band_exits_expected"] = _round(exits_expected)
     return {
         "version": VERSION,
         "draws": len(dates),
         "first": dates[0] if dates else None,
         "last": dates[-1] if dates else None,
+        "dates": dates,
         "method": {"unit": "kỳ", "null": "kỳ quay công bằng mô phỏng", "simulations": simulations,
-                   "replicates": replicates, "seed": seed, "alpha": ALPHA, "adjust": "Holm"},
+                   "replicates": replicates, "seed": seed, "alpha": ALPHA, "adjust": "Holm",
+                   "band": {"level": BAND_LEVEL, "replicates": band_replicates, "kind": "phủ suốt mọi kỳ"}},
         "family": family,
         "lists": rows,
     }

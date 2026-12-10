@@ -824,3 +824,107 @@ test('Thành tích nhiều kỳ: tệp hỏng hay thiếu thì báo, và lần m
   assert.equal(calls, 2, 'lần mở sau thử lại');
   assert.match(details.querySelector('.live-record-status').textContent, /Chưa đọc được thành tích/);
 });
+
+const PATHS = {
+  ...RECORD,
+  dates: ['2026-10-21', '2026-10-22', '2026-10-23'],
+  method: { ...RECORD.method, band: { level: 0.95, replicates: 10000, kind: 'phủ suốt mọi kỳ' } },
+  family: { ...RECORD.family, band_exits: 1, band_exits_expected: 0.1,
+    path: { at: [0, 1, 2], excess: [0, 1.2, 2], lower: [-2, -3, -4], upper: [2, 3, 4], inside: true, outside: [],
+      first_outside: null, cover: 0.951 } },
+  lists: [
+    { ...RECORD.lists[0], path: { at: [0, 1, 2], excess: [-0.4, 0.3, 1.1], lower: [-1.5, -2, -2.5],
+      upper: [1.5, 2, 2.5], inside: true, outside: [], first_outside: null, cover: 0.95 } },
+    { ...RECORD.lists[1], path: { at: [1, 2], excess: [7.6, 15.2], lower: [-1, -1.5], upper: [1.2, 1.8],
+      inside: false, outside: [0, 1], first_outside: '2026-10-22', cover: 0.95 } },
+  ],
+};
+
+async function openWith(t, record) {
+  const { d } = setup(t, async (url) => ok(url.endsWith('/record.json') ? record : board()));
+  const details = openRecord(d);
+  await settle(); await settle(); await settle();
+  return { d, details };
+}
+
+const pointsOf = (node) => node.getAttribute('points').split(' ').map((pair) => pair.split(',').map(Number));
+
+test('Thành tích nhiều kỳ: biểu đồ trúng cộng dồn vẽ đường và dải TỪ tệp, mặc định gộp mọi danh sách', async (t) => {
+  const { d, details } = await openWith(t, PATHS);
+  const figure = details.querySelector('figure.live-record-chart');
+  assert.ok(figure, 'có biểu đồ');
+  assert.equal(figure.nextElementSibling.className, 'live-scorecard-scroll', 'biểu đồ đứng trước bảng');
+  const pick = figure.querySelector('select#live-record-pick');
+  assert.deepEqual([...pick.options].map((o) => o.textContent),
+    ['Gộp mọi danh sách', 'Cầu Kèo · Top 10 LOTO (Trang chủ · Live)', 'Biết trước']);
+  assert.equal(figure.querySelector('label').htmlFor, 'live-record-pick');
+  const svgNode = figure.querySelector('svg.live-record-svg');
+  assert.equal(svgNode.namespaceURI, 'http://www.w3.org/2000/svg');
+  assert.equal(svgNode.getAttribute('aria-hidden'), 'true');
+  const line = pointsOf(svgNode.querySelector('.live-record-line'));
+  assert.equal(line.length, 3);
+  const zero = Number(svgNode.querySelector('.live-record-zero').getAttribute('y1'));
+  assert.equal(line[0][1], zero, 'kỳ đầu đúng kỳ vọng nằm trên đường 0');
+  assert.ok(line[2][1] < zero, 'trúng hơn kỳ vọng thì đường ở trên đường 0');
+  assert.ok(line[0][0] < line[1][0] && line[1][0] < line[2][0]);
+  const band = pointsOf(svgNode.querySelector('.live-record-band'));
+  assert.equal(band.length, 6);
+  assert.ok(band[2][1] < line[2][1] && band[3][1] > line[2][1], 'đường nằm giữa cận trên và cận dưới');
+  assert.deepEqual(band.map((pt) => pt[0]), [line[0][0], line[1][0], line[2][0], line[2][0], line[1][0], line[0][0]],
+    'dải đi theo cận trên rồi quay ngược theo cận dưới');
+  assert.equal(svgNode.querySelectorAll('.live-record-out').length, 0);
+  assert.deepEqual([...svgNode.querySelectorAll('text')].map((n) => n.textContent).slice(-3), ['21/10', '22/10', '23/10']);
+  assert.equal(figure.querySelector('.live-record-caption').textContent,
+    'Gộp mọi danh sách: sau 3 kỳ trúng 117 mục, chọn bừa kỳ vọng 52,3 (hơn 2,0 mục). Dải chọn bừa ở kỳ cuối: ' +
+    'từ −4,0 đến +4,0 mục. Đường nằm trong dải suốt 3 kỳ. Chọn bừa, trung bình 0,1 trong 2 danh sách ra ngoài dải ' +
+    'ít nhất một kỳ; thực tế có 1.');
+  assert.deepEqual([...figure.querySelectorAll('.live-record-legend li')].map((li) => li.textContent),
+    ['Mục trúng trừ kỳ vọng, cộng dồn', 'Dải chọn bừa 95%']);
+  assert.match(figure.querySelector('.live-record-note').textContent, /trên mọi kỳ cùng lúc/);
+  assert.match(figure.querySelector('.live-record-note').textContent, /10\.000 chuỗi kỳ quay công bằng mô phỏng/);
+  assert.equal(d.querySelectorAll('[title]').length, 0, 'không gắn tooltip');
+});
+
+test('Thành tích nhiều kỳ: chọn một danh sách thì vẽ lại đường của nó, đánh dấu kỳ ở ngoài dải', async (t) => {
+  const { details } = await openWith(t, PATHS);
+  const figure = details.querySelector('figure.live-record-chart');
+  const pick = figure.querySelector('select');
+  pick.value = '2';
+  pick.dispatchEvent(new pick.ownerDocument.defaultView.Event('change'));
+  const svgNode = figure.querySelector('svg');
+  assert.equal(pointsOf(svgNode.querySelector('.live-record-line')).length, 2);
+  assert.equal(svgNode.querySelectorAll('.live-record-out').length, 2);
+  assert.equal(figure.querySelector('.live-record-caption').textContent,
+    'Biết trước: sau 2 kỳ trúng 80 mục, chọn bừa kỳ vọng 19,0 (hơn 15,2 mục). Dải chọn bừa ở kỳ cuối: từ −1,5 đến ' +
+    '+1,8 mục. Đường ra ngoài dải ở 2 kỳ, lần đầu kỳ 22/10/2026; kỳ cuối vẫn ở ngoài dải.');
+  assert.deepEqual([...figure.querySelectorAll('.live-record-legend li')].map((li) => li.textContent).at(-1),
+    'Kỳ đường ở ngoài dải');
+  assert.deepEqual([...svgNode.querySelectorAll('text')].map((n) => n.textContent).slice(-2), ['22/10', '23/10']);
+  pick.value = '1';
+  pick.dispatchEvent(new pick.ownerDocument.defaultView.Event('change'));
+  assert.match(figure.querySelector('.live-record-caption').textContent, /^Cầu Kèo · Top 10 LOTO \(Trang chủ · Live\): sau 3 kỳ/);
+  assert.equal(figure.querySelectorAll('.live-record-legend li').length, 2);
+});
+
+test('Thành tích nhiều kỳ: tệp chưa có đường thì chỉ in bảng; đường hỏng thì bỏ đúng danh sách ấy', async (t) => {
+  const plain = await openWith(t, RECORD);
+  assert.equal(plain.details.querySelector('figure'), null);
+  assert.equal(plain.details.querySelectorAll('tbody tr').length, 2);
+
+  const broken = structuredClone(PATHS);
+  broken.lists[1].path.upper.pop();
+  const partial = await openWith(t, broken);
+  assert.deepEqual([...partial.details.querySelectorAll('option')].map((o) => o.textContent),
+    ['Gộp mọi danh sách', 'Cầu Kèo · Top 10 LOTO (Trang chủ · Live)']);
+
+  const lying = structuredClone(PATHS);
+  lying.lists[1].path.inside = true;
+  const honest = await openWith(t, lying);
+  assert.equal(honest.details.querySelectorAll('option').length, 2, 'inside phải khớp danh sách kỳ ở ngoài dải');
+
+  const noFamily = structuredClone(PATHS);
+  noFamily.family.path.at = [0, 2, 1];
+  const none = await openWith(t, noFamily);
+  assert.equal(none.details.querySelector('figure'), null);
+  assert.equal(none.details.querySelectorAll('tbody tr').length, 2);
+});

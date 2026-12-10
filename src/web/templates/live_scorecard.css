@@ -87,6 +87,27 @@
 .live-record-num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .live-record-verdict[data-verdict="above"]{color:var(--ui-ok);font-weight:650}
 .live-record-verdict[data-verdict="below"]{color:var(--ui-bad);font-weight:650}
+.live-record-chart{margin:4px 0 14px;padding:12px;border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-surface)}
+.live-record-chart-title{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ui-ink)}
+.live-record-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--ui-ink-2)}
+.live-record-pick select{max-width:100%;min-height:36px;padding:4px 8px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-surface);color:var(--ui-ink);font:inherit}
+.live-record-plot{width:100%}
+.live-record-svg{display:block;width:100%;height:auto;overflow:visible}
+.live-record-grid{stroke:var(--ui-border);stroke-width:1}
+.live-record-tick{fill:var(--ui-ink-2);font-size:11px;font-variant-numeric:tabular-nums}
+.live-record-band{fill:var(--ui-brand-soft);stroke:none}
+.live-record-edge{fill:none;stroke:var(--ui-ink-2);stroke-width:1;stroke-dasharray:4 3}
+.live-record-zero{stroke:var(--ui-ink-2);stroke-width:1}
+.live-record-line{fill:none;stroke:var(--ui-chart-1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.live-record-dot{fill:var(--ui-chart-1);stroke:var(--ui-surface);stroke-width:2}
+.live-record-out{fill:var(--ui-surface);stroke:var(--ui-ink);stroke-width:2}
+.live-record-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:var(--ui-ink-2)}
+.live-record-legend li{display:flex;align-items:center;gap:6px}
+.live-record-key{display:inline-block;flex:none;width:18px;height:10px}
+.live-record-key-line{height:0;border-top:2px solid var(--ui-chart-1)}
+.live-record-key-band{background:var(--ui-brand-soft);border:1px dashed var(--ui-ink-2)}
+.live-record-key-out{width:10px;border:2px solid var(--ui-ink);border-radius:50%;background:var(--ui-surface)}
+.live-record-caption{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--ui-ink)}
 @media(max-width:700px){.live-record-table{min-width:0;font-size:12px}.live-record-table thead{display:none}.live-record-table caption{display:block;width:auto}.live-record-name{min-width:0}.live-record-table,.live-record-table tbody,.live-record-table tr,.live-record-table th,.live-record-table td{display:block;width:auto}.live-record-table tr{padding:8px 0;border-top:1px solid var(--ui-border)}.live-record-table th,.live-record-table td{border-top:0;padding:2px 12px}.live-record-num::before{content:attr(data-label);color:var(--ui-ink-2);margin-right:6px}}
 .live-scorecard-saved{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--ui-ink-soft);font-variant-numeric:tabular-nums}
 .live-scorecard-overlap{display:block;margin-top:4px;color:var(--ui-ink-soft)}
