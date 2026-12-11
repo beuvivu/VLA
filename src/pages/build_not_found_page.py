@@ -24,18 +24,24 @@ RETIRED_PAGES: tuple[tuple[str, str, str], ...] = (
     ("landing_desktop.html", "index.html", "Trang chủ"),
 )
 
-REDIRECT_SCRIPT = (
-    "(function(){"
-    "var map=JSON.parse(document.getElementById('app-retired-pages').textContent);"
-    "var name=location.pathname.split('/').pop();"
+REDIRECT_HEAD = "(function(){var map="
+REDIRECT_TAIL = (
+    ";var name=location.pathname.split('/').pop();"
     "if(Object.prototype.hasOwnProperty.call(map,name)){var t=map[name];"
     "location.replace(t.indexOf('#')<0?t+location.hash:t);}"
     "})();"
 )
 
 
+def redirect_map() -> dict[str, str]:
+    return {old: new for old, new, _ in RETIRED_PAGES}
+
+
+def redirect_script() -> str:
+    return REDIRECT_HEAD + json_for_html_script(redirect_map()) + REDIRECT_TAIL
+
+
 def render_page() -> str:
-    redirects = {old: new for old, new, _ in RETIRED_PAGES}
     links = "".join(
         f'<li><a href="{html.escape(new)}">{html.escape(label)}</a>'
         f' <span class="ui-muted">thay cho {html.escape(old)}</span></li>'
@@ -45,8 +51,7 @@ def render_page() -> str:
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {security_meta_tags()}
-<script type="application/json" id="app-retired-pages">{json_for_html_script(redirects)}</script>
-<script>{REDIRECT_SCRIPT}</script>
+<script id="app-retired-pages">{redirect_script()}</script>
 {stylesheet_link()}
 <title>Không tìm thấy trang</title>
 </head><body>

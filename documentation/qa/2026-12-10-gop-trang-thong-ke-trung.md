@@ -44,6 +44,12 @@ với bảng `RETIRED_PAGES`. Một đoạn script trong `<head>` chuyển ngay 
 Địa chỉ không có trong bảng ở lại trang «Không tìm thấy trang», kể cả tên thuộc tính của Object (`__proto__`,
 `toString`). Pipeline dựng trang 404 ngay sau `build_stat_pages`.
 
+Bảng chuyển nằm NGAY TRONG đoạn script (một đối tượng JS viết lúc dựng trang), không đọc từ khối JSON trên trang. Bản đầu
+của PR đọc nó bằng `getElementById(...).textContent` rồi đưa vào `location.replace`, và CodeQL báo lỗi mức cao «DOM text
+reinterpreted as HTML»: chữ lấy từ DOM được dùng làm địa chỉ chuyển trang.
+`test_the_redirect_never_reads_its_targets_from_the_page` canh luật này. Phép kiểm frontend chạy đoạn script trong ngữ cảnh
+không có `document`, nên script đọc lại DOM thì phép kiểm ấy hỏng.
+
 ## Phần không chuyển được
 
 Trang Tổng hợp gắn bằng chứng theo dải đang chọn cho ô tổng nháy (nguồn ghi «3 kỳ · 01-09 → 03-09»). Ô cùng loại trên

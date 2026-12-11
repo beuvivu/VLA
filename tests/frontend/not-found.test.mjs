@@ -7,25 +7,24 @@ import { JSDOM } from 'jsdom';
 const root = new URL('../../', import.meta.url);
 const published = readFileSync(new URL('docs/404.html', root), 'utf8');
 const doc = new JSDOM(published).window.document;
-const map = JSON.parse(doc.getElementById('app-retired-pages').textContent);
-const redirect = [...doc.querySelectorAll('script:not([src]):not([type])')]
-  .map(script => script.textContent).find(text => text.includes('app-retired-pages'));
+const redirect = doc.getElementById('app-retired-pages').textContent;
+const head = '(function(){var map=';
+const map = JSON.parse(redirect.slice(head.length, redirect.indexOf(';var name=')));
 
 function visit(pathname, hash = '') {
   const calls = [];
   runInNewContext(redirect, {
-    JSON, Object,
-    document: { getElementById: id => (id === 'app-retired-pages' ? { textContent: JSON.stringify(map) } : null) },
+    Object,
     location: { pathname, hash, replace: url => calls.push(url) },
   });
   return calls;
 }
 
 test('Trang 404 có đoạn chuyển hướng chạy trước khi vẽ trang', () => {
-  assert.ok(redirect);
-  const head = published.slice(0, published.indexOf('</head>'));
-  assert.ok(head.includes('app-retired-pages'));
-  assert.ok(head.indexOf('id="app-retired-pages"') < head.indexOf(redirect));
+  assert.ok(redirect.startsWith(head));
+  const pageHead = published.slice(0, published.indexOf('</head>'));
+  assert.ok(pageHead.includes(redirect));
+  assert.ok(pageHead.indexOf('id="app-retired-pages"') < pageHead.indexOf('<link'));
 });
 
 test('Mỗi địa chỉ trang đã gộp chuyển sang đúng trang mới, giữ phần neo', () => {
