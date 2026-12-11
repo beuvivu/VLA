@@ -19,7 +19,7 @@ from web.page_output import _attach_evidence
 draws = json.load(sys.stdin)
 with TemporaryDirectory() as directory:
  print(json.dumps({page.slug: _attach_evidence(Path(directory) / (page.slug + ".html"), render_page(page, draws, generated="2026-09-03T19:00:00Z"))
-                  for page in PAGES if page.slug in {"tan-suat-loto", "tan-suat-cap-loto", "thong-ke-tong-hop", "dau-duoi-loto"}}))`;
+                  for page in PAGES if page.slug in {"tan-suat-loto", "tan-suat-cap-loto", "dau-duoi-loto"}}))`;
 const pages = JSON.parse(execFileSync(process.env.CODEX_PRIMARY_RUNTIME_PYTHON || 'python3', ['-c', build], {
   cwd: fileURLToPath(root), env: { ...process.env, PYTHONPATH: 'src' }, input: JSON.stringify(draws), encoding: 'utf8',
 }));
@@ -63,30 +63,14 @@ function click(dom, el, altKey = false) {
   el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true, button: 0, altKey }));
 }
 
-test('tổng hợp phân bố đúng mọi nháy theo đầu, đuôi và tổng, rồi cập nhật toàn bộ khi đổi ngày', t => {
-  const dom = setup(t, 'thong-ke-tong-hop');
-  assert.equal(totals(dom, '#sp-overview-matrix').length, 100);
-  assert.equal(totals(dom, '#sp-overview-matrix').find(([label]) => label === '55')[1], 29);
-  assert.deepEqual(distribution(dom, 'sp-overview-head'), [34, 12, 1, 3, 2, 29, 0, 0, 0, 0]);
-  assert.deepEqual(distribution(dom, 'sp-overview-tail'), [34, 11, 2, 2, 3, 29, 0, 0, 0, 0]);
-  assert.deepEqual(distribution(dom, 'sp-overview-sum'), [53, 20, 0, 3, 0, 0, 0, 5, 0, 0]);
-  assert.equal(dom.window.document.querySelector('#sp-grid tbody tr').cells[3].textContent, '35.80×');
+test('Đầu, Đuôi và Tổng trên trang Đầu đuôi phân bố đúng mọi nháy rồi cập nhật khi đổi ngày', t => {
+  const dom = setup(t, 'dau-duoi-loto');
+  assert.deepEqual(distribution(dom, 'sp-head'), [34, 12, 1, 3, 2, 29, 0, 0, 0, 0]);
+  assert.deepEqual(distribution(dom, 'sp-tail'), [34, 11, 2, 2, 3, 29, 0, 0, 0, 0]);
+  assert.deepEqual(distribution(dom, 'sp-sum'), [53, 20, 0, 3, 0, 0, 0, 5, 0, 0]);
   change(dom, 'sp-from', '2026-09-02');
-  assert.equal(totals(dom, '#sp-overview-matrix').find(([label]) => label === '00')[1], 0);
-  assert.deepEqual(distribution(dom, 'sp-overview-head'), [10, 10, 0, 3, 2, 29, 0, 0, 0, 0]);
-  assert.equal(dom.window.document.querySelector('#sp-grid tbody tr').cells[1].textContent, '55');
-  assert.equal(dom.window.document.querySelector('#sp-grid tbody tr').cells[2].textContent, '29');
-});
-
-test('dải tổng hợp rỗng không giữ ma trận, phân bố hoặc số dẫn đầu của dải trước', t => {
-  const dom = setup(t, 'thong-ke-tong-hop');
-  change(dom, 'sp-from', '2026-09-04');
-  assert.equal(totals(dom, '#sp-overview-matrix').length, 0);
-  assert.equal(distribution(dom, 'sp-overview-head').length, 0);
-  assert.equal(distribution(dom, 'sp-overview-tail').length, 0);
-  assert.equal(distribution(dom, 'sp-overview-sum').length, 0);
-  assert.equal(dom.window.document.querySelector('#sp-grid tbody tr').cells.length, 1);
-  assert.equal(dom.window.document.querySelector('#sp-kpi').textContent.includes('55 (29)'), false);
+  assert.deepEqual(distribution(dom, 'sp-head'), [10, 10, 0, 3, 2, 29, 0, 0, 0, 0]);
+  assert.equal(distribution(dom, 'sp-sum').reduce((sum, value) => sum + value, 0), 54);
 });
 
 test('tổng 50 họ cặp cộng đủ nháy; lọc họ cặp chỉ đổi bảng theo kỳ, không đổi số liệu trọn dải', t => {
@@ -198,76 +182,28 @@ test('bảng xếp hạng LOTO so số nháy với 27/100 nháy mỗi kỳ, khô
   assert.deepEqual([...top()].map(cell => cell.textContent), ['1', '55', '29', '0.5', '53.70×']);
 });
 
-test('bấm tổng nháy của số 00 mở đúng khối, con số, phép đếm và dải hiện tại', t => {
-  const dom = setup(t, 'thong-ke-tong-hop', { evidence: true }), d = dom.window.document;
-  click(dom, d.querySelector('#sp-overview-matrix .sp-cell i'));
+test('bấm tổng nháy của số 00 trên Tần suất LOTO mở đúng khối và con số của dải hiện tại', t => {
+  const dom = setup(t, 'tan-suat-loto', { evidence: true }), d = dom.window.document;
+  const zero = () => [...d.querySelectorAll('#sp-matrix .sp-cell')].find(cell => cell.querySelector('b').textContent === '00').querySelector('i');
+  click(dom, zero());
   assert.equal(drawer(dom).open, true);
   assert.equal(drawer(dom).querySelector('.app-evidence-value').textContent, '24');
-  assert.match(drawer(dom).querySelector('h2').textContent, /00.*nháy/i);
+  assert.match(drawer(dom).querySelector('h2').textContent, /Tổng số nháy/);
   assert.match(drawer(dom).querySelector('.app-evidence-context').textContent, /Tần suất LOTO/);
-  assert.match(drawer(dom).querySelector('.app-evidence-context').textContent, /Số 00/);
-  assert.match(drawer(dom).querySelector('.app-evidence-sources').textContent, /3 kỳ.*01-09-2026.*03-09-2026/);
-  assert.match(drawer(dom).querySelector('.app-evidence-steps').textContent, /00.*24 nháy/);
   dom.window.appEvidence.close();
   change(dom, 'sp-from', '2026-09-02');
-  click(dom, d.querySelector('#sp-overview-matrix .sp-cell i'));
+  click(dom, zero());
   assert.equal(drawer(dom).querySelector('.app-evidence-value').textContent, '0');
-  assert.match(drawer(dom).querySelector('.app-evidence-sources').textContent, /2 kỳ.*02-09-2026.*03-09-2026/);
-  assert.doesNotMatch(drawer(dom).querySelector('.app-evidence-sources').textContent, /01-09-2026/);
 });
 
-test('phân bố và kỳ vọng theo dải có căn cứ riêng, còn gan Đặc Biệt giữ toàn lịch sử', t => {
-  const dom = setup(t, 'thong-ke-tong-hop', { evidence: true }), d = dom.window.document;
-  const head = d.querySelector('#sp-overview-head tbody tr').cells[1];
-  click(dom, head);
-  assert.equal(head.classList.contains('marked'), true);
-  assert.equal(drawer(dom), null);
-  click(dom, head, true);
-  assert.equal(drawer(dom).open, true);
-  assert.match(drawer(dom).querySelector('.app-evidence-steps').textContent, /đầu.*0.*34 nháy/i);
-  dom.window.appEvidence.close();
-  change(dom, 'sp-from', '2026-09-02');
-  const ratio = d.querySelector('#sp-grid tbody tr').cells[3];
-  click(dom, ratio, true);
-  assert.match(drawer(dom).querySelector('.app-evidence-steps').textContent, /27\/100.*2.*0[.,]54/);
-  assert.match(drawer(dom).querySelector('.app-evidence-sources').textContent, /2 kỳ.*02-09-2026.*03-09-2026/);
-  dom.window.appEvidence.close();
-  click(dom, d.querySelector('#sp-grid tbody tr').cells[4], true);
-  assert.equal(drawer(dom).querySelector('.app-evidence-value').textContent, '3');
-  assert.match(drawer(dom).querySelector('.app-evidence-steps').textContent, /toàn bộ lịch sử/i);
-  assert.match(drawer(dom).querySelector('.app-evidence-steps').textContent, /bộ lọc.*không|không.*bộ lọc/i);
-  assert.doesNotMatch(drawer(dom).querySelector('.app-evidence-steps').textContent, /tính lại theo bộ lọc/);
-});
-
-test('từ chế độ minh họa, tab Tổng hợp chỉ rõ dữ liệu thật và không mang query giả lập', t => {
+test('từ chế độ minh họa, các tab tần suất giữ query giả lập và không còn tab Tổng hợp', t => {
   const dom = setup(t, 'tan-suat-loto', { query: '?demo=1' }), d = dom.window.document;
-  const overview = d.querySelector('.bf-tabs a[href*="thong-ke-tong-hop"]');
-  assert.equal(new URL(overview.href).search, '');
-  assert.match(overview.textContent, /dữ liệu thật/i);
+  assert.equal(d.querySelector('.bf-tabs a[href*="thong-ke-tong-hop"]'), null);
   const frequencyLinks = d.querySelectorAll('.bf-tabs a[href*="tan-suat"]');
   assert.equal(frequencyLinks.length, 2);
   for (const link of frequencyLinks) {
     assert.equal(new URL(link.href).searchParams.get('demo'), '1');
   }
-});
-
-test('chu kỳ Đặc Biệt lấy cả lần về ngoài dải LOTO và vẫn giữ cách đánh dấu ô', t => {
-  const dom = setup(t, 'thong-ke-tong-hop', { evidence: true }), d = dom.window.document;
-  dom.window.__D_DRAWS__.push({ d: '2026-09-04', s: '00001', n: Array(27).fill('01') });
-  change(dom, 'sp-from', '2026-09-02');
-  const row = [...d.querySelectorAll('#sp-grid tbody tr')].find(item => item.cells[1].textContent === '01');
-  assert.equal(row.cells[2].textContent, '10');
-  assert.equal(row.cells[4].textContent, '0');
-  assert.equal(row.cells[5].textContent, '1');
-  click(dom, row.cells[5]);
-  assert.equal(row.cells[5].classList.contains('marked'), true);
-  assert.equal(drawer(dom), null);
-  click(dom, row.cells[5], true);
-  assert.equal(drawer(dom).querySelector('.app-evidence-value').textContent, '1');
-  assert.match(drawer(dom).querySelector('h2').textContent, /01.*Chu kỳ.*toàn lịch sử/);
-  assert.match(drawer(dom).querySelector('.app-evidence-sources').textContent, /4 kỳ.*01-09-2026.*04-09-2026/);
-  assert.match(drawer(dom).querySelector('.app-evidence-steps').textContent, /khoảng cách.*01.*1 kỳ/);
-  assert.doesNotMatch(drawer(dom).querySelector('.app-evidence-steps').textContent, /tính lại theo bộ lọc/);
 });
 
 test('mobile mặc định Dọc là ma trận ngày theo hàng, giữ đủ số và nhớ chiều thủ công', t => {
@@ -458,7 +394,8 @@ test('Đầu đuôi: dải rỗng không giữ lại thang màu hay dữ liệu 
   change(dom, 'sp-from', '2026-09-04');
   assert.equal(d.querySelectorAll('#sp-day-head .app-head-tail-heat, #sp-day-tail .app-head-tail-heat').length, 0);
   assert.match(d.getElementById('app-head-tail-day-legend').textContent, /Không có kỳ/);
-  for (const cell of d.querySelectorAll('#sp-head [data-app-hit-count],#sp-tail [data-app-hit-count]')) {
+  assert.equal(d.querySelectorAll('#sp-sum [data-app-hit-count]').length > 0, true);
+  for (const cell of d.querySelectorAll('#sp-head [data-app-hit-count],#sp-tail [data-app-hit-count],#sp-sum [data-app-hit-count]')) {
     assert.equal(cell.dataset.appHitCount, '0');
     assert.equal(cell.style.getPropertyValue('--app-hit-bg-light'), '');
   }

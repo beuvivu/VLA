@@ -7,10 +7,7 @@ from pages.build_stat_pages import PAGES, render_page
 from web.page_output import write_page
 
 
-SLUGS = (
-    "cau-giai-dac-biet", "giai-dac-biet-theo-tong",
-    "cau-dac-biet-theo-bo-so", "chu-ky-dac-biet",
-)
+SLUGS = ("cau-giai-dac-biet", "giai-dac-biet-theo-tong", "chu-ky-dac-biet")
 DRAWS = [{"d": "2026-10-01", "s": "00007", "n": ["07"] * 27}]
 
 

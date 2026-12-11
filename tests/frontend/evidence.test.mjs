@@ -300,7 +300,7 @@ for (const [label, hidden] of [
 ]) {
   test(`Bàn phím bỏ qua số trong ${label}`, t => {
     const dom = new JSDOM(`<main id="app-main"><section id="values">${hidden}<span>45</span></section></main>`,
-      {url: 'https://example.test/statistics.html', runScripts: 'outside-only'});
+      {url: 'https://example.test/tan-suat-loto.html', runScripts: 'outside-only'});
     t.after(() => dom.window.close());
     dom.window.eval(SCRIPT);
     key(dom, dom.window.document.body, 'Tab');
@@ -334,7 +334,7 @@ test('API mở bằng chứng bỏ qua con số vừa bị CSS ẩn', t => {
 
 test('mở details sau khi tải vẫn có một vùng bàn phím cho các số bên trong', t => {
   const dom = new JSDOM('<main id="app-main"><details><summary>Chi tiết</summary><section id="values"><span>42</span><span>43</span></section></details></main>',
-    {url: 'https://example.test/statistics.html', runScripts: 'outside-only'});
+    {url: 'https://example.test/tan-suat-loto.html', runScripts: 'outside-only'});
   t.after(() => dom.window.close());
   dom.window.eval(SCRIPT);
   const d = dom.window.document, region = d.getElementById('values');

@@ -148,7 +148,7 @@ def test_no_published_page_carries_the_retired_dock_script(page: Path) -> None:
 def test_the_rail_has_one_button_per_navigation_group() -> None:
     from web.ui_theme import SITE_NAV
 
-    text = (DOCS / "statistics.html").read_text(encoding="utf-8")
+    text = (DOCS / "tan-suat-loto.html").read_text(encoding="utf-8")
     assert text.count('class="app-rail-btn"') == len(SITE_NAV)
 
 
@@ -196,7 +196,7 @@ def _mo(trinh_duyet, w: int, h: int, cam_ung: bool = False):
 
 def test_the_detail_panel_overlays_the_content_instead_of_pushing_it(trinh_duyet) -> None:
     pg = _mo(trinh_duyet, 1440, 900)
-    pg.goto(f"file://{DOCS / 'statistics.html'}", wait_until="load")
+    pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
     pg.wait_for_timeout(500)
     truoc = pg.evaluate("() => getComputedStyle(document.querySelector('.app-main')).marginLeft")
     pg.click("#app-toggle")
@@ -210,7 +210,7 @@ def test_the_detail_panel_overlays_the_content_instead_of_pushing_it(trinh_duyet
 
 def test_the_toggle_stays_clickable_while_the_panel_is_open(trinh_duyet) -> None:
     pg = _mo(trinh_duyet, 1440, 900)
-    pg.goto(f"file://{DOCS / 'statistics.html'}", wait_until="load")
+    pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
     pg.wait_for_timeout(500)
     pg.click("#app-toggle")
     pg.wait_for_timeout(500)
@@ -234,7 +234,7 @@ def test_touch_can_reach_every_navigation_link_on_a_phone(trinh_duyet) -> None:
     from web.ui_theme import SITE_NAV
 
     pg = _mo(trinh_duyet, 390, 844, cam_ung=True)
-    pg.goto(f"file://{DOCS / 'statistics.html'}", wait_until="load")
+    pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
     pg.wait_for_timeout(500)
     pg.tap("#app-toggle")
     pg.wait_for_timeout(600)
@@ -275,9 +275,9 @@ def test_touch_can_reach_every_navigation_link_on_a_phone(trinh_duyet) -> None:
 
 def test_page_widgets_never_cover_links_in_the_open_menu(trinh_duyet) -> None:
     pg = _mo(trinh_duyet, 1440, 844)
-    pg.goto(f"file://{DOCS / 'statistics.html'}", wait_until="load")
-    pg.locator("#app-tab-5").click()
-    links = pg.locator("#app-panel-5 .app-nav-item")
+    pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
+    pg.locator("#app-tab-4").click()
+    links = pg.locator("#app-panel-4 .app-nav-item")
     assert links.count() == 13
     covered = []
     for link in links.all():
@@ -294,7 +294,7 @@ def test_page_widgets_never_cover_links_in_the_open_menu(trinh_duyet) -> None:
 
 def test_no_floating_element_covers_the_navigation_controls(trinh_duyet) -> None:
     pg = _mo(trinh_duyet, 1440, 900)
-    pg.goto(f"file://{DOCS / 'statistics.html'}", wait_until="load")
+    pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
     pg.wait_for_timeout(500)
     che = pg.evaluate(
         """() => {
@@ -320,7 +320,7 @@ def test_no_floating_element_covers_the_navigation_controls(trinh_duyet) -> None
 
 def test_the_theme_button_changes_resolved_theme_and_remembers(trinh_duyet) -> None:
     pg = _mo(trinh_duyet, 1440, 900)
-    pg.goto(f"file://{DOCS / 'statistics.html'}", wait_until="load")
+    pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
     pg.wait_for_timeout(500)
     thay = []
     for _ in range(4):
@@ -335,7 +335,7 @@ def test_the_theme_button_changes_resolved_theme_and_remembers(trinh_duyet) -> N
 
 def test_the_search_only_offers_pages_that_exist(trinh_duyet) -> None:
     pg = _mo(trinh_duyet, 1440, 900)
-    pg.goto(f"file://{DOCS / 'statistics.html'}", wait_until="load")
+    pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
     pg.wait_for_timeout(500)
     pg.click("#app-toggle")
     pg.wait_for_timeout(400)

@@ -83,7 +83,6 @@ def test_nothing_published_to_the_browser_uses_an_untrusted_html_dom_sink() -> N
         "frequency_demo.js",
         "traditional_results.js",
         "build_landing_page.py",
-        "build_statistics_dashboard.py",
         "build_stat_pages.py",
         "live.html",
         "matrix-virt.js",

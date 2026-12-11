@@ -16,10 +16,8 @@ _DETAIL = {
     'lo-gan.html': ('Khoảng cách xuất hiện', 'Đọc gan hiện tại cùng gan cực đại và cặp lô gan. Khoảng vắng dài chỉ mô tả lịch sử, không cho biết kỳ kế tiếp.'),
     'cau-giai-dac-biet.html': ('Tần suất Đặc Biệt', 'Đọc số lần xuất hiện, đối chiếu cặp lộn rồi xem lại ba kỳ gần nhất.'),
     'giai-dac-biet-theo-tong.html': ('Phân bố theo tổng', 'Bắt đầu từ tổng hai chữ số, sau đó đối chiếu chuyển tiếp giữa hai kỳ và chẵn lẻ.'),
-    'cau-dac-biet-theo-bo-so.html': ('Nhóm số Đặc Biệt', 'So sánh các bộ số trên cùng lịch sử. Đánh dấu ô để giữ mốc khi đối chiếu nhiều hàng.'),
     'chu-ky-dac-biet.html': ('Chu kỳ Đặc Biệt', 'Đối chiếu khoảng cách hiện tại với các chu kỳ đã ghi nhận; đọc đơn vị kỳ ngay trong bảng.'),
     'giai-db-ngay-mai.html': ('Đối chiếu lịch sử', 'Chọn hai số cuối, xem các lần từng về từ mới đến cũ và giải Đặc Biệt của đúng ngày hôm sau.'),
-    'thong-ke-tong-hop.html': ('Toàn cảnh dữ liệu', 'Từ 100 số LOTO đến phân bố đầu, đuôi và tổng; đối chiếu nhóm xuất hiện nhiều với gan Đặc Biệt.'),
 }
 
 
@@ -80,7 +78,7 @@ def workspace_pages() -> set[str]:
     for group, sections in SITE_NAV_SECTIONS:
         if group in {'Soi cầu', 'Dự báo', 'Nghiên cứu & công cụ'}:
             pages.update(href.split('#')[0] for _, links in sections for href, _, _ in links)
-    return pages - {'index.html', 'landing.html', 'landing_desktop.html'}
+    return pages - {'index.html'}
 
 
 def _brief(filename: str) -> tuple[str, str]:
@@ -97,13 +95,16 @@ def _brief(filename: str) -> tuple[str, str]:
 
 def _guide(filename: str) -> str:
     label, description = _brief(filename)
-    links = [('thong-ke-tong-hop.html', 'Tổng quan dữ liệu'), ('soi-cau-vi-tri.html', 'Đối chiếu vị trí'), ('model-quality.html', 'Kiểm chứng mô hình')]
+    links = [('tan-suat-loto.html', 'Tần suất LOTO'), ('soi-cau-vi-tri.html', 'Đối chiếu vị trí'), ('model-quality.html', 'Kiểm chứng mô hình')]
     if filename == 'tao-phoi-tuan.html':
-        links = [('bang-dac-biet.html', 'Xem kết quả theo tuần'), ('thong-ke-tong-hop.html', 'Đối chiếu thống kê')]
+        links = [('bang-dac-biet.html', 'Bảng Đặc Biệt'), ('tan-suat-loto.html', 'Tần suất LOTO')]
     anchors = ''.join(f'<a href="{href}">{text}<span aria-hidden="true"> ↗</span></a>' for href, text in links if href != filename)
     return (f'<aside class="app-workspace-guide" data-app-workspace-guide aria-label="Hướng dẫn phân tích">'
             f'<div><span class="app-workspace-eyebrow">{escape(label)}</span><p>{escape(description)}</p></div>'
             f'<nav aria-label="Trang phân tích liên quan">{anchors}</nav></aside>')
+
+
+_GUIDE_RE = re.compile(r'<aside class="app-workspace-guide" data-app-workspace-guide aria-label="Hướng dẫn phân tích">.*?</aside>', re.S)
 
 
 def refine_workspace(path: Path | str, page: str) -> str:
@@ -114,7 +115,7 @@ def refine_workspace(path: Path | str, page: str) -> str:
     page = re.sub(r'<style\b[^>]*id=["\']' + _STYLE_ID + r'["\'][^>]*>.*?</style>\s*', '', page, flags=re.S)
     page = page.replace('</head>', css + '\n</head>', 1)
     if 'data-app-workspace-guide' in page:
-        return page
+        return _GUIDE_RE.sub(lambda _: _guide(filename), page, count=1)
     layout = _Layout(page)
     edits: list[tuple[int, int, str]] = []
 
@@ -131,7 +132,7 @@ def refine_workspace(path: Path | str, page: str) -> str:
 
     body = next((n for n in layout.nodes if n.tag == 'body'), None)
     if body:
-        annotate(body, 'app-workspace' + (' app-workspace-detail' if filename in _DETAIL else '') + (' app-workspace-overview' if filename == 'thong-ke-tong-hop.html' else ''), f'data-app-workspace-page="{escape(Path(filename).stem)}"')
+        annotate(body, 'app-workspace' + (' app-workspace-detail' if filename in _DETAIL else ''), f'data-app-workspace-page="{escape(Path(filename).stem)}"')
     heading = next((n for n in layout.nodes if n.tag == 'h1'), None)
     if heading:
         hero = heading.parent
@@ -156,9 +157,8 @@ def refine_workspace(path: Path | str, page: str) -> str:
     for node in layout.nodes:
         if node.has('sp-controls'):
             annotate(node, 'app-workspace-controls')
-            if filename != 'thong-ke-tong-hop.html':
-                edits.append((node.start, node.start, '<section class="app-workspace-filter" aria-label="Điều kiện phân tích"><header><span class="app-workspace-step">01</span><div><h2>Chọn dữ liệu cần xem</h2><p>Đổi điều kiện để cập nhật các bảng bên dưới.</p></div></header>'))
-                edits.append((node.end, node.end, '</section>'))
+            edits.append((node.start, node.start, '<section class="app-workspace-filter" aria-label="Điều kiện phân tích"><header><span class="app-workspace-step">01</span><div><h2>Chọn dữ liệu cần xem</h2><p>Đổi điều kiện để cập nhật các bảng bên dưới.</p></div></header>'))
+            edits.append((node.end, node.end, '</section>'))
         if node.has('sp-scroll'):
             attrs = '' if node.attrs.get('tabindex') is not None else 'tabindex="0"'
             if not node.attrs.get('role'):

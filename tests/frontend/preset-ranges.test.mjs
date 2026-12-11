@@ -6,7 +6,7 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 
 const root = new URL('../../', import.meta.url);
-const slugs = ['cau-dac-biet-theo-bo-so', 'chu-ky-dac-biet', 'lo-gan', 'giai-db-ngay-mai'];
+const slugs = ['chu-ky-dac-biet', 'lo-gan', 'giai-db-ngay-mai'];
 const special12 = new Set([5, 35, 70, 125, 190, 260, 330, 365, 395, 415]);
 const special21 = new Set([50, 150, 250, 380, 418]);
 const loto12 = new Set([20, 100, 300, 402, 412]);
@@ -20,7 +20,7 @@ const fixtures = {full: draws, short: draws.slice(-7), empty: []};
 const build = `import json,sys
 from pages.build_stat_pages import PAGES,render_page
 fixtures=json.load(sys.stdin)
-slugs={"cau-dac-biet-theo-bo-so","chu-ky-dac-biet","lo-gan","giai-db-ngay-mai"}
+slugs={"chu-ky-dac-biet","lo-gan","giai-db-ngay-mai"}
 print(json.dumps({key:{p.slug:render_page(p,rows,generated="2026-10-19T10:00:00Z") for p in PAGES if p.slug in slugs} for key,rows in fixtures.items()}))`;
 const pages = JSON.parse(execFileSync(process.env.CODEX_PRIMARY_RUNTIME_PYTHON || 'python3', ['-c', build], {
   cwd: fileURLToPath(root), env: {...process.env, PYTHONPATH: 'src'},
@@ -95,12 +95,9 @@ for (const slug of slugs) {
       checkRange(dom, selected);
       assert.deepEqual(Array.from(dom.window.eval('(() => {const g=specialGaps(); return [g.n,g.hits[12],g.maxGap[12],g.current[12]];})()')),
         [420, 10, 70, 4]);
-      if (slug === 'cau-dac-biet-theo-bo-so') {
-        assert.deepEqual(rowFor(dom, 'sp-grid', '12'),
-          ['12', draws[415].d, '4', String(wanted.specialGap), String(wanted.specialHits)]);
-      } else if (slug === 'chu-ky-dac-biet') {
+      if (slug === 'chu-ky-dac-biet') {
         assert.deepEqual(rowFor(dom, 'sp-grid', '12', 1).slice(1),
-          ['12', '4', String(wanted.specialGap), String(wanted.specialHits)]);
+          ['12', draws[415].d, '4', String(wanted.specialGap), String(wanted.specialHits)]);
       } else if (slug === 'lo-gan') {
         assert.deepEqual(rowFor(dom, 'sp-grid', '12'),
           ['12', viDate(draws[412].d), '7', String(wanted.lotoGap), String(wanted.lotoHits)]);
@@ -129,10 +126,8 @@ for (const slug of slugs) {
     for (const size of [30, 60, 90, 180, 365, 0]) {
       choose(dom, size);
       checkRange(dom, fixtures.short);
-      if (slug === 'cau-dac-biet-theo-bo-so') {
-        assert.deepEqual(rowFor(dom, 'sp-grid', '12'), ['12', draws[415].d, '4', '—', '1']);
-      } else if (slug === 'chu-ky-dac-biet') {
-        assert.deepEqual(rowFor(dom, 'sp-grid', '12', 1).slice(1), ['12', '4', '—', '1']);
+      if (slug === 'chu-ky-dac-biet') {
+        assert.deepEqual(rowFor(dom, 'sp-grid', '12', 1).slice(1), ['12', draws[415].d, '4', '—', '1']);
       } else if (slug === 'lo-gan') {
         assert.deepEqual(rowFor(dom, 'sp-grid', '99'), ['99', viDate(draws[419].d), '0', '0', '7']);
       } else {

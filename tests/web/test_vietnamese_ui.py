@@ -69,12 +69,9 @@ def test_public_pages_do_not_reintroduce_retired_english_ui_phrases() -> None:
     )
     pages = (
         "index.html",
-        "statistics.html",
         "dashboard.html",
         "model-quality.html",
         "research-lab.html",
-        "ml_top10_loto.html",
-        "ml_top10_de.html",
         "soi-path-de-active.html",
         "soi-path-de-stable.html",
         "soi-path-loto-active.html",

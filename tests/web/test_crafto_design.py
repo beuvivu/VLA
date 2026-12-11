@@ -20,7 +20,7 @@ def test_effect_toggle_does_not_pause_functional_updates() -> None:
 
 
 def test_design_assets_are_local_and_follow_existing_shell(tmp_path: Path) -> None:
-    page = tmp_path / "statistics.html"
+    page = tmp_path / "tan-suat-loto.html"
     write_page(page, '<html><head></head><body><button id="filter">Lọc</button></body></html>')
     doc = BeautifulSoup(page.read_text(), "html.parser")
     assert doc.body.get("data-app-design") == "crafto"

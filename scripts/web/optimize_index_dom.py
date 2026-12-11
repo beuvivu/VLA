@@ -9,8 +9,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = [
     ROOT / "docs" / "index.html",
-    ROOT / "docs" / "landing.html",
-    ROOT / "docs" / "landing_desktop.html",
 ]
 
 DOM_CSS = """

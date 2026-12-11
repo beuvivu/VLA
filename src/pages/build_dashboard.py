@@ -17,8 +17,10 @@ from core.safe_io import read_csv_or_empty, read_json_or_empty
 from web.page_output import write_page
 from web.lab_ui import lab_footer, lab_guide, lab_hero, lab_jump, lab_styles
 from web.dashboard_tables import (
-    calibration_card, dashboard_group, dashboard_styles, forecast_card, picks_card, weights_card,
+    calibration_card, dashboard_group, dashboard_styles, forecast_card, ml_card, ml_prediction_table,
+    picks_card, weights_card,
 )
+from web.evidence_catalog import ml_row_evidence, ml_summary_evidence, tag_rows, values_block
 from web.ui_theme import (
     app_shell_close,
     app_shell_open,
@@ -117,6 +119,14 @@ def main(argv: Sequence[str] | None = None) -> None:
     pred_loto = load_pred("loto")
     pred_de = load_pred("de")
 
+    def ml_section(mode: str) -> str:
+        frame = read_csv_or_empty(data_dir / "ml" / f"predict_next_{mode}_ml_top10.csv")
+        table, date = ml_prediction_table(frame)
+        rows = ml_row_evidence(frame, mode, data_dir)
+        table = tag_rows(table, [ident for ident, _ in rows], cols=(2, 3)) + values_block(rows)
+        table += values_block([(f"ml-{mode}-summary", ml_summary_evidence(mode))])
+        return ml_card(frame, mode, table, date)
+
     cards = "".join([
         dashboard_group(1, "Bảng xếp hạng xác suất", "Hai kênh có ý nghĩa xác suất khác nhau; giữ nguyên thứ tự và độ chính xác công bố.",
                         forecast_card(pred_loto, "loto") + forecast_card(pred_de, "de")),
@@ -126,6 +136,9 @@ def main(argv: Sequence[str] | None = None) -> None:
                         weights_card(w_loto, "loto") + weights_card(w_de, "de")),
         dashboard_group(4, "Hiệu chỉnh xác suất", "Tham số và cách lựa chọn được lưu cùng báo cáo; ô thiếu dữ liệu hiển thị dấu gạch ngang.",
                         calibration_card(c_loto, "loto") + calibration_card(c_de, "de")),
+        dashboard_group(5, "Thành phần học máy", "Các số đứng đầu của riêng thành phần ML sau phép co về nền theo mức tin. "
+                        "Đây là một đầu vào của tổ hợp ở nhóm 01, không phải xác suất tổ hợp.",
+                        ml_section("loto") + ml_section("de")),
     ])
 
     status_strip = f"""<section class="ai-status-strip" aria-label="Phạm vi bảng điều khiển">
@@ -157,11 +170,13 @@ def main(argv: Sequence[str] | None = None) -> None:
 {lab_guide([
     ("Hai kênh dự báo", "LOTO là xác suất một số xuất hiện ít nhất một lần. Đặc Biệt là phân phối hai chữ số cuối; hai kênh có mức nền khác nhau."),
     ("Trọng số có hiệu lực", "Trọng số đã học chỉ được áp dụng khi vượt cổng thẩm định. Đọc xuất xứ và lý do của từng kênh trong hồ sơ bên dưới."),
+    ("Thành phần ML", "Xác suất công bố của riêng thành phần ML là mức tin × xác suất thô + (1 − mức tin) × xác suất nền; "
+     "Đặc Biệt chuẩn hóa lại để 100 số cộng lại 100%. Mức tin bằng 0 thì mọi số bằng nền và thứ hạng chỉ phá hòa theo xác suất thô."),
     ("Kiểm chứng từng giá trị", "Chọn một con số để xem nguồn và bước tính. Các khối dữ liệu gốc vẫn có thể mở để đối chiếu chi tiết."),
 ])}
 {lab_jump([("app-lab-loto", "Xác suất LOTO"), ("app-lab-de", "Xác suất Đặc Biệt"),
            ("app-lab-picks", "Danh sách gợi ý"), ("app-lab-weights", "Trọng số"),
-           ("app-dash-calibration-loto", "Hiệu chỉnh")])}
+           ("app-dash-calibration-loto", "Hiệu chỉnh"), ("app-dash-ml-loto", "Thành phần ML")])}
 {cards}
 {lab_footer()}</div>
 {app_shell_close("dashboard.html")}

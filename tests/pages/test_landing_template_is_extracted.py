@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 
 from pages import build_landing_page as blp
-from pages import build_statistics_dashboard as bsd
 
 SOURCE = Path(blp.__file__).read_text(encoding="utf-8")
 DOUBLED_BRACE = re.compile(r"\{\{|\}\}")
@@ -25,9 +24,6 @@ def _function_length(name: str, source: str | None = None) -> int:
 BLOCKS = [
     (blp, "_LANDING_CSS", 800, ":root"),
     (blp, "_LANDING_SCRIPT", 60, "function"),
-    (bsd, "_DASHBOARD_CSS", 500, "{"),
-    (bsd, "_DASHBOARD_SCRIPT_MAIN", 20, "function"),
-    (bsd, "_DASHBOARD_SCRIPT_EVIDENCE", 120, "function"),
 ]
 
 
@@ -62,8 +58,8 @@ def test_the_extracted_block_has_no_doubled_braces(module, name) -> None:
 
 @pytest.mark.parametrize(
     ("module", "function", "was", "ceiling"),
-    [(blp, "_render_html", 1795, 700), (bsd, "main", 1441, 700)],
-    ids=["landing:_render_html", "dashboard:main"],
+    [(blp, "_render_html", 1795, 700)],
+    ids=["landing:_render_html"],
 )
 def test_the_render_function_is_no_longer_the_whole_file(
     module, function, was, ceiling

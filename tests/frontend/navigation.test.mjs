@@ -20,16 +20,16 @@ function visibleLinks(dom) {
   return [...dom.window.document.querySelectorAll('.app-nav-item')]
     .filter(a => !a.hidden && !a.closest('[hidden]'));
 }
-test('Menu tổng quan, LOTO và Đặc Biệt đưa người đọc tới đúng loại thống kê', () => {
+test('Menu LOTO và Đặc Biệt đưa người đọc tới đúng loại thống kê', () => {
   const dom = setup(), d = dom.window.document;
   assert.equal(d.getElementById('app-sidebar-filter'), null);
+  assert.equal(d.querySelectorAll('.app-rail-btn').length, 7);
+  assert.equal(d.querySelector('.app-nav-item[href="statistics.html"]'), null);
   d.getElementById('app-tab-2').click();
-  assert.deepEqual(visibleLinks(dom).map(a => a.getAttribute('href')), ['statistics.html', 'thong-ke-tong-hop.html']);
-  d.getElementById('app-tab-3').click();
   assert.deepEqual(visibleLinks(dom).map(a => a.getAttribute('href')), [
     'tan-suat-loto.html', 'tan-suat-cap-loto.html', 'dau-duoi-loto.html', 'cap-lon-loto.html', 'lo-gan.html',
   ]);
-  d.getElementById('app-tab-4').click();
+  d.getElementById('app-tab-3').click();
   assert.ok(visibleLinks(dom).some(a => a.getAttribute('href') === 'cau-giai-dac-biet.html'));
   assert.ok(visibleLinks(dom).some(a => a.getAttribute('href') === 'giai-dac-biet-theo-tong.html'));
   assert.ok(visibleLinks(dom).every(a => !a.getAttribute('href').includes('loto')));
@@ -50,9 +50,9 @@ test('Bàn phím chọn nhóm theo thứ tự hiển thị và chỉ để một
     assert.equal(d.getElementById('app-panel-title').textContent, tabs[index].getAttribute('aria-label'));
   };
   tabs[0].focus(); press('ArrowDown'); selected(1);
-  press('End'); selected(7);
+  press('End'); selected(6);
   press('ArrowDown'); selected(0);
-  press('ArrowUp'); selected(7);
+  press('ArrowUp'); selected(6);
   press('Home'); selected(0);
   assert.equal(d.body.classList.contains('app-panel-open'), true);
   dom.window.close();
@@ -182,7 +182,7 @@ test('Đi tới neo còn trong menu sẽ chọn đúng nhóm và liên kết', (
   const dom = setup(), d = dom.window.document;
   dom.window.history.replaceState(null, '', '#duong-cau');
   dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));
-  assert.equal(d.getElementById('app-tab-5').getAttribute('aria-selected'), 'true');
+  assert.equal(d.getElementById('app-tab-4').getAttribute('aria-selected'), 'true');
   assert.equal(d.querySelector('.app-nav-item[aria-current="page"]').getAttribute('href'), 'index.html#duong-cau');
   assert.equal(visibleLinks(dom).length, 13);
   dom.window.close();
@@ -286,7 +286,7 @@ test('Hover không ẩn nhóm đang giữ focus bàn phím', async () => {
   await new Promise(resolve => setTimeout(resolve, 190));
   const link = d.querySelector('.app-panel-group:not([hidden]) a');
   link.focus();
-  d.querySelector('[role=tab][aria-label="Thống kê"]').dispatchEvent(new dom.window.Event('pointerenter'));
+  d.querySelector('[role=tab][aria-label="Thống kê LOTO"]').dispatchEvent(new dom.window.Event('pointerenter'));
   await new Promise(resolve => setTimeout(resolve, 190));
   assert.equal(d.querySelector('[role=tab][aria-selected=true]').getAttribute('aria-label'), 'Vietlott');
   assert.equal(link.closest('[hidden]'), null);

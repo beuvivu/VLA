@@ -72,9 +72,8 @@ def load_draws(repo_root: Path) -> list[dict[str, object]]:
     return draws
 
 
-def _range_controls(*, mode: str = "day", pairs: bool = True, weekday: bool = False) -> str:
-    active = DEFAULT_RANGE_DRAWS if mode == "day" else 0
-    presets = "".join(
+def _range_presets(active: int) -> str:
+    return "".join(
         f'<button class="sp-chip{" on" if d == active else ""}"'
         f' data-days="{d}">{label}</button>'
         for d, label in (
@@ -82,6 +81,10 @@ def _range_controls(*, mode: str = "day", pairs: bool = True, weekday: bool = Fa
             (180, "180 kỳ"), (365, "1 năm"), (0, "Tất cả"),
         )
     )
+
+
+def _range_controls(*, mode: str = "day", pairs: bool = True, weekday: bool = False) -> str:
+    presets = _range_presets(DEFAULT_RANGE_DRAWS if mode == "day" else 0)
     if mode == "preset":
         return (
             '<div class="sp-controls"><div class="sp-chips">'
@@ -186,6 +189,37 @@ FIELD_TOGGLE = (
     '<div class="sp-fields-toggle" id="sp-fields-toggle"></div>'
 )
 
+CALENDAR_VIEWS: tuple[tuple[str, str, str], ...] = (
+    ("tuan", "Theo tuần", "Hàng là tuần, cột là thứ."),
+    ("thang", "Theo tháng", "Trọn một năm: hàng là ngày trong tháng, cột là tháng."),
+    ("nam", "Theo năm", "Một tháng soi qua mọi năm: hàng là năm, cột là ngày trong tháng."),
+)
+
+
+def _calendar_controls() -> str:
+    first = CALENDAR_VIEWS[0][0]
+    views = "".join(
+        f'<button type="button" class="sp-chip{" on" if key == first else ""}" data-view="{key}"'
+        f' data-note="{note}" aria-pressed="{"true" if key == first else "false"}">{label}</button>'
+        for key, label, note in CALENDAR_VIEWS
+    )
+    return (
+        '<div class="sp-controls">'
+        f'<div class="sp-views" role="group" aria-label="Cách xem bảng">{views}</div>'
+        '<div class="sp-view-part" data-view-part="tuan">'
+        '<label>Từ ngày <input type="date" id="sp-from"></label>'
+        '<label>Đến ngày <input type="date" id="sp-to"></label>'
+        f'<div class="sp-chips">{_range_presets(DEFAULT_RANGE_DRAWS)}</div></div>'
+        '<div class="sp-view-part" data-view-part="thang" hidden>'
+        '<label>Năm <select id="sp-year"></select></label></div>'
+        '<div class="sp-view-part" data-view-part="nam" hidden>'
+        '<label>Tháng <select id="sp-month"></select></label></div>'
+        '<span class="sp-count" id="sp-count" data-evidence-split></span>'
+        f'{_mark_tools()}</div>'
+        f'<p class="sp-view-note" id="sp-view-note" aria-live="polite">{CALENDAR_VIEWS[0][2]}</p>'
+    )
+
+
 def _tomorrow_controls() -> str:
     options = "".join(f'<option value="{n:02d}">{n:02d}</option>' for n in range(100))
     ranges = _range_controls(mode="preset").split('<p class="sp-note">', 1)[0]
@@ -199,7 +233,6 @@ def _tomorrow_controls() -> str:
 SPECIAL_STAT_PAGES = (
     ("cau-giai-dac-biet", "Tần suất"),
     ("giai-dac-biet-theo-tong", "Theo tổng"),
-    ("cau-dac-biet-theo-bo-so", "Theo từng số"),
     ("chu-ky-dac-biet", "Chu kỳ"),
 )
 
@@ -276,7 +309,7 @@ def _special_stat_layout(page: StatPage, note_html: str) -> str:
         '<p class="sp-note">Đếm theo <b>kỳ quay trong dải đã chọn</b>, không theo ngày lịch; '
         'những ngày nghỉ quay không được tính thêm vào chu kỳ. '
         'Chu kỳ dài nhất là khoảng cách giữa hai lần về đã ghi nhận; dấu — nghĩa là chưa đủ hai lần.</p>'
-        if page.slug in {"chu-ky-dac-biet", "cau-dac-biet-theo-bo-so"} else ''
+        if page.slug == "chu-ky-dac-biet" else ''
     )
     method = '' if page.slug == "giai-dac-biet-theo-tong" else (
         '<details class="app-specialstats-method"><summary>Cách đọc và phạm vi thống kê</summary>'
@@ -296,34 +329,12 @@ def _special_stat_layout(page: StatPage, note_html: str) -> str:
 PAGES: tuple[StatPage, ...] = (
     StatPage(
         slug="bang-dac-biet",
-        title="Bảng Đặc Biệt theo tuần",
-        subtitle="Giải Đặc Biệt đủ 5 chữ số theo tuần: hàng là tuần, cột là thứ.",
-        controls=_range_controls(),
+        title="Bảng Đặc Biệt",
+        subtitle="Giải Đặc Biệt đủ 5 chữ số, xem theo tuần, theo tháng hoặc theo năm.",
+        controls=_calendar_controls(),
         body=FIELD_TOGGLE
              + '<div class="sp-scroll"><table class="sp-table sp-grid-lines sp-crosshair" id="sp-grid"></table></div>',
-        render="renderSpecialByWeek",
-    ),
-    StatPage(
-        slug="bang-dac-biet-thang",
-        title="Bảng Đặc Biệt theo tháng",
-        subtitle="Trọn một năm: hàng là ngày trong tháng, cột là tháng.",
-        controls='<div class="sp-controls">'
-                 '<label>Năm <select id="sp-year"></select></label>'
-                 '<span class="sp-count" id="sp-count" data-evidence-split></span>' + _mark_tools() + '</div>',
-        body=FIELD_TOGGLE
-             + '<div class="sp-scroll"><table class="sp-table sp-grid-lines sp-crosshair" id="sp-grid"></table></div>',
-        render="renderSpecialDayByMonth",
-    ),
-    StatPage(
-        slug="bang-dac-biet-nam",
-        title="Bảng Đặc Biệt theo năm",
-        subtitle="Một tháng soi qua mọi năm: hàng là năm, cột là ngày trong tháng.",
-        controls='<div class="sp-controls">'
-                 '<label>Tháng <select id="sp-month"></select></label>'
-                 '<span class="sp-count" id="sp-count" data-evidence-split></span>' + _mark_tools() + '</div>',
-        body=FIELD_TOGGLE
-             + '<div class="sp-scroll"><table class="sp-table sp-grid-lines sp-crosshair" id="sp-grid"></table></div>',
-        render="renderSpecialYearByDay",
+        render="renderSpecialCalendar",
     ),
     StatPage(
         slug="tan-suat-loto",
@@ -441,13 +452,15 @@ PAGES: tuple[StatPage, ...] = (
         controls=_range_controls(pairs=False),
         body='<section class="app-lotostats-summary" aria-labelledby="app-loto-summary-title">'
              '<header><h2 id="app-loto-summary-title">Phân bố trong dải đã chọn</h2>'
-             '<p>Tổng lượt của 27 số mỗi kỳ · Đầu và Đuôi cùng thang màu để đối chiếu.</p></header>'
-             '<div id="app-head-tail-legend" class="app-head-tail-legend" aria-label="Thang màu tổng lượt Đầu và Đuôi"></div>'
-             '<div class="app-lotostats-duo">'
+             '<p>Tổng lượt của 27 số mỗi kỳ · Đầu, Đuôi và Tổng cùng thang màu để đối chiếu.</p></header>'
+             '<div id="app-head-tail-legend" class="app-head-tail-legend" aria-label="Thang màu tổng lượt Đầu, Đuôi và Tổng"></div>'
+             '<div class="app-lotostats-duo app-lotostats-trio">'
              + _loto_panel("app-loto-head-title", "Theo chữ số Đầu", "Chữ số hàng chục của từng số LOTO.",
                            _loto_table("sp-head", "Phân bố chữ số đầu trong dải đã chọn"))
              + _loto_panel("app-loto-tail-title", "Theo chữ số Đuôi", "Chữ số hàng đơn vị của từng số LOTO.",
                            _loto_table("sp-tail", "Phân bố chữ số đuôi trong dải đã chọn"))
+             + _loto_panel("app-loto-sum-title", "Theo Tổng", "(Đầu + Đuôi) chia lấy dư 10.",
+                           _loto_table("sp-sum", "Phân bố tổng hai chữ số trong dải đã chọn"))
              + '</div></section>'
              '<section class="app-lotostats-daily" aria-labelledby="app-loto-daily-title">'
              '<header><h2 id="app-loto-daily-title">20 kỳ gần nhất trong dải</h2>'
@@ -494,24 +507,13 @@ PAGES: tuple[StatPage, ...] = (
     StatPage(
         slug="chu-ky-dac-biet",
         title="Chu kỳ giải Đặc Biệt",
-        subtitle="So sánh số kỳ chưa về với chu kỳ dài nhất của từng số 00–99.",
+        subtitle="Từng số 00–99: lần về gần nhất, số kỳ chưa về, chu kỳ dài nhất và tổng lượt xuất hiện.",
         controls=_range_controls(mode="preset"),
         body=_special_panel("app-special-cycle-title", "Xếp hạng theo số kỳ chưa về",
-                            "Cả 100 số, sắp từ khoảng chưa về dài đến ngắn. Đơn vị: kỳ quay trong dải đang chọn.",
+                            "Cả 100 số, sắp từ khoảng chưa về dài đến ngắn. Đơn vị: kỳ quay trong dải đang chọn. “Chưa về trong dải” chỉ nói về phạm vi đang chọn.",
                             '<div class="app-specialstats-legend" id="app-special-gap-legend"></div>'
-                            + _special_table("sp-grid", "Chu kỳ và số kỳ chưa về của 100 số Đặc Biệt")),
+                            + _special_table("sp-grid", "Lần về gần nhất, số kỳ chưa về và chu kỳ của 100 số Đặc Biệt")),
         render="renderSpecialCycle",
-    ),
-    StatPage(
-        slug="cau-dac-biet-theo-bo-so",
-        title="Đặc Biệt theo từng số",
-        subtitle="Mỗi hàng là một số 00–99: lần về gần nhất, khoảng chưa về và tổng lượt xuất hiện.",
-        controls=_range_controls(mode="preset"),
-        body=_special_panel("app-special-number-title", "Lịch sử của từng số",
-                            "Sắp theo số kỳ chưa về, từ dài đến ngắn. “Chưa về trong dải” chỉ nói về phạm vi đang chọn.",
-                            '<div class="app-specialstats-legend" id="app-special-gap-legend"></div>'
-                            + _special_table("sp-grid", "Lần xuất hiện và khoảng chưa về của từng số Đặc Biệt")),
-        render="renderSpecialBySet",
     ),
     StatPage(
         slug="giai-db-ngay-mai",
@@ -530,15 +532,6 @@ PAGES: tuple[StatPage, ...] = (
              '<p class="app-tomorrow-caption">Đếm theo các ngày hôm sau đã có kết quả. '
              'Ngày chưa có dữ liệu không được tính.</p></aside></div>',
         render="renderTomorrow",
-    ),
-    StatPage(
-        slug="thong-ke-tong-hop",
-        title="Thống kê tổng hợp",
-        subtitle="Tần suất LOTO, phân bố đầu – đuôi – tổng và chu kỳ Đặc Biệt từ lịch sử XSMB.",
-        controls=_range_controls(weekday=True),
-        body='<div id="sp-kpi" class="sp-kpi"></div>'
-             '<div class="sp-scroll"><table class="sp-table sp-grid-lines sp-crosshair" id="sp-grid"></table></div>',
-        render="renderOverview",
     ),
 )
 
@@ -559,11 +552,7 @@ CHANCE_NOTES: dict[str, str] = {
     "chu-ky-dac-biet": (
         "Giải Đặc Biệt có 100 kết quả hai số nên khoảng gan trung bình là 100 "
         "kỳ. Gan dài không làm con số “sắp về”: mỗi kỳ vẫn là 1/100 độc lập "
-        "với lịch sử."
-    ),
-    "cau-dac-biet-theo-bo-so": (
-        "Bảng này mô tả lịch sử điểm rơi, không phải dự báo. Khoảng cách giữa "
-        "hai lần về của cùng một bộ số phân bố hình học quanh trung bình 100 kỳ."
+        "với lịch sử. Bảng mô tả lịch sử điểm rơi, không phải dự báo."
     ),
     "giai-db-ngay-mai": (
         "Bảng đối chiếu những lần cùng hai số cuối xuất hiện với kết quả của đúng "
@@ -614,7 +603,6 @@ def chance_note_context(n_draws: int) -> dict[str, str]:
 
 def _statistics_tabs(active: str) -> str:
     links = (
-        ("thong-ke-tong-hop", "Tổng hợp", "Đa chiều"),
         ("tan-suat-loto", "Tần suất LOTO", "00–99"),
         ("tan-suat-cap-loto", "Tần suất cặp", "50 họ cặp"),
     )
@@ -625,56 +613,6 @@ def _statistics_tabs(active: str) -> str:
         f'{label}<span>{hint}</span></a>'
         for slug, label, hint in links
     ) + '</nav>'
-
-
-def overview_layout(page: StatPage) -> str:
-    distribution = "".join(
-        f'<section class="bf-card bf-distribution" aria-labelledby="bf-{key}-title">'
-        '<header class="bf-card-heading"><div>'
-        f'<h2 id="bf-{key}-title">{title}</h2></div></header>'
-        f'<p class="bf-section-copy">{hint}</p>'
-        f'<div class="sp-scroll"><table class="sp-table sp-grid-lines sp-crosshair"'
-        f' id="sp-overview-{key}" aria-label="{title}"></table></div></section>'
-        for key, title, hint in (
-            ("head", "Theo chữ số đầu", "Hàng chục của từng số LOTO."),
-            ("tail", "Theo chữ số đuôi", "Hàng đơn vị của từng số LOTO."),
-            ("sum", "Theo tổng hai chữ số", "Cộng đầu và đuôi, lấy chữ số cuối."),
-        )
-    )
-    return f"""
-<div class="bf-topline"><a href="statistics.html">← Thống kê</a><span class="bf-live">Lịch sử XSMB · Miền Bắc</span></div>
-<header class="bf-hero">
-  <div><p class="bf-eyebrow">THỐNG KÊ / MIỀN BẮC</p><h1>{page.title}</h1>
-  <p>{page.subtitle}</p></div>
-  <a class="bf-demo-link" href="tan-suat-loto.html">Xem từng kỳ quay ↗</a>
-</header>
-{_statistics_tabs(page.slug)}
-<section class="bf-card bf-filters" aria-labelledby="bf-filter-title">
-  <header class="bf-card-heading"><div><span class="bf-step">01</span><h2 id="bf-filter-title">Chọn dải dữ liệu</h2></div><span>Áp dụng cho tần suất và phân bố LOTO</span></header>
-  {page.controls}
-</section>
-<section id="sp-kpi" class="sp-kpi bf-kpis" aria-label="Tóm tắt dữ liệu"></section>
-<section class="bf-card bf-totals" aria-labelledby="bf-overview-matrix-title">
-  <header class="bf-card-heading"><div><span class="bf-step">02</span><h2 id="bf-overview-matrix-title">Tần suất LOTO 00–99</h2></div><span id="sp-overview-total" data-evidence-split></span></header>
-  <p class="bf-section-copy">Mỗi ô là tổng số nháy của một số trong dải đã chọn. Xếp từ 00 đến 99 để đối chiếu nhanh.</p>
-  <div id="sp-overview-matrix" class="sp-matrix"></div>
-</section>
-<div class="bf-distributions">{distribution}</div>
-<section class="bf-card bf-ranking" aria-labelledby="bf-overview-ranking-title">
-  <header class="bf-card-heading"><div><span class="bf-step">03</span><h2 id="bf-overview-ranking-title">40 số LOTO về nhiều nhất</h2></div><span>Đối chiếu với chu kỳ Đặc Biệt</span></header>
-  <p class="bf-section-copy">Tần suất LOTO theo bộ lọc phía trên. Gan và chu kỳ Đặc Biệt tính trên toàn bộ lịch sử, đến kỳ mới nhất đã có kết quả.</p>
-  <div class="sp-scroll"><table class="sp-table sp-grid-lines sp-crosshair" id="sp-grid" aria-label="Tần suất LOTO và chu kỳ Đặc Biệt"></table></div>
-</section>
-<section class="bf-card bf-guide" aria-labelledby="bf-guide-title">
-  <header class="bf-card-heading"><div><h2 id="bf-guide-title">Hiểu đúng các chỉ số</h2></div><span>Thống kê mô tả từ lịch sử</span></header>
-  <div class="bf-guide-grid">
-    <div><h3>Số nháy LOTO</h3><p>Một số xuất hiện nhiều lần trong cùng kỳ được cộng đủ từng lần. Mỗi kỳ XSMB có 27 kết quả LOTO.</p></div>
-    <div><h3>So với kỳ vọng</h3><p id="sp-overview-expected" data-evidence-split></p><p>Số dẫn đầu trong 100 số có thể cao hơn mức này ngay cả khi kết quả ngẫu nhiên.</p></div>
-    <div><h3>Gan và chu kỳ Đặc Biệt</h3><p>Gan là số kỳ chưa xuất hiện ở giải Đặc Biệt. Chu kỳ dài nhất là khoảng cách giữa hai lần xuất hiện đã ghi nhận. Gan dài không có nghĩa là sắp về.</p></div>
-  </div>
-</section>
-<script type="application/json" id="sp-stat-evidence" data-app-evidence-values>{{}}</script>
-"""
 
 
 def frequency_bento_layout(page: StatPage, note_html: str) -> str:
@@ -707,7 +645,7 @@ def frequency_bento_layout(page: StatPage, note_html: str) -> str:
         'Gan đếm theo kỳ quay; số gan cao không bảo đảm kết quả kỳ tiếp theo.</p></div>'
     )
     return f"""
-<div class="bf-topline"><a href="statistics.html">← Thống kê</a><span class="bf-live" id="bf-source">Lịch sử XSMB · Miền Bắc</span></div>
+<div class="bf-topline"><a href="index.html#tan-suat-loto">← Thống kê</a><span class="bf-live" id="bf-source">Lịch sử XSMB · Miền Bắc</span></div>
 <header class="bf-hero">
   <div><p class="bf-eyebrow">THỐNG KÊ / MIỀN BẮC</p><h1>{page.title}</h1>
   <p>{page.subtitle}</p></div>
@@ -767,18 +705,17 @@ def render_page(page: StatPage, draws: list[dict[str, object]], *, generated: st
     note = CHANCE_NOTES.get(page.slug, "").format(**chance_note_context(len(draws)))
     note_html = f'<p class="sp-note">{note}</p>' if note else ""
     bento = page.slug in {"tan-suat-loto", "tan-suat-cap-loto"}
-    overview = page.slug == "thong-ke-tong-hop"
-    statistical = bento or overview
-    calendar = page.slug in {"bang-dac-biet", "bang-dac-biet-thang", "bang-dac-biet-nam"}
+    statistical = bento
+    calendar = page.slug == "bang-dac-biet"
     tomorrow = page.slug == "giai-db-ngay-mai"
     special_stats = page.slug in {slug for slug, _ in SPECIAL_STAT_PAGES}
     loto_stats = page.slug in {slug for slug, _ in LOTO_STAT_PAGES}
     responsive = statistical or calendar
     body = page.body.replace('class="sp-table ', 'class="sp-table sp-calendar-table ') if calendar else page.body
     content = _loto_stat_layout(page) if loto_stats else _special_stat_layout(page, note_html) if special_stats else (f'<div class="app-tomorrow-shell" data-app-workspace-guide><header class="app-tomorrow-header">'
-               '<a href="statistics.html">← Thống kê Đặc Biệt</a>'
+               '<a href="bang-dac-biet.html">← Thống kê Đặc Biệt</a>'
                f'<h1>{page.title}</h1><p>{page.subtitle}</p></header>'
-               f'{page.controls}{body}{note_html}</div>') if tomorrow else frequency_bento_layout(page, note_html) if bento else overview_layout(page) if overview else f"""
+               f'{page.controls}{body}{note_html}</div>') if tomorrow else frequency_bento_layout(page, note_html) if bento else f"""
 <div style="margin-bottom:1rem"><a href="index.html">← Trang chính</a></div>
 <h1>{page.title}</h1>
 <p class="ui-muted" style="max-width:60rem;line-height:1.65">{page.subtitle}</p>
@@ -807,7 +744,7 @@ def render_page(page: StatPage, draws: list[dict[str, object]], *, generated: st
 </style>
 {'<style id="app-specialstats-style">' + _asset("special_stat_pages.css") + '</style>' if special_stats else ''}
 {'<style id="app-lotostats-style">' + _asset("loto_stat_pages.css") + '</style>' if loto_stats else ''}
-</head><body class="{'app-lotostats-page' if loto_stats else 'app-specialstats-page' if special_stats else 'app-tomorrow-page' if tomorrow else 'bf-page sp-overview-page' if overview else 'bf-page' if bento else ''}">
+</head><body class="{'app-lotostats-page' if loto_stats else 'app-specialstats-page' if special_stats else 'app-tomorrow-page' if tomorrow else 'bf-page' if bento else ''}">
 {app_shell_open(f"{page.slug}.html", wide=True)}
 {content}
 <p class="ui-muted{' app-lotostats-footer' if loto_stats else ' app-specialstats-footer' if special_stats else ''}" style="margin-top:1.5rem;font-size:.75rem">

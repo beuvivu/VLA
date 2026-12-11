@@ -571,7 +571,7 @@ def build(data_dir: Path, docs_dir: Path) -> Path:
 </style></head><body data-research-layout="command">
 {shell_open(wide=True)}
 <div class="rl-lab" id="rl-top">
-<div class="rl-topbar"><a href="statistics.html">Thống kê / Phòng nghiên cứu</a><span class="rl-label">AI RESEARCH LAB</span></div>
+<div class="rl-topbar"><a href="index.html">Trang chủ / Phòng nghiên cứu</a><span class="rl-label">AI RESEARCH LAB</span></div>
 <section class="rl-hero">
 <div class="rl-hero-copy">
 <p class="rl-eyebrow"><span class="rl-dot"></span> TRUNG TÂM NGHIÊN CỨU ĐỊNH LƯỢNG</p>

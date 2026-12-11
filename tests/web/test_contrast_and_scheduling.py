@@ -248,17 +248,17 @@ def test_live_page_never_builds_markup_from_strings() -> None:
     assert "insertAdjacentHTML" not in text
 
 
-_HEAT_STYLE = re.compile(r"background:rgb\((\d+),\s*(\d+),\s*(\d+)\);color:(#[0-9a-fA-F]{6})")
+_HEAT_STYLE = re.compile(r"background:(#[0-9a-fA-F]{6});color:(#[0-9a-fA-F]{6})")
 
 
-def _heat_cells(slug: str = "statistics") -> list[tuple[str, str]]:
+def _heat_cells(slug: str = "index") -> list[tuple[str, str]]:
     soup = BeautifulSoup((DOCS / f"{slug}.html").read_text(encoding="utf-8"), "html.parser")
     pairs = []
     for el in soup.select("[style]"):
         found = _HEAT_STYLE.search(str(el.get("style", "")))
         if found:
-            red, green, blue, ink = found.groups()
-            pairs.append((f"#{int(red):02x}{int(green):02x}{int(blue):02x}", ink.lower()))
+            background, ink = found.groups()
+            pairs.append((background.lower(), ink.lower()))
     return pairs
 
 
@@ -281,7 +281,7 @@ def test_every_heat_cell_in_the_built_page_reaches_aa() -> None:
 
 
 def test_heat_cells_do_not_hand_their_ink_to_a_child() -> None:
-    soup = BeautifulSoup((DOCS / "statistics.html").read_text(encoding="utf-8"), "html.parser")
+    soup = BeautifulSoup((DOCS / "index.html").read_text(encoding="utf-8"), "html.parser")
     cells = [el for el in soup.select("[style]")
              if _HEAT_STYLE.search(str(el.get("style", "")))]
     assert len(cells) > 500, f"chỉ thấy {len(cells)} ô nhiệt, trang dựng hỏng?"
@@ -295,23 +295,6 @@ def test_heat_cells_do_not_hand_their_ink_to_a_child() -> None:
     assert not offenders, (
         "thẻ con tự đặt màu làm vô hiệu màu đã tính cho nền: " + "; ".join(offenders[:5])
     )
-
-
-def test_statistics_page_can_reach_the_rest_of_the_site() -> None:
-    page = (DOCS / "statistics.html").read_text(encoding="utf-8")
-    soup = BeautifulSoup(page, "html.parser")
-    targets = {
-        a["href"].split("#", 1)[0]
-        for a in soup.find_all("a", href=True)
-        if a["href"].endswith(".html") or ".html#" in a["href"]
-    }
-    targets.discard("")
-
-    assert "index.html" in targets, "phải có đường về trang chính"
-    assert len(targets) >= 5, f"chỉ tới được {len(targets)} trang: {sorted(targets)}"
-
-    missing = sorted(t for t in targets if not (DOCS / t).exists())
-    assert not missing, f"liên kết trỏ tới trang không tồn tại: {missing}"
 
 
 def _ui_bg(css: str) -> str:

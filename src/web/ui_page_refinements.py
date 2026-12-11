@@ -21,7 +21,7 @@ _STAT_PAGES = {
     "lo-gan.html": "lo-gan",
     "dau-duoi-loto.html": "dau-duoi-loto",
     "giai-dac-biet-theo-tong.html": "giai-dac-biet-theo-tong",
-    "cau-dac-biet-theo-bo-so.html": "cau-dac-biet-theo-bo-so",
+    "chu-ky-dac-biet.html": "chu-ky-dac-biet",
     "giai-db-ngay-mai.html": "giai-db-ngay-mai",
     "cap-lon-loto.html": "cap-lon-loto",
 }
@@ -47,8 +47,8 @@ _STAT_CSS = rf"""
 .sp-page .sp-note{{border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.035)}}
 
 .sp-page-bang-dac-biet .sp-scroll{{width:100%;max-width:100%;overflow:auto}}
-.sp-page-bang-dac-biet #sp-grid{{width:100%;min-width:760px;table-layout:fixed}}
-.sp-page-bang-dac-biet #sp-grid th,.sp-page-bang-dac-biet #sp-grid td{{text-align:center;padding:.76rem .55rem}}
+.sp-page-bang-dac-biet #sp-grid[data-sp-view="tuan"]{{width:100%;min-width:760px;table-layout:fixed}}
+.sp-page-bang-dac-biet #sp-grid[data-sp-view="tuan"] th,.sp-page-bang-dac-biet #sp-grid[data-sp-view="tuan"] td{{text-align:center;padding:.76rem .55rem}}
 
 .sp-page-lo-gan .sp-scroll{{width:100%;max-width:100%;max-height:34rem;overflow:auto;overscroll-behavior:contain}}
 .sp-page-lo-gan #sp-grid,.sp-page-lo-gan #sp-pair-gan{{width:100%}}
@@ -68,10 +68,10 @@ _STAT_CSS = rf"""
 .sp-page-giai-dac-biet-theo-tong #sp-grid,.sp-page-giai-dac-biet-theo-tong #sp-trans,.sp-page-giai-dac-biet-theo-tong #sp-parity{{width:100%;min-width:max-content}}
 .sp-page-giai-dac-biet-theo-tong .sp-scroll:has(#sp-trans){{max-height:38rem;overflow:auto;overscroll-behavior:contain}}
 
-.sp-page-cau-dac-biet-theo-bo-so .sp-scroll,.sp-page-giai-db-ngay-mai .sp-scroll,.sp-page-cap-lon-loto .sp-scroll{{width:100%;max-width:100%;max-height:38rem;overflow:auto;overscroll-behavior:contain;border-radius:18px}}
-.sp-page-cau-dac-biet-theo-bo-so #sp-grid,.sp-page-giai-db-ngay-mai #sp-grid,.sp-page-cap-lon-loto #sp-grid,.sp-page-cap-lon-loto #sp-kep{{width:100%}}
+.sp-page-chu-ky-dac-biet .sp-scroll,.sp-page-giai-db-ngay-mai .sp-scroll,.sp-page-cap-lon-loto .sp-scroll{{width:100%;max-width:100%;max-height:38rem;overflow:auto;overscroll-behavior:contain;border-radius:18px}}
+.sp-page-chu-ky-dac-biet #sp-grid,.sp-page-giai-db-ngay-mai #sp-grid,.sp-page-cap-lon-loto #sp-grid,.sp-page-cap-lon-loto #sp-kep{{width:100%}}
 
-@media(max-width:900px){{.sp-page-lo-gan .sp-duo,.sp-page-dau-duoi-loto .sp-duo,.sp-page-dau-duoi-loto .sp-recent-grid{{grid-template-columns:1fr}}.sp-page-bang-dac-biet #sp-grid{{min-width:680px}}}}
+@media(max-width:900px){{.sp-page-lo-gan .sp-duo,.sp-page-dau-duoi-loto .sp-duo,.sp-page-dau-duoi-loto .sp-recent-grid{{grid-template-columns:1fr}}.sp-page-bang-dac-biet #sp-grid[data-sp-view="tuan"]{{min-width:680px}}}}
 @media(max-width:640px){{.sp-page .ui-shell-wide{{padding-inline:12px}}.sp-page .sp-controls{{padding:.85rem;border-radius:16px}}.sp-page .sp-scroll{{border-radius:16px}}}}
 """
 

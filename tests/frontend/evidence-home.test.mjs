@@ -27,7 +27,7 @@ function emit(dom, id, type, extra = {}) {
 }
 const drawer = dom => dom.window.document.getElementById('app-evidence-drawer');
 
-for (const path of ['', 'index.html', 'landing.html', 'landing_desktop.html']) {
+for (const path of ['', 'index.html']) {
   test(`Trang chủ ${path || '/'}: một click chọn số ngay, double click mở bằng chứng`, t => {
     const dom = start(t, path);
     emit(dom, 'number', 'click', { detail: 1 });

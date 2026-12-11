@@ -203,15 +203,26 @@ các phép kiểm bất biến trang trên mỗi commit của pipeline.
 
 Giao diện đang phát triển theo yêu cầu ngày 26-09-2026 kết hợp Crafto Application
 với khung Nexlink. Dark/Light phải đồng bộ trên mọi trang; KHÔNG khôi phục
-khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười lăm
-trình dựng rời (`build_docs`, `build_docs_ml`, `build_dashboard`,
+khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười ba
+trình dựng rời (`build_docs`, `build_dashboard`,
 `build_model_quality`, `build_confidence_page`, `build_position_bridges`,
 `build_bridge_pages`,
 `build_markdown_dashboard_v3`,
-`build_statistics_dashboard`, `build_landing_page`, `build_fun_prediction`,
+`build_landing_page`, `build_fun_prediction`,
 `build_research_lab`, `build_stat_pages`, `build_traditional_results`,
-`build_multi_hit_page`) sinh ra 40 trang trong `docs/`, gọi từ khối `if not args.skip_docs` của
-`src/pipeline.py`.
+`build_multi_hit_page`) sinh ra 30 trang trong `docs/`, gọi từ khối `if not args.skip_docs` của
+`src/pipeline.py`; `build_not_found_page` dựng `docs/404.html`.
+
+Trang thống kê trùng đã gộp (10-12-2026, `documentation/qa/2026-12-10-gop-trang-thong-ke-trung.md`): Bảng Đặc Biệt
+tuần/tháng/năm là MỘT trang `bang-dac-biet.html` có ba nút cách xem (`?xem=tuan|thang|nam`); bảng gan Đặc Biệt theo bộ số
+vào `chu-ky-dac-biet.html` (thêm cột «Về gần nhất»); trang Tổng hợp bỏ vì chỉ chép bảng của Tần suất LOTO, Đầu đuôi và Chu
+kỳ (phân bố «Theo Tổng» chuyển sang Đầu đuôi); `landing.html` (bản sao từng byte của `index.html`) bỏ. Đợt 2 (11-12-2026,
+theo quyết định của chủ dự án): `statistics.html` bỏ hẳn (đọc lại đúng các CSV của khối thống kê trang chủ; nhóm rail «Thống kê»
+chỉ chứa nó nên rail còn bảy nhóm); hai trang `ml_top10_*` thành nhóm «Thành phần học máy» cuối `dashboard.html`
+(`#app-dash-ml-loto`, `#app-dash-ml-de`, `web.dashboard_tables.ml_card`); `landing_desktop.html` (trang chủ với một lớp `body`) bỏ,
+trang chủ chỉ có một bố cục. Địa chỉ cũ còn dùng
+được: Pages trả `docs/404.html` cho đường dẫn vắng, và trang ấy chuyển sang trang mới theo `RETIRED_PAGES` của
+`build_not_found_page`. Gỡ hay gộp trang nữa thì thêm dòng vào `RETIRED_PAGES`, đừng tạo trang mới trỏ về cũ.
 
 Đọc trước khi sửa frontend:
 
@@ -739,9 +750,9 @@ và xác suất soi đường ổn định lệch 4,5·10⁻⁷. Mọi phép ch�
 luật "bước trúng" khác nhau — bị ghim từng ô bởi
 `tests/soi_cau/test_bridge_rules.py` với `tests/fixtures/bridge_reference_2026-09-28.json`.
 Hai điểm dễ sai: hai nháy BẤT ĐỐI XỨNG (số lộn về hai nháy KHÔNG tính); bộ số là
-"số giữ nguyên trong một bộ qua các kỳ", không phải "ĐB rơi vào bộ". Hai trang
-tần suất cũ `cau-giai-dac-biet.html`, `cau-dac-biet-theo-bo-so.html` là thống kê
-khác, giữ nguyên.
+"số giữ nguyên trong một bộ qua các kỳ", không phải "ĐB rơi vào bộ". Trang
+tần suất cũ `cau-giai-dac-biet.html` là thống kê khác, giữ nguyên (bảng gan theo bộ số cũ nay ở
+`chu-ky-dac-biet.html`).
 
 ## XSMT/XSMN, sổ đăng ký mô hình, thước xếp hạng — 16-11-2026
 
@@ -845,7 +856,7 @@ của phần tử (≤ 24 ký tự, khớp `NUM`), không gắn lớp sẵn cho 
 - Bằng chứng riêng cho giá trị: `data-evidence="<id>"` trên phần tử hoặc
   `data-evidence-row="<id>"` trên hàng bảng, mục nằm trong khối JSON
   `[data-app-evidence-values]` (`evidence_catalog.values_block`) hoặc
-  `window.appEvidence.register`. Ví dụ: `ml_top10_*` in phép co
+  `window.appEvidence.register`. Ví dụ: hàng thành phần ML trên `dashboard.html` in phép co
   `p = trust·thô + (1 − trust)·nền` bằng số thật, `confidenceScore` = model_trust.
 - Bàn phím: mỗi bảng hoặc khối có số (`section`, `article`, `.ui-card`…) là
   MỘT điểm dừng Tab (`data-evidence-region`, gắn khi quét và khi DOM đổi);
@@ -868,8 +879,9 @@ của phần tử (≤ 24 ký tự, khớp `NUM`), không gắn lớp sẵn cho 
   dùng lại input, query hoặc handler global search.
 - Theo yêu cầu mới ngày 26/09/2026, rail/header dùng SVG gốc Nexlink tại
   `src/web/assets/nexlink`, giữ đúng đường nét, opacity và header. Từ 05-10-2026,
-  rail theo thứ tự nhóm trong `SITE_NAV`: Kết quả → Vietlott → Thống kê → Thống kê LOTO →
-  Thống kê Đặc Biệt → Soi cầu → Dự báo → Nghiên cứu & công cụ. Tám nút nhóm
+  rail theo thứ tự nhóm trong `SITE_NAV`: Kết quả → Vietlott → Thống kê LOTO →
+  Thống kê Đặc Biệt → Soi cầu → Dự báo → Nghiên cứu & công cụ (nhóm «Thống kê» bỏ 11-12-2026
+  cùng `statistics.html`). Bảy nút nhóm
   có nhãn ngắn; tìm kiếm và đóng menu là hai nút riêng ngoài tablist. Không
   thêm lại hai lối tắt lặp với menu con. Mũi tên, Home/End chọn nhóm; chỉ nhóm
   đang chọn có `tabindex=0`.

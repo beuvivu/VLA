@@ -27,9 +27,8 @@ overlay chỉ được bổ sung lên shared base, không được thay thế n�
 | Lớp | Phủ | Vai trò |
 |---|---|---|
 | `src/web/ui_theme.py` -> `docs/assets/ui.css` | mọi `docs/*.html` | token, typography, shell, card, table, grid, dark mode |
-| `src/pages/build_landing_page.py` | `index` / `landing` / `landing_desktop` | bố cục và trực quan riêng của trang chủ |
+| `src/pages/build_landing_page.py` | `index` | bố cục và trực quan riêng của trang chủ |
 | `src/web/templates/stat_pages.css` | 14 trang thống kê chi tiết | ma trận, bộ lọc và trạng thái ô thống kê |
-| `src/pages/build_statistics_dashboard.py` | `statistics.html` | ma trận nhiệt và dashboard thống kê tổng hợp |
 | CSS nội tuyến của `live.html` | `live.html` | màu theo token dùng chung; base từ `ui.css`, khung từ `app_shell` |
 
 `live.html` là ngoại lệ duy nhất còn được lưu như trang viết tay; hàm
@@ -175,18 +174,14 @@ cạnh nhau ở 1024px trong khi ngưỡng thu hẹp cột ở 1280px, khiến c
 
 Canh: `test_evidence_columns_are_balanced_by_a_sticky_panel`.
 
-## 9. Chế độ máy tính đi theo lớp nền
+## 9. Chế độ máy tính đã nghỉ (11-12-2026)
 
-`landing_desktop.html` chỉ khác `index.html` **đúng một lớp** trên thẻ `body`
-(chênh 21 byte). Lớp `body.desktop-view` đặt `min-width: 1320px`, tức luôn rộng
-hơn mọi ngưỡng của lớp nền, nên lớp nền tự cho ra bố cục đúng.
+`landing_desktop.html` từng chỉ khác `index.html` **đúng một lớp** trên thẻ `body`
+(`body.desktop-view`, `min-width: 1320px`). Chủ dự án quyết định xoá trang ấy khi gộp
+trang trùng; trang chủ chỉ còn một bố cục và lớp `desktop-view` không còn trong nguồn
+nào. Địa chỉ cũ chuyển về `index.html` qua `RETIRED_PAGES` của trang 404.
 
-Dựng lại bố cục bằng `!important` ở lớp này là cách hai trang trôi khỏi nhau mà
-mọi phép kiểm vẫn xanh — đã xảy ra một lần: `.inspector` giữ bố cục hai cột cũ
-trên trang máy tính trong khi trang thường đã đổi sang xếp theo tầng.
-
-Canh: `test_desktop_view_never_overrides_a_layout_the_base_sheet_defines`,
-`test_desktop_page_differs_from_the_default_one_only_by_its_body_class`.
+Canh: `test_the_home_page_has_one_layout_and_no_desktop_copy`.
 
 ## 10. Thang 8pt ở cấp bố cục
 
@@ -290,10 +285,8 @@ Nó bổ sung phân cấp, hướng dẫn, bộ lọc và thẻ tại ranh giớ
 nguyên ID, script và dữ liệu. CSS nguồn riêng được nhúng lại với một ID cố
 định, nên cập nhật hằng ngày và làm mới trang đã bọc đều giữ đúng thiết kế.
 
-`statistics.html#bang-db` có lịch Đặc Biệt theo năm, giữ đủ số gốc. Trên điện
-thoại, mặc định xem tháng có kết quả mới nhất; luôn chuyển được về 12 tháng.
-Năm/tháng và tìm số phối hợp cùng bộ đếm; ngày thiếu kết quả khác ngày không
-tồn tại trong lịch. Màu đuôi và màu kết quả khớp bộ lọc dùng token semantic.
+Lịch Đặc Biệt theo năm nằm ở `bang-dac-biet.html?xem=thang` (trang `statistics.html`
+từng có bản tĩnh `#bang-db`, đã bỏ 11-12-2026 cùng trang ấy).
 
 Điều chỉnh theo chủ dự án ngày 17/10: các số và điểm nhấn trang dùng lại
 tông xanh dương cũ (`--ui-brand-ink`/`--ui-brand-soft`); biểu đồ dùng

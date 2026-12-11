@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 from bs4 import BeautifulSoup
 
-from pages.build_docs_ml import _prediction_table
+from web.dashboard_tables import ml_prediction_table as _prediction_table
 from pages.build_research_lab import _conditional_table
 
 

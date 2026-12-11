@@ -969,9 +969,6 @@ _LANDING_CSS = """\
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
 
-    /* Căn giữa container tổng. Trước đây .main không có margin:0 auto và chỉ
-       bị giới hạn bằng max-width ở lớp desktop-view, nên ở màn 1920px nó dính
-       sát mép trái và chừa 140px bên phải — lệch hẳn một phía. */
     .main {
       min-width: 0;
       width: 100%;
@@ -1950,49 +1947,6 @@ _LANDING_CSS = """\
         margin-bottom: 70px;
       }
     }
-    body.desktop-view {
-      min-width: 1320px;
-    }
-    body.desktop-view .side-nav a {
-      min-width: 0 !important;
-    }
-    body.desktop-view .side-nav a small {
-      display: block !important;
-    }
-    body.desktop-view .main {
-      max-width: min(100%, 1600px) !important;
-      margin-inline: auto !important;
-      padding: 32px clamp(28px, 3vw, 48px) !important;
-    }
-    /* Cùng lý do như .layout-top ở trên: sau khi bỏ sidebar, .main dùng trọn
-       chiều ngang nên ngưỡng cột phải nới theo. */
-    body.desktop-view .layout-top {
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 420px) !important;
-    }
-    body.desktop-view .right-rail {
-      position: sticky !important;
-      top: 22px !important;
-      max-height: calc(100vh - 44px) !important;
-      overflow: auto !important;
-    }
-    body.desktop-view .matrix-two,
-    body.desktop-view .two-col {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-    body.desktop-view .matrix-three,
-    body.desktop-view .three-col {
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-    /* Chế độ máy tính đi theo lớp nền, không dựng lại bố cục riêng.
-       Khu căn cứ nay xếp theo TẦNG (khung căn cứ trải ngang ở trên, hai bảng
-       đường cầu cạnh nhau ở dưới), nên ép nó về hai cột ở đây là quay ngược
-       lại bố cục cũ — và !important khiến việc quay ngược đó thắng tuyệt đối.
-
-       Lớp desktop-view đặt min-width 1320px, tức luôn rộng hơn mọi ngưỡng của
-       lớp nền, nên lớp nền tự cho ra bố cục đúng mà không cần ghi đè gì. */
-    body.desktop-view .inspector {
-      grid-template-columns: minmax(0, 1fr) !important;
-    }
     @media print {
       .hero-actions { display: none; }
       .app { padding-bottom: 0; }
@@ -2164,7 +2118,7 @@ _LANDING_SCRIPT = """\
 
 
 def _render_html(
-    repo_root: Path, *, desktop_view: bool = False, generated_at: str | None = None
+    repo_root: Path, *, generated_at: str | None = None
 ) -> str:
     latest = _latest_draw(repo_root)
     bridge_panel = (best_panel(load_position_bridges(repo_root / "data"), latest["date"])
@@ -2280,13 +2234,12 @@ def _render_html(
     hero_actions = """
       <div class="hero-actions">
         <a class="primary-action" href="#ket-qua">Xem kết quả ngày <span aria-hidden="true">→</span></a>
-        <a class="ghost-action" href="landing_desktop.html">Mở giao diện máy tính</a>
       </div>
     """
     hero_features = f"""
       <div class="app-feature-links" aria-label="Khám phá phân tích">
-        <a class="app-feature-link" href="statistics.html">{icon_svg("tan-suat")}
-          <span><strong>Thống kê</strong><small>Toàn cảnh dữ liệu</small></span><span class="app-feature-arrow" aria-hidden="true">↗</span></a>
+        <a class="app-feature-link" href="tan-suat-loto.html">{icon_svg("tan-suat")}
+          <span><strong>Thống kê</strong><small>Tần suất và chu kỳ</small></span><span class="app-feature-arrow" aria-hidden="true">↗</span></a>
         <a class="app-feature-link" href="soi-path-loto-active.html">{icon_svg("ma-tran")}
           <span><strong>Soi cầu vị trí</strong><small>Khám phá quy luật</small></span><span class="app-feature-arrow" aria-hidden="true">↗</span></a>
         <a class="app-feature-link" href="model-quality.html">{icon_svg("chat-luong")}
@@ -2307,7 +2260,6 @@ def _render_html(
     )
 
     data_json = json_for_html_script({"explain": explain_map, "generated_at": generated_at})
-    body_class = ' class="desktop-view"' if desktop_view else ""
     hero_particles = "".join(f'<span class="app-particle" style="--app-i:{i}"></span>' for i in range(12))
 
     html_doc = f"""<!doctype html>
@@ -2324,7 +2276,7 @@ def _render_html(
 {bridge_css()}
   </style>
 </head>
-<body{body_class}>
+<body>
   <div class="app">
     <main class="main">
       <section id="tong-quan" class="hero section">
@@ -2350,7 +2302,7 @@ def _render_html(
               <div class="app-hero-meta"><span>Hai số cuối</span><b>{html.escape(str(latest.get("special_2d") or "—"))}</b></div>
               <a href="#ket-qua">Xem đầy đủ các giải <span aria-hidden="true">↗</span></a>
             </div>
-            <a class="app-hero-mini app-hero-mini--one app-hero-shortcut" href="statistics.html">{icon_svg("ma-tran")}<span>Thống kê tổng hợp</span><span class="app-hero-shortcut-arrow" aria-hidden="true">↗</span></a>
+            <a class="app-hero-mini app-hero-mini--one app-hero-shortcut" href="#tan-suat-loto">{icon_svg("ma-tran")}<span>Thống kê tổng hợp</span><span class="app-hero-shortcut-arrow" aria-hidden="true">↗</span></a>
             <a class="app-hero-mini app-hero-mini--two app-hero-shortcut" href="so-ket-qua-truyen-thong.html">{icon_svg("so-ket-qua")}<span>Sổ kết quả</span><span class="app-hero-shortcut-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -2615,22 +2567,9 @@ def build_landing_page(*, repo_root: Path, docs_dir: Path | None = None) -> list
         )
         + "\n"
     )
-    desktop_doc = (
-        "\n".join(
-            line.rstrip()
-            for line in _render_html(
-                repo_root, desktop_view=True, generated_at=stamp
-            ).splitlines()
-        )
-        + "\n"
-    )
     out_index = docs_dir / "index.html"
-    out_landing = docs_dir / "landing.html"
-    out_desktop = docs_dir / "landing_desktop.html"
     write_page(out_index, html_doc)
-    write_page(out_landing, html_doc)
-    write_page(out_desktop, desktop_doc)
-    return [out_index, out_landing, out_desktop]
+    return [out_index]
 
 
 def main() -> None:

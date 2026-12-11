@@ -28,7 +28,7 @@ def test_weekly_special_table_gets_full_width_contract() -> None:
 
 
 def test_long_statistics_pages_get_bounded_scroll() -> None:
-    for filename in ("lo-gan.html", "cau-dac-biet-theo-bo-so.html", "giai-db-ngay-mai.html", "cap-lon-loto.html"):
+    for filename in ("lo-gan.html", "chu-ky-dac-biet.html", "giai-db-ngay-mai.html", "cap-lon-loto.html"):
         out = refine_page(filename, _doc('<div class="sp-scroll"><table id="sp-grid"></table></div>'))
         assert "max-height:" in out
         assert "overflow:auto" in out

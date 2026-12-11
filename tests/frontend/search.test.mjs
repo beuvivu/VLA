@@ -32,13 +32,12 @@ test('Global search có đủ đích thật, không trùng href và bọc lại 
   assert.ok(d.getElementById('app-global-search').compareDocumentPosition(d.getElementById('app-main')) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
 });
 
-test('Global search phủ mọi trang xuất bản kể cả giao diện máy tính', t => {
+test('Global search phủ mọi trang xuất bản', t => {
   const dom = start(t), d = dom.window.document;
   const pages = [...new Set([...d.querySelectorAll('#app-global-search a[href]')]
     .map(node => node.getAttribute('href').split('#')[0]))].sort();
   assert.ok(fixture.pages.length > 0);
   assert.deepEqual(pages, fixture.pages);
-  assert.match(d.querySelector('#app-global-search a[href="landing_desktop.html"]').textContent, /Giao diện máy tính/);
 });
 
 test('Mở global không đổi nhóm hoặc trạng thái sidebar', t => {

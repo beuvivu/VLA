@@ -44,7 +44,7 @@ def test_workspace_covers_actual_navigation_but_excludes_other_owners():
             for href, _, _ in links:
                 if not href.startswith('index.html'):
                     assert href.split('#')[0] in workspace_pages()
-    for name in {'index.html', 'landing.html', 'landing_desktop.html', 'tan-suat-loto.html', 'tan-suat-cap-loto.html', 'statistics.html'}:
+    for name in {'index.html', 'tan-suat-loto.html', 'tan-suat-cap-loto.html'}:
         sample = '<html><head></head><body><h1>Mẫu</h1></body></html>'
         assert refine_workspace(name, sample) == sample
 
@@ -63,8 +63,6 @@ def test_actual_pages_keep_ids_controls_data_scripts_and_existing_links(name):
     assert result.count('id="app-analysis-workspace-style"') == 1
     guide_tag, guide_class = {
         'giai-db-ngay-mai.html': ('div', 'app-tomorrow-shell'),
-        'ml_top10_de.html': ('details', 'app-lab-guide'),
-        'ml_top10_loto.html': ('details', 'app-lab-guide'),
         'soi-cau-vi-tri.html': ('ol', 'app-position-steps'),
         'soi-path-loto-active.html': ('ol', 'path-steps'),
         'soi-path-loto-stable.html': ('ol', 'path-steps'),
@@ -72,7 +70,6 @@ def test_actual_pages_keep_ids_controls_data_scripts_and_existing_links(name):
         'soi-path-de-stable.html': ('ol', 'path-steps'),
         'cau-giai-dac-biet.html': ('div', 'app-specialstats-shell'),
         'giai-dac-biet-theo-tong.html': ('div', 'app-specialstats-shell'),
-        'cau-dac-biet-theo-bo-so.html': ('div', 'app-specialstats-shell'),
         'chu-ky-dac-biet.html': ('div', 'app-specialstats-shell'),
         'dau-duoi-loto.html': ('div', 'app-lotostats-shell'),
         'cap-lon-loto.html': ('div', 'app-lotostats-shell'),
@@ -107,6 +104,5 @@ def test_layout_contract_keeps_preferred_number_colour_and_mobile_grids():
     css = (ROOT / 'src/web/templates/analysis_workspace.css').read_text()
     assert '--app-workspace-accent:var(--ui-brand-ink)' in css
     assert 'grid-template-columns:repeat(2,minmax(0,1fr))' in css
-    assert 'grid-template-columns:repeat(5,minmax(0,1fr))' in css
     assert '@media(prefers-reduced-motion:reduce)' in css
     assert '.app-main' not in css

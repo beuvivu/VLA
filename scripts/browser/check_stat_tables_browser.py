@@ -4,9 +4,18 @@ from playwright.sync_api import expect
 
 
 FREQUENCY_PAGES = ("tan-suat-loto.html", "tan-suat-cap-loto.html")
-CALENDAR_PAGES = ("bang-dac-biet.html", "bang-dac-biet-thang.html", "bang-dac-biet-nam.html")
-PRESET_PAGES = ("cau-dac-biet-theo-bo-so.html", "chu-ky-dac-biet.html",
-                "lo-gan.html", "giai-db-ngay-mai.html")
+CALENDAR_VIEWS = ("tuan", "thang", "nam")
+CALENDAR_PAGES = tuple(f"bang-dac-biet.html?xem={view}" for view in CALENDAR_VIEWS)
+PRESET_PAGES = ("chu-ky-dac-biet.html", "lo-gan.html", "giai-db-ngay-mai.html")
+VIEW_PICKERS = {"tuan": "#sp-from", "thang": "#sp-year", "nam": "#sp-month"}
+
+
+def calendar_view(name):
+    return name.split("xem=", 1)[1] if "xem=" in name else None
+
+
+def shot_name(name):
+    return name.replace("?", "-").replace("=", "-")
 
 
 def check_tomorrow_panels(page, width):
@@ -83,8 +92,8 @@ def check_preset_ranges(page, base, out: Path, width, dark):
                   const actual = selected();
                   const count = document.getElementById('sp-count').textContent;
                   const rows = Array.from(document.querySelectorAll('#sp-grid tbody tr'));
-                  const stats = rows.filter(row => row.cells.length === 5);
-                  const hits = stats.reduce((n, row) => n + Number(row.cells[4].textContent), 0);
+                  const stats = rows.filter(row => row.cells.length >= 5);
+                  const hits = stats.reduce((n, row) => n + Number(row.cells[row.cells.length - 1].textContent), 0);
                   const wantHits = name === 'lo-gan.html'
                     ? expected.reduce((n, draw) => n + new Set(draw.n).size, 0) : expected.length;
                   return {expected:expected.length, actual:actual.length,
@@ -455,8 +464,13 @@ def check_stat_tables(page, base, out: Path, width, dark):
             if page.locator("html").evaluate("e => e.classList.contains('dark')") != dark:
                 page.locator("#app-theme").click()
             frequency = name in FREQUENCY_PAGES
+            view = calendar_view(name)
             selector = "#sp-matrix-grid" if frequency else "#sp-grid"
-            ranges = (10, 30, 100, 365) if page.locator("#sp-from").count() else (None,)
+            if view:
+                assert page.locator("#sp-grid").get_attribute("data-sp-view") == view
+                for other, picker in VIEW_PICKERS.items():
+                    assert page.locator(picker).is_visible() == (other == view), (view, picker)
+            ranges = (10, 30, 100, 365) if page.locator("#sp-from").is_visible() else (None,)
             for days in ranges:
                 if days:
                     select_days(page, days)
@@ -473,30 +487,30 @@ def check_stat_tables(page, base, out: Path, width, dark):
                         }""")
                         assert not counts["missing"] and counts["actual"] == counts["expected"] + counts["pending"], counts
                     geometry = check_vertical_matrix(page) if frequency and orientation.endswith('dọc') else check_geometry(page, selector)
-                    if name == "bang-dac-biet.html":
+                    if view == "tuan":
                         assert page.locator('#sp-grid .sp-de').count() == page.evaluate('selected().length')
                     results.append({"page":name, "width":width, "dark":dark, "days":days,
                                     "orientation":orientation, **geometry})
-            page.screenshot(path=str(out / f"stat-{name}-{width}-{'dark' if dark else 'light'}.png"))
+            page.screenshot(path=str(out / f"stat-{shot_name(name)}-{width}-{'dark' if dark else 'light'}.png"))
             if frequency and not dark:
                 results.extend({"page":name, "width":width, "dark":dark, **state}
                                for state in check_full_history(page))
                 check_small_selection(page, name == 'tan-suat-cap-loto.html')
             if frequency:
                 check_gan_keyboard(page)
-            if name in ('bang-dac-biet-thang.html', 'bang-dac-biet-nam.html'):
-                picker = page.locator('#sp-year' if name.endswith('thang.html') else '#sp-month')
+            if view in ("thang", "nam"):
+                picker = page.locator(VIEW_PICKERS[view])
                 values = picker.locator('option').evaluate_all('nodes => nodes.map(n => n.value)')
                 for value in (values[0], values[-1]):
                     picker.select_option(value)
                     check_geometry(page, selector)
-                    expected = page.evaluate("""() => DRAWS.filter(r => document.getElementById('sp-year')
+                    expected = page.evaluate("""view => DRAWS.filter(r => view === 'thang'
                       ? r.d.slice(0, 4) === document.getElementById('sp-year').value
-                      : +r.d.slice(5, 7) === +document.getElementById('sp-month').value.replace('Tháng ', '')).length""")
+                      : +r.d.slice(5, 7) === +document.getElementById('sp-month').value.replace('Tháng ', '')).length""", view)
                     assert page.locator('#sp-grid .sp-de').count() == expected
             assert not errors, errors
         except Exception:
-            page.screenshot(path=str(out / f"stat-failure-{name}-{width}.png"))
+            page.screenshot(path=str(out / f"stat-failure-{shot_name(name)}-{width}.png"))
             raise
         finally:
             page.remove_listener("pageerror", record_error)

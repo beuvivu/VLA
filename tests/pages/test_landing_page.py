@@ -13,9 +13,9 @@ def test_landing_page_contains_navigation_and_sections(tmp_path: Path) -> None:
     outputs = build_landing_page(repo_root=repo_root, docs_dir=tmp_path)
 
     assert (tmp_path / "index.html") in outputs
-    assert (tmp_path / "landing.html") in outputs
+    assert not (tmp_path / "landing.html").exists()
 
-    html = (tmp_path / "landing.html").read_text(encoding="utf-8")
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
 
     for section_id in [
         "tong-quan",
@@ -41,13 +41,15 @@ def test_landing_page_contains_navigation_and_sections(tmp_path: Path) -> None:
     assert "Chục × đơn vị" in html
     assert "data-number" in html
     assert "landing-data" in html
-    assert "statistics.html" in html
+    assert "statistics.html" not in html
+    assert "landing_desktop.html" not in html
+    assert 'href="tan-suat-loto.html"' in html
 
 
 def test_landing_page_is_self_contained(tmp_path: Path) -> None:
     repo_root = Path(__file__).resolve().parents[2]
     build_landing_page(repo_root=repo_root, docs_dir=tmp_path)
-    html = (tmp_path / "landing.html").read_text(encoding="utf-8")
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
 
     assert "https://cdn" not in html
     assert "http://cdn" not in html
@@ -59,7 +61,7 @@ def test_landing_page_escapes_embedded_data_and_avoids_untrusted_inner_html(
 ) -> None:
     repo_root = Path(__file__).resolve().parents[2]
     build_landing_page(repo_root=repo_root, docs_dir=tmp_path)
-    rendered = (tmp_path / "landing.html").read_text(encoding="utf-8")
+    rendered = (tmp_path / "index.html").read_text(encoding="utf-8")
 
     payload = json_for_html_script({"value": "</script><img src=x onerror=alert(1)>&"})
     assert "</script>" not in payload

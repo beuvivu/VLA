@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
 ASSETS = ROOT / 'src/web/assets/nexlink'
-RAIL = ['home', 'tags', 'chart', 'clipboard', 'crown', 'layers', 'robot', 'code', 'plus', 'exit']
+RAIL = ['home', 'tags', 'clipboard', 'crown', 'layers', 'robot', 'code', 'plus', 'exit']
 
 
 def test_reference_vectors_are_preserved_in_the_rendered_shell():
@@ -37,7 +37,7 @@ def test_rail_follows_the_reader_workflow_and_keeps_utilities_separate():
     soup = BeautifulSoup(rail_html('index.html'), 'html.parser')
     assert [n['data-nexlink-icon'] for n in soup.select('.app-rail svg')] == RAIL
     assert len(soup.select('.app-rail-divider')) == 3
-    assert len(soup.select('[role=tab]')) == 8
+    assert len(soup.select('[role=tab]')) == 7
     assert not soup.select('.app-rail-list a, .app-rail-list button:not([role=tab])')
     assert soup.select_one('[role=tablist] [aria-selected=true][tabindex="0"]')
     for link in soup.select('a[href]'):
@@ -48,8 +48,8 @@ def test_submenus_separate_statistics_bridges_and_forecasts():
     from web.app_shell import panel_html
 
     for page, group, section in [
-        ('cau-giai-dac-biet.html', 'Thống kê Đặc Biệt', 'Tần suất & chu kỳ'),
-        ('cau-dac-biet-theo-bo-so.html', 'Thống kê Đặc Biệt', 'Tần suất & chu kỳ'),
+        ('cau-giai-dac-biet.html', 'Thống kê Đặc Biệt', 'Bảng, tần suất & chu kỳ'),
+        ('chu-ky-dac-biet.html', 'Thống kê Đặc Biệt', 'Bảng, tần suất & chu kỳ'),
         ('soi-cau-dac-biet-bo-so.html', 'Soi cầu', 'Cầu Đặc Biệt'),
         ('giai-db-ngay-mai.html', 'Dự báo', 'Tham khảo theo lịch sử'),
     ]:

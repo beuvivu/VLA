@@ -265,24 +265,6 @@ def test_path_ui_template_does_not_apply_light_classes_to_dark_page() -> None:
     assert "text-slate-800" not in template
 
 
-def test_statistics_matrix_fits_ten_tail_columns_in_a_half_width_card() -> None:
-    source = (ROOT / "src/pages/build_statistics_dashboard.py").read_text(
-        encoding="utf-8"
-    )
-    assert "grid-template-columns: 40px repeat(10, minmax(38px, 1fr));" in source
-    assert "min-width: 464px;" in source
-    assert "min-width: 660px;" not in source
-
-
-def test_statistics_section_nav_wraps_instead_of_hiding_links() -> None:
-    from pages import build_statistics_dashboard as bsd
-
-    source = bsd._DASHBOARD_CSS
-    nav = source[source.index(".sticky-nav {") : source.index(".sticky-nav a {")]
-    assert "flex-wrap: wrap;" in nav
-    assert "overflow-x: auto;" not in nav
-
-
 def test_landing_grid_items_can_shrink_below_their_content_width() -> None:
     source = (ROOT / "src/pages/build_landing_page.py").read_text(encoding="utf-8")
     assert ".result-combo > * { min-width: 0; }" in blp._LANDING_CSS
@@ -329,14 +311,9 @@ def test_every_style_owner_declares_the_same_page_ground() -> None:
     assert "--bg:var(--ui-bg)" in landing_root.replace(" ", "")
     assert "--bg-2:var(--ui-bg-2)" in landing_root.replace(" ", "")
 
-    stats = (ROOT / "src" / "pages" / "build_statistics_dashboard.py").read_text(encoding="utf-8")
-    stats_root = _light_root(stats)
-    assert "--bg:var(--ui-bg)" in stats_root.replace(" ", "")
-    assert "--bg-2:var(--ui-bg-2)" in stats_root.replace(" ", "")
-
 
 def test_brand_ramp_is_identical_wherever_it_is_declared() -> None:
-    for name in ("build_landing_page.py", "build_statistics_dashboard.py"):
+    for name in ("build_landing_page.py",):
         source = (ROOT / "src" / "pages" / name).read_text(encoding="utf-8")
         ramps = re.findall(
             r"(?<!repeating-)linear-gradient\(135deg,\s*(#[0-9A-Fa-f]{6})[^)]*?(#[0-9A-Fa-f]{6})"
@@ -357,7 +334,7 @@ def test_shared_stylesheet_reaches_the_page_the_user_actually_opens() -> None:
 
 def test_stat_page_surfaces_are_elevated_like_the_rest_of_the_system() -> None:
     css = (ROOT / "src" / "web" / "templates" / "stat_pages.css").read_text(encoding="utf-8")
-    for block in (".sp-controls{", ".sp-scroll{", ".sp-kpi-card{", ".sp-cell{"):
+    for block in (".sp-controls{", ".sp-scroll{", ".sp-cell{"):
         start = css.index(block)
         rule = css[start : css.index("}", start)]
         assert "box-shadow" in rule, f"{block} thiếu bóng nổi"

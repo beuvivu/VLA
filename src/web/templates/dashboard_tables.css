@@ -26,6 +26,14 @@
 .app-lab-dashboard .app-dash-ranking td:nth-child(2){font:650 22px var(--ui-mono);letter-spacing:-.04em}
 .app-lab-dashboard .app-dash-ranking td:last-child{font:500 13px var(--ui-mono);white-space:nowrap;overflow-wrap:normal}
 .app-lab-dashboard .app-dash-picks th:first-child{width:88px}
+.app-lab-dashboard .app-dash-ml th:first-child{width:16%}
+.app-lab-dashboard .app-dash-ml th:nth-child(2){width:20%}
+.app-lab-dashboard .app-dash-ml td:first-child{color:var(--ui-ink-soft);font:500 11px var(--ui-mono)}
+.app-lab-dashboard .app-dash-ml td:nth-child(2){font:650 22px var(--ui-mono);letter-spacing:-.04em}
+.app-lab-dashboard .app-dash-ml td:nth-child(n+3){font:500 13px var(--ui-mono);white-space:nowrap;overflow-wrap:normal}
+.app-lab-dashboard .app-dash-ml-summary{grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+.app-lab-dashboard .app-dash-ml-summary .app-dash-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-lab-dashboard .app-dash-ml-summary .app-lab-trust-note{margin:0;padding:12px 16px;font-size:12px}
 .app-lab-dashboard .app-dash-pick-label{font:600 11px var(--ui-mono);color:var(--ui-ink-soft)}
 .app-lab-dashboard .app-dash-codes{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0;min-width:0}
 .app-lab-dashboard .app-dash-code{display:inline-grid;place-items:center;flex:0 0 34px;min-width:0;min-height:36px;padding:5px;border:1px solid var(--ui-border-strong);border-radius:8px;background:var(--ui-surface);color:var(--ui-ink);font:650 16px var(--ui-mono);transition:box-shadow .2s,border-color .2s}
@@ -59,6 +67,8 @@
  .app-lab-dashboard .app-dash-ranking td:nth-child(2){font-size:20px}
  .app-lab-dashboard .app-dash-ranking td:last-child{font-size:12px}
  .app-lab-dashboard .app-dash-picks th:first-child{width:68px}
+ .app-lab-dashboard .app-dash-ml td:nth-child(2){font-size:20px}
+ .app-lab-dashboard .app-dash-ml td:nth-child(n+3){font-size:12px}
  .app-lab-dashboard .app-dash-codes{gap:5px}
  .app-lab-dashboard .app-dash-code{flex-basis:31px;min-height:33px;font-size:15px}
  .app-lab-dashboard .app-dash-facts{padding:10px;gap:12px}

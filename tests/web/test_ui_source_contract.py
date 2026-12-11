@@ -40,7 +40,7 @@ def test_detail_statistics_stylesheet_covers_every_reported_layout_problem() -> 
     assert ".sp-page-dau-duoi-loto .sp-recent-grid" in source
     assert "grid-template-columns:repeat(3,minmax(0,1fr))" in source
     assert ".sp-page-giai-dac-biet-theo-tong .sp-scroll" in source
-    assert ".sp-page-cau-dac-biet-theo-bo-so .sp-scroll" in source
+    assert ".sp-page-chu-ky-dac-biet .sp-scroll" in source
     assert ".sp-page-giai-db-ngay-mai .sp-scroll" in source
     assert ".sp-page-cap-lon-loto .sp-scroll" in source
 

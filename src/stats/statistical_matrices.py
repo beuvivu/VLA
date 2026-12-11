@@ -5,10 +5,8 @@ from core.lottery_codes import write_code_csv
 
 import argparse
 import csv
-import json
 import logging
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -593,16 +591,6 @@ def _write_excel(path: Path, sheets: dict[str, pd.DataFrame]) -> None:
     save_xlsx(wb, path)
 
 
-def _manifest(*, out_dir: Path, as_of: str, files: list[str]) -> None:
-    payload = {
-        "generated_at": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "as_of_date": as_of,
-        "files": sorted(files),
-        "note": "All outputs are historical/statistical analytics. ML scores are ranking signals only and do not guarantee future lottery outcomes.",
-    }
-    (out_dir / "statistics_manifest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
 def generate_statistics(*, top_conditional: int = 500) -> list[Path]:
     paths = RepoPaths.from_module()
     out = StatsOutputs.from_paths(paths)
@@ -710,7 +698,6 @@ def generate_statistics(*, top_conditional: int = 500) -> list[Path]:
         },
     )
 
-    _manifest(out_dir=out.data_dir, as_of=latest_iso, files=[str(p.relative_to(paths.root)) for p in created])
     logger.info("Generated statistical matrices as of %s under %s", latest_iso, out.data_dir)
     return created
 

@@ -8,9 +8,8 @@ def test_home_breadcrumb_does_not_use_the_last_anchor_label():
     assert soup.select_one('.app-crumb--now').get_text() == 'Kết quả hôm nay'
 
 
-@pytest.mark.parametrize('page', ['index.html', 'landing.html', 'landing_desktop.html'])
-def test_only_the_canonical_home_link_is_current(page):
-    soup = BeautifulSoup(panel_html(page), 'html.parser')
+def test_only_the_home_link_is_current_on_the_home_page():
+    soup = BeautifulSoup(panel_html('index.html'), 'html.parser')
     assert [a['href'] for a in soup.select('[aria-current="page"]')] == ['index.html']
 
 

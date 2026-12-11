@@ -203,10 +203,8 @@ Các quy trình phục hồi kiểm tra trạng thái trước khi gọi để t
 
 - `docs/index.html` — trang tổng hợp/bảng điều khiển chính.
 - `docs/live.html` — kết quả gần thời gian thực và xác minh nguồn.
-- `docs/statistics.html` — thống kê/ma trận nâng cao.
-- `docs/dashboard.html` — bảng điều khiển mô hình tổ hợp AI/ML.
+- `docs/dashboard.html` — bảng điều khiển mô hình tổ hợp AI/ML, kèm 10 số đứng đầu của thành phần ML.
 - `docs/model-quality.html` — LogLoss/Brier cuốn chiếu.
-- `docs/ml_top10_loto.html`, `docs/ml_top10_de.html`.
 - `docs/soi-path-loto-active.html`, `docs/soi-path-loto-stable.html`.
 - `docs/soi-path-de-active.html`, `docs/soi-path-de-stable.html`.
 

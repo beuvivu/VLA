@@ -3,7 +3,7 @@
 
   var doc = document;
   var win = window;
-  var homeEvidence = /(?:^|\/)(?:index\.html|landing\.html|landing_desktop\.html)?$/.test(win.location.pathname);
+  var homeEvidence = /(?:^|\/)(?:index\.html)?$/.test(win.location.pathname);
   if (!doc.body || doc.body.dataset.appEvidenceReady) { return; }
   doc.body.dataset.appEvidenceReady = "true";
 

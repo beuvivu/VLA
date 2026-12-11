@@ -43,7 +43,7 @@ def test_pages_without_two_digit_numbers_do_not_offer_pair_mode() -> None:
         p.name for p in DOCS.glob("*.html")
         if 'id="sp-pair-mode"' in p.read_text(encoding="utf-8")
     }
-    assert len(offered) >= 10, "quá ít trang có ô tick; phép kiểm mất đối tượng"
+    assert len(offered) >= 8, "quá ít trang có ô tick; phép kiểm mất đối tượng"
     for name in ("dau-duoi-loto.html", "giai-dac-biet-theo-tong.html"):
         assert (DOCS / name).exists(), f"thiếu {name}; phép kiểm mất đối tượng"
         assert name not in offered, (

@@ -25,7 +25,7 @@ def test_the_twin_rule_itself_finds_a_twin(tmp_path: Path) -> None:
 def test_the_committed_advanced_tables_have_no_json_twin() -> None:
     assert sorted(path.name for path in ADVANCED.glob("*.csv")), "thư mục rỗng — luật đang quét trên tập rỗng"
     assert json_twins(ADVANCED) == []
-    assert {"statistics_manifest.json", "ai_ml_signal_diagnostics.json",
+    assert {"ai_ml_signal_diagnostics.json",
             "conditional_matrices_diagnostics.json"} <= {path.name for path in ADVANCED.glob("*.json")}
 
 

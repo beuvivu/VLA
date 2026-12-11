@@ -34,7 +34,7 @@ def test_dashboard_separates_readable_panels_without_losing_evidence(tmp_path, m
     monkeypatch.chdir(tmp_path)
     main(["--docs-dir", "docs"])
     soup = BeautifulSoup((tmp_path / "docs/dashboard.html").read_text(), "html.parser")
-    assert len(soup.select(".app-dash-group")) == 4
+    assert len(soup.select(".app-dash-group")) == 5
     for mode in ("loto", "de"):
         table = soup.select_one(f'[data-picks-mode="{mode}"]')
         assert table is not None
@@ -59,7 +59,7 @@ def test_dashboard_missing_data_does_not_invent_active_state(tmp_path, monkeypat
     monkeypatch.chdir(tmp_path)
     main(["--docs-dir", "docs"])
     soup = BeautifulSoup((tmp_path / "docs/dashboard.html").read_text(), "html.parser")
-    assert len(soup.select(".app-dash-group")) == 4
+    assert len(soup.select(".app-dash-group")) == 5
     assert not soup.select("[data-picks-mode] .app-dash-code")
     assert "Chưa có dữ liệu" in soup.get_text()
     assert "Đang áp dụng" not in soup.get_text()

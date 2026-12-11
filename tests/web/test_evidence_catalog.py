@@ -13,7 +13,7 @@ from web import evidence_catalog
 from web.evidence_catalog import covered_pages, ml_row_evidence, registry, registry_json, tag_rows, values_block
 from web.page_output import _attach_evidence
 from privacy_helpers import LEAK_TOKENS
-from web.ui_theme import SITE_NAV, SITE_SEARCH_EXTRAS
+from web.ui_theme import SITE_NAV
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = sorted((ROOT / "docs").glob("*.html"))
@@ -28,10 +28,9 @@ def _published_registry(page: Path) -> dict:
 
 def test_the_catalog_covers_every_page_a_reader_can_reach() -> None:
     nav = {href.split("#")[0] for _, items in SITE_NAV for href, _, _ in items}
-    extras = {href for href, _, _ in SITE_SEARCH_EXTRAS}
     published = {page.name for page in PAGES}
     assert published, "docs/ rỗng: phép kiểm không được quét tập rỗng"
-    assert (nav | extras | published) - covered_pages() == set()
+    assert (nav | published) - covered_pages() == set()
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
@@ -60,12 +59,15 @@ def test_no_catalog_entry_spells_out_where_the_data_lives(name: str) -> None:
     text = json.dumps(registry(name), ensure_ascii=False)
     for token in LEAK_TOKENS:
         assert token not in text, f"{name} lộ {token!r}"
-    published = {page.name for page in PAGES}
+    published = {page.name: page for page in PAGES}
     data = registry(name)
     for entry in [data["page"], *data["sections"]]:
         for source in entry["sources"]:
             if "url" in source:
-                assert source["url"] in published, source
+                page, _, anchor = source["url"].partition("#")
+                assert page in published, source
+                if anchor:
+                    assert f'id="{anchor}"' in published[page].read_text(encoding="utf-8"), source
 
 
 def test_attaching_twice_gives_the_same_page_even_after_attribute_reordering(tmp_path: Path) -> None:
@@ -133,17 +135,21 @@ def test_row_tags_go_to_body_rows_in_order() -> None:
     assert "</script>" not in block[len('<script type="application/json" data-app-evidence-values>'):-len("</script>")]
 
 
-def test_published_ml_pages_tag_every_row_with_its_evidence() -> None:
+def test_the_published_dashboard_tags_every_ml_row_with_its_evidence() -> None:
+    html = (ROOT / "docs/dashboard.html").read_text(encoding="utf-8")
+    values: dict = {}
+    for block in re.findall(r"data-app-evidence-values>(.*?)</script>", html, re.S):
+        values.update(json.loads(block))
+    ml = [src for src in _published_registry(ROOT / "docs" / "dashboard.html")["page"]["sources"]
+          if src["title"] == "Mô hình ML thành phần"]
+    assert [src["url"] for src in ml] == ["dashboard.html#app-dash-ml-loto", "dashboard.html#app-dash-ml-de"]
     for mode in ("loto", "de"):
-        html = (ROOT / f"docs/ml_top10_{mode}.html").read_text(encoding="utf-8")
         rows = re.findall(r'data-evidence-row="(ml-' + mode + r'-\d\d)" data-evidence-cols="2,3"', html)
         assert len(rows) == 10, (mode, rows)
-        values = json.loads(re.search(r"data-app-evidence-values>(.*?)</script>", html, re.S).group(1))
-        assert set(rows) == set(values)
-        page = f"ml_top10_{mode}.html"
-        assert {v["sources"][0]["url"] for v in values.values()} == {page}
-        ml = [src for src in _published_registry(ROOT / "docs" / page)["page"]["sources"] if src["title"] == "Mô hình ML thành phần"]
-        assert [src["url"] for src in ml] == [page]
+        assert set(rows) <= set(values)
+        anchor = f"dashboard.html#app-dash-ml-{mode}"
+        assert {values[row]["sources"][0]["url"] for row in rows} == {anchor}
+        assert f'id="app-dash-ml-{mode}"' in html
 
 
 def test_ml_evidence_flags_files_made_under_the_old_trust_policy() -> None:
@@ -196,10 +202,11 @@ def test_mixed_forecast_blocks_cite_both_model_pages() -> None:
     def ml_links(entry: dict) -> set[str]:
         return {s["url"] for s in entry["sources"] if s["title"] == "Mô hình ML thành phần"}
 
-    both = {"ml_top10_loto.html", "ml_top10_de.html"}
+    both = {"dashboard.html#app-dash-ml-loto", "dashboard.html#app-dash-ml-de"}
     assert ml_links(registry("dashboard.html")["page"]) == both
-    assert ml_links(registry("ml_top10_loto.html")["page"]) == {"ml_top10_loto.html"}
-    assert ml_links(registry("ml_top10_de.html")["page"]) == {"ml_top10_de.html"}
+    summaries = [s for s in registry("dashboard.html")["sections"] if s.get("title") == "Tóm tắt bản dự báo ML"]
+    assert [s["match"] for s in summaries] == ["#app-dash-ml-loto .app-lab-summary", "#app-dash-ml-de .app-lab-summary"]
+    assert [ml_links(s) for s in summaries] == [{"dashboard.html#app-dash-ml-loto"}, {"dashboard.html#app-dash-ml-de"}]
 
 
 def test_dashboard_diagnostics_have_their_own_derivations() -> None:
@@ -210,24 +217,6 @@ def test_dashboard_diagnostics_have_their_own_derivations() -> None:
     assert "vector xác suất 100 số" not in steps.lower()
 
 
-def test_overview_evidence_separates_filtered_loto_from_global_special_cycles() -> None:
-    data = registry("thong-ke-tong-hop.html")
-    page_steps = " ".join(data["page"]["reasoningTrace"]["steps"])
-    assert "toàn bộ lịch sử" in page_steps and "cùng một dải" not in page_steps
-    sections = {entry["title"]: entry for entry in data["sections"]}
-    filtered = sections["Tần suất và phân bố LOTO theo dải"]
-    filtered_steps = " ".join(filtered["reasoningTrace"]["steps"])
-    assert "nháy" in filtered_steps and "bộ lọc" in filtered_steps
-    expectation = " ".join(sections["Kỳ vọng số nháy LOTO"]["reasoningTrace"]["steps"])
-    assert "27/100" in expectation and "số kỳ" in expectation
-    for title in ("Gan Đặc Biệt trên toàn lịch sử", "Chu kỳ Đặc Biệt trên toàn lịch sử"):
-        entry = sections[title]
-        steps = " ".join(entry["reasoningTrace"]["steps"])
-        assert "toàn bộ lịch sử" in steps and "không áp dụng" in steps
-        assert "tính lại theo bộ lọc" not in steps
-        assert "Quy ước Đặc Biệt" in [source["title"] for source in entry["sources"]]
-
-
 def test_confidence_page_risk_numbers_get_the_simulation_derivation() -> None:
     sections = {s.get("heading"): s for s in registry("do-tin-cay.html")["sections"]}
     risk = " ".join(sections["Rủi ro / lợi nhuận"]["reasoningTrace"]["steps"])
@@ -236,9 +225,8 @@ def test_confidence_page_risk_numbers_get_the_simulation_derivation() -> None:
     assert {"Vòng phản hồi", "Giả thuyết đang kiểm tiến cứu"} <= set(sections)
 
 
-@pytest.mark.parametrize("page", ["index.html", "landing.html", "statistics.html"])
-def test_cau_keo_scores_get_the_score_formula_not_the_probability_derivation(page: str) -> None:
-    sections = {s.get("match"): s for s in registry(page)["sections"]}
+def test_cau_keo_scores_get_the_score_formula_not_the_probability_derivation() -> None:
+    sections = {s.get("match"): s for s in registry("index.html")["sections"]}
     steps = " ".join(sections["#ai-ml"]["reasoningTrace"]["steps"])
     assert "0,38" in steps and "0,42" in steps, steps
     assert "không phải xác suất" in steps
@@ -294,19 +282,6 @@ def test_de_rows_at_trust_bounds_still_say_the_probabilities_are_normalised(trus
     assert "chuẩn hoá" not in loto
 
 
-def test_raw_cau_keo_inputs_get_their_own_derivation_not_the_score_formula() -> None:
-    by_match = {s.get("match"): s for s in registry("statistics.html")["sections"]}
-    raw = next(s for m, s in by_match.items() if m and "data-col='evidence'" in m)
-    steps = " ".join(raw["reasoningTrace"]["steps"])
-    assert "THÔ" in steps and "30 kỳ" in steps and "0,38" not in steps
-    prob = next(s for m, s in by_match.items() if m and "data-col='prob_percent'" in m)
-    assert "Platt" in " ".join(prob["reasoningTrace"]["steps"])
-    paths = by_match["#can-cu-cau"]
-    assert "0,38" not in " ".join(paths["reasoningTrace"]["steps"])
-    html = (ROOT / "docs" / "statistics.html").read_text(encoding="utf-8")
-    assert re.search(r"<td[^>]*data-col=.evidence.", html), "bảng phải gắn tên cột cho từng ô"
-
-
 def test_ledger_actual_results_and_scores_are_not_explained_as_simulated_draws() -> None:
     sections = {s.get("match"): s for s in registry("index.html")["sections"]}
     steps = lambda m: " ".join(sections[m]["reasoningTrace"]["steps"])
@@ -325,14 +300,6 @@ def test_bar_labels_are_identifiers_not_scores() -> None:
     assert "định danh" in label and "0,38" not in label
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert re.search(r'class="bar-value"[^>]*data-evidence-primary', html), "điểm phải là số chính của nút thanh"
-
-
-def test_statistics_number_labels_are_identifiers_and_scores_are_primary() -> None:
-    sections = {s.get("match"): s for s in registry("statistics.html")["sections"]}
-    label = " ".join(sections[".matrix-cell > b, .num-pill"]["reasoningTrace"]["steps"])
-    assert "định danh" in label and "0,38" not in label
-    html = (ROOT / "docs" / "statistics.html").read_text(encoding="utf-8")
-    assert re.search(r"<b>\d\d</b><span data-evidence-primary", html), "giá trị phải là số chính của ô ma trận"
 
 
 @pytest.mark.parametrize("page", ["soi-cau-vi-tri.html", "index.html"])
@@ -357,9 +324,8 @@ def test_dashboard_suggestion_metadata_is_not_a_forecast_probability() -> None:
     assert "siêu dữ liệu" in steps and "không phải xác suất" in steps
 
 
-@pytest.mark.parametrize("page", ["index.html", "landing.html"])
-def test_calendar_values_cite_the_calendar_engine_and_only_results_cite_the_ledger(page: str) -> None:
-    sections = {s.get("match"): s for s in registry(page)["sections"]}
+def test_calendar_values_cite_the_calendar_engine_and_only_results_cite_the_ledger() -> None:
+    sections = {s.get("match"): s for s in registry("index.html")["sections"]}
     cal = sections["#app-calendar"]
     assert [src["title"] for src in cal["sources"]] == ["Bộ tính lịch âm dương Việt Nam"]
     assert "không đọc từ sổ kết quả" in " ".join(cal["reasoningTrace"]["steps"])

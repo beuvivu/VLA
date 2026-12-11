@@ -327,10 +327,8 @@ PYCAU
 
 printf '%s\n' "== Static GitHub Pages builders =="
 python src/pages/build_docs.py
-python src/pages/build_docs_ml.py
 python src/pages/build_dashboard.py
 python src/pages/build_markdown_dashboard_v3.py
-python src/pages/build_statistics_dashboard.py
 python src/pages/build_landing_page.py
 python src/pages/build_fun_prediction.py
 python src/pages/build_traditional_results.py
@@ -351,7 +349,7 @@ assert len(payload["rows"]) == 27
 assert len(payload["top_loto"]) == 10
 assert len(payload["top_de"]) == 10
 assert payload["target_date"] > payload["anchor_date"]
-for page in ("docs/index.html", "docs/landing.html", "docs/landing_desktop.html"):
+for page in ("docs/index.html",):
     text = Path(page).read_text(encoding="utf-8")
     assert text.count('id="du-doan-vui"') == 1, page
     assert "Không phải kết quả thật" in text, page
@@ -404,7 +402,6 @@ required=(
   models/cau_keo_de.joblib
   DASHBOARD.md
   docs/index.html
-  docs/statistics.html
   docs/dashboard.html
   docs/model-quality.html
   docs/do-tin-cay.html

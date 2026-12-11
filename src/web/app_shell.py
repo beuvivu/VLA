@@ -6,7 +6,7 @@ from typing import Final
 
 from web.app_icons import icon_svg
 from web.nexlink_icons import nexlink_icon, navigation_icon
-from web.ui_theme import LANDING_SECTIONS, SITE_NAV, SITE_NAV_SECTIONS, SITE_SEARCH_EXTRAS
+from web.ui_theme import LANDING_SECTIONS, SITE_NAV, SITE_NAV_SECTIONS
 
 RAIL_W: Final[int] = 80
 PANEL_W: Final[int] = 240
@@ -17,7 +17,6 @@ BP_DESKTOP: Final[int] = 1200
 NHAN_NGAN: Final[dict[str, str]] = {
     "Kết quả": "Kết quả",
     "Vietlott": "Vietlott",
-    "Thống kê": "Thống kê",
     "Thống kê LOTO": "LOTO",
     "Thống kê Đặc Biệt": "Đặc Biệt",
     "Soi cầu": "Soi cầu",
@@ -27,7 +26,6 @@ NHAN_NGAN: Final[dict[str, str]] = {
 BIEU_TUONG_NHOM: Final[dict[str, str]] = {
     "Kết quả": "home",
     "Vietlott": "tags",
-    "Thống kê": "chart",
     "Thống kê LOTO": "clipboard",
     "Thống kê Đặc Biệt": "crown",
     "Soi cầu": "layers",
@@ -36,12 +34,7 @@ BIEU_TUONG_NHOM: Final[dict[str, str]] = {
 }
 
 
-def _trang_chuan(ten_tep: str) -> str:
-    return "index.html" if ten_tep in {"landing.html", "landing_desktop.html"} else ten_tep
-
-
 def _nhom_cua_trang(ten_tep: str) -> int:
-    ten_tep = _trang_chuan(ten_tep)
     for i, (_, muc) in enumerate(SITE_NAV):
         for href, _, _ in muc:
             if href.split("#", 1)[0] == ten_tep:
@@ -56,7 +49,7 @@ def rail_html(current: str) -> str:
         '<div class="app-rail-list" role="tablist" aria-orientation="vertical">',
     ]
     for group, (label, _) in enumerate(SITE_NAV):
-        if label in ("Thống kê", "Soi cầu", "Nghiên cứu & công cụ"):
+        if label in ("Thống kê LOTO", "Soi cầu", "Nghiên cứu & công cụ"):
             parts.append('<span class="app-rail-divider" role="presentation"></span>')
         selected = 'true' if group == active else 'false'
         tab_index = '0' if group == active else '-1'
@@ -102,7 +95,7 @@ def panel_html(current: str) -> str:
                 f'<h3 class="app-nav-heading" id="{heading_id}">{escape(tieu_de)}</h3>'
             )
             for href, nhan, bieu_tuong in muc:
-                la_trang_nay = href == _trang_chuan(current)
+                la_trang_nay = href == current
                 danh_dau = ' aria-current="page"' if la_trang_nay else ""
                 lop = " app-nav-item--active" if la_trang_nay else ""
                 phan.append(
@@ -113,7 +106,7 @@ def panel_html(current: str) -> str:
                 )
             phan.append("</section>")
         phan.append("</nav>")
-    if _trang_chuan(current) == "index.html":
+    if current == "index.html":
         phan.append('<details class="app-page-sections"><summary>Trên trang này</summary>'
                     '<nav aria-label="Các phần trong trang">')
         for section_id, label, _ in LANDING_SECTIONS:
@@ -126,7 +119,7 @@ def panel_html(current: str) -> str:
 def header_html(current: str) -> str:
     group = escape(SITE_NAV[_nhom_cua_trang(current)][0])
     page = next((label for _, items in SITE_NAV for href, label, _ in items
-                 if href == _trang_chuan(current)), 'Tổng quan')
+                 if href == current), 'Tổng quan')
     return (
         '<header class="app-header" id="app-header">'
         '<a class="app-rail-brand" href="index.html" aria-label="Vietnam Lottery Analysis">'
@@ -188,7 +181,6 @@ def global_search_html() -> str:
            for href, nhan, icon in nhom_muc]
     muc.extend((f"index.html#{key}", label, "Trên trang chủ", "hom-nay")
                for key, label, _ in LANDING_SECTIONS)
-    muc.extend((href, label, "Giao diện", icon) for href, label, icon in SITE_SEARCH_EXTRAS)
     da_co: set[str] = set()
     lien_ket: list[str] = []
     for href, nhan, nhom, icon in muc:
