@@ -12,7 +12,7 @@ const draws = [
 const build = `import json,sys
 from pages.build_stat_pages import PAGES,render_page
 draws=json.load(sys.stdin)
-slugs={"cau-giai-dac-biet","giai-dac-biet-theo-tong","cau-dac-biet-theo-bo-so","chu-ky-dac-biet"}
+slugs={"cau-giai-dac-biet","giai-dac-biet-theo-tong","chu-ky-dac-biet"}
 print(json.dumps({p.slug:render_page(p,draws,generated="2026-10-25T00:00:00Z") for p in PAGES if p.slug in slugs}))`;
 const pages = JSON.parse(execFileSync(process.env.CODEX_PRIMARY_RUNTIME_PYTHON || 'python3', ['-c', build], {
   cwd: fileURLToPath(root), env: {...process.env, PYTHONPATH: 'src'},
@@ -71,26 +71,27 @@ test('Tần suất Đặc Biệt: màu và chú giải dùng số lượt thật
   assert.match(d.getElementById('sp-recent').textContent, /08-10-2026/);
 });
 
-for (const slug of ['cau-dac-biet-theo-bo-so', 'chu-ky-dac-biet']) {
-  test(`${slug}: màu khoảng cách dùng số kỳ chưa về, không dùng chu kỳ cực đại`, t => {
-    const dom = setup(t, slug), d = dom.window.document;
-    const numberColumn = slug === 'chu-ky-dac-biet' ? 1 : 0;
-    const row = rowFor(d, 'sp-grid', '07', numberColumn);
-    assert.ok(row);
-    assert.equal(d.querySelectorAll('#sp-grid tbody tr').length, 100);
-    assert.equal(row.cells[2].textContent, '3');
-    assert.equal(row.cells[3].textContent, '2');
-    assert.equal(row.cells[4].textContent, '3');
-    assert.equal(row.cells[2].dataset.statValue, '3');
-    assert.equal(row.cells[2].dataset.statMetric, 'gap');
-    const absent = rowFor(d, 'sp-grid', '99', numberColumn);
-    assert.equal(absent.cells[2].dataset.statValue, '7');
-    assert.equal(absent.cells[2].dataset.statLevel, '3');
-    assert.match(d.getElementById('app-special-gap-legend').textContent, /kỳ/);
-    d.querySelector('.sp-chips [data-days="30"]').click();
-    assert.equal(rowFor(d, 'sp-grid', '07', numberColumn).cells[2].dataset.statValue, '3');
-  });
-}
+test('chu-ky-dac-biet: màu khoảng cách dùng số kỳ chưa về, cột ngày về gần nhất thay trang bộ số cũ', t => {
+  const dom = setup(t, 'chu-ky-dac-biet'), d = dom.window.document;
+  const head = [...d.querySelectorAll('#sp-grid thead th')].map(cell => cell.textContent);
+  assert.deepEqual(head, ['Hạng', 'Số', 'Về gần nhất', 'Chưa về (kỳ)', 'Chu kỳ dài nhất', 'Tổng lần về']);
+  const row = rowFor(d, 'sp-grid', '07', 1);
+  assert.ok(row);
+  assert.equal(d.querySelectorAll('#sp-grid tbody tr').length, 100);
+  assert.equal(row.cells[2].textContent, '2026-10-05');
+  assert.equal(row.cells[3].textContent, '3');
+  assert.equal(row.cells[4].textContent, '2');
+  assert.equal(row.cells[5].textContent, '3');
+  assert.equal(row.cells[3].dataset.statValue, '3');
+  assert.equal(row.cells[3].dataset.statMetric, 'gap');
+  const absent = rowFor(d, 'sp-grid', '99', 1);
+  assert.equal(absent.cells[2].textContent, 'chưa về trong dải');
+  assert.equal(absent.cells[3].dataset.statValue, '7');
+  assert.equal(absent.cells[3].dataset.statLevel, '3');
+  assert.match(d.getElementById('app-special-gap-legend').textContent, /kỳ/);
+  d.querySelector('.sp-chips [data-days="30"]').click();
+  assert.equal(rowFor(d, 'sp-grid', '07', 1).cells[3].dataset.statValue, '3');
+});
 
 test('Theo tổng: phân biệt lượt, kỳ chưa về và chẵn/lẻ mà giữ đúng mẫu liền ngày', t => {
   const dom = setup(t, 'giai-dac-biet-theo-tong'), d = dom.window.document;

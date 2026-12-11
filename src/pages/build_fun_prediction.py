@@ -593,7 +593,7 @@ def main() -> None:
     )
 
     injected: list[str] = []
-    for name in ("index.html", "landing.html", "landing_desktop.html"):
+    for name in ("index.html",):
         path = docs_dir / name
         if inject_into_html(path, payload, ledger):
             injected.append(str(path))

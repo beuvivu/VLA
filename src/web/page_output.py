@@ -19,7 +19,7 @@ _DETAIL_STAT_PAGES = frozenset({
     "lo-gan.html",
     "dau-duoi-loto.html",
     "giai-dac-biet-theo-tong.html",
-    "cau-dac-biet-theo-bo-so.html",
+    "chu-ky-dac-biet.html",
     "giai-db-ngay-mai.html",
     "cap-lon-loto.html",
 })
@@ -215,7 +215,6 @@ PAGE_BUILD_STAMPS: tuple[re.Pattern[str], ...] = (
     re.compile(r"Dựng lúc \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"),
     re.compile(r"Bản dựng: \d\d/\d\d/\d{4} \d\d:\d\d UTC\+7"),
     re.compile(r"Bản dữ liệu được dựng lúc \d\d:\d\d \d\d/\d\d/\d{4}"),
-    re.compile(r'<time id="footerBuilt" datetime="[^"]*">[^<]*</time>'),
     re.compile(r'"generated_at(?:_utc)?":\s*"[^"]*"'),
     re.compile(r"Sinh lúc \d{4}-\d\d-\d\d \d\d:\d\d UTC"),
 )
@@ -392,14 +391,13 @@ def _attach_visual_system(path: Path, html: str) -> str:
         'data-ui-visual-system></noscript>'
     )
     html = head.rstrip() + "\n" + link + "\n" + noscript + "\n</head>" + rest
-    page_key = "index" if path.stem in {"landing", "landing_desktop"} else path.stem
     html = re.sub(
         r'(<body\b[^>]*\bdata-ui-page=")[^"]*(")',
-        lambda match: match[1] + escape(page_key, quote=True) + match[2],
+        lambda match: match[1] + escape(path.stem, quote=True) + match[2],
         html, count=1, flags=re.I,
     )
     if not re.search(r'<body\b[^>]*\bdata-ui-page=', html, re.I):
-        html = re.sub(r"<body\b", f'<body data-ui-page="{escape(page_key, quote=True)}"', html, count=1, flags=re.I)
+        html = re.sub(r"<body\b", f'<body data-ui-page="{escape(path.stem, quote=True)}"', html, count=1, flags=re.I)
     return html
 
 

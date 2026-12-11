@@ -45,7 +45,7 @@ def test_a_detail_page_with_stale_layout_css_gets_the_current_css(tmp_path: Path
 
 
 def test_other_pages_never_get_the_detail_layout(tmp_path: Path) -> None:
-    page = _site(tmp_path) / "thong-ke-tong-hop.html"
+    page = _site(tmp_path) / "tan-suat-loto.html"
     write_page(page, SOURCE.format(body="12"))
     assert page_output._SOURCE_DETAIL_STYLE_ID not in page.read_text(encoding="utf-8")
 

@@ -45,7 +45,7 @@ body.app-specialstats-page .app-special-matrix #sp-grid .sp-times{display:block;
 body.app-specialstats-page .app-specialstats-shell #sp-lon{min-width:400px}
 body.app-specialstats-page .app-specialstats-shell #sp-lon td:nth-child(2){font-size:24px;font-weight:650;color:var(--ui-special-ink)}
 body.app-specialstats-page .app-specialstats-shell[data-stat-view="chu-ky-dac-biet"] #sp-grid th:first-child{width:12%}
-body.app-specialstats-page .app-specialstats-shell[data-stat-view="chu-ky-dac-biet"] #sp-grid td:nth-child(2),body.app-specialstats-page .app-specialstats-shell[data-stat-view="cau-dac-biet-theo-bo-so"] #sp-grid td:first-child{font-size:22px;font-weight:700;color:var(--ui-special-ink);font-family:var(--ui-mono)}
+body.app-specialstats-page .app-specialstats-shell[data-stat-view="chu-ky-dac-biet"] #sp-grid td:nth-child(2){font-size:22px;font-weight:700;color:var(--ui-special-ink);font-family:var(--ui-mono)}
 body.app-specialstats-page .app-specialstats-shell[data-stat-view="giai-dac-biet-theo-tong"] :is(#sp-grid,#sp-parity){min-width:480px}
 body.app-specialstats-page .app-specialstats-shell[data-stat-view="giai-dac-biet-theo-tong"] :is(#sp-grid,#sp-parity) td:first-child,body.app-specialstats-page .app-specialstats-shell #sp-trans td:nth-child(-n+2){text-align:center;font-size:22px;font-weight:700;color:var(--ui-special-ink)}
 body.app-specialstats-page .app-specialstats-shell #sp-trans{min-width:700px}

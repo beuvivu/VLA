@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -7,9 +8,10 @@ from pages.build_stat_pages import PAGES, render_page
 from web.page_output import write_page
 
 
+ROOT = Path(__file__).resolve().parents[2]
 SLUGS = ("dau-duoi-loto", "cap-lon-loto", "lo-gan")
 TABLES = {
-    "dau-duoi-loto": {"sp-head", "sp-tail", "sp-day-head", "sp-day-tail", "sp-day-sum"},
+    "dau-duoi-loto": {"sp-head", "sp-tail", "sp-sum", "sp-day-head", "sp-day-tail", "sp-day-sum"},
     "cap-lon-loto": {"sp-grid", "sp-kep"},
     "lo-gan": {"sp-grid", "sp-max-lo", "sp-max-hi", "sp-pair-gan"},
 }
@@ -77,3 +79,18 @@ def test_loto_overlay_is_scoped_to_the_three_pages(slug: str) -> None:
     spec = next(page for page in PAGES if page.slug == slug)
     page = BeautifulSoup(render_page(spec, DRAWS, generated=""), "html.parser")
     assert page.select_one(".app-lotostats-shell, #app-lotostats-style") is None
+
+
+def test_every_range_table_the_head_tail_engine_paints_has_a_heat_style() -> None:
+    js = (ROOT / "src" / "web" / "templates" / "stat_pages.js").read_text(encoding="utf-8")
+    body = js[js.index("function renderHeadTail(") :]
+    body = body[: body.index("\nfunction ", 1)]
+    painted = set(re.findall(r'build\(\$\("(sp-[a-z]+)"\)', body))
+    assert {"sp-head", "sp-tail", "sp-sum"} <= painted, painted
+    for name in ("stat_pages.css", "loto_stat_pages.css"):
+        css = (ROOT / "src" / "web" / "templates" / name).read_text(encoding="utf-8")
+        rules = [rule for rule in re.findall(r"[^{}]+\{[^{}]*\}", css)
+                 if "td.app-head-tail-heat:not(.marked)" in rule and "--app-hit-bg-light" in rule]
+        assert rules, name
+        for table in painted:
+            assert any(f"#{table}" in rule for rule in rules), f"{name}: #{table} được tô bằng JS mà không có màu nền"

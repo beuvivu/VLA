@@ -13,12 +13,8 @@ function installFrequencyBento(renderName) {
     $("bf-demo-link").href = location.pathname;
     document.querySelectorAll(".bf-tabs a").forEach(a => {
       const target = new URL(a.href, location.href);
-      if (target.pathname.endsWith("/thong-ke-tong-hop.html")) {
-        fill(a, "Tổng hợp · Dữ liệu thật");
-      } else {
-        target.searchParams.set("demo", "1");
-        a.href = target.href;
-      }
+      target.searchParams.set("demo", "1");
+      a.href = target.href;
     });
     pendingDay = () => "";
   }

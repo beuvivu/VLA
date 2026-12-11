@@ -51,21 +51,6 @@ body.app-workspace .path-overview > .card {min-width:0}
 body.app-workspace .app-workspace-hero.app-lab-hero,body.app-workspace .app-workspace-hero.rl-hero {margin-bottom:16px}
 body.app-workspace .ui-kpi-value {font-variant-numeric:tabular-nums}
 
-body.app-workspace-overview .bf-distributions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-body.app-workspace-overview .bf-distribution:last-child {grid-column:1/-1}
-body.app-workspace-overview .bf-distribution .sp-table td:first-child {font-size:26px;font-weight:800;color:var(--ui-brand-ink)}
-body.app-workspace-overview .bf-distribution .sp-table td:nth-child(2) {font-size:22px;font-weight:750;color:var(--ui-brand-ink)}
-body.app-workspace-overview .bf-distribution .sp-table td:nth-child(3) {font-size:16px;font-weight:650}
-body.app-workspace-overview .bf-distribution .sp-table td {padding:12px 16px}
-body.app-workspace-overview .bf-ranking #sp-grid td:nth-child(2) {font-size:26px;font-weight:800;color:var(--ui-brand-ink)}
-body.app-workspace-overview .bf-ranking #sp-grid td:nth-child(3) {font-size:20px;font-weight:750;color:var(--ui-brand-ink)}
-body.app-workspace-overview .bf-ranking #sp-grid td:nth-child(5) {font-weight:750}
-body.app-workspace-overview .sp-matrix {gap:8px}
-body.app-workspace-overview .sp-cell {padding:12px 8px;border:0;border-radius:12px;background:var(--ui-surface);min-height:80px}
-body.app-workspace-overview .sp-cell b {font-size:26px;line-height:1.3;color:var(--ui-brand-ink)}
-body.app-workspace-overview .sp-cell i {font-size:15px;font-weight:650;color:var(--ui-ink-soft)}
-body.app-workspace-overview .sp-kpi-card strong {font-size:36px;color:var(--ui-brand-ink)}
-body.app-workspace-overview .sp-kpi-card:last-child strong {color:var(--ui-ink)}
 @media(max-width:1000px) {
   .app-workspace .app-workspace-guide {grid-template-columns:minmax(0,1fr);gap:16px}
   .app-workspace .app-workspace-guide nav {justify-content:flex-start}
@@ -77,15 +62,11 @@ body.app-workspace-overview .sp-kpi-card:last-child strong {color:var(--ui-ink)}
   .app-workspace .app-workspace-guide {gap:16px}
   .app-workspace .app-workspace-guide nav {display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding-bottom:4px;scrollbar-width:thin}
   .app-workspace .app-workspace-guide a {width:auto;flex:none;white-space:nowrap}
-  body.app-workspace .sp-duo,body.app-workspace-overview .bf-distributions {grid-template-columns:minmax(0,1fr);gap:16px}
+  body.app-workspace .sp-duo {grid-template-columns:minmax(0,1fr);gap:16px}
   body.app-workspace .sp-duo > div,body.app-workspace .sp-recent-card {padding:16px}
   .app-workspace .app-workspace-controls > label:not(.sp-chip) {flex:1 1 140px;max-width:none}
   .app-workspace .app-workspace-controls .sp-chips {gap:8px}
   .app-workspace .app-workspace-controls .sp-chip {flex:1 0 auto;min-height:44px;text-align:center}
-  body.app-workspace-overview .sp-matrix {grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-  body.app-workspace-overview .sp-cell {padding:8px 4px;min-height:72px}
-  body.app-workspace-overview .sp-cell b {font-size:24px}
-  body.app-workspace-overview .bf-ranking #sp-grid {min-width:740px}
 }
 @media(prefers-reduced-motion:reduce) {.app-workspace :is(.app-workspace-guide a,.quick-pick,.app-cau-cell) {transition:none;animation:none}}
 @media print {
@@ -94,13 +75,14 @@ body.app-workspace-overview .sp-kpi-card:last-child strong {color:var(--ui-ink)}
   body.app-workspace .app-workspace-table th {position:static}
 }
 
-body.app-workspace:is([data-app-workspace-page="lo-gan"],[data-app-workspace-page="cau-dac-biet-theo-bo-so"],[data-app-workspace-page="giai-dac-biet-theo-tong"]) #sp-grid td:first-child:not(.marked),
+body.app-workspace:is([data-app-workspace-page="lo-gan"],[data-app-workspace-page="giai-dac-biet-theo-tong"]) #sp-grid td:first-child:not(.marked),
 body.app-workspace #sp-pair-gan td:first-child:not(.marked),
 body.app-workspace[data-app-workspace-page="cap-lon-loto"] #sp-grid td:nth-child(2):not(.marked),
 body.app-workspace:is([data-app-workspace-page="chu-ky-dac-biet"],[data-app-workspace-page="giai-db-ngay-mai"]) #sp-grid td:nth-child(2):not(.marked) {font-size:26px;line-height:1.35;font-weight:800;color:var(--app-workspace-accent);font-variant-numeric:tabular-nums}
 body.app-workspace[data-app-workspace-page="cau-giai-dac-biet"] #sp-grid td:not(.marked) b {font-size:24px}
 body.app-workspace[data-app-workspace-page="cau-giai-dac-biet"] #sp-grid .sp-times {display:block;font-size:11px;margin-top:4px;color:var(--ui-ink-soft)}
-body.app-workspace:is([data-app-workspace-page="lo-gan"],[data-app-workspace-page="cau-dac-biet-theo-bo-so"],[data-app-workspace-page="chu-ky-dac-biet"]) #sp-grid td:nth-child(3):not(.marked),
+body.app-workspace[data-app-workspace-page="lo-gan"] #sp-grid td:nth-child(3):not(.marked),
+body.app-workspace[data-app-workspace-page="chu-ky-dac-biet"] #sp-grid td:nth-child(4):not(.marked),
 body.app-workspace #sp-pair-gan td:nth-child(3):not(.marked) {font-size:20px;font-weight:750}
 body.app-workspace:is([data-app-workspace-page="cap-lon-loto"],[data-app-workspace-page="cau-giai-dac-biet"]) :is(#sp-lon,#sp-kep) td:nth-child(2):not(.marked) {font-size:24px;font-weight:800;color:var(--app-workspace-accent)}
 body.app-workspace .sp-table td.marked,body.app-workspace .sp-table td.marked b {color:var(--ui-mark-ink)}

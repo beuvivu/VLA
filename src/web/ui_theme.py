@@ -706,15 +706,6 @@ SITE_NAV_SECTIONS: tuple[
         ),
     ),
     (
-        "Thống kê",
-        (
-            ("Tổng quan dữ liệu", (
-                ("statistics.html", "Ma trận thống kê", "ma-tran"),
-                ("thong-ke-tong-hop.html", "Thống kê tổng hợp", "tong-hop"),
-            )),
-        ),
-    ),
-    (
         "Thống kê LOTO",
         (
             ("Tần suất & phân bố", (
@@ -731,15 +722,10 @@ SITE_NAV_SECTIONS: tuple[
     (
         "Thống kê Đặc Biệt",
         (
-            ("Bảng kết quả", (
-                ("bang-dac-biet.html", "Đặc Biệt theo tuần", "theo-ngay"),
-                ("bang-dac-biet-thang.html", "Đặc Biệt theo tháng", "theo-thang"),
-                ("bang-dac-biet-nam.html", "Đặc Biệt theo năm", "theo-nam"),
-            )),
-            ("Tần suất & chu kỳ", (
+            ("Bảng, tần suất & chu kỳ", (
+                ("bang-dac-biet.html", "Bảng Đặc Biệt", "theo-ngay"),
                 ("cau-giai-dac-biet.html", "Tần suất Đặc Biệt", "cau-giai-db"),
                 ("giai-dac-biet-theo-tong.html", "Đặc Biệt theo tổng", "theo-tong"),
-                ("cau-dac-biet-theo-bo-so.html", "Đặc Biệt theo bộ số", "bo-so"),
                 ("chu-ky-dac-biet.html", "Chu kỳ Đặc Biệt", "chu-ky"),
             )),
         ),
@@ -773,8 +759,7 @@ SITE_NAV_SECTIONS: tuple[
         (
             ("Mô hình AI/ML", (
                 ("dashboard.html", "Bảng điều khiển AI/ML", "ai-ml"),
-                ("ml_top10_loto.html", "10 số LOTO", "top-loto"),
-                ("ml_top10_de.html", "10 số Đặc Biệt", "top-de"),
+                ("dashboard.html#app-dash-ml-loto", "Thành phần ML", "top-loto"),
             )),
             ("Tham khảo theo lịch sử", (
                 ("giai-db-ngay-mai.html", "Đặc Biệt ngày mai", "ngay-mai"),
@@ -803,11 +788,6 @@ SITE_NAV_SECTIONS: tuple[
 SITE_NAV: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = tuple(
     (group, tuple(item for _, items in sections for item in items))
     for group, sections in SITE_NAV_SECTIONS
-)
-
-
-SITE_SEARCH_EXTRAS: tuple[tuple[str, str, str], ...] = (
-    ("landing_desktop.html", "Giao diện máy tính", "dashboard"),
 )
 
 

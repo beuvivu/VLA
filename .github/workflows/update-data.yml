@@ -410,7 +410,6 @@ jobs:
           test -s models/cau_keo_loto.joblib
           test -s models/cau_keo_de.joblib
           test -s docs/index.html
-          test -s docs/statistics.html
           test -s docs/dashboard.html
           test -s docs/model-quality.html
           test -s docs/do-tin-cay.html

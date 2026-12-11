@@ -65,7 +65,7 @@ def check_evidence(page, name, width, dark):
     assert target is not None, f"{name}: không tìm thấy con số nào nhận được bằng chứng"
     check_pointer_has_no_tooltip(page, target)
     try:
-        if name in ("index.html", "landing.html", "landing_desktop.html"):
+        if name == "index.html":
             target.dblclick()
         else:
             target.click(modifiers=["Alt"] if alt else [])
@@ -98,7 +98,7 @@ def check_evidence(page, name, width, dark):
         page.keyboard.press("Escape")
         expect(drawer).not_to_be_visible()
         assert region.evaluate("e => document.activeElement === e"), f"{name}: tiêu điểm không về vùng"
-    trigger = "double:" if name in ("index.html", "landing.html", "landing_desktop.html") else ("alt:" if alt else "")
+    trigger = "double:" if name == "index.html" else ("alt:" if alt else "")
     return trigger + target.evaluate("e => e.textContent.trim().slice(0, 24)")
 
 
@@ -163,48 +163,7 @@ def check_traditional_result_interactions(page):
     check_no_native_tooltips(page)
 
 
-def check_year_calendar(page, width, initial=False):
-    card = page.locator('[data-app-year-calendar]')
-    year = card.locator('[data-app-year-select]')
-    month = card.locator('[data-app-month-select]')
-    years = year.locator('option').evaluate_all('nodes => nodes.map(n => n.value)')
-    assert years and years == sorted(years, reverse=True), years
-    if initial:
-        assert bool(month.input_value()) == (width <= 680)
-    year.select_option(years[0])
-    month.select_option('02')
-    panel = card.locator(f'[data-app-year="{years[0]}"]')
-    expect(panel.locator('thead th:not([hidden])')).to_have_count(2)
-    assert panel.locator('.app-year-table').evaluate(
-        'e => e.offsetWidth <= e.parentElement.clientWidth + 1')
-    search = card.locator('[data-app-year-filter]')
-    cell = panel.locator('[data-app-month="02"][data-app-result]').first
-    if cell.count():
-        value = cell.get_attribute('data-app-result')
-        search.fill(value)
-        count = panel.locator('[data-app-month="02"].app-year-match').count()
-        assert count > 0
-        assert card.locator('[data-app-year-status]').inner_text().startswith(f'{count} kết quả khớp')
-        colors = panel.locator('.app-year-match .app-year-tail').first.evaluate(
-            'e => ({fg:getComputedStyle(e).color,bg:getComputedStyle(e.parentElement).backgroundColor})')
-        assert contrast(colors) >= 4.5, colors
-    search.fill('999999')
-    expect(card.locator('[data-app-year-no-match]')).to_be_visible()
-    search.fill('')
-    expect(card.locator('[data-app-year-no-match]')).to_be_hidden()
-    month.select_option('')
-    expect(panel.locator('thead th:not([hidden])')).to_have_count(13)
-    wrap = panel.locator('.app-year-scroll')
-    wrap.evaluate('e => {e.scrollLeft=e.scrollWidth;}')
-    state = wrap.evaluate('''e => ({width:e.clientWidth, table:e.querySelector('table').offsetWidth,
-      right:e.getBoundingClientRect().right,
-      last:e.querySelector('thead th:last-child').getBoundingClientRect().right,
-      first:e.querySelector('tbody th').getBoundingClientRect().left,
-      left:e.getBoundingClientRect().left})''')
-    assert state['last'] <= state['right'] + 2, state
-    assert abs(state['first'] - state['left']) <= 2, state
-    wrap.evaluate('e => {e.scrollLeft=0;}')
-    return {'years': len(years), **state}
+PAGES_WITHOUT_NUMBERS = {"404.html"}
 
 
 def main():
@@ -259,8 +218,7 @@ def main():
                                 shells:document.querySelectorAll('#app-main').length};
                             }""")
                             assert state["dark"] == dark and state["shells"] == 1, state
-                            if name != "landing_desktop.html":
-                                assert state["overflow"] <= 1, state
+                            assert state["overflow"] <= 1, state
                             rgb = [int(n.strip()) for n in state["surface"].split("(")[1].split(")")[0].split(",")[:3]]
                             assert (max(rgb) < 100) if dark else (min(rgb) > 200), state
                             page.keyboard.press("Control+k")
@@ -305,24 +263,26 @@ def main():
                                 expect(page.locator("#live-prediction-date")).to_have_attribute("datetime", "2026-09-27")
                                 assert page.locator(".live-actions a").evaluate_all(
                                     "nodes => nodes.map(n => n.getAttribute('href'))"
-                                ) == ["index.html", "so-ket-qua-truyen-thong.html", "statistics.html"]
+                                ) == ["index.html", "so-ket-qua-truyen-thong.html", "index.html#tan-suat-loto"]
                                 assert page.locator('[data-prediction-mode="de"] .live-prediction-number').all_text_contents() == ["05", "42"]
                                 assert page.locator("#sources").count() == 0
                             if name == "index.html":
                                 assert page.locator(".app-hero-shortcut").evaluate_all(
                                     "nodes => nodes.map(n => n.getAttribute('href'))"
-                                ) == ["statistics.html", "so-ket-qua-truyen-thong.html"]
-                            state["evidence"] = check_evidence(page, name, width, dark)
+                                ) == ["#tan-suat-loto", "so-ket-qua-truyen-thong.html"]
+                            if name in PAGES_WITHOUT_NUMBERS:
+                                assert not page.evaluate("() => [...document.querySelectorAll('#app-main *')].some(e => window.appEvidence && window.appEvidence.find(e) === e)")
+                                state["evidence"] = None
+                            else:
+                                state["evidence"] = check_evidence(page, name, width, dark)
                             if name == "tan-suat-loto.html" and not dark:
                                 check_evidence_keeps_existing_clicks(page)
                             if name == "so-ket-qua-truyen-thong.html":
                                 check_traditional_result_interactions(page)
-                            if name in ("index.html", "statistics.html", "tan-suat-cap-loto.html", "live.html"):
+                            if name in ("index.html", "dashboard.html", "tan-suat-cap-loto.html", "live.html"):
                                 page.screenshot(path=str(OUT / f"{name}-{width}-{'dark' if dark else 'light'}.png"))
                             if name == "index.html":
                                 state["landing"] = check_landing(page, OUT, width, dark)
-                            if name == "statistics.html":
-                                state["yearCalendar"] = check_year_calendar(page, width, initial=not dark)
                             results.append({"page": name, "width": width, **state})
                         assert not errors, errors
                     except Exception as error:
@@ -345,7 +305,7 @@ def main():
                 expect(page.locator('#app-profile-menu a').first).to_be_focused()
                 page.keyboard.press('Escape')
                 expect(page.locator('#app-profile-toggle')).to_be_focused()
-                assert page.locator('.app-rail svg').count() == 10
+                assert page.locator('.app-rail svg').count() == 9
                 assert page.locator('.app-rail-divider').count() == 3
                 page.locator("#app-toggle").click()
                 sidebar = page.locator(".app-panel-group:not([hidden]) .app-nav-item").first

@@ -382,7 +382,6 @@
   }
   function dongBoDuongDan() {
     var file = location.pathname.split("/").pop() || "index.html";
-    if (file === "landing.html" || file === "landing_desktop.html") { file = "index.html"; }
     var target = file + location.hash;
     var currentLink = mucNav.filter(function (a) { return a.getAttribute("href") === target; })[0] ||
       mucNav.filter(function (a) { return a.getAttribute("href") === file; })[0];

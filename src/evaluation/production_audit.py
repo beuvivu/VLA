@@ -50,7 +50,6 @@ REQUIRED_PATHS = [
     "data/ensemble/meta_report_de.json",
     "docs/index.html",
     "docs/live.html",
-    "docs/statistics.html",
     "docs/dashboard.html",
     "docs/model-quality.html",
     "docs/do-tin-cay.html",
@@ -349,11 +348,7 @@ def audit(
             critical.append(f"readme_invalid={exc}")
 
         if check_docs:
-            for page in (
-                "docs/index.html",
-                "docs/landing.html",
-                "docs/landing_desktop.html",
-            ):
+            for page in ("docs/index.html",):
                 p = ROOT / page
                 if not p.exists() or p.stat().st_size == 0:
                     critical.append(f"landing_page_missing={page}")

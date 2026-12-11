@@ -385,7 +385,6 @@ def main() -> None:
             _py("src/pages/build_docs.py", "--display-days", str(args.display_days)),
             allow_fail=soft_fail,
         )
-        _run(_py("src/pages/build_docs_ml.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_dashboard.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_model_quality.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_confidence_page.py"), allow_fail=soft_fail)
@@ -394,7 +393,6 @@ def main() -> None:
         _run(_py("src/pages/build_position_bridges.py"), allow_fail=soft_fail)
         _run(_py("src/soi_cau/bridge_rules.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_bridge_pages.py"), allow_fail=soft_fail)
-        _run(_py("src/pages/build_statistics_dashboard.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_landing_page.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_fun_prediction.py"), allow_fail=False)
         _run(_py("src/pages/build_markdown_dashboard_v3.py"), allow_fail=soft_fail)
@@ -402,6 +400,7 @@ def main() -> None:
         _run(_py("src/evaluation/board_record.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_research_lab.py"), allow_fail=True)
         _run(_py("src/pages/build_stat_pages.py"), allow_fail=soft_fail)
+        _run(_py("src/pages/build_not_found_page.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_traditional_results.py"), allow_fail=soft_fail)
         _run(_py("src/pages/update_readme.py"), allow_fail=soft_fail)
 

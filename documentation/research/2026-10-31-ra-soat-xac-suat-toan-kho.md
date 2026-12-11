@@ -155,7 +155,7 @@ Phép kiểm trang:
 - `tests/pages/test_markdown_dashboard.py::test_the_conditional_table_puts_the_raw_rate_beside_its_baseline_in_evidence_order`
 - `tests/pages/test_landing_page.py::test_the_conditional_tables_print_the_baseline_and_fdr_beside_the_raw_rate`
 - `tests/pages/test_landing_page.py::test_tied_rows_keep_their_file_order_on_every_machine`
-- `tests/pages/test_statistics_dashboard_ui.py::test_highlighted_tables_keep_tied_rows_in_file_order`
+- phép kiểm bảng hoà điểm của `statistics.html` đã gỡ cùng trang ấy ngày 11-12-2026
 
 Phép kiểm trình duyệt: `tests/frontend/frequency-overview.test.mjs`, «bảng xếp hạng LOTO so số nháy với
 27/100 nháy mỗi kỳ…».

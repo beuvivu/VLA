@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 PAGES = sorted(DOCS.glob("*.html"))
 
-INDEX_ALIASES = {"landing.html", "landing_desktop.html"}
+INDEX_ALIASES = {"404.html"}
 
 
 _SCRIPT_BODY = re.compile(r"<script\b[^>]*>.*?</script>", re.S | re.I)
@@ -217,7 +217,6 @@ def test_navigation_groups_are_the_agreed_set() -> None:
     assert [group for group, _ in SITE_NAV] == [
         "Kết quả",
         "Vietlott",
-        "Thống kê",
         "Thống kê LOTO",
         "Thống kê Đặc Biệt",
         "Soi cầu",
@@ -534,7 +533,6 @@ def test_main_container_is_centred() -> None:
 def test_main_max_width_is_declared_once_and_the_same_everywhere() -> None:
     css = (DOCS / "index.html").read_text(encoding="utf-8").replace(" ", "")
     widths = set(re.findall(r"\.main\{[^}]*?max-width:([^;}]+)", css))
-    widths |= set(re.findall(r"\.desktop-view\.main\{[^}]*?max-width:([^;}]+)", css))
     for w in widths:
         assert "1600px" in w, f"còn một khai báo max-width khác: {w}"
 
@@ -748,56 +746,8 @@ def test_pair_cooccurrence_rate_uses_inclusion_exclusion() -> None:
     assert PAIR_COOCCURRENCE_RATE == pytest.approx(0.0549, abs=5e-4)
 
 
-def test_desktop_view_never_overrides_a_layout_the_base_sheet_defines() -> None:
-    css = _css(ROOT / "src" / "pages" / "build_landing_page.py")
-    overrides = re.findall(
-        r"body\.desktop-view\s*([^{]+)\{([^}]*grid-template-columns[^}]*)\}", css
-    )
-    for selector, body in overrides:
-        target = selector.strip().lstrip(".")
-        if target not in {"inspector", "matrix-top", "basis-merged", "next-day", "fun-pred-grid"}:
-            continue
-        tracks = re.search(r"grid-template-columns:([^;!]*)", body)
-        assert tracks, f"{selector}: không đọc được rãnh"
-        assert tracks.group(1).count("minmax") <= 1, (
-            f"body.desktop-view {selector} dựng lại bố cục nhiều cột; "
-            "lớp nền đã lo phần này và !important ở đây sẽ lật ngược nó"
-        )
-
-
-def test_desktop_page_differs_from_the_default_one_only_by_its_body_class() -> None:
-    docs = ROOT / "docs"
-    default, desktop = docs / "index.html", docs / "landing_desktop.html"
-    if not (default.exists() and desktop.exists()):
-        return
-    marker = ' class="desktop-view"'
-    body = desktop.read_text(encoding="utf-8")
-    assert marker in body, "trang máy tính thiếu lớp desktop-view"
-
-    def than(html: str) -> str:
-        dau = html.find('<main class="app-main"')
-        if dau == -1:
-            return html
-        dau = html.index(">", dau) + 1
-        return html[dau : html.rindex("</main>")]
-
-    stripped = than(body.replace(marker, "", 1))
-    expected = than(default.read_text(encoding="utf-8"))
-    if stripped == expected:
-        return
-
-    import hashlib
-
-    first = next(
-        (i for i, (x, y) in enumerate(zip(stripped, expected, strict=False)) if x != y),
-        min(len(stripped), len(expected)),
-    )
-    raise AssertionError(
-        "hai trang khác nhau nhiều hơn một lớp trên thẻ body — chúng đã có bố cục "
-        "riêng, và phép kiểm ghi đè desktop-view không phủ được nữa.\n"
-        f"  digest index           : {hashlib.sha256(expected.encode()).hexdigest()[:16]}\n"
-        f"  digest landing_desktop : {hashlib.sha256(stripped.encode()).hexdigest()[:16]}\n"
-        f"  lệch từ ký tự {first}\n"
-        f"  index           : {expected[first - 40:first + 60]!r}\n"
-        f"  landing_desktop : {stripped[first - 40:first + 60]!r}"
-    )
+def test_the_home_page_has_one_layout_and_no_desktop_copy() -> None:
+    assert not (DOCS / "landing_desktop.html").exists()
+    for source in (ROOT / "src" / "pages" / "build_landing_page.py", DOCS / "index.html"):
+        assert "desktop-view" not in source.read_text(encoding="utf-8"), source.name
+    assert "desktop_view" not in (ROOT / "src" / "pages" / "build_landing_page.py").read_text(encoding="utf-8")

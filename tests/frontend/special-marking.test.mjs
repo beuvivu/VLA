@@ -19,11 +19,11 @@ const pages = JSON.parse(execFileSync(process.env.CODEX_PRIMARY_RUNTIME_PYTHON |
 }));
 const source = readFileSync(new URL('src/web/templates/stat_pages.js',root),'utf8');
 const pairKey = 'sp.pairmarks.v1.';
-function setup(t,slug,{storage={},blocked=false}={}) {
+function setup(t,slug,{storage={},blocked=false,query=''}={}) {
   const errors=[];
   const html=process.env.APP_STAT_ENGINE ? pages[slug].replace(source,readFileSync(process.env.APP_STAT_ENGINE,'utf8')) : pages[slug];
   const dom=new JSDOM(html,{
-    url:`https://example.test/${slug}.html`,runScripts:'dangerously',pretendToBeVisual:true,
+    url:`https://example.test/${slug}.html${query}`,runScripts:'dangerously',pretendToBeVisual:true,
     beforeParse(w) {
       w.addEventListener('error',event=>errors.push(String(event.error)));
       w.ResizeObserver=class {observe(){}};
@@ -184,4 +184,67 @@ test('Theo tổng: giữ đúng số lượt, gan, chuyển tiếp liền ngày 
     assert.equal(d.querySelectorAll(`#${id} tbody .sp-empty-row`).length,1);
     assert.equal(d.querySelectorAll(`#${id} colgroup`).length,1);
   }
+});
+
+const viewState=dom=>{
+  const d=dom.window.document;
+  return {
+    pressed:[...d.querySelectorAll('.sp-views [aria-pressed="true"]')].map(b=>b.dataset.view),
+    visible:[...d.querySelectorAll('[data-view-part]')].filter(p=>!p.hidden).map(p=>p.dataset.viewPart),
+    grid:d.getElementById('sp-grid').dataset.spView,
+    head:[...d.querySelectorAll('#sp-grid thead th')].map(th=>th.textContent),
+  };
+};
+
+test('Bảng Đặc Biệt: mặc định là cách xem tuần, chỉ hiện ô chọn ngày',t=>{
+  const dom=setup(t,'bang-dac-biet'),state=viewState(dom);
+  assert.deepEqual(state.pressed,['tuan']);
+  assert.deepEqual(state.visible,['tuan']);
+  assert.equal(state.grid,'tuan');
+  assert.equal(state.head[0],'Thứ 2');
+});
+
+test('Bảng Đặc Biệt: ?xem=nam mở thẳng cách xem năm',t=>{
+  const dom=setup(t,'bang-dac-biet',{query:'?xem=nam'}),state=viewState(dom);
+  assert.deepEqual(state.pressed,['nam']);
+  assert.deepEqual(state.visible,['nam']);
+  assert.equal(state.grid,'nam');
+  assert.equal(state.head[0],'Năm');
+});
+
+test('Bảng Đặc Biệt: ?xem lạ giữ cách xem tuần',t=>{
+  const dom=setup(t,'bang-dac-biet',{query:'?xem=khac'});
+  assert.deepEqual(viewState(dom).pressed,['tuan']);
+});
+
+test('Bảng Đặc Biệt: bấm nút đổi bảng, ẩn điều khiển khác, ghi ?xem và câu giải thích',t=>{
+  const dom=setup(t,'bang-dac-biet'),d=dom.window.document;
+  const button=d.querySelector('.sp-views [data-view="thang"]');
+  button.click();
+  const state=viewState(dom);
+  assert.deepEqual(state.pressed,['thang']);
+  assert.deepEqual(state.visible,['thang']);
+  assert.equal(state.grid,'thang');
+  assert.deepEqual(state.head.slice(0,3),['Ngày','Tháng 1','Tháng 2']);
+  assert.equal(new URL(dom.window.location.href).searchParams.get('xem'),'thang');
+  assert.equal(d.getElementById('sp-view-note').textContent,button.dataset.note);
+  assert.ok(d.getElementById('sp-year').closest('[data-view-part]').hidden===false);
+  assert.ok(d.getElementById('sp-month').closest('[data-view-part]').hidden);
+  assert.ok(d.getElementById('sp-from').closest('[data-view-part]').hidden);
+  d.querySelector('.sp-views [data-view="tuan"]').click();
+  assert.equal(viewState(dom).head[0],'Thứ 2');
+  assert.equal(new URL(dom.window.location.href).searchParams.get('xem'),'tuan');
+});
+
+test('Bảng Đặc Biệt: dấu một ngày ở cách xem tháng hiện lại ở cách xem năm',t=>{
+  const dom=setup(t,'bang-dac-biet',{query:'?xem=thang'}),d=dom.window.document;
+  const day=()=>d.querySelector('#sp-grid [data-key^="special-day|2026-09-02"]');
+  assert.ok(day());
+  day().click();
+  assert.ok(day().classList.contains('marked'));
+  d.querySelector('.sp-views [data-view="nam"]').click();
+  change(dom,'sp-month','Tháng 9');
+  assert.ok(day());
+  assert.ok(day().classList.contains('marked'));
+  assert.equal(d.querySelectorAll('#sp-grid .marked[data-key^="special-day|2026-09-07"]').length,0);
 });

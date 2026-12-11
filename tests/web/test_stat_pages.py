@@ -109,11 +109,10 @@ def test_page_slugs_are_unique() -> None:
 
 def test_all_ten_requested_pages_are_built() -> None:
     expected = {
-        "bang-dac-biet", "bang-dac-biet-thang", "bang-dac-biet-nam",
+        "bang-dac-biet",
         "tan-suat-loto", "tan-suat-cap-loto", "cap-lon-loto", "dau-duoi-loto",
         "cau-giai-dac-biet", "giai-dac-biet-theo-tong",
-        "chu-ky-dac-biet", "cau-dac-biet-theo-bo-so", "giai-db-ngay-mai",
-        "thong-ke-tong-hop", "lo-gan",
+        "chu-ky-dac-biet", "giai-db-ngay-mai", "lo-gan",
     }
     assert {p.slug for p in PAGES} == expected
 
@@ -232,10 +231,21 @@ def test_embedded_payload_is_valid_json(draws) -> None:
     assert set(payload[0]) == {"d", "s", "n"}
 
 
-@pytest.mark.parametrize(
-    "slug", ["bang-dac-biet", "bang-dac-biet-thang", "bang-dac-biet-nam"]
-)
-def test_special_tables_render_all_five_digits(slug) -> None:
+CALENDAR_RENDERS = ("renderSpecialByWeek", "renderSpecialDayByMonth", "renderSpecialYearByDay")
+
+
+def test_the_special_calendar_reaches_every_view_renderer() -> None:
+    page = next(p for p in PAGES if p.slug == "bang-dac-biet")
+    assert page.render == "renderSpecialCalendar"
+    js = (ROOT / "src" / "web" / "templates" / "stat_pages.js").read_text(encoding="utf-8")
+    body = js[js.index("function renderSpecialCalendar(") :]
+    body = body[: body.index("\nfunction ", 1)]
+    for name in CALENDAR_RENDERS:
+        assert f"{name}()" in body, f"cách xem không dẫn tới {name}"
+
+
+@pytest.mark.parametrize("render", CALENDAR_RENDERS)
+def test_special_tables_render_all_five_digits(render) -> None:
     js = (ROOT / "src" / "web" / "templates" / "stat_pages.js").read_text(encoding="utf-8")
     assert "function specialFull(" in js
 
@@ -245,10 +255,8 @@ def test_special_tables_render_all_five_digits(slug) -> None:
     assert "slice(0, 3)" in body and "slice(3)" in body, (
         "phải hiện ba số đầu cùng hai số cuối, không chỉ hai số cuối"
     )
-    page = (DOCS / f"{slug}.html").read_text(encoding="utf-8")
-    assert "sp-de" in page, f"{slug} chưa dùng lớp hiển thị giải đủ 5 số"
-
-    render = next(page.render for page in PAGES if page.slug == slug)
+    page = (DOCS / "bang-dac-biet.html").read_text(encoding="utf-8")
+    assert "sp-de" in page, "bang-dac-biet chưa dùng lớp hiển thị giải đủ 5 số"
 
     def body_of(name: str) -> str:
         chunk = js[js.index(f"function {name}(") :]
@@ -360,10 +368,8 @@ def test_special_cell_carries_all_six_reference_fields() -> None:
         assert f'key: "{key}"' in fields, f"thiếu trường {key}"
 
 
-@pytest.mark.parametrize(
-    "slug", ["bang-dac-biet", "bang-dac-biet-thang", "bang-dac-biet-nam"]
-)
-def test_special_pages_can_toggle_each_field(slug) -> None:
+def test_special_pages_can_toggle_each_field() -> None:
+    slug = "bang-dac-biet"
     page = (DOCS / f"{slug}.html").read_text(encoding="utf-8")
     assert 'id="sp-fields-toggle"' in page, f"{slug} thiếu hộp bật/tắt trường"
 
@@ -385,8 +391,7 @@ def test_matrix_note_does_not_shadow_the_chance_note() -> None:
 
 
 def test_responsive_layout_is_published_on_the_detailed_table_pages() -> None:
-    targets = {"tan-suat-loto", "tan-suat-cap-loto", "bang-dac-biet",
-               "bang-dac-biet-thang", "bang-dac-biet-nam", "thong-ke-tong-hop"}
+    targets = {"tan-suat-loto", "tan-suat-cap-loto", "bang-dac-biet"}
     for page in PAGES:
         html = (DOCS / f"{page.slug}.html").read_text(encoding="utf-8")
         assert ("installStatTableLayout();" in html) == (page.slug in targets)
@@ -463,12 +468,13 @@ def test_week_grid_marks_all_weekdays_as_data_cells() -> None:
 
 def test_weekly_detail_layout_does_not_single_out_first_weekday() -> None:
     css = (ROOT / "src" / "web" / "templates" / "stat_detail_pages.css").read_text(encoding="utf-8")
-    assert ".sp-page-bang-dac-biet #sp-grid th,.sp-page-bang-dac-biet #sp-grid td{text-align:center" in css
-    assert ".sp-page-bang-dac-biet #sp-grid td:first-child{text-align:left}" not in css
+    week = '.sp-page-bang-dac-biet #sp-grid[data-sp-view="tuan"]'
+    assert f"{week} th,{week} td{{text-align:center" in css
+    assert f"{week} td:first-child{{text-align:left}}" not in css
 
 
 @pytest.mark.parametrize(
-    "slug", ["bang-dac-biet", "bang-dac-biet-nam", "tan-suat-loto", "giai-dac-biet-theo-tong"]
+    "slug", ["bang-dac-biet", "tan-suat-loto", "giai-dac-biet-theo-tong"]
 )
 def test_tables_use_the_grid_style(slug) -> None:
     page = (DOCS / f"{slug}.html").read_text(encoding="utf-8")
@@ -531,8 +537,8 @@ def test_legend_does_not_keep_a_second_copy_of_the_field_names() -> None:
         assert label not in block, f"nhãn {label} bị chép sang Python"
 
 
-@pytest.mark.parametrize("slug", ["bang-dac-biet", "bang-dac-biet-thang", "bang-dac-biet-nam"])
-def test_special_pages_carry_the_legend(slug) -> None:
+def test_special_pages_carry_the_legend() -> None:
+    slug = "bang-dac-biet"
     page = (DOCS / f"{slug}.html").read_text(encoding="utf-8")
     assert 'id="sp-legend"' in page, f"{slug} chưa có chú giải ô"
     assert ".sp-lg-hint" in page, f"{slug} chưa có kiểu cho chú giải"
@@ -657,9 +663,13 @@ def test_preset_pages_highlight_all_history_not_ninety_draws() -> None:
     assert 'class="sp-chip on" data-days="0"' not in day
 
 
-SPECIAL_SLUGS = ("bang-dac-biet", "bang-dac-biet-thang", "bang-dac-biet-nam")
-
 JS_SOURCE = (ROOT / "src" / "web" / "templates" / "stat_pages.js").read_text(encoding="utf-8")
+
+CALENDAR_VIEW_RENDERS = {
+    "tuan": "renderSpecialByWeek",
+    "thang": "renderSpecialDayByMonth",
+    "nam": "renderSpecialYearByDay",
+}
 
 
 def _render_body(function_name: str) -> str:
@@ -681,46 +691,89 @@ def _primary_table_axes(function_name: str) -> list[str]:
     return axes
 
 
-def test_the_three_special_pages_do_not_render_the_same_primary_table() -> None:
-    by_page = {
-        slug: _primary_table_axes(page.render)
-        for slug, page in ((p.slug, p) for p in PAGES)
-        if slug in SPECIAL_SLUGS
-    }
-    assert set(by_page) == set(SPECIAL_SLUGS), by_page
+def _calendar_page():
+    return next(p for p in PAGES if p.slug == "bang-dac-biet")
 
+
+def _view_part(view: str) -> str:
+    soup = BeautifulSoup(_calendar_page().controls, "html.parser")
+    part = soup.select_one(f'[data-view-part="{view}"]')
+    assert part is not None, f"thiếu phần điều khiển của cách xem {view}"
+    return str(part)
+
+
+def test_the_calendar_dispatch_maps_each_view_to_its_own_renderer() -> None:
+    body = _render_body("renderSpecialCalendar")
+    assert 'if (view === "thang") renderSpecialDayByMonth();' in body
+    assert 'else if (view === "nam") renderSpecialYearByDay();' in body
+    assert "else renderSpecialByWeek();" in body
+
+
+def test_the_three_calendar_views_do_not_render_the_same_primary_table() -> None:
     seen: dict[str, str] = {}
-    for slug, axes in by_page.items():
-        assert axes, f"{slug}: không dựng bảng chính nào"
+    for view, render in CALENDAR_VIEW_RENDERS.items():
+        axes = _primary_table_axes(render)
+        assert axes, f"{view}: không dựng bảng chính nào"
         for axis in axes:
-            if axis in seen and seen[axis] != slug:
-                pytest.fail(f"{slug} trải đúng cùng trục với {seen[axis]}: {axis}")
-            seen.setdefault(axis, slug)
+            if axis in seen and seen[axis] != view:
+                pytest.fail(f"{view} trải đúng cùng trục với {seen[axis]}: {axis}")
+            seen.setdefault(axis, view)
 
 
-def test_each_special_page_title_matches_the_axis_it_actually_shows() -> None:
+def test_each_calendar_button_names_the_axis_it_actually_shows() -> None:
+    from pages.build_stat_pages import CALENDAR_VIEWS
+
     expected = {
-        "bang-dac-biet": ("tuần", ("weekGrid", "WEEKDAYS")),
-        "bang-dac-biet-thang": ("tháng", ("monthGrid", "sp-year")),
-        "bang-dac-biet-nam": ("năm", ("byYear", "sp-month")),
+        "tuan": ("tuần", ("weekGrid", "WEEKDAYS")),
+        "thang": ("tháng", ("monthGrid", "sp-year")),
+        "nam": ("năm", ("byYear", "sp-month")),
     }
-    for page in PAGES:
-        if page.slug not in expected:
-            continue
-        word, markers = expected[page.slug]
-        assert page.title.lower().endswith(word), f"{page.slug}: {page.title!r}"
-        body = _render_body(page.render)
+    assert [view for view, _, _ in CALENDAR_VIEWS] == list(expected)
+    soup = BeautifulSoup(_calendar_page().controls, "html.parser")
+    for view, label, _ in CALENDAR_VIEWS:
+        word, markers = expected[view]
+        button = soup.select_one(f'.sp-views [data-view="{view}"]')
+        assert button is not None and button.get_text(strip=True) == label
+        assert label.lower().endswith(word), f"{view}: {label!r}"
+        body = _render_body(CALENDAR_VIEW_RENDERS[view])
         for marker in markers:
-            assert marker in body, f"{page.slug} thiếu {marker!r} trong {page.render}"
+            assert marker in body, f"{view} thiếu {marker!r} trong {CALENDAR_VIEW_RENDERS[view]}"
 
 
-def test_each_special_page_has_exactly_the_one_picker_its_axis_needs() -> None:
-    month_page = next(p for p in PAGES if p.slug == "bang-dac-biet-thang")
-    assert 'id="sp-year"' in month_page.controls, "cột là tháng nên phải chọn NĂM"
-    assert 'id="sp-month"' not in month_page.controls
-    assert "sp-multiyear" not in month_page.body, "không còn bảng phụ"
+def test_each_calendar_view_has_exactly_the_one_picker_its_axis_needs() -> None:
+    month = _view_part("thang")
+    assert 'id="sp-year"' in month, "cột là tháng nên phải chọn NĂM"
+    assert 'id="sp-month"' not in month and 'id="sp-from"' not in month
 
-    year_page = next(p for p in PAGES if p.slug == "bang-dac-biet-nam")
-    assert 'id="sp-month"' in year_page.controls, "hàng là năm nên phải chọn THÁNG"
-    assert 'id="sp-year"' not in year_page.controls
-    assert 'id="sp-mode"' not in year_page.controls, "bỏ bộ chọn Kiểu để không trùng trang tuần"
+    year = _view_part("nam")
+    assert 'id="sp-month"' in year, "hàng là năm nên phải chọn THÁNG"
+    assert 'id="sp-year"' not in year and 'id="sp-from"' not in year
+    assert 'id="sp-mode"' not in _calendar_page().controls, "bỏ bộ chọn Kiểu để không trùng cách xem tuần"
+
+    week = _view_part("tuan")
+    assert 'id="sp-from"' in week and 'id="sp-to"' in week
+    assert 'id="sp-year"' not in week and 'id="sp-month"' not in week
+    assert "sp-multiyear" not in _calendar_page().body, "không còn bảng phụ"
+
+
+def test_only_the_default_calendar_view_starts_visible() -> None:
+    soup = BeautifulSoup(_calendar_page().controls, "html.parser")
+    parts = {part["data-view-part"]: part.has_attr("hidden") for part in soup.select("[data-view-part]")}
+    assert parts == {"tuan": False, "thang": True, "nam": True}
+    pressed = [b["data-view"] for b in soup.select('.sp-views [aria-pressed="true"]')]
+    assert pressed == ["tuan"]
+
+
+def test_calendar_views_follow_and_write_the_xem_query() -> None:
+    body = _js_function("bindCalendarViews")
+    assert 'get("xem")' in body and 'searchParams.set("xem"' in body
+    assert "history.replaceState" in body
+    boot = _js_function("boot")
+    assert boot.index("bindCalendarViews(render)") < boot.rindex("render();")
+
+
+def test_marks_on_month_and_year_views_share_one_key_per_draw_date() -> None:
+    body = _js_function("specialDayKey")
+    assert "special-day|${date}" in body
+    for render in ("renderSpecialDayByMonth", "renderSpecialYearByDay"):
+        assert "key: specialDayKey(" in _render_body(render), render

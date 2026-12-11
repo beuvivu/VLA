@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import html
 
+import pandas as pd
+
 from web.lab_ui import lab_card
 from core.lottery_codes import lottery_code
 from web.ui_locale import column_label, localize_mapping_for_display, value_label
@@ -120,6 +122,57 @@ def calibration_card(payload: dict, mode: str) -> str:
     body += _audit(payload, metadata={key: value for key, value in payload.items() if key != "params"})
     return lab_card(body, title=f"Hiệu chỉnh ({_channel(mode)})", span=6,
                     ident=f"app-dash-calibration-{mode}")
+
+
+def ml_prediction_table(frame) -> tuple[str, str]:
+    if frame.empty:
+        return '<p class="ui-table-empty">Chưa có bản dự báo để hiển thị. Vui lòng xem lại sau khi cập nhật.</p>', ""
+    cols = [c for c in ["predict_for_date", "number", "prob_percent", "prob"] if c in frame.columns]
+    view = frame[cols].copy()
+    if "number" in view:
+        view["number"] = view["number"].map(lottery_code)
+    if "prob_percent" in view.columns:
+        view["prob_percent"] = view["prob_percent"].astype(float).map(lambda x: f"{x:.3f}%")
+    if "prob" in view.columns:
+        view["prob"] = view["prob"].astype(float).map(lambda x: f"{x:.6f}")
+    date = ""
+    if "predict_for_date" in view.columns:
+        date = str(view["predict_for_date"].iloc[0])
+        view = view.drop(columns=["predict_for_date"])
+    view = view.rename(columns=column_label)
+    view.insert(0, "Hạng", range(1, len(view) + 1))
+    align = ["right", "left"] + ["right"] * (len(view.columns) - 2)
+    return _mark_table(dataframe_table(view, align=align, key_column=1), "ml"), date
+
+
+def _ml_trust(frame) -> tuple[str, str, str]:
+    trust = pd.to_numeric(frame.get("model_trust", pd.Series(dtype=float)), errors="coerce")
+    if not (len(frame) > 0 and len(trust) == len(frame) and trust.between(0, 1).all()):
+        return ("missing", "—", "Chưa có đủ mức tin thành phần ML trong báo cáo này. "
+                "Không suy mức tin từ xác suất dự báo.")
+    low, high = float(trust.min()), float(trust.max())
+    value = (f"{low:.1%}" if low == high else f"{low:.1%}–{high:.1%}").replace(".", ",")
+    if high == 0:
+        return ("zero", value, "Mức tin thành phần ML bằng 0: xác suất được co hoàn toàn về xác suất nền. "
+                "Thứ hạng có thể dùng xác suất thô để phá hòa; thứ hạng ấy không chứng minh lợi thế dự báo.")
+    return ("active", value, "Mức tin thành phần ML điều khiển phép co xác suất thô về mức nền. "
+            "Đây là trọng số của thành phần ML, không phải xác suất trúng hay Confidence Score.")
+
+
+def ml_card(frame, mode: str, table: str, date: str) -> str:
+    state, value, note = _ml_trust(frame)
+    summary = (
+        f'<div class="app-dash-ml-summary app-lab-summary" data-ml-trust-state="{state}">'
+        '<dl class="app-dash-facts">'
+        f'<div><dt>Kỳ dự báo</dt><dd class="app-lab-forecast-date">{html.escape(date or "—")}</dd></div>'
+        f'<div><dt>Mức tin thành phần ML</dt><dd><strong data-ml-trust data-evidence="ml-{mode}-summary">'
+        f'{html.escape(value)}</strong></dd></div>'
+        f'<div><dt>Danh sách công bố</dt><dd>{len(frame)} số</dd></div></dl>'
+        f'<p class="app-dash-caption app-lab-trust-note">{html.escape(note)}</p></div>'
+    )
+    return lab_card(summary + table, title=f"Thành phần ML ({_channel(mode)})", span=6,
+                    aside=f'<span class="app-dash-tag">Top {len(frame)}</span>',
+                    ident=f"app-dash-ml-{mode}")
 
 
 def dashboard_group(index: int, title: str, note: str, cards: str) -> str:

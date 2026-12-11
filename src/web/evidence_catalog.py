@@ -130,7 +130,7 @@ def _ml(mode: str = "loto") -> Source:
             "Cây tăng cường có hiệu chỉnh Platt, học lại theo cửa sổ 2 000 ngày gần nhất; "
             "không có kỹ năng thẩm định thì xác suất co hẳn về tỉ lệ nền."
         ),
-        "url": "ml_top10_de.html" if mode == "de" else "ml_top10_loto.html",
+        "url": f"dashboard.html#app-dash-ml-{mode}",
     }
 
 
@@ -201,7 +201,13 @@ _CAU_KEO: Source = {
         "Cây tăng cường hiệu chỉnh Platt học trên cặp (kỳ t, số) → số ấy có về ở kỳ t + 1, "
         "kèm các tín hiệu cầu, xác suất có điều kiện, tần suất và gan tính từ các kỳ trước."
     ),
-    "url": "statistics.html",
+    "url": "index.html#backtest",
+}
+
+_DIA_CHI_DA_GOP: Source = {
+    "title": "Bảng địa chỉ trang đã gộp",
+    "snippet": "Mỗi địa chỉ cũ của trang đã gộp hoặc gỡ ứng với đúng một trang mới giữ nội dung ấy.",
+    "url": "index.html",
 }
 
 _GHI_CHU_DU_BAO = (
@@ -230,7 +236,7 @@ def _sec_heading(heading: str, title: str, ev: Evidence) -> Section:
 
 
 def ml_summary_evidence(mode: str) -> Section:
-    return _sec(".app-lab-summary", "Tóm tắt bản dự báo ML", _ev([_ml(mode)], [
+    return _sec(f"#app-dash-ml-{mode} .app-lab-summary", "Tóm tắt bản dự báo ML", _ev([_ml(mode)], [
         "Ngày đích và số ứng viên được đọc từ đúng danh sách dự báo đang hiển thị.",
         "Mức tin thành phần ML là trọng số đã lưu, dùng để co xác suất thô về nền; không phải xác suất trúng.",
         "Nếu các dòng có mức tin khác nhau, hiển thị khoảng nhỏ nhất–lớn nhất. Thiếu hoặc sai mức tin ở bất kỳ dòng nào thì hiển thị dấu gạch ngang.",
@@ -262,46 +268,6 @@ def _thong_ke(f: dict[str, str], *extra: str) -> Evidence:
     )
 
 
-def _overview(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
-    filtered = _ev([_ket_qua({}), _LOTO], [
-        "Giữ các kỳ phù hợp với bộ lọc ngày và thứ đang chọn.",
-        "Cộng đủ mọi nháy của từng số LOTO; một số về nhiều lần trong một kỳ được cộng từng lần.",
-        "Phân bố đầu, đuôi và tổng gom chính các nháy ấy; tổng là (đầu + đuôi) chia lấy dư 10.",
-        "Tỉ lệ lấy số nháy trong nhóm chia cho tổng nháy của dải, rồi nhân 100%.",
-    ])
-    expected = _ev([_ket_qua({}), _LOTO], [
-        "Dùng số kỳ thực tế phù hợp với bộ lọc ngày và thứ.",
-        "Kỳ vọng số nháy của mỗi số là 27/100 × số kỳ: mỗi kỳ có 27 kết quả trong 100 số 00–99.",
-        "Cột «So kỳ vọng» lấy tổng nháy của số ấy trong dải chia cho mốc này.",
-    ])
-    global_steps = [
-        "Đọc hai số cuối giải Đặc Biệt trên toàn bộ lịch sử, đến kỳ mới nhất đã có kết quả.",
-        "Bộ lọc ngày và thứ của trang không áp dụng cho gan và chu kỳ Đặc Biệt.",
-    ]
-    gan = _ev([_ket_qua(f), _DAC_BIET], [
-        *global_steps,
-        "Gan là số kỳ kể sau lần xuất hiện gần nhất; số về ở kỳ mới nhất có gan 0. "
-        "Nếu chưa từng xuất hiện, gan bằng số kỳ trong toàn lịch sử.",
-    ])
-    cycle = _ev([_ket_qua(f), _DAC_BIET], [
-        *global_steps,
-        "Chu kỳ dài nhất là khoảng cách lớn nhất theo kỳ giữa hai lần xuất hiện liên tiếp đã ghi nhận; "
-        "chưa đủ hai lần thì hiển thị dấu gạch.",
-    ])
-    page = _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
-        "Tần suất, phân bố và kỳ vọng LOTO dùng các kỳ phù hợp với bộ lọc ngày và thứ.",
-        "Gan và chu kỳ Đặc Biệt dùng toàn bộ lịch sử, đến kỳ mới nhất đã có kết quả; bộ lọc không áp dụng.",
-    ])
-    return page, [
-        _sec("#sp-overview-matrix, #sp-overview-head, #sp-overview-tail, #sp-overview-sum, #sp-grid, "
-             "#sp-kpi .sp-kpi-card:nth-child(-n+3)", "Tần suất và phân bố LOTO theo dải", filtered),
-        _sec("#sp-overview-expected, #sp-grid tbody td:nth-child(4)", "Kỳ vọng số nháy LOTO", expected),
-        _sec("#sp-grid tbody td:nth-child(5), #sp-kpi .sp-kpi-card:nth-child(4)",
-             "Gan Đặc Biệt trên toàn lịch sử", gan),
-        _sec("#sp-grid tbody td:nth-child(6)", "Chu kỳ Đặc Biệt trên toàn lịch sử", cycle),
-    ]
-
-
 _SOI_PATH = (
     "Xác suất kỳ tới của một đường cầu = tỉ lệ trúng chung của mọi đường cầu + phần riêng của nó, "
     "co theo mức chênh THẬT giữa các cầu (Bayes thực nghiệm trên mọi cặp vị trí × độ trễ, không chỉ "
@@ -327,8 +293,8 @@ def _cau(f: dict[str, str], *extra: str) -> Evidence:
     )
 
 
-def _du_bao_ev(f: dict[str, str], *extra: str, mode: str = "both") -> Evidence:
-    models = [_ml("loto"), _ml("de")] if mode == "both" else [_ml(mode)]
+def _du_bao_ev(f: dict[str, str], *extra: str) -> Evidence:
+    models = [_ml("loto"), _ml("de")]
     return _ev(
         [_du_bao(f), *models, _cham(f)],
         [
@@ -418,58 +384,6 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
         _so_bong(f),
         _sec("#duong-cau", "Vị trí đường cầu", _cau(f, "Ô cầu đẹp nhất xếp theo độ dài cầu, rồi theo số cầu cùng báo một số.")),
         _sec("#backtest", "Kiểm định AI/ML", _ev([_cham(f), _du_bao(f)], ["Chấm dự báo của từng kỳ với kết quả thật của chính kỳ ấy.", "So với dự báo hằng số trên cùng các kỳ; hiệu từng kỳ cho điểm z."])),
-    ]
-    return page, sections
-
-
-def _cot(section: str, *cols: str) -> str:
-    return ", ".join(f"{section} td[data-col='{c}']" for c in cols)
-
-
-def _cau_keo_cot(f: dict[str, str]) -> list[Section]:
-    raw = _ev([_CAU_KEO, _ket_qua(f)], [
-        "Cột «Bằng chứng» in các tín hiệu THÔ của số ấy, trước khi chuẩn hoá min–max để tính điểm.",
-        "ML = xác suất THÔ của mô hình cầu-kèo, trước khi co về nền; cầu = số lần số ấy được ghép từ một cặp vị trí chữ số trên bảng kết quả, cộng qua 30 kỳ gần nhất (đếm thô, không phải điểm).",
-        "Đặc Biệt→x = (số lần về + 1) / (số lần thử + 10) của số ấy ở kỳ ngay sau những kỳ có hai số cuối Đặc Biệt như kỳ này; loto→x = tỉ lệ cao nhất của số ấy về ở kỳ ngay sau một con LOTO của kỳ này.",
-        "gap = số kỳ kể từ lần về gần nhất; f30 = số lần về trong 30 kỳ gần nhất.",
-    ])
-    prob = _ev([_CAU_KEO, _ket_qua(f)], [
-        "Xác suất về ở kỳ kế tiếp của riêng mô hình cầu-kèo (cây tăng cường hiệu chỉnh Platt), chỉ dùng các kỳ trước.",
-        "Co về nền theo kỹ năng: p = trust·thô + (1 − trust)·nền, trust = clip(20·s, 0, 1), s là kỹ năng (kém hơn trong logloss/Brier) của mô hình so với tỉ lệ nền trên khối thẩm định chưa dùng để học. Không có kỹ năng thì trust = 0 và mọi số nhận đúng tỉ lệ nền.",
-        "Điểm cầu-kèo và cột «Bằng chứng» vẫn đọc xác suất THÔ, nên thứ hạng không đổi khi trust = 0.",
-        "Đặc Biệt chuẩn hoá để 100 số cộng lại 100%; LOTO giữ nguyên.",
-        "Đây không phải xác suất tổ hợp đã công bố ở trang Bảng điều khiển.",
-    ])
-    paths = _ev([_ket_qua(f), _CAU], [
-        "Mỗi đường cầu ghép chữ số ở hai vị trí của bảng kết quả một ngày gốc (trễ tối đa 30 ngày) thành một số; chỉ giữ đường có ít nhất 60 lần thử.",
-        "Đang chạy: chuỗi trúng hiện tại ≥ 3; ổn định: chuỗi trúng dài nhất ≥ 3. p = (trúng + α) / (thử + α + β), trung bình hậu nghiệm Beta.",
-        "Điểm đường cầu = 100·p·min(1, thử/365) + 3,8·chuỗi hiện tại + 1,35·chuỗi dài nhất + 0,2·min(trúng, 120) + điểm cộng khi chạm Đặc Biệt — chỉ để xếp thứ tự, không phải tín hiệu đặt cược.",
-        "Các cột tổng hợp đếm số đường cầu của số ấy và lấy điểm, p, chuỗi lớn nhất trong số đó; cột giải thích ghép điểm và xác suất cầu-kèo với các đường mạnh nhất thành câu.",
-    ])
-    return [
-        _sec(_cot("#ai-ml", "evidence"), "Tín hiệu thô của cầu-kèo", raw),
-        _sec(_cot("#ai-ml", "prob_percent") + ", " + _cot("#can-cu-cau", "ai_prob_percent"), "Xác suất mô hình cầu-kèo", prob),
-        _sec(_cot("#can-cu-cau", "ai_cau_score"), "Điểm cầu-kèo", _cau_keo_ev(f)),
-        _sec("#can-cu-cau", "Căn cứ đường cầu", paths),
-    ]
-
-
-def _thong_ke_tong(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
-    page = _thong_ke(f, "Dựng các bảng tần suất, gan, đầu đuôi và cặp từ cùng một sổ kết quả.")
-    sections = [
-        _sec(".matrix-cell > b, .num-pill", "Số được mô tả", _ev([_ket_qua(f)], [
-            "Nhãn là số 00–99 (hoặc cặp số) mà ô, thanh hay hàng này mô tả — một định danh, không phải giá trị đo.",
-            "Giá trị của số ấy in ngay cạnh nhãn (trong ô, ở cuối thanh, hoặc ở các cột của hàng); mỗi giá trị có cách tính của khối chứa nó.",
-        ])),
-        _sec("#ai-ml", "Cầu-kèo AI/ML", _cau_keo_ev(f, "Ma trận, biểu đồ và cột điểm in điểm này; cột xác suất và cột «Bằng chứng» có cách tính riêng.")),
-        _sec_heading("Kiểm định cầu-kèo", "Kiểm định cầu-kèo", _ev([_CAU_KEO, _ket_qua(f)], [
-            "Học trên các kỳ trước lát kiểm định, rồi dự báo từng ngày của lát kiểm định gần nhất (ngày đầu ghi ở cột ngày bắt đầu).",
-            "Mỗi dòng là một nhóm K số điểm cao nhất: số ngày kiểm, số ngày có ít nhất một số trong nhóm về và tỉ lệ ấy, số lượt về trung bình mỗi ngày.",
-            "Brier và logloss chấm xác suất của mô hình cầu-kèo trên cùng lát kiểm định; nhỏ hơn là tốt hơn.",
-        ])),
-        *_cau_keo_cot(f),
-        _sec("#gan-nhip", "Gan và nhịp", _thong_ke(f, "Gan = số kỳ kể từ lần về gần nhất; nhịp = khoảng cách giữa hai lần về.")),
-        _sec("#dieu-kien", "Điều kiện lịch sử", _thong_ke(f, "Lọc các kỳ thoả điều kiện rồi đếm kết cục ở kỳ kế tiếp; mẫu nhỏ thì dao động lớn.")),
     ]
     return page, sections
 
@@ -615,8 +529,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
     home = _trang_chu(f)
     return {
         "index.html": home,
-        "landing.html": home,
-        "landing_desktop.html": home,
+        "404.html": (_ev([_DIA_CHI_DA_GOP], ["Trang báo không có địa chỉ; địa chỉ của trang đã gộp được chuyển sang trang mới."]), []),
         "live.html": (_ev([_LIVE, _ket_qua(f)], ["Hiển thị giải đang quay theo đúng thứ tự giải.", "Dự đoán trong ngày là 10 số đứng đầu bảng Cầu Kèo, chụp cho đúng ngày quay trước giờ quay; " + _GHI_CHU_CAU_KEO]), [
             _sec("#live-predictions", "Dự đoán trong ngày · Cầu Kèo", _cau_keo_ev(
                 {k: v for k, v in f.items() if k != "target"},
@@ -678,12 +591,14 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "vietlott-max-3d-pro.html": _vietlott("Mỗi kỳ 20 bộ ba số theo bốn hạng giải."),
         "vietlott-keno.html": _vietlott("Mỗi kỳ 20 số."),
         "vietlott-bingo18.html": _vietlott("Mỗi kỳ 3 số, kèm tổng và nhóm tổng."),
-        "statistics.html": _thong_ke_tong(f),
-        "bang-dac-biet.html": tk("Giải Đặc Biệt đủ 5 chữ số theo tuần: hàng là tuần, cột là thứ."),
-        "bang-dac-biet-thang.html": tk("Trọn một năm: hàng là ngày trong tháng, cột là tháng."),
-        "bang-dac-biet-nam.html": tk("Một tháng soi qua mọi năm: hàng là năm, cột là ngày trong tháng."),
-        "chu-ky-dac-biet.html": tk("Số kỳ chưa về của từng con 00–99 ở giải Đặc Biệt, và chu kỳ dài nhất trong lịch sử."),
-        "cau-dac-biet-theo-bo-so.html": tk("Điểm rơi của từng bộ số ở giải Đặc Biệt: lần về gần nhất, khoảng cách và số lần."),
+        "bang-dac-biet.html": tk(
+            "Giải Đặc Biệt đủ 5 chữ số, ba cách xem: theo tuần (hàng là tuần, cột là thứ), theo tháng "
+            "(trọn một năm: hàng là ngày, cột là tháng) và theo năm (một tháng qua mọi năm: hàng là năm, "
+            "cột là ngày)."
+        ),
+        "chu-ky-dac-biet.html": tk(
+            "Từng con 00–99 ở giải Đặc Biệt: lần về gần nhất, số kỳ chưa về, chu kỳ dài nhất và số lần về trong dải."
+        ),
         "giai-db-ngay-mai.html": tk("Chọn cùng hai số cuối giải Đặc Biệt, liệt kê các lần xuất hiện từ mới đến cũ và đối chiếu kết quả của đúng ngày lịch kế tiếp. LOTO cạnh mỗi giải Đặc Biệt lấy hai số cuối của 27 giải trong chính ngày đó, giữ đủ số nháy khi trùng. Ngày thiếu hoặc đang chờ không được thay bằng ngày khác và không được tính vào tần suất kết quả hôm sau."),
         "lo-vip-nhieu-nhay.html": _lo_vip(f),
         "tan-suat-loto.html": tk("Ma trận con lô × từng kỳ: mỗi ô là số nháy của con lô ở kỳ ấy."),
@@ -693,7 +608,6 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "giai-dac-biet-theo-tong.html": tk("Tổng = (Đầu + Đuôi) mod 10. Gan theo tổng, chuyển tổng và chẵn lẻ hôm sau."),
         "dau-duoi-loto.html": tk("Phân bố chữ số đầu và chữ số đuôi của toàn bộ LOTO trong dải đã chọn."),
         "lo-gan.html": tk("Số kỳ chưa về của từng con LOTO, gan cực đại trong lịch sử, và cặp lô gan."),
-        "thong-ke-tong-hop.html": _overview(f),
         "soi-cau-vi-tri.html": (_cau(f, "Lộn thì cộng gộp nháy của cả hai chiều; số kép chỉ là một số (số bóng chỉ hiện kèm)."), [_so_bong(f)]),
         "soi-cau-loto.html": cau("Bước trúng: n hoặc số lộn của n về ở kỳ kế tiếp (≥ 1 nháy, cộng cả hai chiều)."),
         "soi-cau-hai-nhay.html": cau("Bước trúng: n về ≥ 2 nháy, hoặc n và số lộn (khác n) cùng về ở kỳ kế tiếp."),
@@ -706,7 +620,9 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "soi-path-loto-stable.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH),
         "soi-path-de-active.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH, _SOI_PATH_CHAY),
         "soi-path-de-stable.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH),
-        "dashboard.html": (_du_bao_ev(f, "Số trong bảng xác suất và danh sách gợi ý là xác suất (hoặc thứ hạng) của số ấy cho kỳ kế tiếp."), [
+        "dashboard.html": (_du_bao_ev(f, "Số trong bảng xác suất và danh sách gợi ý là xác suất (hoặc thứ hạng) của số ấy cho kỳ kế tiếp.", "Nhóm «Thành phần học máy» in các số đứng đầu của riêng thành phần ML; mỗi hàng mở được phép co về nền của chính số ấy."), [
+            ml_summary_evidence("loto"),
+            ml_summary_evidence("de"),
             _sec(".ai-status-strip", "Phạm vi và xuất xứ mô hình", _ev([_ket_qua(f), _trong_so(f)], [
                 "Ngày dữ liệu là ngày kỳ quay mới nhất đã lưu. Đây không phải ngày đích của mọi tệp dự báo.",
                 "Hai trạng thái trọng số đọc đúng xuất xứ của từng kênh: mặc định, đã học, hoặc cổng từ chối đề bạt.",
@@ -727,8 +643,6 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                 "Các số trong khối là tham số hiệu chỉnh hoặc logloss/Brier trên khối hiệu chỉnh.",
             ])),
         ]),
-        "ml_top10_loto.html": (_du_bao_ev(f, "10 số LOTO có xác suất thành phần ML cao nhất.", mode="loto"), [ml_summary_evidence("loto")]),
-        "ml_top10_de.html": (_du_bao_ev(f, "10 số Đặc Biệt có xác suất thành phần ML cao nhất.", mode="de"), [ml_summary_evidence("de")]),
         "model-quality.html": (_ev([_cham(f), _du_bao(f)], [
             "Chấm vector xác suất đã công bố của từng kỳ với kết quả thật.",
             "Mỗi khối trên trang có cách tính riêng, ghi trong khối ấy.",

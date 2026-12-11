@@ -8,7 +8,7 @@ test('Khung không dựng tooltip; tên nhóm và menu vẫn dùng được', ()
   const dom = setup(), d = dom.window.document;
   assert.equal(d.querySelector('.app-rail-tooltip'), null);
   assert.equal(d.querySelector('.app-rail [title], .app-header [title]'), null);
-  const tab = d.querySelector('[data-app-group="3"][role="tab"]');
+  const tab = d.querySelector('[data-app-group="2"][role="tab"]');
   tab.click();
   assert.equal(d.getElementById('app-panel-title').textContent, 'Thống kê LOTO');
   assert.equal(tab.getAttribute('aria-label'), 'Thống kê LOTO');

@@ -93,7 +93,7 @@ def _pages_with_selects() -> list[str]:
 
 def test_the_pages_under_test_exist() -> None:
     pages = _pages_with_selects()
-    assert len(pages) >= 20, pages
+    assert len(pages) >= 19, pages
     assert {"soi-cau-vi-tri.html", "ket-qua-mien-nam.html", "tan-suat-loto.html"} <= set(pages)
     assert all((DOCS / name).is_file() for name in TOGGLE_PAGES)
 

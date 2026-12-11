@@ -861,7 +861,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 | --- | --- | --- |
 | [`data/xsmb.csv`](data/xsmb.csv) | Dữ liệu chuẩn | Dữ liệu kết quả chuẩn |
 | [`data/source_audit.json`](data/source_audit.json) | Đồng thuận nguồn | Kiểm tra nguồn xác minh |
-| [Thống kê HTML](docs/statistics.html) | Tương tác | Bảng điều khiển thống kê có tương tác |
+| [Thống kê HTML](docs/index.html#tan-suat-loto) | Tương tác | Khối thống kê có tương tác trên trang chủ |
 | [AI/ML HTML](docs/dashboard.html) | Tương tác | Bảng điều khiển AI/ML |
 | [Phòng nghiên cứu](docs/research-lab.html) | Nghiên cứu | Bác bỏ giả thuyết / ngoài mẫu / FDR |
 | [Kết quả gần thời gian thực](docs/live.html) | Trực tiếp | Trạng thái kết quả trực tiếp |

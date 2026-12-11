@@ -10,8 +10,6 @@ PAGES = (
     ("dashboard.html", "Điều khiển AI/ML"),
     ("model-quality.html", "Chất lượng mô hình"),
     ("do-tin-cay.html", "Độ tin cậy"),
-    ("ml_top10_loto.html", "Top 10 LOTO"),
-    ("ml_top10_de.html", "Top 10 Đặc Biệt"),
 )
 
 

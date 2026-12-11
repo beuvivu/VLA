@@ -213,7 +213,7 @@ assert page.is_file() and page.stat().st_size > 1000
 text = page.read_text(encoding="utf-8")
 assert "Phòng nghiên cứu khoa học" in text
 assert "Tường lửa nghiên cứu" in text
-for name in ("index.html", "landing.html", "landing_desktop.html"):
+for name in ("index.html",):
     path = Path("docs") / name
     if path.exists():
         text = path.read_text(encoding="utf-8")
