@@ -41,7 +41,7 @@ MEASURE = """() => {
 
 def check_layout(page):
     result = page.evaluate(MEASURE)
-    assert result["cards"] == 8 and len(result["tables"]) >= 8, result
+    assert result["cards"] == 10 and len(result["tables"]) >= 10, result
     assert result["overflow"] <= 1, result
     for table in result["tables"]:
         assert min(table["left"], table["right"], table["bottom"]) >= 12, table
