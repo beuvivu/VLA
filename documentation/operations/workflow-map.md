@@ -118,7 +118,7 @@ flowchart LR
 | `inspect-reference-layout.yml` | Đo bố cục trang tham chiếu bằng trình duyệt | workflow_dispatch | — | — | — |
 | `inspect-reference-pages.yml` | Đọc cấu trúc trang tham chiếu | workflow_dispatch | — | — | — |
 | `inspect-reference-shell.yml` | Đo khung ứng dụng trang tham chiếu | workflow_dispatch | — | — | — |
-| `live-results.yml` | Kết quả XSMB gần thời gian thực | cron `19 1 * * *`, `2 2 * * *`, `47 2 * * *`, `29 3 * * *`, `11 4 * * *`, `53 4 * * *`, `37 5 * * *`, `17 6 * * *`, `7 11 * * *`; hẹn giờ ngoài `live-window`; workflow_dispatch | `update-data.yml` (API) | có | — |
+| `live-results.yml` | Kết quả XSMB gần thời gian thực | cron `23 0 * * *`, `23 1 * * *`, `23 2 * * *`, `23 3 * * *`, `23 4 * * *`, `23 5 * * *`, `23 6 * * *`, `23 7 * * *`, `23 8 * * *`, `23 9 * * *`, `23 10 * * *`, `23 11 * * *`, `23 12 * * *`, `23 13 * * *`, `23 14 * * *`, `23 15 * * *`, `23 16 * * *`, `23 17 * * *`, `23 18 * * *`, `23 19 * * *`, `23 20 * * *`, `23 21 * * *`, `23 22 * * *`, `23 23 * * *`; hẹn giờ ngoài `live-window`; workflow_dispatch | `update-data.yml` (API) | có | — |
 | `pages.yml` | Triển khai GitHub Pages | push (2 bộ lọc đường dẫn); workflow_dispatch | — | — | có |
 | `post-finalization.yml` | Kiểm toán sau hoàn tất và đối soát trực tiếp | workflow_dispatch | — | có | — |
 | `regional-results.yml` | Đồng bộ XSMT và XSMN | cron `25 13 * * *`; push (12 bộ lọc đường dẫn); workflow_dispatch | — | có | có |

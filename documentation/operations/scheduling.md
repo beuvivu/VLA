@@ -172,41 +172,95 @@ Hệ quả cần biết:
   - Vì vậy nếu `vlm-update.yml` đang chờ sau một lượt `vlm-results.yml` mà lại có lượt `vlm-results.yml` khác tới,
     lượt `vlm-update.yml` bị huỷ. Dòng lịch còn lại của nó chạy lại sau khoảng 12 giờ.
   - Từ 24-11 đến 08-12-2026, 0/28 lượt `vlm-update.yml` bị huỷ.
-- **Bộ lập lịch ngoài vẫn là cách duy nhất để chạy đúng giờ.** Từ 24-11 đến 08-12-2026 không có lượt
-  `repository_dispatch` nào tới bất kỳ workflow nào. Mọi lượt `workflow_dispatch` đều do `github-actions[bot]` gọi.
-  Nghĩa là các mốc ở mục dưới chưa được đặt, hoặc đang hỏng.
+- **Bộ lập lịch ngoài vẫn là cách duy nhất để chạy đúng giờ.** Đến 11-12-2026, kho chưa nhận một lượt
+  `repository_dispatch` nào (`actions/runs?event=repository_dispatch` trả `total_count` = 0). Mọi lượt
+  `workflow_dispatch` đều do `github-actions[bot]` gọi. Nghĩa là chưa có lời gọi nào từ bên ngoài tới được kho.
+
+### Đo lại 11-12-2026 — trễ 14–17 giờ, kỳ chốt nhờ may
+
+- Chín mốc tối 10-12 của `update-data.yml` (11:33 → 13:09 UTC) nổ lúc 04:38 → 06:32 UTC ngày 11-12, trễ khoảng
+  17 giờ. Chín mốc tối của `watchdog.yml` cũng trễ khoảng 17 giờ.
+- Các mốc của `live-results.yml` trong ngày 10-12 trễ tăng dần, từ 14 giờ 03 phút (mốc 01:19 UTC) lên 17 giờ 13
+  phút (mốc 11:07 UTC).
+- Kỳ 10-12 được chốt lúc 21:25 giờ VN. Lượt chốt ấy do mốc `15 0 * * *` của `watchdog.yml` gọi `update-data.yml`;
+  mốc này trễ 14 giờ 10 phút nên tình cờ rơi sau giờ quay.
+- Kỳ 11-12 không có lượt nào trong tối: đến 20:10 giờ VN, sau 06:32 UTC không còn lượt XSMB nào được tạo.
+- Nguyên nhân là một lỗ trong lịch. Mọi mốc XSMB (`live-results.yml`, `daily_update.yml`, `update-data.yml`,
+  `watchdog.yml`) nằm trong 00:15 → 13:09 UTC. Khoảng 13:09 → 00:15 UTC (11 giờ) không có mốc nào. Trễ 17 giờ thì
+  lỗ ấy rơi đúng vào 13:09 → 00:15 giờ VN, phủ trọn giờ quay và cả buổi tối.
+- `live-results.yml` chờ trong runner tối đa 240 phút trước khung 18:08. Muốn bắt kỳ đúng giờ, lượt chạy phải được
+  tạo trong 14:08 → 18:08 giờ VN. Với chín mốc cũ, điều đó chỉ xảy ra khi lịch trễ từ 2 đến 9 giờ. Trễ từ 10 giờ trở
+  lên thì không lượt nào rơi vào khoảng ấy.
+
+### Từ 11-12-2026 — `live-results.yml` chạy quanh ngày
+
+- `live-results.yml` có **24 dòng cron, mỗi dòng một giờ cố định** (`23 H * * *`, H = 0…23), theo cùng cách đã làm
+  với `vlm-results.yml`.
+- Lịch GitHub trễ bao nhiêu thì cũng có ít nhất bốn lượt rơi vào khoảng chờ 14:08 → 18:08 giờ VN. Sau giờ quay, các
+  lượt cách nhau không quá một giờ.
+- Lượt rơi vào 00:00 → 14:08 giờ VN thoát ngay vì «quá sớm». Lượt tới khi sổ chuẩn `data/xsmb.csv` đã có kỳ hôm nay
+  thì thoát trước khi thăm dò. Như vậy các lượt sau khi chốt không đẩy lại `live.json` và không gọi `update-data.yml`
+  thêm lần nữa.
+- `tests/repo/test_live_results_schedule.py` buộc ba điều:
+  - mỗi dòng khớp đúng một lần mỗi ngày;
+  - với mọi độ trễ từ 0 đến 24 giờ, ít nhất bốn lượt rơi vào khoảng chờ, đọc từ `window_start_min` và
+    `max_wait_seconds` của chính workflow;
+  - sau giờ quay không có khoảng trống quá một giờ.
+- `tests/repo/test_workflow_shell_behaviour.py` chạy bước thăm dò với sổ chuẩn đã có hoặc chưa có kỳ hôm nay.
+- Lịch quanh ngày vẫn phụ thuộc hàng đợi của GitHub. Kỳ có thể về trễ tới khoảng một giờ nếu lượt rơi vào khoảng chờ
+  bị GitHub bỏ. Bộ lập lịch ngoài ở mục dưới vẫn là cách duy nhất chắc chắn đúng phút.
 
 ## Cách chạy đúng giờ chắc chắn
 
-Gọi từ một bộ lập lịch bên ngoài. Cả hai workflow nay nhận
-`repository_dispatch`:
+Gọi `workflow_dispatch` từ một bộ lập lịch bên ngoài.
 
-| Workflow | `event_type` |
-|---|---|
-| `live-results.yml` | `live-window` |
-| `update-data.yml` | `daily-finalize` |
-| `vlm-results.yml` (kết quả Vietlott) | `vietlott-results` |
+| Giờ Việt Nam | UTC | Workflow | Thân yêu cầu |
+|---|---|---|---|
+| 18:05 | 11:05 | `live-results.yml` | `{"ref":"main"}` |
+| 18:35 | 11:35 | `update-data.yml` | `{"ref":"main","inputs":{"reason":"external-schedule"}}` |
+| xem bảng Vietlott | | `vlm-results.yml` | `{"ref":"main"}` |
+
+### Vì sao không dùng `repository_dispatch`
+
+- Bản trước của mục này hướng dẫn gọi `POST /repos/beuvivu/VLA/dispatches` với token **Contents: read** và
+  **Actions: write**.
+- Theo bảng quyền fine-grained token của GitHub, điểm gọi ấy cần **Contents: write**. Token tạo theo bản trước bị
+  từ chối mọi lần gọi (HTTP 403).
+- Điểm gọi `POST /repos/beuvivu/VLA/actions/workflows/<tệp>/dispatches` chỉ cần **Actions: write**. Token
+  Contents: write thì đẩy được mã vào kho; token Actions: write thì không.
+- Ba workflow vẫn nhận `repository_dispatch` (`live-window`, `daily-finalize`, `vietlott-results`). Lời gọi cũ có
+  token Contents: write vẫn chạy được.
 
 ### Bước 1 — tạo token
 
-Tạo một fine-grained personal access token với quyền **Contents: read** và
-**Actions: write** trên đúng kho này.
+Tạo một fine-grained personal access token:
 
-### Bước 2 — gọi API đúng giờ
+- Repository access: chỉ `beuvivu/VLA`.
+- Repository permissions: **Actions: Read and write**. Không cần quyền nào khác.
+- Đặt hạn và nhắc gia hạn. Token hết hạn thì lời gọi hỏng lặng lẽ, còn lịch của GitHub che mất triệu chứng.
+
+### Bước 2 — thử token bằng tay trước
+
+Chạy trong terminal của bạn:
 
 ```bash
-curl -X POST \
+curl -i -X POST \
   -H "Accept: application/vnd.github+json" \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
-  https://api.github.com/repos/beuvivu/VLA/dispatches \
-  -d '{"event_type":"live-window"}'
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/repos/beuvivu/VLA/actions/workflows/live-results.yml/dispatches \
+  -d '{"ref":"main"}'
 ```
 
-Đặt lệnh trên chạy lúc **18:05 giờ Việt Nam** (11:05 UTC) cho `live-window`, và
-**18:35 giờ Việt Nam** (11:35 UTC) cho `daily-finalize`.
+| Mã trả về | Nghĩa |
+|---|---|
+| `204` | Đúng. Tab Actions hiện lượt mới của workflow, người kích hoạt là chủ token |
+| `401` | Token sai hoặc đã hết hạn |
+| `403` | Token thiếu quyền Actions: write |
+| `404` | Sai tên kho hoặc tên tệp, hoặc token không được cấp quyền vào kho này |
+| `422` | Thân yêu cầu sai: thiếu `ref`, hoặc `inputs` có khoá workflow không khai |
 
-Vietlott (`"event_type":"vietlott-results"`), sau từng khung quay, mỗi khung hai lần phòng
-nguồn đăng chậm:
+Vietlott, sau từng khung quay, mỗi khung hai lần phòng nguồn đăng chậm:
 
 | Giờ Việt Nam | UTC | Bắt kỳ |
 |---|---|---|
@@ -214,7 +268,7 @@ nguồn đăng chậm:
 | 18:40 và 19:05 | 11:40 và 12:05 | Mega 6/45, Power 6/55, Max 3D, Max 3D Pro 18:00 |
 | 21:15 và 21:35 | 14:15 và 14:35 | Lotto 5/35 21:00 |
 
-Chưa đặt các mốc này thì `vlm-results.yml` vẫn chạy ngay sau lượt `daily-finalize` (nối bằng
+Chưa đặt các mốc này thì `vlm-results.yml` vẫn chạy ngay sau mỗi lượt `update-data.yml` (nối bằng
 `workflow_run`), nên kỳ 18:00 không phải chờ lịch của GitHub. Đo 13–15/10/2026 trước khi có hai
 đường này: lịch "mỗi 10 phút" của GitHub chạy cách nhau 1–5 giờ, kết quả Vietlott vào kho trễ
 trung vị 5,6 giờ (Mega) đến 8,6 giờ (Lotto 5/35), có kỳ 34 giờ; dự báo Lotto kỳ 21:00 gần như
@@ -224,7 +278,9 @@ không bao giờ kịp ghi trước giờ quay.
 
 Bất kỳ dịch vụ nào chạy đúng giờ đều được. Vài lựa chọn miễn phí:
 
-* **cron-job.org** — nhập URL, phương thức POST, header và body ở trên.
+* **cron-job.org** — URL như lệnh trên (đổi tên tệp workflow), phương thức POST, bốn header `Accept`,
+  `Authorization`, `X-GitHub-Api-Version`, `Content-Type: application/json`, thân yêu cầu theo bảng, múi giờ
+  `Asia/Ho_Chi_Minh`. Bật báo lỗi qua email, rồi bấm chạy thử và xác nhận nhận `204`.
 * **Cloudflare Workers Cron Triggers** — viết một worker gọi `fetch` như trên.
 * **Một máy chủ/VPS sẵn có** — thêm một dòng vào `crontab`.
 
@@ -232,5 +288,12 @@ Bất kỳ dịch vụ nào chạy đúng giờ đều được. Vài lựa ch�
 
 ## Cách kiểm chứng đã hết trễ
 
-Sau khi nối bộ lập lịch ngoài, so giờ khởi động của workflow với giờ đã đặt.
-Độ trễ của các lượt `repository_dispatch` nên xuống dưới một phút.
+Sau khi nối bộ lập lịch ngoài, so giờ khởi động của workflow với giờ đã đặt:
+
+```bash
+gh api "repos/beuvivu/VLA/actions/runs?event=workflow_dispatch&per_page=20" \
+  --jq '.workflow_runs[] | [.created_at, .name, .triggering_actor.login] | @tsv'
+```
+
+Lượt do bộ lập lịch ngoài gọi mang tên chủ token, không phải `github-actions[bot]`. Giờ tạo lượt nên lệch
+giờ đã đặt dưới một phút.
