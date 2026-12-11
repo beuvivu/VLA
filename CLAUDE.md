@@ -538,6 +538,10 @@ khi kỳ hôm nay đã có dự báo kỳ sau (`finalized`) nó bỏ `publish-re
 triển khai Pages và hậu kiểm lại. Đừng gộp lại thành một job: trang chủ khi ấy chờ ~5 phút
 pipeline. Điều kiện `if:` của các job được ĐÁNH GIÁ (kể cả `success()` ngầm định) trong
 `tests/repo/test_finalization_timing.py`; xem `documentation/operations/scheduling.md`.
+Lịch `live-results.yml` (11-12-2026): 24 dòng cron, mỗi dòng MỘT giờ cố định. Lịch GitHub trễ 14–17 giờ đã đẩy chín
+mốc cũ ra sau giờ quay hai tối liền; đừng gom lại thành vài mốc trong ngày. Lượt tới khi `data/xsmb.csv` đã có kỳ hôm nay
+thoát trước khi thăm dò (`tests/repo/test_live_results_schedule.py`). Bộ lập lịch ngoài gọi `workflow_dispatch` với token
+chỉ Actions: write; `repository_dispatch` cần Contents: write.
 
 ## Vietlott `vietlott/` — mã của VLA
 

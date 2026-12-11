@@ -28,7 +28,6 @@ def test_live_workflow_uses_utc_schedule_and_subminute_poll_loop() -> None:
     crons = re.findall(r'cron: "([^"]+)"', text)
     assert crons, "workflow live phải có ít nhất một mốc lịch"
     assert min(_vietnam_minutes(c) for c in crons) <= 14 * 60
-    assert max(_vietnam_minutes(c) for c in crons) <= 18 * 60 + 15
     assert 'POLL_SECONDS: "15"' in text
     assert 'MAX_SECONDS: "3600"' in text
     assert "refs/heads/live" in text

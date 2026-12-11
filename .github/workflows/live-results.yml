@@ -5,15 +5,30 @@ on:
   repository_dispatch:
     types: [live-window]
   schedule:
-    - cron: "19 1 * * *"
-    - cron: "2 2 * * *"
-    - cron: "47 2 * * *"
-    - cron: "29 3 * * *"
-    - cron: "11 4 * * *"
-    - cron: "53 4 * * *"
-    - cron: "37 5 * * *"
-    - cron: "17 6 * * *"
-    - cron: "7 11 * * *"
+    - cron: "23 0 * * *"
+    - cron: "23 1 * * *"
+    - cron: "23 2 * * *"
+    - cron: "23 3 * * *"
+    - cron: "23 4 * * *"
+    - cron: "23 5 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 7 * * *"
+    - cron: "23 8 * * *"
+    - cron: "23 9 * * *"
+    - cron: "23 10 * * *"
+    - cron: "23 11 * * *"
+    - cron: "23 12 * * *"
+    - cron: "23 13 * * *"
+    - cron: "23 14 * * *"
+    - cron: "23 15 * * *"
+    - cron: "23 16 * * *"
+    - cron: "23 17 * * *"
+    - cron: "23 18 * * *"
+    - cron: "23 19 * * *"
+    - cron: "23 20 * * *"
+    - cron: "23 21 * * *"
+    - cron: "23 22 * * *"
+    - cron: "23 23 * * *"
 
 permissions:
   contents: write
@@ -56,6 +71,22 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          today="$(date +%F)"
+          latest="$(python - <<'PY'
+          import csv
+          try:
+              with open("data/xsmb.csv", newline="", encoding="utf-8") as fh:
+                  print(max((row["date"][:10] for row in csv.DictReader(fh) if row.get("date")), default=""))
+          except OSError:
+              print("")
+          PY
+          )"
+          if [[ "$latest" == "$today" ]]; then
+            echo "Kỳ $today đã có trong sổ chuẩn, không cần thăm dò."
+            echo "verified=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           window_start_min=$((18 * 60 + 8))
           max_wait_seconds=$((240 * 60))

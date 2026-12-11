@@ -91,10 +91,16 @@ class LiveHarness:
         statuses: list[str],
         push_failures: int = 0,
         max_seconds: int = 3600,
+        canonical_latest: str | None = None,
     ) -> subprocess.CompletedProcess[str]:
         step = _step("live-results.yml", "live", "poll")
         script = self.tmp / "poll.sh"
         script.write_text(step["run"], encoding="utf-8")
+        if canonical_latest is not None:
+            (self.tmp / "data").mkdir(exist_ok=True)
+            (self.tmp / "data/xsmb.csv").write_text(
+                f"date,special\n2026-09-20,12345\n{canonical_latest},67890\n", encoding="utf-8"
+            )
         (self.tmp / "clock").write_text(str(int(start.timestamp())), encoding="utf-8")
         (self.tmp / "statuses").write_text("\n".join(statuses) + "\n", encoding="utf-8")
         (self.tmp / "push_failures").write_text(str(push_failures), encoding="utf-8")
@@ -179,6 +185,25 @@ def test_live_poll_leaves_too_early_starts_to_a_later_slot(live: LiveHarness, st
     assert result.returncode == 0, result.stderr[-600:]
     assert live.polls() == []
     assert "verified=false" in live.output()
+
+
+@pytest.mark.parametrize("start", ["18:40:00", "19:30:00", "23:50:00"])
+def test_live_poll_skips_a_draw_already_in_the_canonical_ledger(live: LiveHarness, start: str) -> None:
+    result = live.run(_vn(start), statuses=["complete_verified"], canonical_latest="2026-09-25")
+
+    assert result.returncode == 0, result.stderr[-600:]
+    assert live.polls() == []
+    assert live.lines("pushes") == []
+    assert "verified=false" in live.output()
+
+
+@pytest.mark.parametrize("start", ["16:09:00", "18:40:00", "23:50:00"])
+def test_live_poll_still_polls_while_the_canonical_ledger_ends_yesterday(live: LiveHarness, start: str) -> None:
+    result = live.run(_vn(start), statuses=["live", "complete_verified"], canonical_latest="2026-09-24")
+
+    assert result.returncode == 0, result.stderr[-600:]
+    assert live.polls(), "sổ chuẩn chưa có kỳ hôm nay mà bước không thăm dò"
+    assert "verified=true" in live.output()
 
 
 def test_a_transient_push_error_does_not_end_the_live_window(live: LiveHarness) -> None:
