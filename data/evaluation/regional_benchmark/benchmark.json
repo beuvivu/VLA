@@ -14,56 +14,56 @@
   "regions": {
     "mt": {
       "region_name": "Miền Trung",
-      "data_through": "2026-12-10",
+      "data_through": "2026-12-11",
       "modes": {
         "loto": {
-          "station_draws": 761,
+          "station_draws": 763,
           "stations": 14,
           "first_scored": "2025-12-17",
-          "last_scored": "2026-12-10",
+          "last_scored": "2026-12-11",
           "baseline": 0.1654862385,
           "models": {
             "deu": {
               "name": "Dự báo đều",
               "post_hoc": false,
-              "log_loss": 0.4486669293,
-              "log_loss_uniform": 0.4486669293,
+              "log_loss": 0.4486436341,
+              "log_loss_uniform": 0.4486436341,
               "skill": 0.0,
               "level": 16.548623855,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1654927727,
+                "hit_rate": 0.1654783748,
                 "chance": 0.1654862385,
-                "ci_low": 0.1647705968,
-                "ci_high": 0.1662386135,
-                "p_value": 0.24887511248875113,
-                "hits_per_draw": 1.6549277267
+                "ci_low": 0.1647456787,
+                "ci_high": 0.1662119205,
+                "p_value": 0.2455754424557544,
+                "hits_per_draw": 1.6547837484
               }
             },
             "tan_suat": {
               "name": "Tần suất lịch sử",
               "post_hoc": false,
-              "log_loss": 0.4628072878,
-              "log_loss_uniform": 0.4486669293,
-              "skill": -0.0315163825,
-              "level": 16.5135551227,
+              "log_loss": 0.4627577883,
+              "log_loss_uniform": 0.4486436341,
+              "skill": -0.0314596109,
+              "level": 16.5137964539,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1651733999,
+                "hit_rate": 0.164891163,
                 "chance": 0.1654862385,
-                "ci_low": 0.157576835,
-                "ci_high": 0.1725559678,
-                "p_value": 0.9267073292670733,
-                "hits_per_draw": 1.6517339993
+                "ci_low": 0.1575848341,
+                "ci_high": 0.1722663176,
+                "p_value": 0.8782121787821218,
+                "hits_per_draw": 1.6489116297
               },
-              "mean_gain": -0.0141403586,
-              "ci_low": -0.0155889179,
-              "ci_high": -0.0127763176,
+              "mean_gain": -0.0141141541,
+              "ci_low": -0.0154812349,
+              "ci_high": -0.0127679286,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.0019198739,
+              "detectable_gain": 0.0019155443,
               "halves": [
-                -0.0188035003,
-                -0.0094894561
+                -0.018782426,
+                -0.0094581029
               ],
               "stations": [
                 {
@@ -75,10 +75,10 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -0.0131106126,
-                  "p_value": 9.999000099990002e-05,
-                  "p_holm": 0.008399160083991601
+                  "draws": 42,
+                  "mean_gain": -0.0129159424,
+                  "p_value": 0.00019998000199980003,
+                  "p_holm": 0.011598840115988402
                 },
                 {
                   "province": "Khánh Hòa",
@@ -96,10 +96,10 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": -0.0140605237,
-                  "p_value": 9.999000099990002e-05,
-                  "p_holm": 0.008399160083991601
+                  "draws": 42,
+                  "mean_gain": -0.0138055652,
+                  "p_value": 0.00019998000199980003,
+                  "p_holm": 0.011598840115988402
                 },
                 {
                   "province": "Phú Yên",
@@ -172,27 +172,27 @@
             "tan_suat_truot": {
               "name": "Tần suất 20 kỳ gần nhất",
               "post_hoc": false,
-              "log_loss": 0.480415742,
-              "log_loss_uniform": 0.4486669293,
-              "skill": -0.0707625428,
-              "level": 16.5293475223,
+              "log_loss": 0.4803601531,
+              "log_loss_uniform": 0.4486436341,
+              "skill": -0.0706942361,
+              "level": 16.5297759472,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1605860277,
+                "hit_rate": 0.1605473575,
                 "chance": 0.1654862385,
-                "ci_low": 0.1534189846,
-                "ci_high": 0.1681505389,
-                "p_value": 0.19108089191080893,
-                "hits_per_draw": 1.6058602771
+                "ci_low": 0.1535806662,
+                "ci_high": 0.1676469404,
+                "p_value": 0.19148085191480851,
+                "hits_per_draw": 1.6054735748
               },
-              "mean_gain": -0.0317488128,
-              "ci_low": -0.0338777644,
-              "ci_high": -0.0296591106,
+              "mean_gain": -0.031716519,
+              "ci_low": -0.0336739992,
+              "ci_high": -0.029649455,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.0029120503,
+              "detectable_gain": 0.0029055269,
               "halves": [
-                -0.0324237583,
-                -0.0310756387
+                -0.032333186,
+                -0.0311014663
               ],
               "stations": [
                 {
@@ -204,8 +204,8 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -0.027888829,
+                  "draws": 42,
+                  "mean_gain": -0.0274630608,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.008399160083991601
                 },
@@ -225,8 +225,8 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": -0.029248776,
+                  "draws": 42,
+                  "mean_gain": -0.029239303,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.008399160083991601
                 },
@@ -301,27 +301,27 @@
             "bayes_thuc_nghiem": {
               "name": "Bayes thực nghiệm",
               "post_hoc": false,
-              "log_loss": 0.4486921874,
-              "log_loss_uniform": 0.4486669293,
-              "skill": -5.6296e-05,
-              "level": 16.5486680705,
+              "log_loss": 0.4486688259,
+              "log_loss_uniform": 0.4486436341,
+              "skill": -5.6151e-05,
+              "level": 16.5486679639,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1651733999,
+                "hit_rate": 0.164891163,
                 "chance": 0.1654862385,
-                "ci_low": 0.157576835,
-                "ci_high": 0.1725559678,
-                "p_value": 0.9267073292670733,
-                "hits_per_draw": 1.6517339993
+                "ci_low": 0.1575848341,
+                "ci_high": 0.1722663176,
+                "p_value": 0.8782121787821218,
+                "hits_per_draw": 1.6489116297
               },
-              "mean_gain": -2.52582e-05,
-              "ci_low": -4.17218e-05,
-              "ci_high": -1.09348e-05,
+              "mean_gain": -2.51918e-05,
+              "ci_low": -4.08491e-05,
+              "ci_high": -1.19276e-05,
               "p_value": 0.00039996000399960006,
-              "detectable_gain": 2.33308e-05,
+              "detectable_gain": 2.327e-05,
               "halves": [
-                -5.05302e-05,
-                -5.25e-08
+                -5.03988e-05,
+                -5.08e-08
               ],
               "stations": [
                 {
@@ -333,9 +333,9 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": 1.25665e-05,
-                  "p_value": 0.44685531446855314,
+                  "draws": 42,
+                  "mean_gain": 1.22684e-05,
+                  "p_value": 0.44935506449355067,
                   "p_holm": 1.0
                 },
                 {
@@ -354,9 +354,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": 6.9217e-06,
-                  "p_value": 0.7275272472752725,
+                  "draws": 42,
+                  "mean_gain": 6.7589e-06,
+                  "p_value": 0.7381261873812619,
                   "p_holm": 1.0
                 },
                 {
@@ -430,27 +430,27 @@
             "long_chu_so": {
               "name": "Chữ số theo lồng",
               "post_hoc": false,
-              "log_loss": 0.4503597275,
-              "log_loss_uniform": 0.4486669293,
-              "skill": -0.0037729507,
-              "level": 16.5216386823,
+              "log_loss": 0.45034575,
+              "log_loss_uniform": 0.4486436341,
+              "skill": -0.0037939151,
+              "level": 16.5216469502,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1693348351,
+                "hit_rate": 0.1690220308,
                 "chance": 0.1654862385,
-                "ci_low": 0.1613799825,
-                "ci_high": 0.1773460209,
-                "p_value": 0.35506449355064496,
-                "hits_per_draw": 1.6933483512
+                "ci_low": 0.1606824949,
+                "ci_high": 0.1775095754,
+                "p_value": 0.39746025397460255,
+                "hits_per_draw": 1.6902203083
               },
-              "mean_gain": -0.0016927982,
-              "ci_low": -0.0021170255,
-              "ci_high": -0.0012843976,
+              "mean_gain": -0.0017021159,
+              "ci_low": -0.0021168656,
+              "ci_high": -0.0012894835,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.0006084524,
+              "detectable_gain": 0.000608377,
               "halves": [
-                -0.0018914312,
-                -0.0014946865
+                -0.0019109502,
+                -0.0014938283
               ],
               "stations": [
                 {
@@ -458,13 +458,13 @@
                   "draws": 42,
                   "mean_gain": -0.0041521364,
                   "p_value": 0.00019998000199980003,
-                  "p_holm": 0.011198880111988802
+                  "p_holm": 0.011598840115988402
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -0.0018878441,
-                  "p_value": 0.10438956104389562,
+                  "draws": 42,
+                  "mean_gain": -0.0017897985,
+                  "p_value": 0.1121887811218878,
                   "p_holm": 1.0
                 },
                 {
@@ -483,9 +483,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": -0.0011031766,
-                  "p_value": 0.29857014298570145,
+                  "draws": 42,
+                  "mean_gain": -0.001379888,
+                  "p_value": 0.20267973202679732,
                   "p_holm": 1.0
                 },
                 {
@@ -559,27 +559,27 @@
             "long_bayes": {
               "name": "Chữ số theo lồng (Bayes thực nghiệm)",
               "post_hoc": true,
-              "log_loss": 0.4487556489,
-              "log_loss_uniform": 0.4486669293,
-              "skill": -0.0001977405,
-              "level": 16.5461248109,
+              "log_loss": 0.4487442139,
+              "log_loss_uniform": 0.4486436341,
+              "skill": -0.0002241864,
+              "level": 16.5461117754,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.16900632,
+                "hit_rate": 0.1686943768,
                 "chance": 0.1654862385,
-                "ci_low": 0.1610415499,
-                "ci_high": 0.1769896485,
-                "p_value": 0.394960503949605,
-                "hits_per_draw": 1.6900632001
+                "ci_low": 0.1605533677,
+                "ci_high": 0.1772214003,
+                "p_value": 0.44095590440955906,
+                "hits_per_draw": 1.6869437683
               },
-              "mean_gain": -8.87196e-05,
-              "ci_low": -0.0002185736,
-              "ci_high": 3.01402e-05,
-              "p_value": 0.18918108189181082,
-              "detectable_gain": 0.0001854868,
+              "mean_gain": -0.0001005798,
+              "ci_low": -0.0002314568,
+              "ci_high": 2.51368e-05,
+              "p_value": 0.13808619138086192,
+              "detectable_gain": 0.000188018,
               "halves": [
-                -0.0001321194,
-                -4.54337e-05
+                -0.0001318037,
+                -6.94377e-05
               ],
               "stations": [
                 {
@@ -591,9 +591,9 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -1.1172e-06,
-                  "p_value": 0.49205079492050796,
+                  "draws": 42,
+                  "mean_gain": -9.944e-07,
+                  "p_value": 0.5305469453054694,
                   "p_holm": 1.0
                 },
                 {
@@ -612,9 +612,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": -0.0004676392,
-                  "p_value": 0.5673432656734326,
+                  "draws": 42,
+                  "mean_gain": -0.0006762861,
+                  "p_value": 0.40805919408059194,
                   "p_holm": 1.0
                 },
                 {
@@ -682,33 +682,33 @@
                 }
               ],
               "stations_with_edge": [],
-              "p_holm": 0.37836216378362164,
+              "p_holm": 0.27617238276172384,
               "edge": false
             },
             "hoi_quy_logistic": {
               "name": "Hồi quy logistic",
               "post_hoc": false,
-              "log_loss": 0.4486798637,
-              "log_loss_uniform": 0.4486669293,
-              "skill": -2.88286e-05,
-              "level": 16.4849551489,
+              "log_loss": 0.4486551113,
+              "log_loss_uniform": 0.4486436341,
+              "skill": -2.5582e-05,
+              "level": 16.4849935539,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1670192729,
+                "hit_rate": 0.1669746614,
                 "chance": 0.1654862385,
-                "ci_low": 0.159285621,
-                "ci_high": 0.1750026631,
-                "p_value": 0.7058294170582942,
-                "hits_per_draw": 1.6701927289
+                "ci_low": 0.1594542275,
+                "ci_high": 0.1750925325,
+                "p_value": 0.702929707029297,
+                "hits_per_draw": 1.6697466142
               },
-              "mean_gain": -1.29344e-05,
-              "ci_low": -5.57894e-05,
-              "ci_high": 2.65358e-05,
-              "p_value": 0.5561443855614439,
-              "detectable_gain": 6.05299e-05,
+              "mean_gain": -1.14772e-05,
+              "ci_low": -5.37721e-05,
+              "ci_high": 2.80464e-05,
+              "p_value": 0.5889411058894111,
+              "detectable_gain": 6.04415e-05,
               "halves": [
-                -5.90898e-05,
-                3.30998e-05
+                -5.71616e-05,
+                3.40876e-05
               ],
               "stations": [
                 {
@@ -720,9 +720,9 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -0.0001026495,
-                  "p_value": 0.2852714728527147,
+                  "draws": 42,
+                  "mean_gain": -8.92515e-05,
+                  "p_value": 0.34596540345965404,
                   "p_holm": 1.0
                 },
                 {
@@ -741,9 +741,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": 1.8013e-05,
-                  "p_value": 0.783021697830217,
+                  "draws": 42,
+                  "mean_gain": 3.2487e-05,
+                  "p_value": 0.6227377262273772,
                   "p_holm": 1.0
                 },
                 {
@@ -811,7 +811,7 @@
                 }
               ],
               "stations_with_edge": [],
-              "p_holm": 0.5561443855614439,
+              "p_holm": 0.5889411058894111,
               "edge": false
             }
           },
@@ -819,47 +819,47 @@
             "nong": {
               "name": "Số nóng",
               "top_k": 10,
-              "hit_rate": 0.1605860277,
+              "hit_rate": 0.1605473575,
               "chance": 0.1654862385,
-              "ci_low": 0.1534189846,
-              "ci_high": 0.1681505389,
-              "p_value": 0.19108089191080893,
-              "hits_per_draw": 1.6058602771,
-              "p_holm": 0.5306469353064693,
+              "ci_low": 0.1535806662,
+              "ci_high": 0.1676469404,
+              "p_value": 0.19148085191480851,
+              "hits_per_draw": 1.6054735748,
+              "p_holm": 0.53994600539946,
               "edge": false
             },
             "gan": {
               "name": "Lô gan",
               "top_k": 10,
-              "hit_rate": 0.1602812715,
+              "hit_rate": 0.1602674281,
               "chance": 0.1654862385,
-              "ci_low": 0.1525473919,
-              "ci_high": 0.1679721761,
-              "p_value": 0.17688231176882313,
-              "hits_per_draw": 1.6028127151,
-              "p_holm": 0.5306469353064693,
+              "ci_low": 0.1526720055,
+              "ci_high": 0.1677368459,
+              "p_value": 0.17998200179982002,
+              "hits_per_draw": 1.6026742807,
+              "p_holm": 0.53994600539946,
               "edge": false
             },
             "lap": {
               "name": "Lặp kỳ trước",
               "top_k": 10,
-              "hit_rate": 0.166034921,
+              "hit_rate": 0.1663706555,
               "chance": 0.1654862385,
-              "ci_low": 0.1601312958,
-              "ci_high": 0.1720735809,
-              "p_value": 0.8612138786121388,
-              "hits_per_draw": 1.6603492099,
-              "p_holm": 0.8612138786121388,
+              "ci_low": 0.1603505414,
+              "ci_high": 0.1725939649,
+              "p_value": 0.7764223577642235,
+              "hits_per_draw": 1.6637065553,
+              "p_holm": 0.7764223577642235,
               "edge": false
             }
           },
           "edge": []
         },
         "de": {
-          "station_draws": 761,
+          "station_draws": 763,
           "stations": 14,
           "first_scored": "2025-12-17",
-          "last_scored": "2026-12-10",
+          "last_scored": "2026-12-11",
           "baseline": 0.01,
           "models": {
             "deu": {
@@ -885,30 +885,30 @@
             "tan_suat": {
               "name": "Tần suất lịch sử",
               "post_hoc": false,
-              "log_loss": 6.5626046776,
+              "log_loss": 6.5682919644,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.4250514992,
+              "skill": -0.4262864778,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1119987774,
+                "hit_rate": 0.1117052026,
                 "chance": 0.1,
-                "ci_low": 0.0931919973,
-                "ci_high": 0.1313350385,
-                "p_value": 0.21557844215578442,
-                "mean_rank": 49.9986859396,
+                "ci_low": 0.093518678,
+                "ci_high": 0.1306357199,
+                "p_value": 0.2248775122487751,
+                "mean_rank": 50.0609436435,
                 "chance_rank": 50.5,
-                "mrr": 0.0537114387,
+                "mrr": 0.0536078857,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -1.9574344917,
-              "ci_low": -2.1267359439,
-              "ci_high": -1.7970713704,
+              "mean_gain": -1.9631217784,
+              "ci_low": -2.1237456018,
+              "ci_high": -1.8083504206,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.2350534845,
+              "detectable_gain": 0.2347068611,
               "halves": [
-                -2.0391390708,
-                -1.8759443602
+                -2.0312686284,
+                -1.8951533233
               ],
               "stations": [
                 {
@@ -920,8 +920,8 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -2.0756965659,
+                  "draws": 42,
+                  "mean_gain": -2.1245403235,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.008399160083991601
                 },
@@ -941,8 +941,8 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": -2.0154926993,
+                  "draws": 42,
+                  "mean_gain": -2.0657698823,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.008399160083991601
                 },
@@ -1017,30 +1017,30 @@
             "tan_suat_truot": {
               "name": "Tần suất 20 kỳ gần nhất",
               "post_hoc": false,
-              "log_loss": 6.793529498,
+              "log_loss": 6.7957737002,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.4751961868,
+              "skill": -0.4756835091,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.100977109,
+                "hit_rate": 0.1007124246,
                 "chance": 0.1,
-                "ci_low": 0.0859909461,
-                "ci_high": 0.1165807329,
-                "p_value": 0.8951104889511049,
-                "mean_rank": 50.4540078844,
+                "ci_low": 0.0861642625,
+                "ci_high": 0.1160681231,
+                "p_value": 0.9267073292670733,
+                "mean_rank": 50.4783748362,
                 "chance_rank": 50.5,
-                "mrr": 0.0527527052,
+                "mrr": 0.0526680059,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -2.188359312,
-              "ci_low": -2.3115374224,
-              "ci_high": -2.0614229071,
+              "mean_gain": -2.1906035142,
+              "ci_low": -2.3102799424,
+              "ci_high": -2.0666647016,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.1841921184,
+              "detectable_gain": 0.183762647,
               "halves": [
-                -2.1387607351,
-                -2.2378277089
+                -2.1411380624,
+                -2.2399394752
               ],
               "stations": [
                 {
@@ -1052,8 +1052,8 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -2.1272261322,
+                  "draws": 42,
+                  "mean_gain": -2.1490665204,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.008399160083991601
                 },
@@ -1073,8 +1073,8 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": -2.3691389475,
+                  "draws": 42,
+                  "mean_gain": -2.3852195067,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.008399160083991601
                 },
@@ -1149,30 +1149,30 @@
             "bayes_thuc_nghiem": {
               "name": "Bayes thực nghiệm",
               "post_hoc": false,
-              "log_loss": 4.6049936627,
+              "log_loss": 4.6049942853,
               "log_loss_uniform": 4.605170186,
-              "skill": 3.83315e-05,
+              "skill": 3.81963e-05,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1119987774,
+                "hit_rate": 0.1117052026,
                 "chance": 0.1,
-                "ci_low": 0.0931919973,
-                "ci_high": 0.1313350385,
-                "p_value": 0.21557844215578442,
-                "mean_rank": 49.9986859396,
+                "ci_low": 0.093518678,
+                "ci_high": 0.1306357199,
+                "p_value": 0.2248775122487751,
+                "mean_rank": 50.0609436435,
                 "chance_rank": 50.5,
-                "mrr": 0.0537114387,
+                "mrr": 0.0536078857,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": 0.0001765233,
-              "ci_low": -0.0016651676,
-              "ci_high": 0.002213693,
-              "p_value": 0.8627137286271372,
-              "detectable_gain": 0.0028372895,
+              "mean_gain": 0.0001759007,
+              "ci_low": -0.0017821077,
+              "ci_high": 0.0020716245,
+              "p_value": 0.8653134686531346,
+              "detectable_gain": 0.0028298477,
               "halves": [
-                0.0008271018,
-                -0.0004723477
+                0.0008252563,
+                -0.0004717551
               ],
               "stations": [
                 {
@@ -1184,9 +1184,9 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -0.0027871072,
-                  "p_value": 0.31856814318568144,
+                  "draws": 42,
+                  "mean_gain": -0.0027221998,
+                  "p_value": 0.32296770322967705,
                   "p_holm": 1.0
                 },
                 {
@@ -1205,9 +1205,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": 0.0004342217,
-                  "p_value": 0.8656134386561344,
+                  "draws": 42,
+                  "mean_gain": 0.0004224308,
+                  "p_value": 0.8717128287171283,
                   "p_holm": 1.0
                 },
                 {
@@ -1281,30 +1281,30 @@
             "long_chu_so": {
               "name": "Chữ số theo lồng",
               "post_hoc": false,
-              "log_loss": 4.6070453879,
+              "log_loss": 4.607180162,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.0004071949,
+              "skill": -0.0004364607,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1119141481,
+                "hit_rate": 0.1116207951,
                 "chance": 0.1,
-                "ci_low": 0.0900110531,
-                "ci_high": 0.1336627376,
-                "p_value": 0.2816718328167183,
-                "mean_rank": 49.1452036794,
+                "ci_low": 0.0902777778,
+                "ci_high": 0.1339246605,
+                "p_value": 0.29787021297870214,
+                "mean_rank": 49.1743119266,
                 "chance_rank": 50.5,
-                "mrr": 0.0556148144,
+                "mrr": 0.055520171,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -0.0018752019,
-              "ci_low": -0.0126470076,
-              "ci_high": 0.0081342022,
-              "p_value": 0.7178282171782822,
-              "detectable_gain": 0.0145736878,
+              "mean_gain": -0.002009976,
+              "ci_low": -0.0130231571,
+              "ci_high": 0.008498141,
+              "p_value": 0.7152284771522848,
+              "detectable_gain": 0.0145467916,
               "halves": [
-                -0.0005334115,
-                -0.0032134705
+                -0.0005618428,
+                -0.0034543182
               ],
               "stations": [
                 {
@@ -1316,9 +1316,9 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": -0.0121557992,
-                  "p_value": 0.67003299670033,
+                  "draws": 42,
+                  "mean_gain": -0.010804695,
+                  "p_value": 0.6913308669133087,
                   "p_holm": 1.0
                 },
                 {
@@ -1337,9 +1337,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": 0.0077180157,
-                  "p_value": 0.7473252674732527,
+                  "draws": 42,
+                  "mean_gain": 0.0039348817,
+                  "p_value": 0.8760123987601239,
                   "p_holm": 1.0
                 },
                 {
@@ -1413,30 +1413,30 @@
             "long_bayes": {
               "name": "Chữ số theo lồng (Bayes thực nghiệm)",
               "post_hoc": true,
-              "log_loss": 4.6038713536,
+              "log_loss": 4.6040195577,
               "log_loss_uniform": 4.605170186,
-              "skill": 0.0002820379,
+              "skill": 0.0002498558,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1125711783,
+                "hit_rate": 0.1122761031,
                 "chance": 0.1,
-                "ci_low": 0.090579234,
-                "ci_high": 0.1345565996,
-                "p_value": 0.25907409259074093,
-                "mean_rank": 49.1031537451,
+                "ci_low": 0.0906844854,
+                "ci_high": 0.1350288513,
+                "p_value": 0.27747225277472254,
+                "mean_rank": 49.129750983,
                 "chance_rank": 50.5,
-                "mrr": 0.0556502852,
+                "mrr": 0.055557576,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": 0.0012988324,
-              "ci_low": -0.0017829906,
-              "ci_high": 0.0040661775,
-              "p_value": 0.39466053394660533,
-              "detectable_gain": 0.0041999201,
+              "mean_gain": 0.0011506283,
+              "ci_low": -0.0019965443,
+              "ci_high": 0.0038600982,
+              "p_value": 0.45755424457554245,
+              "detectable_gain": 0.0042089657,
               "halves": [
-                -0.0007454613,
-                0.0033377606
+                -0.0007435467,
+                0.0030398447
               ],
               "stations": [
                 {
@@ -1448,9 +1448,9 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": 5.207e-05,
-                  "p_value": 0.5888411158884111,
+                  "draws": 42,
+                  "mean_gain": 5.2352e-05,
+                  "p_value": 0.5705429457054294,
                   "p_holm": 1.0
                 },
                 {
@@ -1469,9 +1469,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": 0.0083579545,
-                  "p_value": 0.6402359764023597,
+                  "draws": 42,
+                  "mean_gain": 0.0055269084,
+                  "p_value": 0.7631236876312368,
                   "p_holm": 1.0
                 },
                 {
@@ -1545,30 +1545,30 @@
             "hoi_quy_logistic": {
               "name": "Hồi quy logistic",
               "post_hoc": false,
-              "log_loss": 4.6061153412,
+              "log_loss": 4.6061746029,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.0002052379,
+              "skill": -0.0002181064,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1064388962,
+                "hit_rate": 0.1061598952,
                 "chance": 0.1,
-                "ci_low": 0.0854867052,
-                "ci_high": 0.129506008,
-                "p_value": 0.5944405559444056,
-                "mean_rank": 49.8659658344,
+                "ci_low": 0.0843187019,
+                "ci_high": 0.1293395288,
+                "p_value": 0.5965403459654035,
+                "mean_rank": 49.9285714286,
                 "chance_rank": 50.5,
-                "mrr": 0.0473704559,
+                "mrr": 0.047283524,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -0.0009451553,
-              "ci_low": -0.0028910528,
-              "ci_high": 0.0010135744,
-              "p_value": 0.3434656534346565,
-              "detectable_gain": 0.0026557178,
+              "mean_gain": -0.0010044169,
+              "ci_low": -0.0029820532,
+              "ci_high": 0.0008324525,
+              "p_value": 0.31856814318568144,
+              "detectable_gain": 0.0026513467,
               "halves": [
-                2.7506e-05,
-                -0.0019152636
+                2.95744e-05,
+                -0.0020357014
               ],
               "stations": [
                 {
@@ -1580,9 +1580,9 @@
                 },
                 {
                   "province": "Gia Lai",
-                  "draws": 41,
-                  "mean_gain": 0.0005324397,
-                  "p_value": 0.8471152884711529,
+                  "draws": 42,
+                  "mean_gain": -5.02272e-05,
+                  "p_value": 0.9867013298670133,
                   "p_holm": 1.0
                 },
                 {
@@ -1601,9 +1601,9 @@
                 },
                 {
                   "province": "Ninh Thuận",
-                  "draws": 41,
-                  "mean_gain": 0.0026021754,
-                  "p_value": 0.404959504049595,
+                  "draws": 42,
+                  "mean_gain": 0.0019886144,
+                  "p_value": 0.5203479652034797,
                   "p_holm": 1.0
                 },
                 {
@@ -1679,14 +1679,14 @@
             "nong": {
               "name": "Số nóng",
               "top_k": 10,
-              "hit_rate": 0.100977109,
+              "hit_rate": 0.1007124246,
               "chance": 0.1,
-              "ci_low": 0.0859909461,
-              "ci_high": 0.1165807329,
-              "p_value": 0.8951104889511049,
-              "mean_rank": 50.4540078844,
+              "ci_low": 0.0861642625,
+              "ci_high": 0.1160681231,
+              "p_value": 0.9267073292670733,
+              "mean_rank": 50.4783748362,
               "chance_rank": 50.5,
-              "mrr": 0.0527527052,
+              "mrr": 0.0526680059,
               "chance_mrr": 0.0518737752,
               "p_holm": 1.0,
               "edge": false
@@ -1694,14 +1694,14 @@
             "gan": {
               "name": "Lô gan",
               "top_k": 10,
-              "hit_rate": 0.0994438022,
+              "hit_rate": 0.0996731296,
               "chance": 0.1,
-              "ci_low": 0.0932672957,
-              "ci_high": 0.1059389226,
-              "p_value": 0.8639136086391361,
-              "mean_rank": 50.9724047306,
+              "ci_low": 0.0939171879,
+              "ci_high": 0.1060269709,
+              "p_value": 0.922007799220078,
+              "mean_rank": 50.9102228047,
               "chance_rank": 50.5,
-              "mrr": 0.0515961641,
+              "mrr": 0.0516846534,
               "chance_mrr": 0.0518737752,
               "p_holm": 1.0,
               "edge": false
@@ -1709,14 +1709,14 @@
             "lap": {
               "name": "Lặp kỳ trước",
               "top_k": 10,
-              "hit_rate": 0.0980766933,
+              "hit_rate": 0.0980579054,
               "chance": 0.1,
-              "ci_low": 0.0932796018,
-              "ci_high": 0.1041025756,
-              "p_value": 0.5906409359064093,
-              "mean_rank": 50.605781866,
+              "ci_low": 0.093255132,
+              "ci_high": 0.1040333139,
+              "p_value": 0.5821417858214178,
+              "mean_rank": 50.6068152031,
               "chance_rank": 50.5,
-              "mrr": 0.0498476224,
+              "mrr": 0.0498278298,
               "chance_mrr": 0.0518737752,
               "p_holm": 1.0,
               "edge": false
@@ -1726,60 +1726,60 @@
         }
       },
       "station_edges": [],
-      "reading": "Miền Trung: CHƯA CHỨNG MINH ĐƯỢC LỢI THẾ DỰ BÁO cho lô và đuôi Đặc Biệt: không cách nào trong 6 mô hình xác suất và 3 cách xếp hạng thắng dự báo đều trên 761 kỳ ngoài mẫu sau hiệu chỉnh Holm."
+      "reading": "Miền Trung: CHƯA CHỨNG MINH ĐƯỢC LỢI THẾ DỰ BÁO cho lô và đuôi Đặc Biệt: không cách nào trong 6 mô hình xác suất và 3 cách xếp hạng thắng dự báo đều trên 763 kỳ ngoài mẫu sau hiệu chỉnh Holm."
     },
     "mn": {
       "region_name": "Miền Nam",
-      "data_through": "2026-12-10",
+      "data_through": "2026-12-11",
       "modes": {
         "loto": {
-          "station_draws": 927,
+          "station_draws": 930,
           "stations": 21,
           "first_scored": "2025-12-20",
-          "last_scored": "2026-12-10",
+          "last_scored": "2026-12-11",
           "baseline": 0.1654862385,
           "models": {
             "deu": {
               "name": "Dự báo đều",
               "post_hoc": false,
-              "log_loss": 0.4484368886,
-              "log_loss_uniform": 0.4484368886,
+              "log_loss": 0.4484785523,
+              "log_loss_uniform": 0.4484785523,
               "skill": 0.0,
               "level": 16.548623855,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1653505933,
+                "hit_rate": 0.1653763441,
                 "chance": 0.1654862385,
-                "ci_low": 0.1646253901,
-                "ci_high": 0.166091306,
-                "p_value": 0.5033496650334967,
-                "hits_per_draw": 1.6535059331
+                "ci_low": 0.1646467494,
+                "ci_high": 0.1661318028,
+                "p_value": 0.5035496450354965,
+                "hits_per_draw": 1.6537634409
               }
             },
             "tan_suat": {
               "name": "Tần suất lịch sử",
               "post_hoc": false,
-              "log_loss": 0.4639452204,
-              "log_loss_uniform": 0.4484368886,
-              "skill": -0.0345830867,
-              "level": 16.5872704918,
+              "log_loss": 0.4639694398,
+              "log_loss_uniform": 0.4484785523,
+              "skill": -0.0345409772,
+              "level": 16.5875551529,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1658211467,
+                "hit_rate": 0.1657952004,
                 "chance": 0.1654862385,
-                "ci_low": 0.1593193099,
-                "ci_high": 0.1721107218,
-                "p_value": 0.8804119588041196,
-                "hits_per_draw": 1.6582114672
+                "ci_low": 0.1596371549,
+                "ci_high": 0.1723561588,
+                "p_value": 0.9049095090490951,
+                "hits_per_draw": 1.6579520037
               },
-              "mean_gain": -0.0155083318,
-              "ci_low": -0.0170206839,
-              "ci_high": -0.0140374435,
+              "mean_gain": -0.0154908875,
+              "ci_low": -0.0170568339,
+              "ci_high": -0.0140295709,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.0019875939,
+              "detectable_gain": 0.0019819671,
               "halves": [
-                -0.0209772608,
-                -0.0100511893
+                -0.0209685036,
+                -0.0100132713
               ],
               "stations": [
                 {
@@ -1791,8 +1791,8 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -0.0162417137,
+                  "draws": 42,
+                  "mean_gain": -0.0163046647,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -1882,8 +1882,8 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0175524042,
+                  "draws": 42,
+                  "mean_gain": -0.0174703482,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -1896,8 +1896,8 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -0.0163223919,
+                  "draws": 42,
+                  "mean_gain": -0.0158697172,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -1937,27 +1937,27 @@
             "tan_suat_truot": {
               "name": "Tần suất 20 kỳ gần nhất",
               "post_hoc": false,
-              "log_loss": 0.4799940187,
-              "log_loss_uniform": 0.4484368886,
-              "skill": -0.0703713966,
-              "level": 16.5572802339,
+              "log_loss": 0.4800892923,
+              "log_loss_uniform": 0.4484785523,
+              "skill": -0.0704843961,
+              "level": 16.5575125543,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1664612445,
+                "hit_rate": 0.1664065145,
                 "chance": 0.1654862385,
-                "ci_low": 0.1601903188,
-                "ci_high": 0.1730032433,
-                "p_value": 0.7283271672832716,
-                "hits_per_draw": 1.664612445
+                "ci_low": 0.1598745871,
+                "ci_high": 0.1729900216,
+                "p_value": 0.7563243675632437,
+                "hits_per_draw": 1.6640651452
               },
-              "mean_gain": -0.0315571301,
-              "ci_low": -0.0334341274,
-              "ci_high": -0.0297434349,
+              "mean_gain": -0.0316107399,
+              "ci_low": -0.0335493321,
+              "ci_high": -0.0297088625,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.0028061717,
+              "detectable_gain": 0.0028087229,
               "halves": [
-                -0.0323018243,
-                -0.0308140409
+                -0.0323773694,
+                -0.0308441104
               ],
               "stations": [
                 {
@@ -1969,8 +1969,8 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -0.0365422374,
+                  "draws": 42,
+                  "mean_gain": -0.0382198973,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -2060,8 +2060,8 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0350190495,
+                  "draws": 42,
+                  "mean_gain": -0.0352039612,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -2074,8 +2074,8 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -0.033018837,
+                  "draws": 42,
+                  "mean_gain": -0.032107417,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -2115,27 +2115,27 @@
             "bayes_thuc_nghiem": {
               "name": "Bayes thực nghiệm",
               "post_hoc": false,
-              "log_loss": 0.4484725165,
-              "log_loss_uniform": 0.4484368886,
-              "skill": -7.94492e-05,
-              "level": 16.5504712935,
+              "log_loss": 0.448514294,
+              "log_loss_uniform": 0.4484785523,
+              "skill": -7.96954e-05,
+              "level": 16.5504814497,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1658211467,
+                "hit_rate": 0.1657952004,
                 "chance": 0.1654862385,
-                "ci_low": 0.1593193099,
-                "ci_high": 0.1721107218,
-                "p_value": 0.8804119588041196,
-                "hits_per_draw": 1.6582114672
+                "ci_low": 0.1596371549,
+                "ci_high": 0.1723561588,
+                "p_value": 0.9049095090490951,
+                "hits_per_draw": 1.6579520037
               },
-              "mean_gain": -3.5628e-05,
-              "ci_low": -9.28816e-05,
-              "ci_high": 2.04435e-05,
-              "p_value": 0.1937806219378062,
-              "detectable_gain": 7.7871e-05,
+              "mean_gain": -3.57417e-05,
+              "ci_low": -9.23452e-05,
+              "ci_high": 1.71396e-05,
+              "p_value": 0.19238076192380762,
+              "detectable_gain": 7.76353e-05,
               "halves": [
-                -6.14438e-05,
-                -9.8677e-06
+                -6.18504e-05,
+                -9.6329e-06
               ],
               "stations": [
                 {
@@ -2147,9 +2147,9 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -0.0001182306,
-                  "p_value": 0.2566743325667433,
+                  "draws": 42,
+                  "mean_gain": -0.0001238995,
+                  "p_value": 0.22197780221977803,
                   "p_holm": 1.0
                 },
                 {
@@ -2238,9 +2238,9 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0001184005,
-                  "p_value": 0.16618338166183383,
+                  "draws": 42,
+                  "mean_gain": -0.0001201851,
+                  "p_value": 0.1563843615638436,
                   "p_holm": 1.0
                 },
                 {
@@ -2252,9 +2252,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -7.88961e-05,
-                  "p_value": 0.43325667433256676,
+                  "draws": 42,
+                  "mean_gain": -6.89929e-05,
+                  "p_value": 0.4911508849115088,
                   "p_holm": 1.0
                 },
                 {
@@ -2289,33 +2289,33 @@
               "stations_with_edge": [
                 "Bến Tre"
               ],
-              "p_holm": 0.3875612438756124,
+              "p_holm": 0.38476152384761525,
               "edge": false
             },
             "long_chu_so": {
               "name": "Chữ số theo lồng",
               "post_hoc": false,
-              "log_loss": 0.4501292321,
-              "log_loss_uniform": 0.4484368886,
-              "skill": -0.0037738723,
-              "level": 16.5165260391,
+              "log_loss": 0.4501746719,
+              "log_loss_uniform": 0.4484785523,
+              "skill": -0.0037819413,
+              "level": 16.5165703636,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1695738943,
+                "hit_rate": 0.1694569892,
                 "chance": 0.1654862385,
-                "ci_low": 0.1624240388,
-                "ci_high": 0.177357368,
-                "p_value": 0.26447355264473554,
-                "hits_per_draw": 1.6957389428
+                "ci_low": 0.1623563201,
+                "ci_high": 0.1769632106,
+                "p_value": 0.2810718928107189,
+                "hits_per_draw": 1.6945698925
               },
-              "mean_gain": -0.0016923435,
-              "ci_low": -0.0021527588,
-              "ci_high": -0.0012467721,
+              "mean_gain": -0.0016961195,
+              "ci_low": -0.0021224024,
+              "ci_high": -0.0012533597,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.0006277766,
+              "detectable_gain": 0.00062587,
               "halves": [
-                -0.0021531303,
-                -0.0012325498
+                -0.0021751047,
+                -0.0012171344
               ],
               "stations": [
                 {
@@ -2327,10 +2327,10 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -0.002007319,
-                  "p_value": 0.005699430056994301,
-                  "p_holm": 0.45025497450254975
+                  "draws": 42,
+                  "mean_gain": -0.0020961532,
+                  "p_value": 0.0037996200379962005,
+                  "p_holm": 0.30016998300169984
                 },
                 {
                   "province": "Bình Phước",
@@ -2418,9 +2418,9 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0018066128,
-                  "p_value": 0.055694430556944306,
+                  "draws": 42,
+                  "mean_gain": -0.0017985051,
+                  "p_value": 0.0466953304669533,
                   "p_holm": 1.0
                 },
                 {
@@ -2432,9 +2432,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -0.0022319885,
-                  "p_value": 0.11638836116388361,
+                  "draws": 42,
+                  "mean_gain": -0.0022118048,
+                  "p_value": 0.10828917108289171,
                   "p_holm": 1.0
                 },
                 {
@@ -2475,27 +2475,27 @@
             "long_bayes": {
               "name": "Chữ số theo lồng (Bayes thực nghiệm)",
               "post_hoc": true,
-              "log_loss": 0.4486178461,
-              "log_loss_uniform": 0.4484368886,
-              "skill": -0.0004035296,
-              "level": 16.5442242776,
+              "log_loss": 0.4486589328,
+              "log_loss_uniform": 0.4484785523,
+              "skill": -0.0004022053,
+              "level": 16.5442384697,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.169789644,
+                "hit_rate": 0.169672043,
                 "chance": 0.1654862385,
-                "ci_low": 0.1626845099,
-                "ci_high": 0.1775402299,
-                "p_value": 0.24147585241475852,
-                "hits_per_draw": 1.6978964401
+                "ci_low": 0.1623933334,
+                "ci_high": 0.1773120349,
+                "p_value": 0.25717428257174285,
+                "hits_per_draw": 1.6967204301
               },
-              "mean_gain": -0.0001809576,
-              "ci_low": -0.0003608733,
-              "ci_high": -3.6201e-06,
-              "p_value": 0.044295570442955706,
-              "detectable_gain": 0.0002467156,
+              "mean_gain": -0.0001803805,
+              "ci_low": -0.0003563658,
+              "ci_high": -9.969e-06,
+              "p_value": 0.045295470452954706,
+              "detectable_gain": 0.000245921,
               "halves": [
-                -0.0003350499,
-                -2.71974e-05
+                -0.0003559368,
+                -4.8241e-06
               ],
               "stations": [
                 {
@@ -2507,9 +2507,9 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -2.949e-07,
-                  "p_value": 0.571942805719428,
+                  "draws": 42,
+                  "mean_gain": -4.128e-07,
+                  "p_value": 0.42925707429257076,
                   "p_holm": 1.0
                 },
                 {
@@ -2598,9 +2598,9 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -2.054e-07,
-                  "p_value": 0.7769223077692231,
+                  "draws": 42,
+                  "mean_gain": -2.256e-07,
+                  "p_value": 0.7426257374262574,
                   "p_holm": 1.0
                 },
                 {
@@ -2612,9 +2612,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": 3.211e-07,
-                  "p_value": 0.7175282471752825,
+                  "draws": 42,
+                  "mean_gain": 3.165e-07,
+                  "p_value": 0.7128287171282872,
                   "p_holm": 1.0
                 },
                 {
@@ -2649,33 +2649,33 @@
               "stations_with_edge": [
                 "Bến Tre"
               ],
-              "p_holm": 0.13288671132886712,
+              "p_holm": 0.13588641135886412,
               "edge": false
             },
             "hoi_quy_logistic": {
               "name": "Hồi quy logistic",
               "post_hoc": false,
-              "log_loss": 0.4484778407,
-              "log_loss_uniform": 0.4484368886,
-              "skill": -9.1322e-05,
-              "level": 16.5948034243,
+              "log_loss": 0.4485205363,
+              "log_loss_uniform": 0.4484785523,
+              "skill": -9.36142e-05,
+              "level": 16.5946992534,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1685832434,
+                "hit_rate": 0.1685770609,
                 "chance": 0.1654862385,
-                "ci_low": 0.1615567359,
-                "ci_high": 0.1755563689,
-                "p_value": 0.36006399360063995,
-                "hits_per_draw": 1.6858324344
+                "ci_low": 0.1617651475,
+                "ci_high": 0.1755427457,
+                "p_value": 0.36566343365663434,
+                "hits_per_draw": 1.6857706093
               },
-              "mean_gain": -4.09522e-05,
-              "ci_low": -0.0001054502,
-              "ci_high": 2.64016e-05,
-              "p_value": 0.22917708229177083,
-              "detectable_gain": 9.36932e-05,
+              "mean_gain": -4.19839e-05,
+              "ci_low": -0.0001083499,
+              "ci_high": 2.51986e-05,
+              "p_value": 0.20737926207379262,
+              "detectable_gain": 9.34539e-05,
               "halves": [
-                -5.40321e-05,
-                -2.79004e-05
+                -5.72956e-05,
+                -2.66723e-05
               ],
               "stations": [
                 {
@@ -2687,9 +2687,9 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -7.55182e-05,
-                  "p_value": 0.5801419858014198,
+                  "draws": 42,
+                  "mean_gain": -0.0001003968,
+                  "p_value": 0.45545445455454453,
                   "p_holm": 1.0
                 },
                 {
@@ -2778,9 +2778,9 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0001327415,
-                  "p_value": 0.2151784821517848,
+                  "draws": 42,
+                  "mean_gain": -0.0001351574,
+                  "p_value": 0.1994800519948005,
                   "p_holm": 1.0
                 },
                 {
@@ -2792,9 +2792,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -0.0002678981,
-                  "p_value": 0.10068993100689931,
+                  "draws": 42,
+                  "mean_gain": -0.0002550384,
+                  "p_value": 0.11068893110688931,
                   "p_holm": 1.0
                 },
                 {
@@ -2827,7 +2827,7 @@
                 }
               ],
               "stations_with_edge": [],
-              "p_holm": 0.3875612438756124,
+              "p_holm": 0.38476152384761525,
               "edge": false
             }
           },
@@ -2835,47 +2835,47 @@
             "nong": {
               "name": "Số nóng",
               "top_k": 10,
-              "hit_rate": 0.1664612445,
+              "hit_rate": 0.1664065145,
               "chance": 0.1654862385,
-              "ci_low": 0.1601903188,
-              "ci_high": 0.1730032433,
-              "p_value": 0.7283271672832716,
-              "hits_per_draw": 1.664612445,
-              "p_holm": 0.8087191280871913,
+              "ci_low": 0.1598745871,
+              "ci_high": 0.1729900216,
+              "p_value": 0.7563243675632437,
+              "hits_per_draw": 1.6640651452,
+              "p_holm": 0.9149085091490851,
               "edge": false
             },
             "gan": {
               "name": "Lô gan",
               "top_k": 10,
-              "hit_rate": 0.1623964915,
+              "hit_rate": 0.1627328469,
               "chance": 0.1654862385,
-              "ci_low": 0.1556385928,
-              "ci_high": 0.1693528652,
-              "p_value": 0.40435956404359563,
-              "hits_per_draw": 1.623964915,
-              "p_holm": 0.8087191280871913,
+              "ci_low": 0.1556318916,
+              "ci_high": 0.1696706845,
+              "p_value": 0.45745425457454253,
+              "hits_per_draw": 1.627328469,
+              "p_holm": 0.9149085091490851,
               "edge": false
             },
             "lap": {
               "name": "Lặp kỳ trước",
               "top_k": 10,
-              "hit_rate": 0.1691679691,
+              "hit_rate": 0.1693292728,
               "chance": 0.1654862385,
-              "ci_low": 0.1641656176,
-              "ci_high": 0.1745671353,
-              "p_value": 0.1616838316168383,
-              "hits_per_draw": 1.691679691,
-              "p_holm": 0.4850514948505149,
+              "ci_low": 0.1641234675,
+              "ci_high": 0.1743706438,
+              "p_value": 0.1364863513648635,
+              "hits_per_draw": 1.6932927279,
+              "p_holm": 0.4094590540945905,
               "edge": false
             }
           },
           "edge": []
         },
         "de": {
-          "station_draws": 927,
+          "station_draws": 930,
           "stations": 21,
           "first_scored": "2025-12-20",
-          "last_scored": "2026-12-10",
+          "last_scored": "2026-12-11",
           "baseline": 0.01,
           "models": {
             "deu": {
@@ -2901,30 +2901,30 @@
             "tan_suat": {
               "name": "Tần suất lịch sử",
               "post_hoc": false,
-              "log_loss": 6.7642460813,
+              "log_loss": 6.7606696667,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.4688373737,
+              "skill": -0.4680607651,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1006129495,
+                "hit_rate": 0.1003384041,
                 "chance": 0.1,
-                "ci_low": 0.0844161569,
-                "ci_high": 0.1169628514,
-                "p_value": 0.946905309469053,
-                "mean_rank": 51.4541531823,
+                "ci_low": 0.0850323741,
+                "ci_high": 0.117322777,
+                "p_value": 0.9671032896710329,
+                "mean_rank": 51.4306451613,
                 "chance_rank": 50.5,
-                "mrr": 0.0499176902,
+                "mrr": 0.0498576346,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -2.1590758953,
-              "ci_low": -2.2989615383,
-              "ci_high": -2.0222121162,
+              "mean_gain": -2.1554994807,
+              "ci_low": -2.2916911132,
+              "ci_high": -2.0119591,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.201688683,
+              "detectable_gain": 0.201440744,
               "halves": [
-                -2.2533640359,
-                -2.0649909619
+                -2.2497195102,
+                -2.0612794512
               ],
               "stations": [
                 {
@@ -2936,8 +2936,8 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -2.6217311559,
+                  "draws": 42,
+                  "mean_gain": -2.5476902681,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -3027,8 +3027,8 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -2.1714754957,
+                  "draws": 42,
+                  "mean_gain": -2.1081549808,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -3041,8 +3041,8 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -1.8169987655,
+                  "draws": 42,
+                  "mean_gain": -1.8720019945,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -3082,30 +3082,30 @@
             "tan_suat_truot": {
               "name": "Tần suất 20 kỳ gần nhất",
               "post_hoc": false,
-              "log_loss": 6.8181043764,
+              "log_loss": 6.8207869192,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.4805325539,
+              "skill": -0.4811150606,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.0986368305,
+                "hit_rate": 0.0983186471,
                 "chance": 0.1,
-                "ci_low": 0.0838660654,
-                "ci_high": 0.112444625,
-                "p_value": 0.8543145685431457,
-                "mean_rank": 50.7874865156,
+                "ci_low": 0.0851502633,
+                "ci_high": 0.1119543646,
+                "p_value": 0.813018698130187,
+                "mean_rank": 50.8172043011,
                 "chance_rank": 50.5,
-                "mrr": 0.0536825209,
+                "mrr": 0.0535746744,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -2.2129341904,
-              "ci_low": -2.3285305294,
-              "ci_high": -2.1056011509,
+              "mean_gain": -2.2156167332,
+              "ci_low": -2.3221266935,
+              "ci_high": -2.1022848328,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.1653266742,
+              "detectable_gain": 0.164850001,
               "halves": [
-                -2.2303079565,
-                -2.1955978678
+                -2.2338099543,
+                -2.197423512
               ],
               "stations": [
                 {
@@ -3117,8 +3117,8 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -2.3691389475,
+                  "draws": 42,
+                  "mean_gain": -2.3852195067,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -3208,8 +3208,8 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -2.6900457074,
+                  "draws": 42,
+                  "mean_gain": -2.6984856296,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -3222,8 +3222,8 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -1.8063193722,
+                  "draws": 42,
+                  "mean_gain": -1.8358003976,
                   "p_value": 9.999000099990002e-05,
                   "p_holm": 0.012598740125987402
                 },
@@ -3263,30 +3263,30 @@
             "bayes_thuc_nghiem": {
               "name": "Bayes thực nghiệm",
               "post_hoc": false,
-              "log_loss": 4.6057856978,
+              "log_loss": 4.605783694,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.0001336567,
+              "skill": -0.0001332216,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.1006129495,
+                "hit_rate": 0.1003384041,
                 "chance": 0.1,
-                "ci_low": 0.0844161569,
-                "ci_high": 0.1169628514,
-                "p_value": 0.946905309469053,
-                "mean_rank": 51.4541531823,
+                "ci_low": 0.0850323741,
+                "ci_high": 0.117322777,
+                "p_value": 0.9671032896710329,
+                "mean_rank": 51.4306451613,
                 "chance_rank": 50.5,
-                "mrr": 0.0499176902,
+                "mrr": 0.0498576346,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -0.0006155118,
-              "ci_low": -0.0011166267,
-              "ci_high": -9.24733e-05,
-              "p_value": 0.0173982601739826,
-              "detectable_gain": 0.0007715892,
+              "mean_gain": -0.000613508,
+              "ci_low": -0.001150117,
+              "ci_high": -5.79123e-05,
+              "p_value": 0.017698230176982303,
+              "detectable_gain": 0.0007691058,
               "halves": [
-                -0.0011253899,
-                -0.0001067326
+                -0.0011205065,
+                -0.0001065095
               ],
               "stations": [
                 {
@@ -3298,9 +3298,9 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -0.000542546,
-                  "p_value": 0.3725627437256274,
+                  "draws": 42,
+                  "mean_gain": -0.0005286998,
+                  "p_value": 0.38506149385061494,
                   "p_holm": 1.0
                 },
                 {
@@ -3389,8 +3389,8 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0010943429,
+                  "draws": 42,
+                  "mean_gain": -0.0010673587,
                   "p_value": 0.03469653034696531,
                   "p_holm": 1.0
                 },
@@ -3403,9 +3403,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -0.0010845876,
-                  "p_value": 0.05319468053194681,
+                  "draws": 42,
+                  "mean_gain": -0.0010602164,
+                  "p_value": 0.047795220477952205,
                   "p_holm": 1.0
                 },
                 {
@@ -3438,36 +3438,36 @@
                 }
               ],
               "stations_with_edge": [],
-              "p_holm": 0.0347965203479652,
+              "p_holm": 0.035396460353964605,
               "edge": false
             },
             "long_chu_so": {
               "name": "Chữ số theo lồng",
               "post_hoc": false,
-              "log_loss": 4.6287191721,
+              "log_loss": 4.6288221668,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.0051135974,
+              "skill": -0.0051359624,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.0764113628,
+                "hit_rate": 0.0761648746,
                 "chance": 0.1,
-                "ci_low": 0.0608017122,
-                "ci_high": 0.0941816498,
-                "p_value": 0.0071992800719928,
-                "mean_rank": 52.9482200647,
+                "ci_low": 0.05979141,
+                "ci_high": 0.0936280349,
+                "p_value": 0.006899310068993101,
+                "mean_rank": 52.9752688172,
                 "chance_rank": 50.5,
-                "mrr": 0.0456769361,
+                "mrr": 0.0455969017,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -0.0235489861,
-              "ci_low": -0.0336381974,
-              "ci_high": -0.0134498772,
+              "mean_gain": -0.0236519808,
+              "ci_low": -0.033067006,
+              "ci_high": -0.0135145001,
               "p_value": 9.999000099990002e-05,
-              "detectable_gain": 0.0141688963,
+              "detectable_gain": 0.0141313265,
               "halves": [
-                -0.0380346965,
-                -0.009094495
+                -0.0382387564,
+                -0.0090652052
               ],
               "stations": [
                 {
@@ -3479,9 +3479,9 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -0.025690679,
-                  "p_value": 0.2936706329367063,
+                  "draws": 42,
+                  "mean_gain": -0.0271621031,
+                  "p_value": 0.26847315268473154,
                   "p_holm": 1.0
                 },
                 {
@@ -3570,9 +3570,9 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0172197629,
-                  "p_value": 0.48235176482351766,
+                  "draws": 42,
+                  "mean_gain": -0.0153200018,
+                  "p_value": 0.5317468253174683,
                   "p_holm": 1.0
                 },
                 {
@@ -3584,9 +3584,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -0.0229976726,
-                  "p_value": 0.411958804119588,
+                  "draws": 42,
+                  "mean_gain": -0.0258194352,
+                  "p_value": 0.3508649135086491,
                   "p_holm": 1.0
                 },
                 {
@@ -3625,30 +3625,30 @@
             "long_bayes": {
               "name": "Chữ số theo lồng (Bayes thực nghiệm)",
               "post_hoc": true,
-              "log_loss": 4.6123981645,
+              "log_loss": 4.6123750396,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.0015695356,
+              "skill": -0.0015645141,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.0780294858,
+                "hit_rate": 0.0777777778,
                 "chance": 0.1,
-                "ci_low": 0.0625429465,
-                "ci_high": 0.0956698959,
-                "p_value": 0.0122987701229877,
-                "mean_rank": 52.975188781,
+                "ci_low": 0.0608177187,
+                "ci_high": 0.0952125759,
+                "p_value": 0.0124987501249875,
+                "mean_rank": 53.0043010753,
                 "chance_rank": 50.5,
-                "mrr": 0.0456975938,
+                "mrr": 0.0456159161,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -0.0072279785,
-              "ci_low": -0.0108825385,
-              "ci_high": -0.003582804,
-              "p_value": 0.00039996000399960006,
-              "detectable_gain": 0.0051336693,
+              "mean_gain": -0.0072048536,
+              "ci_low": -0.0106864237,
+              "ci_high": -0.0036892712,
+              "p_value": 0.00019998000199980003,
+              "detectable_gain": 0.0051172364,
               "halves": [
-                -0.009167556,
-                -0.0052925811
+                -0.0095004071,
+                -0.0049093002
               ],
               "stations": [
                 {
@@ -3660,9 +3660,9 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -4.6405e-06,
-                  "p_value": 0.795920407959204,
+                  "draws": 42,
+                  "mean_gain": -6.8133e-06,
+                  "p_value": 0.7025297470252975,
                   "p_holm": 1.0
                 },
                 {
@@ -3751,9 +3751,9 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -4.972e-07,
-                  "p_value": 0.9767023297670233,
+                  "draws": 42,
+                  "mean_gain": 1.2745e-06,
+                  "p_value": 0.9453054694530547,
                   "p_holm": 1.0
                 },
                 {
@@ -3765,9 +3765,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -2.555e-07,
-                  "p_value": 0.9867013298670133,
+                  "draws": 42,
+                  "mean_gain": -3.9598e-06,
+                  "p_value": 0.8381161883811619,
                   "p_holm": 1.0
                 },
                 {
@@ -3800,36 +3800,36 @@
                 }
               ],
               "stations_with_edge": [],
-              "p_holm": 0.0011998800119988001,
+              "p_holm": 0.0005999400059994001,
               "edge": false
             },
             "hoi_quy_logistic": {
               "name": "Hồi quy logistic",
               "post_hoc": false,
-              "log_loss": 4.6058228842,
+              "log_loss": 4.6058032741,
               "log_loss_uniform": 4.605170186,
-              "skill": -0.0001417316,
+              "skill": -0.0001374733,
               "level": 1.0,
               "ranking": {
                 "top_k": 10,
-                "hit_rate": 0.0906148867,
+                "hit_rate": 0.0903225806,
                 "chance": 0.1,
-                "ci_low": 0.0719720484,
-                "ci_high": 0.1091712408,
-                "p_value": 0.3261673832616738,
-                "mean_rank": 51.7092772384,
+                "ci_low": 0.0731635427,
+                "ci_high": 0.108137045,
+                "p_value": 0.3116688331166883,
+                "mean_rank": 51.6806451613,
                 "chance_rank": 50.5,
-                "mrr": 0.0471557028,
+                "mrr": 0.047102862,
                 "chance_mrr": 0.0518737752
               },
-              "mean_gain": -0.0006526982,
-              "ci_low": -0.0016962774,
-              "ci_high": 0.0003837044,
-              "p_value": 0.23507649235076492,
-              "detectable_gain": 0.0015498956,
+              "mean_gain": -0.0006330881,
+              "ci_low": -0.0017331272,
+              "ci_high": 0.0004449074,
+              "p_value": 0.24267573242675733,
+              "detectable_gain": 0.001549267,
               "halves": [
-                -5.89601e-05,
-                -0.0012451566
+                -8.52265e-05,
+                -0.0011809497
               ],
               "stations": [
                 {
@@ -3841,9 +3841,9 @@
                 },
                 {
                   "province": "Bình Dương",
-                  "draws": 41,
-                  "mean_gain": -0.0026751915,
-                  "p_value": 0.22667733226677333,
+                  "draws": 42,
+                  "mean_gain": -0.0018650567,
+                  "p_value": 0.42385761423857615,
                   "p_holm": 1.0
                 },
                 {
@@ -3932,9 +3932,9 @@
                 },
                 {
                   "province": "Trà Vinh",
-                  "draws": 41,
-                  "mean_gain": -0.0020457305,
-                  "p_value": 0.3130686931306869,
+                  "draws": 42,
+                  "mean_gain": -0.0018513893,
+                  "p_value": 0.34826517348265174,
                   "p_holm": 1.0
                 },
                 {
@@ -3946,9 +3946,9 @@
                 },
                 {
                   "province": "Vĩnh Long",
-                  "draws": 41,
-                  "mean_gain": -0.0013730021,
-                  "p_value": 0.5062493750624938,
+                  "draws": 42,
+                  "mean_gain": -0.0018447835,
+                  "p_value": 0.37106289371062895,
                   "p_holm": 1.0
                 },
                 {
@@ -3981,7 +3981,7 @@
                 }
               ],
               "stations_with_edge": [],
-              "p_holm": 0.23507649235076492,
+              "p_holm": 0.24267573242675733,
               "edge": false
             }
           },
@@ -3989,46 +3989,46 @@
             "nong": {
               "name": "Số nóng",
               "top_k": 10,
-              "hit_rate": 0.0986368305,
+              "hit_rate": 0.0983186471,
               "chance": 0.1,
-              "ci_low": 0.0838660654,
-              "ci_high": 0.112444625,
-              "p_value": 0.8543145685431457,
-              "mean_rank": 50.7874865156,
+              "ci_low": 0.0851502633,
+              "ci_high": 0.1119543646,
+              "p_value": 0.813018698130187,
+              "mean_rank": 50.8172043011,
               "chance_rank": 50.5,
-              "mrr": 0.0536825209,
+              "mrr": 0.0535746744,
               "chance_mrr": 0.0518737752,
-              "p_holm": 0.8543145685431457,
+              "p_holm": 0.8155184481551845,
               "edge": false
             },
             "gan": {
               "name": "Lô gan",
               "top_k": 10,
-              "hit_rate": 0.103577114,
+              "hit_rate": 0.1034350065,
               "chance": 0.1,
-              "ci_low": 0.0985932512,
-              "ci_high": 0.1084918772,
-              "p_value": 0.15848415158484153,
-              "mean_rank": 49.4374325782,
+              "ci_low": 0.0985545623,
+              "ci_high": 0.1084293118,
+              "p_value": 0.17318268173182683,
+              "mean_rank": 49.464516129,
               "chance_rank": 50.5,
-              "mrr": 0.0532809383,
+              "mrr": 0.0532275937,
               "chance_mrr": 0.0518737752,
-              "p_holm": 0.4754524547545246,
+              "p_holm": 0.5195480451954805,
               "edge": false
             },
             "lap": {
               "name": "Lặp kỳ trước",
               "top_k": 10,
-              "hit_rate": 0.102677258,
+              "hit_rate": 0.1026392962,
               "chance": 0.1,
-              "ci_low": 0.0967740361,
-              "ci_high": 0.1095420222,
-              "p_value": 0.414958504149585,
-              "mean_rank": 50.3527508091,
+              "ci_low": 0.0967303774,
+              "ci_high": 0.1095823096,
+              "p_value": 0.40775922407759224,
+              "mean_rank": 50.3548387097,
               "chance_rank": 50.5,
-              "mrr": 0.0546941958,
+              "mrr": 0.054654204,
               "chance_mrr": 0.0518737752,
-              "p_holm": 0.82991700829917,
+              "p_holm": 0.8155184481551845,
               "edge": false
             }
           },
@@ -4047,7 +4047,7 @@
           "p_holm": 0.017798220177982202
         }
       ],
-      "reading": "Miền Nam: CHƯA CHỨNG MINH ĐƯỢC LỢI THẾ DỰ BÁO cho lô và đuôi Đặc Biệt: không cách nào trong 6 mô hình xác suất và 3 cách xếp hạng thắng dự báo đều trên 927 kỳ ngoài mẫu sau hiệu chỉnh Holm. Riêng từng đài (hiệu chỉnh Holm trên mọi cặp đài × mô hình của miền): Bến Tre — Chữ số theo lồng cho lô (lợi +0,0067 log-loss mỗi kỳ trên 42 kỳ, p Holm 0,018). Đây là số đo hồi cứu trên một sổ chỉ ghi từ một nơi; nó chỉ thành lợi thế khi phép kiểm tiến cứu đã đăng ký xác nhận trên kỳ mới."
+      "reading": "Miền Nam: CHƯA CHỨNG MINH ĐƯỢC LỢI THẾ DỰ BÁO cho lô và đuôi Đặc Biệt: không cách nào trong 6 mô hình xác suất và 3 cách xếp hạng thắng dự báo đều trên 930 kỳ ngoài mẫu sau hiệu chỉnh Holm. Riêng từng đài (hiệu chỉnh Holm trên mọi cặp đài × mô hình của miền): Bến Tre — Chữ số theo lồng cho lô (lợi +0,0067 log-loss mỗi kỳ trên 42 kỳ, p Holm 0,018). Đây là số đo hồi cứu trên một sổ chỉ ghi từ một nơi; nó chỉ thành lợi thế khi phép kiểm tiến cứu đã đăng ký xác nhận trên kỳ mới."
     }
   }
 }
