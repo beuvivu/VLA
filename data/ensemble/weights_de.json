@@ -1,7 +1,7 @@
 {
   "schema_version": 8,
   "mode": "de",
-  "learned_at_utc": "2026-12-11T13:41:38Z",
+  "learned_at_utc": "2026-12-12T11:41:44Z",
   "window_days": 180,
   "half_life_days": 45,
   "days_used": [
@@ -72,37 +72,38 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
   ],
   "component_availability_required": true,
   "metric": {
-    "logloss": 4.605583036947615,
-    "brier": 0.9900086108787024
+    "logloss": 4.605678159165679,
+    "brier": 0.9900105072089507
   },
   "promotion": {
     "promoted": false,
-    "reason": "biên thắng +0.0048% chưa đạt sàn 0.20%",
+    "reason": "biên thắng +0.0014% chưa đạt sàn 0.20%",
     "baseline": "mac_dinh",
-    "train_days": 24,
+    "train_days": 25,
     "validation_days": 16,
-    "train_last_day": "2026-10-28",
-    "validation_first_day": "2026-10-29",
+    "train_last_day": "2026-10-29",
+    "validation_first_day": "2026-10-30",
     "validation_logloss": {
-      "mac_dinh": 4.604778901602117,
-      "dang_hieu_luc": 4.604778901602117,
-      "ung_vien": 4.604558790898825
+      "mac_dinh": 4.604968718118387,
+      "dang_hieu_luc": 4.604968718118387,
+      "ung_vien": 4.604903212513484
     },
-    "relative_gain": 4.780049335611703e-05,
-    "delta_ci95_low": -0.004891354849067194,
-    "delta_ci95_high": 0.0039455422504073015
+    "relative_gain": 1.422498368888024e-05,
+    "delta_ci95_low": -0.003574183299140145,
+    "delta_ci95_high": 0.0032232268836373404
   },
   "chronological_split": {
-    "weight_days": 40,
+    "weight_days": 41,
     "calibration_days": 28,
     "weight_first_day": "2026-10-05",
-    "weight_last_day": "2026-11-13",
-    "calibration_first_day": "2026-11-14",
-    "calibration_last_day": "2026-12-11",
+    "weight_last_day": "2026-11-14",
+    "calibration_first_day": "2026-11-15",
+    "calibration_last_day": "2026-12-12",
     "disjoint": true
   },
   "weights": {

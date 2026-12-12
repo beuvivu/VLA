@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "kind": "entertainment_simulation",
-  "anchor_date": "2026-12-11",
-  "target_date": "2026-12-12",
-  "seed": 10373943204265748123,
+  "anchor_date": "2026-12-12",
+  "target_date": "2026-12-13",
+  "seed": 11350480011470552249,
   "disclaimer": "Dự đoán vui/mô phỏng để tham khảo. Mô hình chỉ ước lượng xác suất 2 số cuối; các chữ số tiền tố trong bảng giải đầy đủ là số tổng hợp tất định, không phải xác suất dự đoán giải 3–5 chữ số và không bảo đảm kết quả thực tế.",
   "method": "Đặc Biệt: lấy mẫu tất định có trọng số từ phân phối Đặc Biệt. Các giải khác: lấy mẫu tất định có trọng số từ phân phối LOTO. Tiền tố được sinh từ hạt giống cố định theo ảnh chụp dữ liệu/mô hình để cùng đầu vào luôn cho cùng một bảng mô phỏng.",
   "groups": [
@@ -14,11 +14,11 @@
       "values": [
         {
           "field": "special",
-          "value": "80698",
-          "suffix": "98",
+          "value": "48399",
+          "suffix": "99",
           "mode": "de",
-          "model_prob": 0.009912347543534381,
-          "model_prob_percent": 0.9912347543534381
+          "model_prob": 0.009957713952498382,
+          "model_prob_percent": 0.9957713952498383
         }
       ]
     },
@@ -29,11 +29,11 @@
       "values": [
         {
           "field": "prize1",
-          "value": "91738",
-          "suffix": "38",
+          "value": "37779",
+          "suffix": "79",
           "mode": "loto",
-          "model_prob": 0.2375100545560112,
-          "model_prob_percent": 23.75100545560112
+          "model_prob": 0.23790815306400726,
+          "model_prob_percent": 23.790815306400724
         }
       ]
     },
@@ -44,19 +44,19 @@
       "values": [
         {
           "field": "prize2_1",
-          "value": "42793",
-          "suffix": "93",
+          "value": "75447",
+          "suffix": "47",
           "mode": "loto",
-          "model_prob": 0.2377675727347185,
-          "model_prob_percent": 23.776757273471848
+          "model_prob": 0.23749627648693414,
+          "model_prob_percent": 23.749627648693412
         },
         {
           "field": "prize2_2",
-          "value": "50164",
-          "suffix": "64",
+          "value": "83954",
+          "suffix": "54",
           "mode": "loto",
-          "model_prob": 0.23770903191038767,
-          "model_prob_percent": 23.770903191038766
+          "model_prob": 0.23744904362257038,
+          "model_prob_percent": 23.74490436225704
         }
       ]
     },
@@ -67,51 +67,51 @@
       "values": [
         {
           "field": "prize3_1",
-          "value": "70893",
-          "suffix": "93",
+          "value": "46642",
+          "suffix": "42",
           "mode": "loto",
-          "model_prob": 0.2377675727347185,
-          "model_prob_percent": 23.776757273471848
+          "model_prob": 0.2375762657666842,
+          "model_prob_percent": 23.757626576668418
         },
         {
           "field": "prize3_2",
-          "value": "50218",
-          "suffix": "18",
+          "value": "13205",
+          "suffix": "05",
           "mode": "loto",
-          "model_prob": 0.23726906439049283,
-          "model_prob_percent": 23.726906439049284
+          "model_prob": 0.23736890890481147,
+          "model_prob_percent": 23.736890890481146
         },
         {
           "field": "prize3_3",
-          "value": "06070",
-          "suffix": "70",
+          "value": "83078",
+          "suffix": "78",
           "mode": "loto",
-          "model_prob": 0.2379163181025108,
-          "model_prob_percent": 23.79163181025108
+          "model_prob": 0.23757476039692788,
+          "model_prob_percent": 23.757476039692786
         },
         {
           "field": "prize3_4",
-          "value": "88685",
-          "suffix": "85",
+          "value": "74154",
+          "suffix": "54",
           "mode": "loto",
-          "model_prob": 0.23780357552871403,
-          "model_prob_percent": 23.780357552871404
+          "model_prob": 0.23744904362257038,
+          "model_prob_percent": 23.74490436225704
         },
         {
           "field": "prize3_5",
-          "value": "31983",
-          "suffix": "83",
+          "value": "90740",
+          "suffix": "40",
           "mode": "loto",
-          "model_prob": 0.23760565424383304,
-          "model_prob_percent": 23.760565424383305
+          "model_prob": 0.23782325683544608,
+          "model_prob_percent": 23.78232568354461
         },
         {
           "field": "prize3_6",
-          "value": "38701",
-          "suffix": "01",
+          "value": "65029",
+          "suffix": "29",
           "mode": "loto",
-          "model_prob": 0.23767092987005906,
-          "model_prob_percent": 23.767092987005906
+          "model_prob": 0.23759462757691213,
+          "model_prob_percent": 23.759462757691214
         }
       ]
     },
@@ -122,35 +122,35 @@
       "values": [
         {
           "field": "prize4_1",
-          "value": "0257",
+          "value": "1157",
           "suffix": "57",
           "mode": "loto",
-          "model_prob": 0.23767985664579383,
-          "model_prob_percent": 23.767985664579385
+          "model_prob": 0.23766901823363545,
+          "model_prob_percent": 23.766901823363547
         },
         {
           "field": "prize4_2",
-          "value": "8321",
-          "suffix": "21",
+          "value": "8225",
+          "suffix": "25",
           "mode": "loto",
-          "model_prob": 0.23741812574072785,
-          "model_prob_percent": 23.741812574072785
+          "model_prob": 0.23738862206106143,
+          "model_prob_percent": 23.73886220610614
         },
         {
           "field": "prize4_3",
-          "value": "0404",
-          "suffix": "04",
+          "value": "5825",
+          "suffix": "25",
           "mode": "loto",
-          "model_prob": 0.23835016726238972,
-          "model_prob_percent": 23.835016726238972
+          "model_prob": 0.23738862206106143,
+          "model_prob_percent": 23.73886220610614
         },
         {
           "field": "prize4_4",
-          "value": "9277",
-          "suffix": "77",
+          "value": "1846",
+          "suffix": "46",
           "mode": "loto",
-          "model_prob": 0.23755585360094617,
-          "model_prob_percent": 23.755585360094617
+          "model_prob": 0.23775618571505627,
+          "model_prob_percent": 23.77561857150563
         }
       ]
     },
@@ -161,51 +161,51 @@
       "values": [
         {
           "field": "prize5_1",
-          "value": "0599",
-          "suffix": "99",
+          "value": "9074",
+          "suffix": "74",
           "mode": "loto",
-          "model_prob": 0.23784188872970877,
-          "model_prob_percent": 23.784188872970876
+          "model_prob": 0.23738753980759197,
+          "model_prob_percent": 23.7387539807592
         },
         {
           "field": "prize5_2",
-          "value": "9543",
-          "suffix": "43",
+          "value": "2359",
+          "suffix": "59",
           "mode": "loto",
-          "model_prob": 0.23758376461031755,
-          "model_prob_percent": 23.758376461031755
+          "model_prob": 0.23777343982446247,
+          "model_prob_percent": 23.777343982446247
         },
         {
           "field": "prize5_3",
-          "value": "7503",
-          "suffix": "03",
+          "value": "0752",
+          "suffix": "52",
           "mode": "loto",
-          "model_prob": 0.2374580314169186,
-          "model_prob_percent": 23.74580314169186
+          "model_prob": 0.23790295820052482,
+          "model_prob_percent": 23.79029582005248
         },
         {
           "field": "prize5_4",
-          "value": "4236",
-          "suffix": "36",
+          "value": "9570",
+          "suffix": "70",
           "mode": "loto",
-          "model_prob": 0.2372611980921688,
-          "model_prob_percent": 23.72611980921688
+          "model_prob": 0.23783669219879294,
+          "model_prob_percent": 23.783669219879293
         },
         {
           "field": "prize5_5",
-          "value": "6112",
-          "suffix": "12",
+          "value": "8247",
+          "suffix": "47",
           "mode": "loto",
-          "model_prob": 0.2377842803413168,
-          "model_prob_percent": 23.77842803413168
+          "model_prob": 0.23749627648693414,
+          "model_prob_percent": 23.749627648693412
         },
         {
           "field": "prize5_6",
-          "value": "1553",
-          "suffix": "53",
+          "value": "3364",
+          "suffix": "64",
           "mode": "loto",
-          "model_prob": 0.23810524099938876,
-          "model_prob_percent": 23.810524099938878
+          "model_prob": 0.23761728871493507,
+          "model_prob_percent": 23.761728871493506
         }
       ]
     },
@@ -216,27 +216,27 @@
       "values": [
         {
           "field": "prize6_1",
-          "value": "448",
-          "suffix": "48",
+          "value": "308",
+          "suffix": "08",
           "mode": "loto",
-          "model_prob": 0.23814328572231203,
-          "model_prob_percent": 23.814328572231204
+          "model_prob": 0.23767283745924886,
+          "model_prob_percent": 23.767283745924885
         },
         {
           "field": "prize6_2",
-          "value": "647",
-          "suffix": "47",
+          "value": "511",
+          "suffix": "11",
           "mode": "loto",
-          "model_prob": 0.23737061740041362,
-          "model_prob_percent": 23.737061740041362
+          "model_prob": 0.2377235778020607,
+          "model_prob_percent": 23.772357780206068
         },
         {
           "field": "prize6_3",
-          "value": "969",
-          "suffix": "69",
+          "value": "642",
+          "suffix": "42",
           "mode": "loto",
-          "model_prob": 0.2378182865510905,
-          "model_prob_percent": 23.78182865510905
+          "model_prob": 0.2375762657666842,
+          "model_prob_percent": 23.757626576668418
         }
       ]
     },
@@ -247,35 +247,35 @@
       "values": [
         {
           "field": "prize7_1",
-          "value": "81",
-          "suffix": "81",
+          "value": "63",
+          "suffix": "63",
           "mode": "loto",
-          "model_prob": 0.23762915630799858,
-          "model_prob_percent": 23.762915630799856
+          "model_prob": 0.2379545770587805,
+          "model_prob_percent": 23.79545770587805
         },
         {
           "field": "prize7_2",
-          "value": "61",
-          "suffix": "61",
+          "value": "21",
+          "suffix": "21",
           "mode": "loto",
-          "model_prob": 0.237732984397826,
-          "model_prob_percent": 23.7732984397826
+          "model_prob": 0.237403505480428,
+          "model_prob_percent": 23.740350548042798
         },
         {
           "field": "prize7_3",
-          "value": "50",
-          "suffix": "50",
+          "value": "18",
+          "suffix": "18",
           "mode": "loto",
-          "model_prob": 0.23751709969985446,
-          "model_prob_percent": 23.751709969985445
+          "model_prob": 0.23731793676471258,
+          "model_prob_percent": 23.73179367647126
         },
         {
           "field": "prize7_4",
-          "value": "03",
-          "suffix": "03",
+          "value": "74",
+          "suffix": "74",
           "mode": "loto",
-          "model_prob": 0.2374580314169186,
-          "model_prob_percent": 23.74580314169186
+          "model_prob": 0.23738753980759197,
+          "model_prob_percent": 23.7387539807592
         }
       ]
     }
@@ -284,369 +284,369 @@
     {
       "prize": "Đặc Biệt",
       "field": "special",
-      "value": "80698",
-      "suffix": "98",
+      "value": "48399",
+      "suffix": "99",
       "mode": "de",
-      "model_prob": 0.009912347543534381,
-      "model_prob_percent": 0.9912347543534381
+      "model_prob": 0.009957713952498382,
+      "model_prob_percent": 0.9957713952498383
     },
     {
       "prize": "Giải nhất",
       "field": "prize1",
-      "value": "91738",
-      "suffix": "38",
+      "value": "37779",
+      "suffix": "79",
       "mode": "loto",
-      "model_prob": 0.2375100545560112,
-      "model_prob_percent": 23.75100545560112
+      "model_prob": 0.23790815306400726,
+      "model_prob_percent": 23.790815306400724
     },
     {
       "prize": "Giải nhì",
       "field": "prize2_1",
-      "value": "42793",
-      "suffix": "93",
+      "value": "75447",
+      "suffix": "47",
       "mode": "loto",
-      "model_prob": 0.2377675727347185,
-      "model_prob_percent": 23.776757273471848
+      "model_prob": 0.23749627648693414,
+      "model_prob_percent": 23.749627648693412
     },
     {
       "prize": "Giải nhì",
       "field": "prize2_2",
-      "value": "50164",
-      "suffix": "64",
+      "value": "83954",
+      "suffix": "54",
       "mode": "loto",
-      "model_prob": 0.23770903191038767,
-      "model_prob_percent": 23.770903191038766
+      "model_prob": 0.23744904362257038,
+      "model_prob_percent": 23.74490436225704
     },
     {
       "prize": "Giải ba",
       "field": "prize3_1",
-      "value": "70893",
-      "suffix": "93",
+      "value": "46642",
+      "suffix": "42",
       "mode": "loto",
-      "model_prob": 0.2377675727347185,
-      "model_prob_percent": 23.776757273471848
+      "model_prob": 0.2375762657666842,
+      "model_prob_percent": 23.757626576668418
     },
     {
       "prize": "Giải ba",
       "field": "prize3_2",
-      "value": "50218",
-      "suffix": "18",
+      "value": "13205",
+      "suffix": "05",
       "mode": "loto",
-      "model_prob": 0.23726906439049283,
-      "model_prob_percent": 23.726906439049284
+      "model_prob": 0.23736890890481147,
+      "model_prob_percent": 23.736890890481146
     },
     {
       "prize": "Giải ba",
       "field": "prize3_3",
-      "value": "06070",
-      "suffix": "70",
+      "value": "83078",
+      "suffix": "78",
       "mode": "loto",
-      "model_prob": 0.2379163181025108,
-      "model_prob_percent": 23.79163181025108
+      "model_prob": 0.23757476039692788,
+      "model_prob_percent": 23.757476039692786
     },
     {
       "prize": "Giải ba",
       "field": "prize3_4",
-      "value": "88685",
-      "suffix": "85",
+      "value": "74154",
+      "suffix": "54",
       "mode": "loto",
-      "model_prob": 0.23780357552871403,
-      "model_prob_percent": 23.780357552871404
+      "model_prob": 0.23744904362257038,
+      "model_prob_percent": 23.74490436225704
     },
     {
       "prize": "Giải ba",
       "field": "prize3_5",
-      "value": "31983",
-      "suffix": "83",
+      "value": "90740",
+      "suffix": "40",
       "mode": "loto",
-      "model_prob": 0.23760565424383304,
-      "model_prob_percent": 23.760565424383305
+      "model_prob": 0.23782325683544608,
+      "model_prob_percent": 23.78232568354461
     },
     {
       "prize": "Giải ba",
       "field": "prize3_6",
-      "value": "38701",
-      "suffix": "01",
+      "value": "65029",
+      "suffix": "29",
       "mode": "loto",
-      "model_prob": 0.23767092987005906,
-      "model_prob_percent": 23.767092987005906
+      "model_prob": 0.23759462757691213,
+      "model_prob_percent": 23.759462757691214
     },
     {
       "prize": "Giải tư",
       "field": "prize4_1",
-      "value": "0257",
+      "value": "1157",
       "suffix": "57",
       "mode": "loto",
-      "model_prob": 0.23767985664579383,
-      "model_prob_percent": 23.767985664579385
+      "model_prob": 0.23766901823363545,
+      "model_prob_percent": 23.766901823363547
     },
     {
       "prize": "Giải tư",
       "field": "prize4_2",
-      "value": "8321",
-      "suffix": "21",
+      "value": "8225",
+      "suffix": "25",
       "mode": "loto",
-      "model_prob": 0.23741812574072785,
-      "model_prob_percent": 23.741812574072785
+      "model_prob": 0.23738862206106143,
+      "model_prob_percent": 23.73886220610614
     },
     {
       "prize": "Giải tư",
       "field": "prize4_3",
-      "value": "0404",
-      "suffix": "04",
+      "value": "5825",
+      "suffix": "25",
       "mode": "loto",
-      "model_prob": 0.23835016726238972,
-      "model_prob_percent": 23.835016726238972
+      "model_prob": 0.23738862206106143,
+      "model_prob_percent": 23.73886220610614
     },
     {
       "prize": "Giải tư",
       "field": "prize4_4",
-      "value": "9277",
-      "suffix": "77",
+      "value": "1846",
+      "suffix": "46",
       "mode": "loto",
-      "model_prob": 0.23755585360094617,
-      "model_prob_percent": 23.755585360094617
+      "model_prob": 0.23775618571505627,
+      "model_prob_percent": 23.77561857150563
     },
     {
       "prize": "Giải năm",
       "field": "prize5_1",
-      "value": "0599",
-      "suffix": "99",
+      "value": "9074",
+      "suffix": "74",
       "mode": "loto",
-      "model_prob": 0.23784188872970877,
-      "model_prob_percent": 23.784188872970876
+      "model_prob": 0.23738753980759197,
+      "model_prob_percent": 23.7387539807592
     },
     {
       "prize": "Giải năm",
       "field": "prize5_2",
-      "value": "9543",
-      "suffix": "43",
+      "value": "2359",
+      "suffix": "59",
       "mode": "loto",
-      "model_prob": 0.23758376461031755,
-      "model_prob_percent": 23.758376461031755
+      "model_prob": 0.23777343982446247,
+      "model_prob_percent": 23.777343982446247
     },
     {
       "prize": "Giải năm",
       "field": "prize5_3",
-      "value": "7503",
-      "suffix": "03",
+      "value": "0752",
+      "suffix": "52",
       "mode": "loto",
-      "model_prob": 0.2374580314169186,
-      "model_prob_percent": 23.74580314169186
+      "model_prob": 0.23790295820052482,
+      "model_prob_percent": 23.79029582005248
     },
     {
       "prize": "Giải năm",
       "field": "prize5_4",
-      "value": "4236",
-      "suffix": "36",
+      "value": "9570",
+      "suffix": "70",
       "mode": "loto",
-      "model_prob": 0.2372611980921688,
-      "model_prob_percent": 23.72611980921688
+      "model_prob": 0.23783669219879294,
+      "model_prob_percent": 23.783669219879293
     },
     {
       "prize": "Giải năm",
       "field": "prize5_5",
-      "value": "6112",
-      "suffix": "12",
+      "value": "8247",
+      "suffix": "47",
       "mode": "loto",
-      "model_prob": 0.2377842803413168,
-      "model_prob_percent": 23.77842803413168
+      "model_prob": 0.23749627648693414,
+      "model_prob_percent": 23.749627648693412
     },
     {
       "prize": "Giải năm",
       "field": "prize5_6",
-      "value": "1553",
-      "suffix": "53",
+      "value": "3364",
+      "suffix": "64",
       "mode": "loto",
-      "model_prob": 0.23810524099938876,
-      "model_prob_percent": 23.810524099938878
+      "model_prob": 0.23761728871493507,
+      "model_prob_percent": 23.761728871493506
     },
     {
       "prize": "Giải sáu",
       "field": "prize6_1",
-      "value": "448",
-      "suffix": "48",
+      "value": "308",
+      "suffix": "08",
       "mode": "loto",
-      "model_prob": 0.23814328572231203,
-      "model_prob_percent": 23.814328572231204
+      "model_prob": 0.23767283745924886,
+      "model_prob_percent": 23.767283745924885
     },
     {
       "prize": "Giải sáu",
       "field": "prize6_2",
-      "value": "647",
-      "suffix": "47",
+      "value": "511",
+      "suffix": "11",
       "mode": "loto",
-      "model_prob": 0.23737061740041362,
-      "model_prob_percent": 23.737061740041362
+      "model_prob": 0.2377235778020607,
+      "model_prob_percent": 23.772357780206068
     },
     {
       "prize": "Giải sáu",
       "field": "prize6_3",
-      "value": "969",
-      "suffix": "69",
+      "value": "642",
+      "suffix": "42",
       "mode": "loto",
-      "model_prob": 0.2378182865510905,
-      "model_prob_percent": 23.78182865510905
+      "model_prob": 0.2375762657666842,
+      "model_prob_percent": 23.757626576668418
     },
     {
       "prize": "Giải bảy",
       "field": "prize7_1",
-      "value": "81",
-      "suffix": "81",
+      "value": "63",
+      "suffix": "63",
       "mode": "loto",
-      "model_prob": 0.23762915630799858,
-      "model_prob_percent": 23.762915630799856
+      "model_prob": 0.2379545770587805,
+      "model_prob_percent": 23.79545770587805
     },
     {
       "prize": "Giải bảy",
       "field": "prize7_2",
-      "value": "61",
-      "suffix": "61",
+      "value": "21",
+      "suffix": "21",
       "mode": "loto",
-      "model_prob": 0.237732984397826,
-      "model_prob_percent": 23.7732984397826
+      "model_prob": 0.237403505480428,
+      "model_prob_percent": 23.740350548042798
     },
     {
       "prize": "Giải bảy",
       "field": "prize7_3",
-      "value": "50",
-      "suffix": "50",
+      "value": "18",
+      "suffix": "18",
       "mode": "loto",
-      "model_prob": 0.23751709969985446,
-      "model_prob_percent": 23.751709969985445
+      "model_prob": 0.23731793676471258,
+      "model_prob_percent": 23.73179367647126
     },
     {
       "prize": "Giải bảy",
       "field": "prize7_4",
-      "value": "03",
-      "suffix": "03",
+      "value": "74",
+      "suffix": "74",
       "mode": "loto",
-      "model_prob": 0.2374580314169186,
-      "model_prob_percent": 23.74580314169186
+      "model_prob": 0.23738753980759197,
+      "model_prob_percent": 23.7387539807592
     }
   ],
   "top_loto": [
     {
       "rank": 1,
       "number": "04",
-      "prob": 0.23835016726238972,
-      "prob_percent": 23.835016726238972
+      "prob": 0.23820138882391895,
+      "prob_percent": 23.820138882391895
     },
     {
       "rank": 2,
-      "number": "34",
-      "prob": 0.23816432310417923,
-      "prob_percent": 23.816432310417923
+      "number": "24",
+      "prob": 0.23814996083166887,
+      "prob_percent": 23.814996083166886
     },
     {
       "rank": 3,
-      "number": "24",
-      "prob": 0.23815303753727377,
-      "prob_percent": 23.815303753727378
+      "number": "75",
+      "prob": 0.23803869204736489,
+      "prob_percent": 23.80386920473649
     },
     {
       "rank": 4,
-      "number": "48",
-      "prob": 0.23814328572231203,
-      "prob_percent": 23.814328572231204
+      "number": "53",
+      "prob": 0.2380266272586056,
+      "prob_percent": 23.80266272586056
     },
     {
       "rank": 5,
-      "number": "75",
-      "prob": 0.2381115297463514,
-      "prob_percent": 23.811152974635142
+      "number": "48",
+      "prob": 0.23802563348138495,
+      "prob_percent": 23.802563348138495
     },
     {
       "rank": 6,
-      "number": "53",
-      "prob": 0.23810524099938876,
-      "prob_percent": 23.810524099938878
+      "number": "14",
+      "prob": 0.23802326155565642,
+      "prob_percent": 23.80232615556564
     },
     {
       "rank": 7,
-      "number": "14",
-      "prob": 0.23805418284639804,
-      "prob_percent": 23.805418284639803
+      "number": "34",
+      "prob": 0.2380128636674029,
+      "prob_percent": 23.80128636674029
     },
     {
       "rank": 8,
-      "number": "63",
-      "prob": 0.23800908800657103,
-      "prob_percent": 23.8009088006571
+      "number": "92",
+      "prob": 0.23795517522938217,
+      "prob_percent": 23.795517522938216
     },
     {
       "rank": 9,
-      "number": "52",
-      "prob": 0.23795180584157596,
-      "prob_percent": 23.795180584157595
+      "number": "63",
+      "prob": 0.2379545770587805,
+      "prob_percent": 23.79545770587805
     },
     {
       "rank": 10,
-      "number": "92",
-      "prob": 0.23794771556928812,
-      "prob_percent": 23.79477155692881
+      "number": "79",
+      "prob": 0.23790815306400726,
+      "prob_percent": 23.790815306400724
     }
   ],
   "top_de": [
     {
       "rank": 1,
-      "number": "54",
-      "prob": 0.010171609573800963,
-      "prob_percent": 1.0171609573800964
+      "number": "51",
+      "prob": 0.010180152532768591,
+      "prob_percent": 1.0180152532768592
     },
     {
       "rank": 2,
-      "number": "51",
-      "prob": 0.010136186448197053,
-      "prob_percent": 1.0136186448197053
+      "number": "38",
+      "prob": 0.010150509483272566,
+      "prob_percent": 1.0150509483272567
     },
     {
       "rank": 3,
-      "number": "04",
-      "prob": 0.010119410664337932,
-      "prob_percent": 1.0119410664337933
+      "number": "68",
+      "prob": 0.010133567975299542,
+      "prob_percent": 1.0133567975299542
     },
     {
       "rank": 4,
-      "number": "38",
-      "prob": 0.01011744205049163,
-      "prob_percent": 1.0117442050491632
+      "number": "39",
+      "prob": 0.010131177166858385,
+      "prob_percent": 1.0131177166858385
     },
     {
       "rank": 5,
-      "number": "83",
-      "prob": 0.01010988129955587,
-      "prob_percent": 1.0109881299555872
+      "number": "54",
+      "prob": 0.010103240881699562,
+      "prob_percent": 1.0103240881699562
     },
     {
       "rank": 6,
       "number": "21",
-      "prob": 0.010099257884654229,
-      "prob_percent": 1.009925788465423
+      "prob": 0.010089582948897523,
+      "prob_percent": 1.0089582948897522
     },
     {
       "rank": 7,
-      "number": "39",
-      "prob": 0.010081522954009726,
-      "prob_percent": 1.0081522954009725
+      "number": "83",
+      "prob": 0.010086841270890627,
+      "prob_percent": 1.0086841270890627
     },
     {
       "rank": 8,
-      "number": "32",
-      "prob": 0.010078772020654646,
-      "prob_percent": 1.0078772020654647
+      "number": "23",
+      "prob": 0.010068817595410734,
+      "prob_percent": 1.0068817595410733
     },
     {
       "rank": 9,
-      "number": "91",
-      "prob": 0.010076207941414323,
-      "prob_percent": 1.0076207941414324
+      "number": "32",
+      "prob": 0.010067141211942257,
+      "prob_percent": 1.0067141211942257
     },
     {
       "rank": 10,
-      "number": "68",
-      "prob": 0.010074083832527418,
-      "prob_percent": 1.0074083832527418
+      "number": "65",
+      "prob": 0.010065913300507082,
+      "prob_percent": 1.006591330050708
     }
   ],
   "model_state": {
