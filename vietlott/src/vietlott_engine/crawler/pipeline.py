@@ -10,6 +10,7 @@ from vietlott_engine.core.games import GameSpec
 from vietlott_engine.core.logging import get_logger
 from vietlott_engine.core.models import Draw
 from vietlott_engine.crawler.http import AsyncHttpClient, RetryPolicy
+from vietlott_engine.crawler.plausibility import implausible
 from vietlott_engine.crawler.sources.base import DrawSource
 from vietlott_engine.crawler.sources.mirror import GithubMirrorSource, JsonlFileSource
 from vietlott_engine.crawler.sources.vietlott_official import VietlottOfficialSource
@@ -43,12 +44,15 @@ class SyncReport:
     parquet_path: str | None
     elapsed_s: float
     conflicting_ids: list[int] = field(default_factory=list)
+    implausible_ids: list[int] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
 OFFICIAL_SOURCE = "vietlott"
+CORRECTION_SOURCE = "correction"
+AUTHORITATIVE_SOURCES = frozenset({OFFICIAL_SOURCE, CORRECTION_SOURCE})
 
 
 def _result_identity(draw: Draw) -> tuple:
@@ -59,8 +63,28 @@ def conflicting_draws(fetched: list[Draw], stored: dict[int, Draw], full_refresh
     return sorted({
         draw.draw_id for draw in fetched
         if draw.draw_id in stored and _result_identity(draw) != _result_identity(stored[draw.draw_id])
-        and not (full_refresh and draw.source == OFFICIAL_SOURCE)
+        and not (full_refresh and draw.source in AUTHORITATIVE_SOURCES)
     })
+
+
+def implausible_draws(spec: GameSpec, additions: list[Draw], stored: dict[int, Draw],
+                      full_refresh: bool) -> dict[int, str]:
+    known = dict(stored)
+    rejected: dict[int, str] = {}
+    for draw in sorted(additions, key=lambda d: d.draw_id):
+        if full_refresh and draw.source in AUTHORITATIVE_SOURCES:
+            known[draw.draw_id] = draw
+            continue
+        lower = [i for i in known if i < draw.draw_id]
+        upper = [i for i in known if i > draw.draw_id]
+        before = known[max(lower)] if lower else None
+        after = known[min(upper)] if upper else None
+        reason = implausible(spec, draw, before, after)
+        if reason is None:
+            known[draw.draw_id] = draw
+        else:
+            rejected[draw.draw_id] = reason
+    return rejected
 
 
 def check_integrity(draws: list[Draw], spec: GameSpec) -> IntegrityReport:
@@ -99,6 +123,7 @@ class SyncPipeline:
         if repair_gap is not None:
             since = repair_gap
         log.info("sync %s from %s (since draw_id=%s)", spec.code.value, self.source.name, since)
+        self.source.anchor = stored.get(since) if since is not None else None
         fetched = await self.source.fetch(spec, since_id=since)
         additions = fetched.draws
         if repair_gap is not None:
@@ -110,6 +135,11 @@ class SyncPipeline:
                         spec.code.value, self.source.name, len(conflicts), conflicts[:5])
             blocked = set(conflicts)
             additions = [draw for draw in additions if draw.draw_id not in blocked]
+        rejected = implausible_draws(spec, additions, stored, full_refresh)
+        if rejected:
+            log.warning("%s: source %s gives %d draws that break the draw calendar, kept them out: %s",
+                        spec.code.value, self.source.name, len(rejected), list(rejected.values())[:3])
+            additions = [draw for draw in additions if draw.draw_id not in rejected]
         if before_upsert is not None:
             prepared = before_upsert(additions)
             if prepared is not None:
@@ -140,6 +170,7 @@ class SyncPipeline:
             parquet_path=parquet_path,
             elapsed_s=round(time.perf_counter() - t0, 3),
             conflicting_ids=conflicts,
+            implausible_ids=sorted(rejected),
         )
 
 

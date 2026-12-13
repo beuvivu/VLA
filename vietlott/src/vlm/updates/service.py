@@ -11,7 +11,8 @@ from vietlott_engine.core.games import GAMES, get_game
 from vietlott_engine.core.models import Draw
 from vietlott_engine.core.prizes import PrizeRecord
 from vietlott_engine.core.products import ProductCode, history_to_rows
-from vietlott_engine.crawler.pipeline import SyncPipeline, build_http_client, build_source
+from vietlott_engine.crawler.corrections import load_corrections
+from vietlott_engine.crawler.pipeline import OFFICIAL_SOURCE, SyncPipeline, build_http_client, build_source
 from vietlott_engine.crawler.product_store import ProductSyncPipeline, _prefer_prize_record, sync_canonical_prizes
 from vietlott_engine.crawler.storage import DuckDBRepository
 from vietlott_engine.forecast.schedule import VN
@@ -294,8 +295,40 @@ def _matrix_records(repository, spec) -> list[DrawRecord]:
     return [_matrix_record(d, finance.get(d.draw_id)) for d in repository.load(spec.code)]
 
 
+def apply_corrections(state, pending_keys=frozenset()) -> list[dict]:
+    applied = []
+    for game, fixes in load_corrections(state.settings.product_seed_dir).items():
+        spec = get_game(game)
+        if any(getattr(key[0], 'value', key[0]) == spec.code.value for key in pending_keys):
+            continue
+        previous = {(r.game_type,r.draw_id):r for r in _matrix_records(state.repository, spec)}
+        stored = {d.draw_id:d for d in state.repository.load(spec.code)}
+        due = [fix for fix in fixes if fix.draw_id in stored and stored[fix.draw_id].source != OFFICIAL_SOURCE
+               and _identity(_matrix_record(stored[fix.draw_id])) != _identity(_matrix_record(fix))]
+        if not due:
+            continue
+        records = [_matrix_record(fix) for fix in due]
+        _stage_pending(state, records, previous)
+        _append(state, records)
+        state.repository.upsert(due)
+        state.repository.invalidate_finance(spec.code, [fix.draw_id for fix in due])
+        if isinstance(state.repository, DuckDBRepository) and state.repository.parquet_dir is not None:
+            state.repository.export_parquet(spec.code)
+        _clear_pending(state, spec.code.value)
+        state.invalidate(spec)
+        applied += [{'game_type':spec.code.value, 'draw_id':fix.draw_id} for fix in due]
+    return applied
+
+
 def replay_results(state) -> int:
     pending_keys = _replay_pending(state)
+    apply_corrections(state, pending_keys)
+    replayed = _replay_journal(state, pending_keys)
+    apply_corrections(state, pending_keys)
+    return replayed
+
+
+def _replay_journal(state, pending_keys) -> int:
     path = journal_path(state)
     if not path.exists():
         return 0

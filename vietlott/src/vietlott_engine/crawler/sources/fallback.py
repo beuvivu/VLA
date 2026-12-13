@@ -9,6 +9,7 @@ from vietlott_engine.core.logging import get_logger
 from vietlott_engine.core.models import Draw
 from vietlott_engine.core.products import ProductCode
 from vietlott_engine.crawler.official_data import import_canonical
+from vietlott_engine.crawler.plausibility import implausible
 from vietlott_engine.crawler.sources.base import DrawSource, FetchResult
 
 log = get_logger(__name__)
@@ -76,7 +77,9 @@ class FallbackDrawSource(DrawSource):
         self.log = FallbackLog()
         empty = None
         result: FetchResult | None = None
-        pending: dict[int, tuple[Draw, int]] = {}
+        pending: dict[int, list[tuple[Draw, int]]] = {}
+        anchor = self.anchor if self.anchor is not None and self.anchor.draw_id == since_id else None
+        refused: str | None = None
         rejected_by_attempt: dict[int, list[tuple[str, str]]] = {}
         used: list[str] = []
         for src in self.sources:
@@ -96,10 +99,20 @@ class FallbackDrawSource(DrawSource):
                     empty = empty or res
                 for draw in res.draws:
                     if draw.draw_id > cursor:
-                        pending.setdefault(draw.draw_id, (draw, attempt_index))
+                        pending.setdefault(draw.draw_id, []).append((draw, attempt_index))
                 extra, nxt = [], cursor + 1
+                previous = result.draws[-1] if result is not None else anchor
                 while nxt in pending:
-                    draw, origin = pending.pop(nxt)
+                    choice = next(((draw, origin) for draw, origin in pending[nxt]
+                                   if previous is None or implausible(spec, draw, previous) is None), None)
+                    if choice is None:
+                        refused = (f"no source gives a #{nxt} that fits the draw calendar after "
+                                   f"#{previous.draw_id} dated {previous.draw_date}")
+                        log.warning("%s: %s", spec.code.value, refused)
+                        break
+                    del pending[nxt]
+                    draw, origin = choice
+                    previous = draw
                     extra.append(draw)
                     attempt = self.log.attempts[origin]
                     attempt.ok, attempt.error = True, None
@@ -142,7 +155,7 @@ class FallbackDrawSource(DrawSource):
             self.name = "auto:" + "+".join(used)
             return result
         if pending:
-            raise SourceError(f"all sources exhausted with missing draw #{since_id + 1}")
+            raise SourceError(refused or f"all sources exhausted with missing draw #{since_id + 1}")
         if empty is not None:
             return empty
         raise SourceError("all sources failed: " + "; ".join(f"{a.source}: {a.error}" for a in self.log.attempts))
