@@ -1,8 +1,8 @@
 {
  "version": 1,
- "draws": 53,
+ "draws": 54,
  "first": "2026-10-21",
- "last": "2026-12-12",
+ "last": "2026-12-13",
  "dates": [
   "2026-10-21",
   "2026-10-22",
@@ -56,7 +56,8 @@
   "2026-12-09",
   "2026-12-10",
   "2026-12-11",
-  "2026-12-12"
+  "2026-12-12",
+  "2026-12-13"
  ],
  "method": {
   "unit": "kỳ",
@@ -75,9 +76,9 @@
  },
  "family": {
   "lists": 25,
-  "hits": 2426,
-  "expected": 2422.801718,
-  "p": 0.954652,
+  "hits": 2483,
+  "expected": 2468.558459,
+  "p": 0.80526,
   "verdict": "chưa khác chọn bừa",
   "path": {
    "at": [
@@ -133,7 +134,8 @@
     49,
     50,
     51,
-    52
+    52,
+    53
    ],
    "excess": [
     8.899,
@@ -188,7 +190,8 @@
     12.484,
     9.351,
     5.199,
-    3.198
+    3.198,
+    14.442
    ],
    "lower": [
     -20.101,
@@ -243,7 +246,8 @@
     -150.516,
     -150.649,
     -150.801,
-    -151.802
+    -151.802,
+    -151.558
    ],
    "upper": [
     21.899,
@@ -298,15 +302,16 @@
     140.484,
     143.351,
     142.199,
-    144.198
+    144.198,
+    145.442
    ],
    "inside": true,
    "outside": [],
    "first_outside": null,
-   "cover": 0.9509
+   "cover": 0.9506
   },
   "band_exits": 1,
-  "band_exits_expected": 1.2224
+  "band_exits_expected": 1.2244
  },
  "lists": [
   {
@@ -314,16 +319,16 @@
    "title": "Tổ hợp xác suất · Top 10 Đặc Biệt",
    "group": "Trang chủ",
    "page": "index.html",
-   "draws": 53,
-   "items": 530,
+   "draws": 54,
+   "items": 540,
    "hits": 5,
-   "expected": 5.3,
-   "expected_published": 5.408587,
-   "published_items": 530,
+   "expected": 5.4,
+   "expected_published": 5.509664,
+   "published_items": 540,
    "days_hit": 5,
-   "days_expected": 5.21285,
-   "p_high": 0.60922,
-   "p_low": 0.577121,
+   "days_expected": 5.30915,
+   "p_high": 0.622369,
+   "p_low": 0.557572,
    "p": 1.0,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
@@ -381,7 +386,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.1,
@@ -436,7 +442,8 @@
      -1.0,
      -0.1,
      -0.2,
-     -0.3
+     -0.3,
+     -0.4
     ],
     "lower": [
      -0.1,
@@ -491,7 +498,8 @@
      -4.0,
      -4.1,
      -4.2,
-     -4.3
+     -4.3,
+     -4.4
     ],
     "upper": [
      0.9,
@@ -546,12 +554,13 @@
      5.0,
      5.9,
      5.8,
-     5.7
+     5.7,
+     5.6
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.95
+    "cover": 0.9504
    }
   },
   {
@@ -559,17 +568,17 @@
    "title": "Tổ hợp xác suất · Top 10 LOTO",
    "group": "Trang chủ",
    "page": "index.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 125,
-   "expected": 125.958361,
-   "expected_published": 126.430419,
-   "published_items": 530,
-   "days_hit": 48,
-   "days_expected": 49.91965,
-   "p_high": 0.569722,
-   "p_low": 0.472776,
-   "p": 0.945553,
+   "draws": 54,
+   "items": 540,
+   "hits": 128,
+   "expected": 128.334934,
+   "expected_published": 128.810606,
+   "published_items": 540,
+   "days_hit": 49,
+   "days_expected": 50.8621,
+   "p_high": 0.538623,
+   "p_low": 0.504125,
+   "p": 1.0,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -626,7 +635,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.377,
@@ -681,7 +691,8 @@
      -1.829,
      -0.205,
      -0.582,
-     -0.958
+     -0.958,
+     -0.335
     ],
     "lower": [
      -2.377,
@@ -736,7 +747,8 @@
      -24.829,
      -25.205,
      -24.582,
-     -24.958
+     -24.958,
+     -26.335
     ],
     "upper": [
      3.623,
@@ -791,12 +803,13 @@
      25.171,
      25.795,
      26.418,
-     27.042
+     27.042,
+     26.665
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9506
+    "cover": 0.9503
    }
   },
   {
@@ -804,17 +817,17 @@
    "title": "Cầu Kèo · Top 10 Đặc Biệt",
    "group": "Trang chủ · Live",
    "page": "live.html",
-   "draws": 53,
-   "items": 530,
+   "draws": 54,
+   "items": 540,
    "hits": 4,
-   "expected": 5.3,
-   "expected_published": 5.300124,
-   "published_items": 530,
+   "expected": 5.4,
+   "expected_published": 5.400124,
+   "published_items": 540,
    "days_hit": 4,
-   "days_expected": 5.367,
-   "p_high": 0.79826,
-   "p_low": 0.368282,
-   "p": 0.736563,
+   "days_expected": 5.46705,
+   "p_high": 0.813709,
+   "p_low": 0.346033,
+   "p": 0.692065,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -871,7 +884,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.1,
@@ -926,7 +940,8 @@
      -1.0,
      -1.1,
      -1.2,
-     -1.3
+     -1.3,
+     -1.4
     ],
     "lower": [
      -0.1,
@@ -981,7 +996,8 @@
      -4.0,
      -4.1,
      -4.2,
-     -4.3
+     -4.3,
+     -4.4
     ],
     "upper": [
      0.9,
@@ -1019,7 +1035,7 @@
      4.7,
      4.6,
      4.5,
-     4.4,
+     5.4,
      5.3,
      5.2,
      5.1,
@@ -1036,12 +1052,13 @@
      6.0,
      5.9,
      5.8,
-     5.7
+     5.7,
+     5.6
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.95
+    "cover": 0.9501
    }
   },
   {
@@ -1049,17 +1066,17 @@
    "title": "Cầu Kèo · Top 10 LOTO",
    "group": "Trang chủ · Live",
    "page": "live.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 132,
-   "expected": 125.958361,
-   "expected_published": 126.104531,
-   "published_items": 530,
-   "days_hit": 50,
-   "days_expected": 49.91725,
-   "p_high": 0.269437,
-   "p_low": 0.764462,
-   "p": 0.538873,
+   "draws": 54,
+   "items": 540,
+   "hits": 135,
+   "expected": 128.334934,
+   "expected_published": 128.483242,
+   "published_items": 540,
+   "days_hit": 51,
+   "days_expected": 50.85735,
+   "p_high": 0.252487,
+   "p_low": 0.779361,
+   "p": 0.504975,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -1116,7 +1133,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      0.623,
@@ -1171,7 +1189,8 @@
      5.171,
      5.795,
      5.418,
-     6.042
+     6.042,
+     6.665
     ],
     "lower": [
      -2.377,
@@ -1226,7 +1245,8 @@
      -23.829,
      -24.205,
      -25.582,
-     -25.958
+     -25.958,
+     -25.335
     ],
     "upper": [
      3.623,
@@ -1281,12 +1301,13 @@
      26.171,
      26.795,
      26.418,
-     26.042
+     26.042,
+     26.665
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9515
+    "cover": 0.951
    }
   },
   {
@@ -1294,17 +1315,17 @@
    "title": "ML · Top 10 Đặc Biệt",
    "group": "Dự báo ML",
    "page": "ml_top10_de.html",
-   "draws": 53,
-   "items": 530,
+   "draws": 54,
+   "items": 540,
    "hits": 3,
-   "expected": 5.3,
-   "expected_published": 5.301149,
-   "published_items": 530,
+   "expected": 5.4,
+   "expected_published": 5.401156,
+   "published_items": 540,
    "days_hit": 3,
-   "days_expected": 5.32845,
-   "p_high": 0.912754,
-   "p_low": 0.20864,
-   "p": 0.417279,
+   "days_expected": 5.43115,
+   "p_high": 0.915354,
+   "p_low": 0.19604,
+   "p": 0.39208,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -1361,7 +1382,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.1,
@@ -1416,7 +1438,8 @@
      -2.0,
      -2.1,
      -2.2,
-     -2.3
+     -2.3,
+     -2.4
     ],
     "lower": [
      -0.1,
@@ -1471,7 +1494,8 @@
      -4.0,
      -4.1,
      -4.2,
-     -4.3
+     -4.3,
+     -4.4
     ],
     "upper": [
      0.9,
@@ -1526,12 +1550,13 @@
      6.0,
      5.9,
      5.8,
-     5.7
+     5.7,
+     5.6
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9507
+    "cover": 0.9506
    }
   },
   {
@@ -1539,17 +1564,17 @@
    "title": "ML · Top 10 LOTO",
    "group": "Dự báo ML",
    "page": "ml_top10_loto.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 119,
-   "expected": 125.958361,
-   "expected_published": 126.093257,
-   "published_items": 530,
-   "days_hit": 45,
-   "days_expected": 49.94355,
-   "p_high": 0.789561,
-   "p_low": 0.242338,
-   "p": 0.484676,
+   "draws": 54,
+   "items": 540,
+   "hits": 121,
+   "expected": 128.334934,
+   "expected_published": 128.47203,
+   "published_items": 540,
+   "days_hit": 46,
+   "days_expected": 50.88395,
+   "p_high": 0.79411,
+   "p_low": 0.239788,
+   "p": 0.479576,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -1606,7 +1631,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      0.623,
@@ -1661,7 +1687,8 @@
      -1.829,
      -3.205,
      -5.582,
-     -6.958
+     -6.958,
+     -7.335
     ],
     "lower": [
      -2.377,
@@ -1716,7 +1743,8 @@
      -24.829,
      -24.205,
      -24.582,
-     -24.958
+     -24.958,
+     -25.335
     ],
     "upper": [
      3.623,
@@ -1771,12 +1799,13 @@
      24.171,
      24.795,
      24.418,
-     25.042
+     25.042,
+     25.665
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9513
+    "cover": 0.9509
    }
   },
   {
@@ -1784,17 +1813,17 @@
    "title": "Hệ ba tác tử · 5 số Đặc Biệt",
    "group": "Độ tin cậy",
    "page": "do-tin-cay.html",
-   "draws": 53,
-   "items": 265,
+   "draws": 54,
+   "items": 270,
    "hits": 3,
-   "expected": 2.65,
-   "expected_published": 3.010381,
-   "published_items": 265,
+   "expected": 2.7,
+   "expected_published": 3.067607,
+   "published_items": 270,
    "days_hit": 3,
-   "days_expected": 2.6327,
-   "p_high": 0.497325,
-   "p_low": 0.728364,
-   "p": 0.99465,
+   "days_expected": 2.67985,
+   "p_high": 0.506425,
+   "p_low": 0.722364,
+   "p": 1.0,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -1851,7 +1880,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.05,
@@ -1906,7 +1936,8 @@
      0.5,
      0.45,
      0.4,
-     0.35
+     0.35,
+     0.3
     ],
     "lower": [
      -0.05,
@@ -1961,7 +1992,8 @@
      -2.5,
      -2.55,
      -2.6,
-     -2.65
+     -2.65,
+     -2.7
     ],
     "upper": [
      0.95,
@@ -2016,12 +2048,13 @@
      3.5,
      3.45,
      4.4,
-     4.35
+     4.35,
+     4.3
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9506
+    "cover": 0.9502
    }
   },
   {
@@ -2029,17 +2062,17 @@
    "title": "Hệ ba tác tử · 5 số LOTO",
    "group": "Độ tin cậy",
    "page": "do-tin-cay.html",
-   "draws": 53,
-   "items": 265,
-   "hits": 58,
-   "expected": 62.979181,
-   "expected_published": 63.807667,
-   "published_items": 265,
-   "days_hit": 38,
-   "days_expected": 39.73685,
-   "p_high": 0.787361,
-   "p_low": 0.258737,
-   "p": 0.517474,
+   "draws": 54,
+   "items": 270,
+   "hits": 61,
+   "expected": 64.167467,
+   "expected_published": 65.002822,
+   "published_items": 270,
+   "days_hit": 39,
+   "days_expected": 40.4899,
+   "p_high": 0.696565,
+   "p_low": 0.357632,
+   "p": 0.715264,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -2096,7 +2129,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.188,
@@ -2151,7 +2185,8 @@
      -6.414,
      -5.603,
      -4.791,
-     -4.979
+     -4.979,
+     -3.167
     ],
     "lower": [
      -1.188,
@@ -2206,7 +2241,8 @@
      -16.414,
      -16.603,
      -16.791,
-     -16.979
+     -16.979,
+     -17.167
     ],
     "upper": [
      2.812,
@@ -2261,12 +2297,13 @@
      17.586,
      17.397,
      18.209,
-     18.021
+     18.021,
+     17.833
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9513
+    "cover": 0.9509
    }
   },
   {
@@ -2274,16 +2311,16 @@
    "title": "Lô VIP · 5 con về ≥ 2 nháy",
    "group": "Lô VIP",
    "page": "lo-vip-nhieu-nhay.html",
-   "draws": 53,
-   "items": 265,
+   "draws": 54,
+   "items": 270,
    "hits": 8,
-   "expected": 7.882594,
-   "expected_published": 8.29456,
-   "published_items": 265,
+   "expected": 8.031322,
+   "expected_published": 8.447722,
+   "published_items": 270,
    "days_hit": 7,
-   "days_expected": 7.4552,
-   "p_high": 0.529374,
-   "p_low": 0.617519,
+   "days_expected": 7.5997,
+   "p_high": 0.552372,
+   "p_low": 0.59112,
    "p": 1.0,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
@@ -2341,7 +2378,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.149,
@@ -2396,7 +2434,8 @@
      0.564,
      0.415,
      0.266,
-     0.117
+     0.117,
+     -0.031
     ],
     "lower": [
      -0.149,
@@ -2432,7 +2471,7 @@
      -4.611,
      -4.759,
      -4.908,
-     -4.057,
+     -5.057,
      -4.205,
      -4.354,
      -4.503,
@@ -2451,7 +2490,8 @@
      -5.436,
      -5.585,
      -5.734,
-     -5.883
+     -5.883,
+     -6.031
     ],
     "upper": [
      1.851,
@@ -2476,7 +2516,7 @@
      5.025,
      4.877,
      4.728,
-     4.579,
+     5.579,
      5.431,
      5.282,
      5.133,
@@ -2497,21 +2537,22 @@
      6.902,
      6.753,
      6.605,
-     6.456,
+     7.456,
      7.307,
      7.159,
      7.01,
-     6.861,
+     7.861,
      7.712,
      7.564,
      7.415,
      7.266,
-     7.117
+     8.117,
+     7.969
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9508
+    "cover": 0.9532
    }
   },
   {
@@ -2519,17 +2560,17 @@
    "title": "Xiên 2 · 5 cặp cùng về",
    "group": "Lô VIP",
    "page": "lo-vip-nhieu-nhay.html",
-   "draws": 53,
-   "items": 265,
-   "hits": 8,
-   "expected": 14.543756,
-   "expected_published": 14.543756,
+   "draws": 54,
+   "items": 270,
+   "hits": 9,
+   "expected": 14.818166,
+   "expected_published": 14.818166,
    "published_items": 0,
-   "days_hit": 7,
-   "days_expected": 12.53195,
-   "p_high": 0.974701,
-   "p_low": 0.049698,
-   "p": 0.099395,
+   "days_hit": 8,
+   "days_expected": 12.7615,
+   "p_high": 0.955952,
+   "p_low": 0.078746,
+   "p": 0.157492,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -2586,7 +2627,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.274,
@@ -2641,7 +2683,8 @@
      -5.721,
      -5.995,
      -6.269,
-     -6.544
+     -6.544,
+     -5.818
     ],
     "lower": [
      -0.274,
@@ -2696,7 +2739,8 @@
      -8.721,
      -8.995,
      -9.269,
-     -8.544
+     -8.544,
+     -8.818
     ],
     "upper": [
      2.726,
@@ -2751,12 +2795,13 @@
      10.279,
      10.005,
      10.731,
-     10.456
+     10.456,
+     10.182
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9514
+    "cover": 0.9502
    }
   },
   {
@@ -2764,17 +2809,17 @@
    "title": "Cầu Lotto",
    "group": "Cầu đẹp nhất",
    "page": "soi-cau-vi-tri.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 222,
-   "expected": 214.421552,
-   "expected_published": 214.421552,
+   "draws": 54,
+   "items": 540,
+   "hits": 226,
+   "expected": 218.443102,
+   "expected_published": 218.443102,
    "published_items": 0,
-   "days_hit": 53,
-   "days_expected": 52.8236,
-   "p_high": 0.255387,
-   "p_low": 0.774711,
-   "p": 0.510774,
+   "days_hit": 54,
+   "days_expected": 53.8202,
+   "p_high": 0.254287,
+   "p_low": 0.774361,
+   "p": 0.508575,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -2831,7 +2876,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      0.978,
@@ -2886,7 +2932,8 @@
      6.826,
      5.622,
      6.417,
-     7.578
+     7.578,
+     7.557
     ],
     "lower": [
      -3.022,
@@ -2941,7 +2988,8 @@
      -27.174,
      -27.378,
      -27.583,
-     -27.422
+     -27.422,
+     -27.443
     ],
     "upper": [
      3.978,
@@ -2996,12 +3044,13 @@
      28.826,
      29.622,
      29.417,
-     29.578
+     29.578,
+     30.557
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9507
+    "cover": 0.95
    }
   },
   {
@@ -3009,17 +3058,17 @@
    "title": "Cầu 2 nháy",
    "group": "Cầu đẹp nhất",
    "page": "soi-cau-vi-tri.html",
-   "draws": 53,
-   "items": 236,
+   "draws": 54,
+   "items": 238,
    "hits": 18,
-   "expected": 22.14263,
-   "expected_published": 22.14263,
+   "expected": 22.344788,
+   "expected_published": 22.344788,
    "published_items": 0,
    "days_hit": 17,
-   "days_expected": 18.19225,
-   "p_high": 0.854957,
-   "p_low": 0.20824,
-   "p": 0.416479,
+   "days_expected": 18.38535,
+   "p_high": 0.869507,
+   "p_low": 0.188191,
+   "p": 0.376381,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -3076,7 +3125,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      0.798,
@@ -3131,7 +3181,8 @@
      -3.506,
      -3.839,
      -3.94,
-     -4.143
+     -4.143,
+     -4.345
     ],
     "lower": [
      -0.202,
@@ -3186,7 +3237,8 @@
      -10.506,
      -10.839,
      -10.94,
-     -11.143
+     -11.143,
+     -10.345
     ],
     "upper": [
      1.798,
@@ -3226,7 +3278,7 @@
      9.718,
      9.415,
      10.01,
-     9.606,
+     10.606,
      10.404,
      10.202,
      11.0,
@@ -3235,18 +3287,19 @@
      10.555,
      10.788,
      10.848,
-     10.837,
+     11.837,
      11.433,
      10.898,
      11.494,
      12.161,
      12.06,
-     11.857
+     11.857,
+     11.655
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9502
+    "cover": 0.9501
    }
   },
   {
@@ -3254,17 +3307,17 @@
    "title": "Cầu Đặc Biệt",
    "group": "Cầu đẹp nhất",
    "page": "soi-cau-vi-tri.html",
-   "draws": 53,
-   "items": 530,
+   "draws": 54,
+   "items": 540,
    "hits": 12,
-   "expected": 10.15,
-   "expected_published": 10.15,
+   "expected": 10.34,
+   "expected_published": 10.34,
    "published_items": 0,
    "days_hit": 12,
-   "days_expected": 10.12745,
-   "p_high": 0.309585,
-   "p_low": 0.79566,
-   "p": 0.619169,
+   "days_expected": 10.3168,
+   "p_high": 0.333733,
+   "p_low": 0.776911,
+   "p": 0.667467,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -3321,7 +3374,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.2,
@@ -3376,7 +3430,8 @@
      1.42,
      1.23,
      1.03,
-     1.85
+     1.85,
+     1.66
     ],
     "lower": [
      -0.2,
@@ -3431,7 +3486,8 @@
      -6.58,
      -6.77,
      -5.97,
-     -6.15
+     -6.15,
+     -6.34
     ],
     "upper": [
      0.8,
@@ -3486,12 +3542,13 @@
      7.42,
      7.23,
      8.03,
-     7.85
+     7.85,
+     7.66
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9505
+    "cover": 0.95
    }
   },
   {
@@ -3499,17 +3556,17 @@
    "title": "Cầu LOTO",
    "group": "Soi cầu",
    "page": "soi-cau-loto.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 226,
-   "expected": 218.990932,
-   "expected_published": 218.990932,
+   "draws": 54,
+   "items": 540,
+   "hits": 232,
+   "expected": 223.012482,
+   "expected_published": 223.012482,
    "published_items": 0,
-   "days_hit": 53,
-   "days_expected": 52.85685,
-   "p_high": 0.277236,
-   "p_low": 0.754912,
-   "p": 0.554472,
+   "days_hit": 54,
+   "days_expected": 53.8534,
+   "p_high": 0.212489,
+   "p_low": 0.812509,
+   "p": 0.424979,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -3566,7 +3623,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -1.022,
@@ -3621,7 +3679,8 @@
      6.074,
      5.052,
      6.031,
-     7.009
+     7.009,
+     8.988
     ],
     "lower": [
      -4.022,
@@ -3676,7 +3735,8 @@
      -26.926,
      -26.948,
      -27.969,
-     -26.991
+     -26.991,
+     -28.012
     ],
     "upper": [
      3.978,
@@ -3731,12 +3791,13 @@
      28.074,
      29.052,
      29.031,
-     30.009
+     30.009,
+     29.988
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9517
+    "cover": 0.9516
    }
   },
   {
@@ -3744,17 +3805,17 @@
    "title": "Cầu LOTO hai nháy",
    "group": "Soi cầu",
    "page": "soi-cau-hai-nhay.html",
-   "draws": 53,
-   "items": 526,
+   "draws": 54,
+   "items": 536,
    "hits": 62,
-   "expected": 49.88619,
-   "expected_published": 49.88619,
+   "expected": 50.825646,
+   "expected_published": 50.825646,
    "published_items": 0,
    "days_hit": 41,
-   "days_expected": 34.34085,
-   "p_high": 0.039348,
-   "p_low": 0.971301,
-   "p": 0.078696,
+   "days_expected": 34.9847,
+   "p_high": 0.052847,
+   "p_low": 0.960752,
+   "p": 0.105695,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -3811,7 +3872,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      0.061,
@@ -3866,7 +3928,8 @@
      13.932,
      14.064,
      13.053,
-     12.114
+     12.114,
+     11.174
     ],
     "lower": [
      -0.939,
@@ -3921,7 +3984,8 @@
      -16.068,
      -15.936,
      -15.947,
-     -16.886
+     -16.886,
+     -16.826
     ],
     "upper": [
      3.061,
@@ -3976,12 +4040,13 @@
      16.932,
      17.064,
      17.053,
-     18.114
+     18.114,
+     18.174
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9506
+    "cover": 0.9501
    }
   },
   {
@@ -3989,17 +4054,17 @@
    "title": "Cầu LOTO bạch thủ",
    "group": "Soi cầu",
    "page": "soi-cau-bach-thu.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 211,
-   "expected": 217.16318,
-   "expected_published": 217.16318,
+   "draws": 54,
+   "items": 540,
+   "hits": 217,
+   "expected": 221.367505,
+   "expected_published": 221.367505,
    "published_items": 0,
-   "days_hit": 53,
-   "days_expected": 52.84075,
-   "p_high": 0.737263,
-   "p_low": 0.295635,
-   "p": 0.59127,
+   "days_hit": 54,
+   "days_expected": 53.83845,
+   "p_high": 0.678416,
+   "p_low": 0.356082,
+   "p": 0.712164,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -4056,7 +4121,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -2.022,
@@ -4111,7 +4177,8 @@
      -5.099,
      -7.12,
      -7.142,
-     -6.163
+     -6.163,
+     -4.368
     ],
     "lower": [
      -3.022,
@@ -4166,7 +4233,8 @@
      -27.099,
      -28.12,
      -28.142,
-     -28.163
+     -28.163,
+     -28.368
     ],
     "upper": [
      3.978,
@@ -4221,7 +4289,8 @@
      27.901,
      28.88,
      28.858,
-     28.837
+     28.837,
+     29.632
     ],
     "inside": false,
     "outside": [
@@ -4231,7 +4300,7 @@
      6
     ],
     "first_outside": "2026-10-24",
-    "cover": 0.9519
+    "cover": 0.9517
    }
   },
   {
@@ -4239,16 +4308,16 @@
    "title": "Cầu LOTO theo thứ",
    "group": "Soi cầu",
    "page": "soi-cau-loto-theo-thu.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 219,
-   "expected": 218.808157,
-   "expected_published": 218.808157,
+   "draws": 54,
+   "items": 540,
+   "hits": 223,
+   "expected": 223.012482,
+   "expected_published": 223.012482,
    "published_items": 0,
-   "days_hit": 53,
-   "days_expected": 52.85,
-   "p_high": 0.518874,
-   "p_low": 0.519524,
+   "days_hit": 54,
+   "days_expected": 53.8475,
+   "p_high": 0.533673,
+   "p_low": 0.503175,
    "p": 1.0,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
@@ -4306,7 +4375,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      1.978,
@@ -4361,7 +4431,8 @@
      -1.744,
      -0.765,
      1.396,
-     0.192
+     0.192,
+     -0.012
     ],
     "lower": [
      -4.022,
@@ -4416,7 +4487,8 @@
      -27.744,
      -28.765,
      -28.604,
-     -28.808
+     -28.808,
+     -29.012
     ],
     "upper": [
      3.978,
@@ -4471,12 +4543,13 @@
      28.256,
      27.235,
      28.396,
-     28.192
+     28.192,
+     27.988
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9502
+    "cover": 0.95
    }
   },
   {
@@ -4484,17 +4557,17 @@
    "title": "Cầu Đặc Biệt (chạm)",
    "group": "Soi cầu",
    "page": "soi-cau-dac-biet.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 166,
-   "expected": 184.85,
-   "expected_published": 184.85,
+   "draws": 54,
+   "items": 540,
+   "hits": 172,
+   "expected": 188.45,
+   "expected_published": 188.45,
    "published_items": 0,
-   "days_hit": 49,
-   "days_expected": 47.83925,
-   "p_high": 0.861607,
-   "p_low": 0.151392,
-   "p": 0.302785,
+   "days_hit": 50,
+   "days_expected": 48.67695,
+   "p_high": 0.827109,
+   "p_low": 0.188341,
+   "p": 0.376681,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -4551,7 +4624,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -2.43,
@@ -4606,7 +4680,8 @@
      -19.73,
      -22.99,
      -23.42,
-     -18.85
+     -18.85,
+     -16.45
     ],
     "lower": [
      -3.43,
@@ -4625,29 +4700,29 @@
      -23.38,
      -23.81,
      -24.24,
-     -24.67,
+     -25.67,
      -25.27,
      -25.7,
      -27.13,
      -28.56,
      -29.16,
      -30.59,
-     -30.85,
+     -31.85,
      -31.45,
      -31.88,
      -32.31,
-     -32.74,
+     -33.74,
      -33.34,
      -33.77,
      -34.37,
-     -33.97,
+     -34.97,
      -35.57,
      -37.0,
      -37.43,
      -38.03,
-     -37.46,
+     -38.46,
      -37.89,
-     -37.49,
+     -38.49,
      -38.92,
      -39.35,
      -40.78,
@@ -4661,7 +4736,8 @@
      -44.73,
      -44.99,
      -45.42,
-     -45.85
+     -46.85,
+     -46.45
     ],
     "upper": [
      6.57,
@@ -4678,7 +4754,7 @@
      23.82,
      25.22,
      26.62,
-     27.19,
+     28.19,
      27.76,
      29.33,
      29.73,
@@ -4688,14 +4764,14 @@
      33.84,
      33.41,
      34.15,
-     34.55,
+     35.55,
      35.12,
-     35.69,
+     36.69,
      37.26,
      36.66,
      37.23,
      38.63,
-     39.03,
+     40.03,
      38.43,
      41.0,
      41.57,
@@ -4712,16 +4788,17 @@
      48.5,
      48.9,
      48.3,
-     47.7,
-     48.27,
-     50.01,
-     50.58,
-     51.15
+     48.7,
+     49.27,
+     51.01,
+     51.58,
+     51.15,
+     52.55
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9501
+    "cover": 0.9506
    }
   },
   {
@@ -4729,17 +4806,17 @@
    "title": "Cầu Đặc Biệt theo thứ (chạm)",
    "group": "Soi cầu",
    "page": "soi-cau-dac-biet-theo-thu.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 199,
-   "expected": 183.66,
-   "expected_published": 183.66,
+   "draws": 54,
+   "items": 540,
+   "hits": 201,
+   "expected": 187.26,
+   "expected_published": 187.26,
    "published_items": 0,
-   "days_hit": 48,
-   "days_expected": 49.6577,
-   "p_high": 0.20779,
-   "p_low": 0.80651,
-   "p": 0.415579,
+   "days_hit": 49,
+   "days_expected": 50.6176,
+   "p_high": 0.235188,
+   "p_low": 0.781111,
+   "p": 0.470376,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -4796,7 +4873,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      6.57,
@@ -4851,14 +4929,15 @@
      17.63,
      17.2,
      17.77,
-     15.34
+     15.34,
+     13.74
     ],
     "lower": [
      -2.43,
      -6.03,
      -7.63,
      -10.06,
-     -11.66,
+     -12.66,
      -13.09,
      -15.35,
      -16.78,
@@ -4881,7 +4960,7 @@
      -32.09,
      -32.52,
      -33.78,
-     -34.21,
+     -35.21,
      -34.81,
      -34.41,
      -35.01,
@@ -4901,12 +4980,13 @@
      -43.05,
      -43.48,
      -43.91,
-     -44.34,
+     -45.34,
      -45.94,
      -46.37,
      -46.8,
      -46.23,
-     -47.66
+     -47.66,
+     -47.26
     ],
     "upper": [
      6.57,
@@ -4915,20 +4995,20 @@
      16.94,
      17.34,
      19.91,
-     20.65,
+     21.65,
      22.22,
      24.96,
-     25.36,
-     26.1,
+     26.36,
+     27.1,
      28.67,
      28.24,
      29.64,
      30.21,
-     29.78,
+     30.78,
      31.35,
      31.92,
      32.49,
-     33.06,
+     34.06,
      35.63,
      36.03,
      36.6,
@@ -4961,12 +5041,13 @@
      51.63,
      51.2,
      51.77,
-     52.34
+     52.34,
+     52.74
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9502
+    "cover": 0.952
    }
   },
   {
@@ -4974,17 +5055,17 @@
    "title": "Cầu Đặc Biệt theo bộ số",
    "group": "Soi cầu",
    "page": "soi-cau-dac-biet-bo-so.html",
-   "draws": 53,
-   "items": 466,
-   "hits": 35,
-   "expected": 35.56,
-   "expected_published": 35.56,
+   "draws": 54,
+   "items": 475,
+   "hits": 36,
+   "expected": 36.2,
+   "expected_published": 36.2,
    "published_items": 0,
-   "days_hit": 35,
-   "days_expected": 35.54885,
-   "p_high": 0.628819,
-   "p_low": 0.486576,
-   "p": 0.973151,
+   "days_hit": 36,
+   "days_expected": 36.17965,
+   "p_high": 0.585421,
+   "p_low": 0.531873,
+   "p": 1.0,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -5041,7 +5122,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      0.32,
@@ -5096,7 +5178,8 @@
      0.44,
      -0.2,
      0.04,
-     -0.56
+     -0.56,
+     -0.2
     ],
     "lower": [
      -0.68,
@@ -5151,7 +5234,8 @@
      -8.56,
      -8.2,
      -8.96,
-     -8.56
+     -8.56,
+     -9.2
     ],
     "upper": [
      0.32,
@@ -5203,15 +5287,16 @@
      7.6,
      7.84,
      8.2,
-     7.44,
+     8.44,
      7.8,
      8.04,
-     8.44
+     8.44,
+     8.8
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9504
+    "cover": 0.9501
    }
   },
   {
@@ -5219,17 +5304,17 @@
    "title": "Đường cầu ổn định · Top 10 Đặc Biệt",
    "group": "Soi cầu theo đường",
    "page": "soi-path-de-stable.html",
-   "draws": 53,
-   "items": 530,
+   "draws": 54,
+   "items": 540,
    "hits": 6,
-   "expected": 5.3,
-   "expected_published": 5.303209,
-   "published_items": 530,
+   "expected": 5.4,
+   "expected_published": 5.403277,
+   "published_items": 540,
    "days_hit": 6,
-   "days_expected": 5.3393,
-   "p_high": 0.442028,
-   "p_low": 0.717714,
-   "p": 0.884056,
+   "days_expected": 5.43575,
+   "p_high": 0.471176,
+   "p_low": 0.696415,
+   "p": 0.942353,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -5286,7 +5371,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      -0.1,
@@ -5341,7 +5427,8 @@
      1.0,
      0.9,
      0.8,
-     0.7
+     0.7,
+     0.6
     ],
     "lower": [
      -0.1,
@@ -5396,7 +5483,8 @@
      -4.0,
      -4.1,
      -4.2,
-     -4.3
+     -4.3,
+     -4.4
     ],
     "upper": [
      0.9,
@@ -5451,12 +5539,13 @@
      5.0,
      5.9,
      5.8,
-     5.7
+     5.7,
+     5.6
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9529
+    "cover": 0.9526
    }
   },
   {
@@ -5464,17 +5553,17 @@
    "title": "Đường cầu đang chạy · Top 10 LOTO",
    "group": "Soi cầu theo đường",
    "page": "soi-path-loto-active.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 118,
-   "expected": 125.958361,
-   "expected_published": 126.2085,
-   "published_items": 530,
-   "days_hit": 52,
-   "days_expected": 49.93295,
-   "p_high": 0.821509,
-   "p_low": 0.20814,
-   "p": 0.416279,
+   "draws": 54,
+   "items": 540,
+   "hits": 121,
+   "expected": 128.334934,
+   "expected_published": 128.59002,
+   "published_items": 540,
+   "days_hit": 53,
+   "days_expected": 50.8734,
+   "p_high": 0.79576,
+   "p_low": 0.236438,
+   "p": 0.472876,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -5531,7 +5620,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      1.623,
@@ -5586,7 +5676,8 @@
      -5.829,
      -5.205,
      -6.582,
-     -7.958
+     -7.958,
+     -7.335
     ],
     "lower": [
      -2.377,
@@ -5641,7 +5732,8 @@
      -23.829,
      -24.205,
      -24.582,
-     -24.958
+     -24.958,
+     -24.335
     ],
     "upper": [
      3.623,
@@ -5696,12 +5788,13 @@
      26.171,
      26.795,
      26.418,
-     27.042
+     27.042,
+     27.665
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9505
+    "cover": 0.9504
    }
   },
   {
@@ -5709,17 +5802,17 @@
    "title": "Đường cầu ổn định · Top 10 LOTO",
    "group": "Soi cầu theo đường",
    "page": "soi-path-loto-stable.html",
-   "draws": 53,
-   "items": 530,
-   "hits": 137,
-   "expected": 125.958361,
-   "expected_published": 126.212166,
-   "published_items": 530,
-   "days_hit": 52,
-   "days_expected": 49.90675,
-   "p_high": 0.134043,
-   "p_low": 0.887606,
-   "p": 0.268087,
+   "draws": 54,
+   "items": 540,
+   "hits": 141,
+   "expected": 128.334934,
+   "expected_published": 128.593757,
+   "published_items": 540,
+   "days_hit": 53,
+   "days_expected": 50.8476,
+   "p_high": 0.102895,
+   "p_low": 0.913804,
+   "p": 0.20579,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -5776,7 +5869,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      1.623,
@@ -5831,7 +5925,8 @@
      12.171,
      12.795,
      11.418,
-     11.042
+     11.042,
+     12.665
     ],
     "lower": [
      -2.377,
@@ -5886,7 +5981,8 @@
      -24.829,
      -25.205,
      -25.582,
-     -24.958
+     -24.958,
+     -25.335
     ],
     "upper": [
      3.623,
@@ -5941,12 +6037,13 @@
      25.171,
      25.795,
      26.418,
-     26.042
+     26.042,
+     25.665
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9506
+    "cover": 0.9501
    }
   },
   {
@@ -5954,17 +6051,17 @@
    "title": "Bảng mô phỏng · 27 giải",
    "group": "Trang chủ",
    "page": "index.html",
-   "draws": 53,
-   "items": 1431,
-   "hits": 330,
-   "expected": 328.02174,
-   "expected_published": 328.052608,
-   "published_items": 1431,
-   "days_hit": 53,
-   "days_expected": 52.9402,
-   "p_high": 0.461677,
-   "p_low": 0.563272,
-   "p": 0.923354,
+   "draws": 54,
+   "items": 1458,
+   "hits": 339,
+   "expected": 334.210829,
+   "expected_published": 334.240059,
+   "published_items": 1458,
+   "days_hit": 54,
+   "days_expected": 53.93865,
+   "p_high": 0.39468,
+   "p_low": 0.628919,
+   "p": 0.789361,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
    "path": {
@@ -6021,7 +6118,8 @@
      49,
      50,
      51,
-     52
+     52,
+     53
     ],
     "excess": [
      0.811,
@@ -6076,7 +6174,8 @@
      2.546,
      4.356,
      3.167,
-     1.978
+     1.978,
+     4.789
     ],
     "lower": [
      -5.189,
@@ -6131,7 +6230,8 @@
      -43.454,
      -43.644,
      -44.833,
-     -44.022
+     -44.022,
+     -45.211
     ],
     "upper": [
      5.811,
@@ -6186,12 +6286,13 @@
      43.546,
      44.356,
      45.167,
-     45.978
+     45.978,
+     46.789
     ],
     "inside": true,
     "outside": [],
     "first_outside": null,
-    "cover": 0.9507
+    "cover": 0.9503
    }
   },
   {
@@ -6208,7 +6309,7 @@
    "days_hit": 0,
    "days_expected": 0.10355,
    "p_high": 1.0,
-   "p_low": 0.903155,
+   "p_low": 0.897705,
    "p": 1.0,
    "p_holm": 1.0,
    "verdict": "chưa khác chọn bừa",
