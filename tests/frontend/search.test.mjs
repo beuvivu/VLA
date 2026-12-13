@@ -49,7 +49,7 @@ test('Mở global không đổi nhóm hoặc trạng thái sidebar', t => {
   type(dom, 'app-global-search-input', 'tan suat');
   assert.deepEqual(results(dom).map(node => node.getAttribute('href')), [
     'vietlott.html#vl-frequency',
-    'tan-suat-loto.html', 'tan-suat-cap-loto.html', 'cau-giai-dac-biet.html', 'index.html#tan-suat-loto', 'index.html#tan-suat-de',
+    'cau-giai-dac-biet.html', 'tan-suat-loto.html', 'tan-suat-cap-loto.html', 'index.html#tan-suat-loto', 'index.html#tan-suat-de',
   ]);
   assert.deepEqual([...d.querySelectorAll('.app-nav-item')].map(node => node.hidden), before);
   assert.equal(dom.window.localStorage.getItem('app-panel-open'), panelSaved);
@@ -62,7 +62,11 @@ test('Global search hỗ trợ nhãn nhóm, không dấu và trạng thái rỗn
   const dom = start(t), d = dom.window.document;
   open(dom);
   type(dom, 'app-global-search-input', 'thong ke loto');
-  assert.equal(results(dom).length, 5);
+  assert.deepEqual(results(dom).map(node => node.getAttribute('href')), [
+    'tan-suat-loto.html', 'tan-suat-cap-loto.html', 'dau-duoi-loto.html', 'cap-lon-loto.html', 'lo-gan.html',
+  ]);
+  type(dom, 'app-global-search-input', 'thong ke dac biet');
+  assert.equal(results(dom).length, 4);
   type(dom, 'app-global-search-input', '<img src=x onerror=alert(1)>');
   assert.equal(results(dom).length, 0);
   assert.equal(d.getElementById('app-global-search-empty').hidden, false);

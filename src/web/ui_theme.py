@@ -706,27 +706,23 @@ SITE_NAV_SECTIONS: tuple[
         ),
     ),
     (
-        "Thống kê LOTO",
+        "Thống kê",
         (
-            ("Tần suất & phân bố", (
-                ("tan-suat-loto.html", "Tần suất LOTO", "tan-suat"),
-                ("tan-suat-cap-loto.html", "Tần suất cặp LOTO", "cap-loto"),
-                ("dau-duoi-loto.html", "Đầu đuôi LOTO", "dau-duoi"),
+            ("Tổng quan", (
+                ("thong-ke.html", "Tổng quan thống kê", "tong-hop"),
             )),
-            ("Cặp số & chu kỳ", (
-                ("cap-lon-loto.html", "Cặp lộn LOTO", "cap-lon-loto"),
-                ("lo-gan.html", "Lô gan", "lo-gan"),
-            )),
-        ),
-    ),
-    (
-        "Thống kê Đặc Biệt",
-        (
-            ("Bảng, tần suất & chu kỳ", (
+            ("Đặc Biệt", (
                 ("bang-dac-biet.html", "Bảng Đặc Biệt", "theo-ngay"),
                 ("cau-giai-dac-biet.html", "Tần suất Đặc Biệt", "cau-giai-db"),
                 ("giai-dac-biet-theo-tong.html", "Đặc Biệt theo tổng", "theo-tong"),
                 ("chu-ky-dac-biet.html", "Chu kỳ Đặc Biệt", "chu-ky"),
+            )),
+            ("LOTO", (
+                ("tan-suat-loto.html", "Tần suất LOTO", "tan-suat"),
+                ("tan-suat-cap-loto.html", "Tần suất cặp LOTO", "cap-loto"),
+                ("dau-duoi-loto.html", "Đầu đuôi LOTO", "dau-duoi"),
+                ("cap-lon-loto.html", "Cặp lộn LOTO", "cap-lon-loto"),
+                ("lo-gan.html", "Lô gan", "lo-gan"),
             )),
         ),
     ),
@@ -757,6 +753,9 @@ SITE_NAV_SECTIONS: tuple[
     (
         "Dự báo",
         (
+            ("Kỳ tới", (
+                ("du-doan-ky-toi.html", "Dự đoán kỳ tới", "top-de"),
+            )),
             ("Mô hình AI/ML", (
                 ("dashboard.html", "Bảng điều khiển AI/ML", "ai-ml"),
                 ("dashboard.html#app-dash-ml-loto", "Thành phần ML", "top-loto"),

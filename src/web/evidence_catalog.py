@@ -187,6 +187,24 @@ _LIVE: Source = {
     ),
 }
 
+_SO_PHONG_DOAN: Source = {
+    "title": "Sổ phỏng đoán của kỳ tới",
+    "snippet": (
+        "Mọi danh sách số các trang công bố cho kỳ tới, chụp trước giờ khoá 18:10 giờ Việt Nam; mỗi mục "
+        "mang luật trúng của trang liệt kê nó và xác suất chọn bừa của đúng sự kiện ấy."
+    ),
+    "url": "live.html",
+}
+
+_THANH_TICH: Source = {
+    "title": "Thành tích các danh sách qua các kỳ đã quay",
+    "snippet": (
+        "Số mục trúng của từng danh sách so với chọn bừa, chấm theo kỳ trên 20 000 kỳ quay công bằng mô "
+        "phỏng; p hai phía, hiệu chỉnh Holm trên mọi danh sách."
+    ),
+    "url": "live.html",
+}
+
 _MO_PHONG: Source = {
     "title": "Bảng mô phỏng và sổ nhật ký của nó",
     "snippet": (
@@ -608,6 +626,12 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "giai-dac-biet-theo-tong.html": tk("Tổng = (Đầu + Đuôi) mod 10. Gan theo tổng, chuyển tổng và chẵn lẻ hôm sau."),
         "dau-duoi-loto.html": tk("Phân bố chữ số đầu và chữ số đuôi của toàn bộ LOTO trong dải đã chọn."),
         "lo-gan.html": tk("Số kỳ chưa về của từng con LOTO, gan cực đại trong lịch sử, và cặp lô gan."),
+        "thong-ke.html": (_ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+            "Đọc sổ kết quả đã lưu và các bảng số đo thống kê ghi sau mỗi kỳ quay.",
+            "Mỗi khối đặt số đo hiện tại cạnh mức kỳ vọng khi quay công bằng; p và q in đúng giá trị của bảng "
+            "kiểm định, q là p sau hiệu chỉnh nhiều phép thử trên 100 số.",
+            "Trang chỉ đổi khi có kỳ mới; bảng đầy đủ có bộ lọc nằm ở trang liên kết của từng khối.",
+        ]), []),
         "soi-cau-vi-tri.html": (_cau(f, "Lộn thì cộng gộp nháy của cả hai chiều; số kép chỉ là một số (số bóng chỉ hiện kèm)."), [_so_bong(f)]),
         "soi-cau-loto.html": cau("Bước trúng: n hoặc số lộn của n về ở kỳ kế tiếp (≥ 1 nháy, cộng cả hai chiều)."),
         "soi-cau-hai-nhay.html": cau("Bước trúng: n về ≥ 2 nháy, hoặc n và số lộn (khác n) cùng về ở kỳ kế tiếp."),
@@ -620,6 +644,16 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "soi-path-loto-stable.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH),
         "soi-path-de-active.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH, _SOI_PATH_CHAY),
         "soi-path-de-stable.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH),
+        "du-doan-ky-toi.html": (_ev([_SO_PHONG_DOAN, _THANH_TICH, _du_bao(f), _cham(f)], [
+            "Gom mọi danh sách của sổ phỏng đoán kỳ tới về một trang: Đặc Biệt trước, LOTO sau; trong mỗi "
+            "phần, mô hình xác suất trước, soi cầu sau.",
+            "Mỗi mục in luật trúng và xác suất chọn bừa của chính nó; mô hình xác suất in thêm xác suất đã "
+            "công bố.",
+            "Dưới mỗi danh sách là số mục trúng trừ số mục chọn bừa kỳ vọng, cộng dồn qua các kỳ đã quay, cùng "
+            "dải chứa 95% đường của kỳ quay công bằng trên mọi kỳ cùng lúc.",
+            "Bản đồ đồng thuận đếm số danh sách nêu đích danh từng số; các danh sách dùng chung dữ liệu nên "
+            "không độc lập, và kết luận đầu trang in từ p của sổ thành tích.",
+        ]), []),
         "dashboard.html": (_du_bao_ev(f, "Số trong bảng xác suất và danh sách gợi ý là xác suất (hoặc thứ hạng) của số ấy cho kỳ kế tiếp.", "Nhóm «Thành phần học máy» in các số đứng đầu của riêng thành phần ML; mỗi hàng mở được phép co về nền của chính số ấy."), [
             ml_summary_evidence("loto"),
             ml_summary_evidence("de"),

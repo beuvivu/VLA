@@ -203,22 +203,30 @@ các phép kiểm bất biến trang trên mỗi commit của pipeline.
 
 Giao diện đang phát triển theo yêu cầu ngày 26-09-2026 kết hợp Crafto Application
 với khung Nexlink. Dark/Light phải đồng bộ trên mọi trang; KHÔNG khôi phục
-khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười ba
+khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười lăm
 trình dựng rời (`build_docs`, `build_dashboard`,
 `build_model_quality`, `build_confidence_page`, `build_position_bridges`,
 `build_bridge_pages`,
 `build_markdown_dashboard_v3`,
 `build_landing_page`, `build_fun_prediction`,
 `build_research_lab`, `build_stat_pages`, `build_traditional_results`,
-`build_multi_hit_page`) sinh ra 30 trang trong `docs/`, gọi từ khối `if not args.skip_docs` của
-`src/pipeline.py`; `build_not_found_page` dựng `docs/404.html`.
+`build_multi_hit_page`, `build_next_draw_page`, `build_stats_overview`) sinh ra 32 trang trong `docs/`, gọi từ khối
+`if not args.skip_docs` của `src/pipeline.py`; `build_not_found_page` dựng `docs/404.html`.
+
+Hai trang tổng hợp (13-12-2026, `documentation/qa/2026-12-13-trang-thong-ke-va-du-doan.md`): `thong-ke.html` «Tổng quan
+thống kê» (Đặc Biệt → LOTO → quan hệ giữa các kỳ → kiểm định, dẫn tới đủ chín trang của nhóm «Thống kê») và
+`du-doan-ky-toi.html` «Dự đoán kỳ tới» (mọi danh sách của sổ phỏng đoán kỳ tới, Đặc Biệt trước LOTO sau, mỗi danh sách kèm
+luật trúng, xác suất chọn bừa và thành tích từ `board_record`). Khung dùng chung `web.hub_ui` + `templates/hub_pages.css`
+(lớp `app-hub-*`). Danh sách mới thêm vào `prediction_board.SOURCES` thì xếp chỗ trong `build_next_draw_page.SECTIONS`
+(phép kiểm buộc mỗi danh sách đúng một chỗ, đúng phần theo `kind`). Sổ kỳ đích không sau kỳ đã lưu thì trang ở trạng thái
+chờ, không mượn số của kỳ đã quay. Gan trên trang tổng quan theo đúng định nghĩa của `stat_pages.js`.
 
 Trang thống kê trùng đã gộp (10-12-2026, `documentation/qa/2026-12-10-gop-trang-thong-ke-trung.md`): Bảng Đặc Biệt
 tuần/tháng/năm là MỘT trang `bang-dac-biet.html` có ba nút cách xem (`?xem=tuan|thang|nam`); bảng gan Đặc Biệt theo bộ số
 vào `chu-ky-dac-biet.html` (thêm cột «Về gần nhất»); trang Tổng hợp bỏ vì chỉ chép bảng của Tần suất LOTO, Đầu đuôi và Chu
 kỳ (phân bố «Theo Tổng» chuyển sang Đầu đuôi); `landing.html` (bản sao từng byte của `index.html`) bỏ. Đợt 2 (11-12-2026,
 theo quyết định của chủ dự án): `statistics.html` bỏ hẳn (đọc lại đúng các CSV của khối thống kê trang chủ; nhóm rail «Thống kê»
-chỉ chứa nó nên rail còn bảy nhóm); hai trang `ml_top10_*` thành nhóm «Thành phần học máy» cuối `dashboard.html`
+chỉ chứa nó nên rail còn bảy nhóm; 13-12-2026 nhóm «Thống kê» trở lại, gộp hai nhóm thống kê LOTO/Đặc Biệt, rail còn sáu); hai trang `ml_top10_*` thành nhóm «Thành phần học máy» cuối `dashboard.html`
 (`#app-dash-ml-loto`, `#app-dash-ml-de`, `web.dashboard_tables.ml_card`); `landing_desktop.html` (trang chủ với một lớp `body`) bỏ,
 trang chủ chỉ có một bố cục. Địa chỉ cũ còn dùng
 được: Pages trả `docs/404.html` cho đường dẫn vắng, và trang ấy chuyển sang trang mới theo `RETIRED_PAGES` của
@@ -879,9 +887,9 @@ của phần tử (≤ 24 ký tự, khớp `NUM`), không gắn lớp sẵn cho 
   dùng lại input, query hoặc handler global search.
 - Theo yêu cầu mới ngày 26/09/2026, rail/header dùng SVG gốc Nexlink tại
   `src/web/assets/nexlink`, giữ đúng đường nét, opacity và header. Từ 05-10-2026,
-  rail theo thứ tự nhóm trong `SITE_NAV`: Kết quả → Vietlott → Thống kê LOTO →
-  Thống kê Đặc Biệt → Soi cầu → Dự báo → Nghiên cứu & công cụ (nhóm «Thống kê» bỏ 11-12-2026
-  cùng `statistics.html`). Bảy nút nhóm
+  rail theo thứ tự nhóm trong `SITE_NAV`: Kết quả → Vietlott → Thống kê → Soi cầu → Dự báo →
+  Nghiên cứu & công cụ. Từ 13-12-2026 «Thống kê LOTO» và «Thống kê Đặc Biệt» gộp thành một nhóm «Thống kê» với ba cụm
+  Tổng quan → Đặc Biệt → LOTO. Sáu nút nhóm
   có nhãn ngắn; tìm kiếm và đóng menu là hai nút riêng ngoài tablist. Không
   thêm lại hai lối tắt lặp với menu con. Mũi tên, Home/End chọn nhóm; chỉ nhóm
   đang chọn có `tabindex=0`.

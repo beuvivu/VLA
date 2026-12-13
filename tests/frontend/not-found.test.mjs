@@ -33,8 +33,8 @@ test('Mỗi địa chỉ trang đã gộp chuyển sang đúng trang mới, gi�
     'bang-dac-biet-thang.html': 'bang-dac-biet.html?xem=thang',
     'bang-dac-biet-nam.html': 'bang-dac-biet.html?xem=nam',
     'cau-dac-biet-theo-bo-so.html': 'chu-ky-dac-biet.html',
-    'thong-ke-tong-hop.html': 'tan-suat-loto.html',
-    'statistics.html': 'index.html',
+    'thong-ke-tong-hop.html': 'thong-ke.html',
+    'statistics.html': 'thong-ke.html',
     'ml_top10_loto.html': 'dashboard.html#app-dash-ml-loto',
     'ml_top10_de.html': 'dashboard.html#app-dash-ml-de',
     'landing_desktop.html': 'index.html',
@@ -44,7 +44,7 @@ test('Mỗi địa chỉ trang đã gộp chuyển sang đúng trang mới, gi�
     const kept = target.includes('#') ? target : `${target}#bang`;
     assert.deepEqual(visit(`/${old}`, '#bang'), [kept]);
   }
-  assert.deepEqual(visit('/statistics.html', '#gan-nhip'), ['index.html#gan-nhip']);
+  assert.deepEqual(visit('/statistics.html', '#gan-nhip'), ['thong-ke.html#gan-nhip']);
   assert.deepEqual(visit('/ml_top10_de.html', '#app-lab-ranking'), ['dashboard.html#app-dash-ml-de']);
 });
 

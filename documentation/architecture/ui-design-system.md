@@ -206,16 +206,19 @@ trình dựng và tìm kiếm. Menu con có cụm mang tiêu đề, không thêm
 
 | Thứ tự | Menu chính | Các cụm menu con |
 |---|---|---|
-| 1 | Kết quả | Kết quả ngày; tra cứu lịch sử |
-| 2 | Thống kê | Tổng quan dữ liệu |
-| 3 | Thống kê LOTO | Tần suất & phân bố; cặp số & chu kỳ |
-| 4 | Thống kê Đặc Biệt | Bảng kết quả; tần suất & chu kỳ |
-| 5 | Soi cầu | Vị trí & căn cứ; cầu LOTO; cầu Đặc Biệt |
-| 6 | Dự báo | Mô hình AI/ML; tham khảo theo lịch sử; đánh giá dự báo |
-| 7 | Nghiên cứu & công cụ | Kiểm định & nghiên cứu; tiện ích |
+| 1 | Kết quả | Miền Bắc; Miền Trung & Miền Nam |
+| 2 | Vietlott | Tổng quan, dự báo, đối soát, cấu hình, kết quả theo sản phẩm |
+| 3 | Thống kê | Tổng quan (`thong-ke.html`); Đặc Biệt; LOTO |
+| 4 | Soi cầu | Vị trí & căn cứ; cầu LOTO; cầu Đặc Biệt |
+| 5 | Dự báo | Kỳ tới (`du-doan-ky-toi.html`); mô hình AI/ML; tham khảo theo lịch sử; đánh giá dự báo |
+| 6 | Nghiên cứu & công cụ | Kiểm định & nghiên cứu; tiện ích |
+
+Cập nhật 13/12/2026: «Thống kê LOTO» và «Thống kê Đặc Biệt» gộp thành nhóm «Thống kê»; hai trang tổng hợp
+(`thong-ke.html`, `du-doan-ky-toi.html`) dùng khung `app-hub-*` của `web.hub_ui` và `templates/hub_pages.css`
+(`documentation/qa/2026-12-13-trang-thong-ke-va-du-doan.md`).
 
 Rail hiện nhãn ngắn dưới biểu tượng và đánh dấu nhóm chọn bằng màu lẫn vạch.
-Bảy nút nhóm nằm trong tablist theo đúng thứ tự trên; tìm kiếm và đóng nằm
+Sáu nút nhóm nằm trong tablist theo đúng thứ tự trên; tìm kiếm và đóng nằm
 riêng ở cuối. Chỉ nhóm đang chọn có `tabindex=0`; mũi tên và Home/End đổi
 nhóm. Khung giữ số đo 80/240/80px và hành vi phủ lên nội dung.
 

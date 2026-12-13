@@ -10,8 +10,8 @@ test('Khung không dựng tooltip; tên nhóm và menu vẫn dùng được', ()
   assert.equal(d.querySelector('.app-rail [title], .app-header [title]'), null);
   const tab = d.querySelector('[data-app-group="2"][role="tab"]');
   tab.click();
-  assert.equal(d.getElementById('app-panel-title').textContent, 'Thống kê LOTO');
-  assert.equal(tab.getAttribute('aria-label'), 'Thống kê LOTO');
+  assert.equal(d.getElementById('app-panel-title').textContent, 'Thống kê');
+  assert.equal(tab.getAttribute('aria-label'), 'Thống kê');
   dom.window.close();
 });
 
