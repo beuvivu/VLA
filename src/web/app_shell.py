@@ -17,8 +17,7 @@ BP_DESKTOP: Final[int] = 1200
 NHAN_NGAN: Final[dict[str, str]] = {
     "Kết quả": "Kết quả",
     "Vietlott": "Vietlott",
-    "Thống kê LOTO": "LOTO",
-    "Thống kê Đặc Biệt": "Đặc Biệt",
+    "Thống kê": "Thống kê",
     "Soi cầu": "Soi cầu",
     "Dự báo": "Dự báo",
     "Nghiên cứu & công cụ": "Công cụ",
@@ -26,8 +25,7 @@ NHAN_NGAN: Final[dict[str, str]] = {
 BIEU_TUONG_NHOM: Final[dict[str, str]] = {
     "Kết quả": "home",
     "Vietlott": "tags",
-    "Thống kê LOTO": "clipboard",
-    "Thống kê Đặc Biệt": "crown",
+    "Thống kê": "chart",
     "Soi cầu": "layers",
     "Dự báo": "robot",
     "Nghiên cứu & công cụ": "code",
@@ -49,7 +47,7 @@ def rail_html(current: str) -> str:
         '<div class="app-rail-list" role="tablist" aria-orientation="vertical">',
     ]
     for group, (label, _) in enumerate(SITE_NAV):
-        if label in ("Thống kê LOTO", "Soi cầu", "Nghiên cứu & công cụ"):
+        if label in ("Thống kê", "Soi cầu", "Nghiên cứu & công cụ"):
             parts.append('<span class="app-rail-divider" role="presentation"></span>')
         selected = 'true' if group == active else 'false'
         tab_index = '0' if group == active else '-1'
@@ -177,20 +175,20 @@ def header_html(current: str) -> str:
 
 
 def global_search_html() -> str:
-    muc = [(href, nhan, nhom, icon) for nhom, nhom_muc in SITE_NAV
-           for href, nhan, icon in nhom_muc]
-    muc.extend((f"index.html#{key}", label, "Trên trang chủ", "hom-nay")
+    muc = [(href, nhan, nhom, cum, icon) for nhom, cac_cum in SITE_NAV_SECTIONS
+           for cum, cum_muc in cac_cum for href, nhan, icon in cum_muc]
+    muc.extend((f"index.html#{key}", label, "Trên trang chủ", "", "hom-nay")
                for key, label, _ in LANDING_SECTIONS)
     da_co: set[str] = set()
     lien_ket: list[str] = []
-    for href, nhan, nhom, icon in muc:
+    for href, nhan, nhom, cum, icon in muc:
         if href in da_co:
             continue
         da_co.add(href)
         lien_ket.append(
             f'<a class="app-global-result" id="app-global-result-{len(lien_ket)}"'
             f' href="{escape(href, quote=True)}" role="option" tabindex="-1" aria-selected="false"'
-            f' data-app-search="{escape(nhan + " " + nhom, quote=True)}">'
+            f' data-app-search="{escape(" ".join(filter(None, (nhan, nhom, cum))), quote=True)}">'
             f'{icon_svg(icon)}<span class="app-global-result-copy">'
             f'<span>{escape(nhan)}</span><small>{escape(nhom)}</small></span></a>'
         )

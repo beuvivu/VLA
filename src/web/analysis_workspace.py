@@ -88,6 +88,8 @@ def _brief(filename: str) -> tuple[str, str]:
         return 'Công cụ in & lưu', 'Chọn số lượng và kiểu chữ, xem trước phôi tuần rồi dùng các nút in hoặc tải ảnh ngay bên dưới.'
     if filename.startswith(('soi-cau-', 'soi-path-')):
         return 'Soi cầu · đối chiếu vị trí', 'Chọn mốc dữ liệu và điều kiện, đọc phân bố rồi mở từng số để đối chiếu đường cầu với kết quả gốc.'
+    if filename == 'du-doan-ky-toi.html':
+        return 'Dự báo kỳ tới', 'Đọc Đặc Biệt trước rồi LOTO. Mỗi danh sách kèm luật trúng, xác suất chọn bừa và thành tích đã chấm; bấm một số trên bản đồ để xem danh sách nào nêu nó.'
     if filename == 'research-lab.html':
         return 'Nghiên cứu & kiểm định', 'Theo dõi giả thuyết qua kiểm định, tập giữ lại và cổng vận hành; mở phương pháp để đọc căn cứ của từng chỉ số.'
     return 'Dự báo & kiểm chứng', 'Đọc xếp hạng cùng mức nền, cỡ mẫu và kết quả kiểm ngoài mẫu. Mở từng chỉ số để xem căn cứ trước khi so sánh.'
@@ -98,6 +100,8 @@ def _guide(filename: str) -> str:
     links = [('tan-suat-loto.html', 'Tần suất LOTO'), ('soi-cau-vi-tri.html', 'Đối chiếu vị trí'), ('model-quality.html', 'Kiểm chứng mô hình')]
     if filename == 'tao-phoi-tuan.html':
         links = [('bang-dac-biet.html', 'Bảng Đặc Biệt'), ('tan-suat-loto.html', 'Tần suất LOTO')]
+    if filename == 'du-doan-ky-toi.html':
+        links = [('live.html', 'Đối chiếu trực tiếp'), ('model-quality.html', 'Kiểm chứng mô hình'), ('thong-ke.html', 'Tổng quan thống kê')]
     anchors = ''.join(f'<a href="{href}">{text}<span aria-hidden="true"> ↗</span></a>' for href, text in links if href != filename)
     return (f'<aside class="app-workspace-guide" data-app-workspace-guide aria-label="Hướng dẫn phân tích">'
             f'<div><span class="app-workspace-eyebrow">{escape(label)}</span><p>{escape(description)}</p></div>'

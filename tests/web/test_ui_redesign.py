@@ -217,8 +217,7 @@ def test_navigation_groups_are_the_agreed_set() -> None:
     assert [group for group, _ in SITE_NAV] == [
         "Kết quả",
         "Vietlott",
-        "Thống kê LOTO",
-        "Thống kê Đặc Biệt",
+        "Thống kê",
         "Soi cầu",
         "Dự báo",
         "Nghiên cứu & công cụ",
