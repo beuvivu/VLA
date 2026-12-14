@@ -70,7 +70,8 @@ def load_frozen_series(product: str, root: Path) -> tuple[Series, dict]:
     root = Path(root)
     spec = get_game(GameCode(product))
     seed_dir = root / 'data' / 'seed'
-    draws = {d.draw_id: d for d in asyncio.run(JsonlFileSource(seed_dir).fetch(spec)).draws}
+    seed = {d.draw_id: d for d in asyncio.run(JsonlFileSource(seed_dir).fetch(spec)).draws}
+    logged: dict[int, Draw] = {}
     journal = root / 'data' / 'results' / 'results.jsonl'
     if journal.exists():
         for line in journal.read_text(encoding='utf-8').splitlines():
@@ -80,12 +81,13 @@ def load_frozen_series(product: str, root: Path) -> tuple[Series, dict]:
             if raw.get('game_type') != product:
                 continue
             record = DrawRecord.model_validate(raw)
-            draw = Draw(game=product, draw_id=record.draw_id, draw_date=record.draw_date.date(),
-                        numbers=tuple(record.winning_numbers), bonus=record.bonus_number, source='journal')
-            known = draws.get(draw.draw_id)
-            if known is not None and (known.draw_date, sorted(known.numbers), known.bonus) != (draw.draw_date, sorted(draw.numbers), draw.bonus):
-                raise ValueError(f'{product} #{draw.draw_id}: nhật ký mâu thuẫn seed')
-            draws.setdefault(draw.draw_id, draw)
+            logged[record.draw_id] = Draw(game=product, draw_id=record.draw_id, draw_date=record.draw_date.date(),
+                                          numbers=tuple(record.winning_numbers), bonus=record.bonus_number, source='journal')
+    for draw in logged.values():
+        known = seed.get(draw.draw_id)
+        if known is not None and (known.draw_date, sorted(known.numbers), known.bonus) != (draw.draw_date, sorted(draw.numbers), draw.bonus):
+            raise ValueError(f'{product} #{draw.draw_id}: nhật ký mâu thuẫn seed')
+    draws = {**logged, **seed}
     last = PROTOCOL['frozen_last_id'][product]
     kept = [draws[i] for i in sorted(draws) if i <= last]
     if [d.draw_id for d in kept] != list(range(1, last + 1)):

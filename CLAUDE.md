@@ -606,7 +606,9 @@ Luật phải giữ:
   lập kèm địa chỉ và ngày kiểm, cả dãy hợp lịch; `replay_results` áp trước VÀ sau khi đọc nhật ký, chỉ sửa kỳ đã có, không
   đè kỳ nhãn `vietlott`, ghi nhật ký và xoá jackpot cũ. Đừng sửa thẳng nhật ký hay cache. Sổ dự báo thống kê chấm phiếu với
   kỳ quay ĐÚNG ngày `target_draw_time` (mã kỳ chỉ dùng khi ngày khớp; kỳ trước ngày đích không bao giờ chấm), bảng thành
-  tích đếm một phiếu mỗi giờ quay đích (`tests/test_draw_corrections.py`,
+  tích đếm một phiếu mỗi giờ quay đích. Bảng đối chiếu của trang Vietlott (`vlm.web.dashboard.target_draw`) theo CÙNG luật,
+  mỗi kỳ một phiếu (phiếu ghi sớm nhất), giữ kỳ của mọi ngày đích kể cả ngoài 40 kỳ gần nhất, và in «Phiếu ghi #…» khi mã kỳ
+  trên phiếu khác kỳ được chấm (`tests/test_draw_corrections.py`, `vietlott/tests/test_vlm_dashboard.py`,
   `documentation/qa/2026-12-14-so-mega-lech-ma-ky.md`).
 - Triển khai Pages (18-11-2026): `vietlott-results.yml` đóng gói `docs/` của nhánh mặc định MỚI NHẤT và NHƯỜNG khi XSMB
   đang chốt kỳ (sổ chuẩn có kỳ D, chưa có dự báo kỳ sau D; trần 60 phút), vì trang `publish-results` vừa triển khai chưa

@@ -687,3 +687,22 @@ def test_decimals_on_the_page_use_a_comma() -> None:
     agents = b.multi_agent_markup({"components": {"main": main}, "confidence": {"scored_live": 1},
                                    "last_id": 1419, "last_date": "2026-11-03"})
     assert "Nhiệt độ hiệu dụng: <strong>0,75</strong>." in agents and "0.75" not in agents
+
+
+def test_a_ticket_scored_by_its_target_day_names_the_draw_number_it_was_issued_for() -> None:
+    def row(issued: dict | None) -> dict:
+        comparison = {"status": "matched", "target_id": 1599, "target_date": "2026-12-09",
+                      "result": {"numbers": [20, 22, 30, 33, 34, 44]},
+                      "tickets": [{"numbers": [20, 22, 1, 2, 3, 4], "matched_numbers": [20, 22], "hits": 2}]}
+        if issued:
+            comparison["issued_target"] = issued
+        return BeautifulSoup(b.comparisons_markup("mega645", [comparison]), "html.parser")
+
+    soup = row({"target_id": 1600, "target_date": "2026-12-09"})
+    assert soup.select_one("th.vl-comparison-meta").get_text(" ", strip=True) == "#1599 Phiếu ghi #1600"
+    shifted = row({"target_id": 1599, "target_date": "2026-12-06"}).select_one(".vl-comparison-issued").get_text()
+    assert shifted == "Phiếu ghi #1599 · 06/12/2026"
+    assert "kỳ quay đúng ngày đích của phiếu" in soup.select_one("caption").get_text()
+    plain = row(None)
+    assert plain.select_one(".vl-comparison-issued") is None
+    assert plain.select_one("th.vl-comparison-meta").get_text(strip=True) == "#1599"

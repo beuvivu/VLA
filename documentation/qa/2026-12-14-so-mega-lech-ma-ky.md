@@ -88,8 +88,58 @@ Mô phỏng chạy trên bản sao `vietlott/data` của main 9c2ec2e0, theo hai
 - **Đột biến:** 22/22 đột biến làm phép kiểm đỏ (tắt luật, bỏ kiểm thứ, đếm ngày lịch thay ngày quay, bỏ neo, bỏ lọc, bỏ miễn trừ chính thức, một nguồn là đủ, đính chính được chèn kỳ, đè bản chính thức, bỏ một trong hai lần áp, giữ jackpot, không ghi nhật ký, chấm theo mã kỳ, bỏ chốt `based_on_date`, bỏ nhánh kỳ hoãn, không chấm lại, giữ điểm trước ngày đích, đếm thành tích theo mã kỳ).
 - **Fixture cũ:** bảy fixture cũ dùng ngày giả cách đều (thứ Sáu → thứ Bảy, thứ Ba với Mega) nay dùng đúng ngày quay của trò chơi.
 
+## Sau khi gộp (14-12-2026)
+
+- **Lượt cập nhật đầu tiên trên main** (08:25 giờ VN) ghi ba dòng đính chính vào nhật ký, rồi điền lại tiền Jackpot cho CẢ ba kỳ: #1598 36 187 252 500 đ, #1599 41 570 628 000 đ, #1600 46 646 799 500 đ. Bản ghi cuối của mỗi kỳ vẫn mang nhãn `correction`.
+- **Sổ thống kê** chấm lại đúng năm phiếu như phần trên.
+- **Nguồn xskt tự từ chối** trong lượt ấy («trang đưa hai kết quả khác nhau» cho #1600) và máy chuyển sang nguồn kế tiếp. Mega báo `caught_up`, không lỗi.
+- **Trang Mega 6/45 vẫn lệch với sổ.** Bảng đối chiếu (`vlm.web.dashboard`) ghép phiếu với kỳ theo MÃ, nên ba phiếu (ghi #1599 · 06/12, #1600 · 09/12, #1601 · 11/12) hiện «Lệch ngày» và không vào tỷ lệ. Trước bản sửa, chúng bị chấm với bộ số sai.
+
+- **Bộ kiểm engine sẽ đỏ trên main.** `hit_benchmark.load_frozen_series` so mỗi dòng nhật ký với dòng TRƯỚC nó của cùng kỳ, không chỉ với seed. Khi nhật ký có dòng đính chính, #1598 báo «nhật ký mâu thuẫn seed» dù seed chỉ tới #1569. CI của PR #254 xanh vì lúc ấy nhật ký chưa có dòng đính chính, và commit dữ liệu sau gộp mang `[skip ci]`. Benchmark chỉ chạy bằng tay (`vietlott/scripts/hit_benchmark.py`), nên vận hành không bị ảnh hưởng.
+
+### Nhật ký: dòng sau cùng thắng ở mọi trình đọc
+
+- **`load_frozen_series`** nay đọc nhật ký như `updates.service` và bảng đối chiếu: dòng sau cùng của mỗi kỳ thắng, rồi so với seed. Kỳ đã có trong seed mà nhật ký nói khác thì vẫn dừng.
+- **Lịch sử đóng băng không đổi:** kỳ #1–#1574 giữ nguyên, nên `history_sha256` của giao thức đăng ký 13-10-2026 không đổi.
+- **Phép kiểm:** `test_the_last_journal_record_of_a_draw_is_the_one_the_benchmark_reads` chèn một dòng sai TRƯỚC lần ghi đầu, rồi SAU lần ghi cuối của một kỳ #1570–#1574. Bỏ bản sửa thì cả hai trường hợp và phép kiểm trên dữ liệu thật đều đỏ.
+
+### Bảng đối chiếu theo ngày kỳ đích
+
+- **`target_draw`** chọn kỳ theo đúng luật của sổ (`_target_index`):
+  - mã kỳ khi ngày khớp;
+  - kỳ duy nhất của ngày đích, nếu ngày ấy sau `based_on_date`;
+  - kỳ theo mã nếu nó muộn hơn ngày đích và ngày đích không có kỳ nào.
+- **Mỗi kỳ một phiếu:** phiếu ML trước, rồi phiếu ghi sớm nhất, như bảng thành tích đếm một phiếu mỗi giờ quay.
+- **Phiếu chấm theo ngày mang `issued_target`.** Trang in «Phiếu ghi #…» dưới mã kỳ, kèm ngày nếu ngày cũng khác.
+- **Giữ kỳ của mọi ngày đích.** `_load_results` chỉ giữ 40 kỳ gần nhất cộng kỳ mang mã của phiếu. Phiếu ghi sai mã mà kỳ thật đã rơi khỏi cửa sổ thì nhánh «kỳ hoãn» chấm nó với kỳ mang mã ấy, tức đúng lỗi vừa sửa. Kỳ có ngày là ngày đích của một phiếu nay được giữ, kể cả khi một nguồn sau mới sửa ngày của nó.
+- **Phiếu không ghép được mà mã kỳ đã có** vẫn hiện «Lệch ngày», để không giấu phiếu cần kiểm tra.
+
+| Mega 6/45 trên dữ liệu thật | Trước | Sau |
+| --- | --- | --- |
+| Phiếu ghi #1601 · 11/12 | Lệch ngày | Chấm với #1600 · 0 số trùng |
+| Phiếu ghi #1600 · 09/12 | Lệch ngày | Chấm với #1599 · ba vé trùng 2 số |
+| Phiếu ghi #1599 · 06/12 | Lệch ngày | Bỏ, vì phiếu ghi #1598 · 06/12 có trước |
+
+Năm sản phẩm còn lại và danh sách cảnh báo giữ nguyên từng dòng.
+
+- **Phép kiểm:**
+  - Ba phép kiểm mới trong `vietlott/tests/test_vlm_dashboard.py`. Phép kiểm cửa sổ 40 kỳ chạy với ba thứ tự nạp tệp: không sửa, sửa trước, sửa sau.
+  - Một phép kiểm trang trong `tests/pages/test_vietlott_results.py`.
+- **Đột biến:** 12/12 đột biến làm phép kiểm đỏ:
+  - bỏ khử trùng phiếu;
+  - bỏ nhánh cùng ngày;
+  - bỏ chốt `based_on_date`;
+  - bỏ nhánh kỳ hoãn;
+  - bỏ giữ ngày đích;
+  - bỏ kiểm khi rút khỏi cửa sổ;
+  - bỏ chặn bỏ qua sớm;
+  - không ghi `issued_target`;
+  - không truyền ngày đích;
+  - bỏ khớp theo mã khi cùng ngày;
+  - trang không in ghi chú;
+  - trang luôn in ngày.
+
 ## Còn lại
 
-- **Jackpot của #1598 có thể trống lâu.** Bước tài chính chỉ lấy lại 3 kỳ gần nhất, nên jackpot của #1599 và #1600 sẽ được điền lại, còn #1598 thì có thể không.
 - **Khi vietlott.vn mở lại cho runner,** `--full` chính thức sẽ thay ba mục đính chính, vì kỳ nhãn `vietlott` thắng.
 - **Thêm đính chính về sau** thì thêm mục vào `corrections.json`, kèm hai nguồn. Đừng sửa thẳng nhật ký hay cache.
