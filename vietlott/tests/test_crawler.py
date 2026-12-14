@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from datetime import date, timedelta
 from pathlib import Path
 
 import httpx
@@ -16,6 +17,18 @@ from vietlott_engine.crawler.sources.vietlott_official import VietlottOfficialSo
 from vietlott_engine.crawler.storage import InMemoryRepository
 
 FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def _draw_days(spec, count: int, start: date = date(2026, 10, 2)) -> list[str]:
+    days, day = [], start
+    while len(days) < count:
+        if day.weekday() in spec.draw_weekdays:
+            days.append(day.isoformat())
+        day += timedelta(days=1)
+    return days
+
+
+MEGA_DAYS = _draw_days(MEGA_645, 10)
 
 
 def _client(handler, sleeps: list[float] | None = None, retries: int = 3) -> AsyncHttpClient:
@@ -132,7 +145,7 @@ def test_official_source_pagination_stops_at_since_id() -> None:
 
 
 def test_mirror_source_and_incremental_pipeline() -> None:
-    lines = [json.dumps({"date": f"2020-01-{i:02d}", "id": i, "result": [i, i + 1, i + 2, i + 3, i + 4, i + 5]}) for i in range(1, 11)]
+    lines = [json.dumps({"date": MEGA_DAYS[i - 1], "id": i, "result": [i, i + 1, i + 2, i + 3, i + 4, i + 5]}) for i in range(1, 11)]
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path.endswith("/power645.jsonl")
@@ -162,7 +175,7 @@ def test_integrity_detects_gaps(tmp_path: Path) -> None:
 
 def test_incremental_sync_repairs_existing_internal_gaps_without_replacing_known_draws() -> None:
     def rows(ids, numbers=(1, 2, 3, 4, 5, 6)):
-        return "\n".join(json.dumps({"date": f"2026-10-{i:02d}", "id": i, "result": numbers}) for i in ids)
+        return "\n".join(json.dumps({"date": MEGA_DAYS[i - 1], "id": i, "result": numbers}) for i in ids)
 
     repo = InMemoryRepository(parse_jsonl(rows([1, 3]), MEGA_645, None, "canonical").draws)
 
@@ -190,7 +203,7 @@ def test_incremental_sync_repairs_existing_internal_gaps_without_replacing_known
 
 @pytest.mark.parametrize("full_refresh", [False, True])
 def test_gap_repair_preserves_leading_gap_and_full_refresh_contracts(full_refresh: bool) -> None:
-    text = "\n".join(json.dumps({"date": f"2026-10-{i:02d}", "id": i, "result": [1, 2, 3, 4, 5, 6]})
+    text = "\n".join(json.dumps({"date": MEGA_DAYS[i - 1], "id": i, "result": [1, 2, 3, 4, 5, 6]})
                      for i in range(1, 6))
     repo = InMemoryRepository(parse_jsonl(text, MEGA_645, 2, "canonical").draws[:2])
 
@@ -249,7 +262,8 @@ def test_duckdb_repository_roundtrip(tmp_path: Path) -> None:
     pytest.importorskip("duckdb")
     from vietlott_engine.crawler.storage import DuckDBRepository
 
-    lines = [json.dumps({"date": f"2020-01-{i:02d}", "id": i, "result": [i, i + 1, i + 2, i + 3, i + 4, i + 5, 50]}) for i in range(1, 6)]
+    days = _draw_days(POWER_655, 5)
+    lines = [json.dumps({"date": days[i - 1], "id": i, "result": [i, i + 1, i + 2, i + 3, i + 4, i + 5, 50]}) for i in range(1, 6)]
     (tmp_path / "power655.jsonl").write_text("\n".join(lines))
     repo = DuckDBRepository(tmp_path / "db.duckdb", tmp_path / "parquet")
     report = asyncio.run(SyncPipeline(JsonlFileSource(tmp_path), repo).run(POWER_655))

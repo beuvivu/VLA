@@ -598,6 +598,16 @@ Luật phải giữ:
   ghép kỳ của nhiều nguồn vào một lô; quyền sửa xét theo nhãn `source` của từng kỳ, `pipeline.conflicting_draws`). Đến
   05-11-2026 đường Max 3D ghi đè lặng lẽ (`tests/test_product_sync_conflicts.py`), đến 15-11-2026 `--full` từ nguồn khác
   ở đường Mega/Power/Lotto cũng vậy (`tests/test_crawler.py`). Tệp trạng thái ghi qua `core.products.write_text_atomic`.
+- Lịch quay chặn mã kỳ lệch (14-12-2026): Mega/Power/Lotto chỉ nhận kỳ hợp `crawler.plausibility` (thứ có quay; hiệu mã kỳ ≤
+  số lượt quay theo `GameSpec` giữa hai ngày). `auto` lấy ứng viên ĐẦU TIÊN HỢP LỊCH của mỗi mã kỳ, neo vào kỳ đã lưu;
+  `SyncPipeline` loại kỳ trái lịch (`implausible_ids`), trừ `--full` có thẩm quyền. Ngày 04-12 xskt đánh số kỳ 04-12 thành
+  #1598, sổ lệch #1598–#1600 và mất kỳ 11-12. Đừng nới luật cho fixture: fixture dùng ngày quay thật. Ngoại lệ DUY NHẤT của
+  «nguồn không sửa kỳ đã lưu» khi vietlott.vn không với tới là `vietlott/data/seed/corrections.json`: mỗi mục ≥ 2 nguồn độc
+  lập kèm địa chỉ và ngày kiểm, cả dãy hợp lịch; `replay_results` áp trước VÀ sau khi đọc nhật ký, chỉ sửa kỳ đã có, không
+  đè kỳ nhãn `vietlott`, ghi nhật ký và xoá jackpot cũ. Đừng sửa thẳng nhật ký hay cache. Sổ dự báo thống kê chấm phiếu với
+  kỳ quay ĐÚNG ngày `target_draw_time` (mã kỳ chỉ dùng khi ngày khớp; kỳ trước ngày đích không bao giờ chấm), bảng thành
+  tích đếm một phiếu mỗi giờ quay đích (`tests/test_draw_corrections.py`,
+  `documentation/qa/2026-12-14-so-mega-lech-ma-ky.md`).
 - Triển khai Pages (18-11-2026): `vietlott-results.yml` đóng gói `docs/` của nhánh mặc định MỚI NHẤT và NHƯỜNG khi XSMB
   đang chốt kỳ (sổ chuẩn có kỳ D, chưa có dự báo kỳ sau D; trần 60 phút), vì trang `publish-results` vừa triển khai chưa
   có trong git và mọi lần triển khai tải lên nguyên `docs/` — ngày 18-11 nó đè trang kết quả mới bằng trang hôm qua 2,5 phút

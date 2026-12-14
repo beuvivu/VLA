@@ -17,6 +17,7 @@ class FetchResult:
 class DrawSource(ABC):
 
     name: str = "abstract"
+    anchor: Draw | None = None
 
     @abstractmethod
     async def fetch(self, spec: GameSpec, since_id: int | None = None) -> FetchResult:

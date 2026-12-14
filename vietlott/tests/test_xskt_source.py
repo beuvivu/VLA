@@ -1,5 +1,5 @@
 import asyncio
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -186,8 +186,16 @@ def test_later_sources_are_asked_from_the_merged_tail_not_the_original_cursor():
     assert [d.draw_id for d in got.draws] == list(range(921, 929)) and got.draws[-1].source == "xskt"
 
 
+def _mega_draw_day(draw_id: int) -> date:
+    day, seen = date(2026, 10, 7), 1
+    while seen < draw_id:
+        day += timedelta(days=1)
+        seen += day.weekday() in get_game("mega645").draw_weekdays
+    return day
+
+
 def _gap_draw(draw_id: int, source: str, numbers=(1, 2, 3, 4, 5, 6)) -> Draw:
-    return Draw(game="mega645", draw_id=draw_id, draw_date=date(2026, 10, 7 + 2 * (draw_id - 1)),
+    return Draw(game="mega645", draw_id=draw_id, draw_date=_mega_draw_day(draw_id),
                 numbers=numbers, source=source)
 
 

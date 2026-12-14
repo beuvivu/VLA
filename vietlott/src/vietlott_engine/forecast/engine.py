@@ -618,13 +618,50 @@ def _record_unlocked(directory: Path, rep: ForecastReport, pre_draw: bool = True
     return entry
 
 
-def _score_entry(entry: dict, series: Series) -> dict | None:
-    idx = np.flatnonzero(series.draw_ids == entry["target_id"])
-    if not idx.size:
+def _target_day(entry: dict) -> str | None:
+    target = entry.get("target_draw_time")
+    return str(target)[:10] if target else None
+
+
+def _series_days(series: Series) -> np.ndarray:
+    return np.asarray([str(d) for d in series.dates])
+
+
+def _target_index(entry: dict, series: Series, days: np.ndarray) -> int | None:
+    by_id = np.flatnonzero(series.draw_ids == entry["target_id"])
+    t = int(by_id[0]) if by_id.size else None
+    day = _target_day(entry)
+    if day is None or (t is not None and days[t] == day):
+        return t
+    same_day = np.flatnonzero(days == day)
+    if same_day.size == 1:
+        u = int(same_day[0])
+        based_on = entry.get("based_on_date")
+        return u if based_on is None or days[u] > str(based_on) else None
+    if t is not None and not same_day.size and days[t] > day:
+        return t
+    return None
+
+
+def _score_is_stale(entry: dict, series: Series, days: np.ndarray) -> bool:
+    score = entry.get("score")
+    if not score:
+        return True
+    day = _target_day(entry)
+    if day is None:
+        return False
+    t = _target_index(entry, series, days)
+    if t is None:
+        return str(score.get("date")) < day
+    return (int(series.draw_ids[t]), str(days[t])) != (score.get("draw_id"), score.get("date"))
+
+
+def _score_entry(entry: dict, series: Series, days: np.ndarray | None = None) -> dict | None:
+    t = _target_index(entry, series, _series_days(series) if days is None else days)
+    if t is None:
         return None
-    t = int(idx[0])
     cfg = CONFIGS[get_product(entry["product"])]
-    out: dict = {"draw_id": entry["target_id"], "date": str(series.dates[t]), "components": {}}
+    out: dict = {"draw_id": int(series.draw_ids[t]), "date": str(series.dates[t]), "components": {}}
     for name, spec in cfg.components.items():
         picks = entry["picks"].get(name, [])
         obs = series.obs[name]
@@ -651,13 +688,17 @@ def _score_ledger_unlocked(directory: Path, series: Series) -> list[dict]:
         return []
     entries = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
     scored = []
+    changed = False
+    days = _series_days(series)
     for e in entries:
-        if e["product"] == series.product.value and e.get("score") is None and e.get("target_id") is not None:
-            s = _score_entry(e, series)
-            if s is not None:
+        if e["product"] == series.product.value and e.get("target_id") is not None and _score_is_stale(e, series, days):
+            s = _score_entry(e, series, days)
+            if s != e.get("score"):
                 e["score"] = s
-                scored.append(e)
-    if scored:
+                changed = True
+                if s is not None:
+                    scored.append(e)
+    if changed:
         _atomic_write_text(path, "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in entries))
     return scored
 
@@ -678,9 +719,10 @@ def _scoreboard_unlocked(directory: Path, product: ProductCode | None = None) ->
         if not line.strip():
             continue
         e = json.loads(line)
-        if (product is not None and e["product"] != product.value) or (e["product"], e["target_id"]) in seen or e.get("pre_draw") is False:
+        key = (e["product"], e.get("target_draw_time") or e["target_id"])
+        if (product is not None and e["product"] != product.value) or key in seen or e.get("pre_draw") is False:
             continue
-        seen.add((e["product"], e["target_id"]))
+        seen.add(key)
         r = rows.setdefault(e["product"], {"product": e["product"], "recorded": 0, "scored": 0, "hits": 0.0, "expected": 0.0, "last": None})
         r["recorded"] += 1
         if e.get("score"):
