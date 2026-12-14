@@ -380,6 +380,14 @@
       datTrangThai(false);
     });
   }
+  if (lay("app-profile-all")) {
+    lay("app-profile-all").addEventListener("click", function () {
+      closeDropdowns(false);
+      datTrangThai(true);
+      var chon = nutNhom.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || nutNhom[0];
+      if (chon) { chon.focus(); }
+    });
+  }
   function dongBoDuongDan() {
     var file = location.pathname.split("/").pop() || "index.html";
     var target = file + location.hash;

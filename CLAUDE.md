@@ -179,6 +179,11 @@ từng trình dựng: chép là để chúng trôi khỏi nhau.
 Điều hướng khai một lần ở `ui_theme.SITE_NAV_SECTIONS` — 8 nhóm chức năng,
 chia cụm có tiêu đề. `SITE_NAV` là bản phẳng được suy ra cho các trình dựng
 và tìm kiếm. Thêm mục ở `SITE_NAV_SECTIONS`, không thêm ở `app_shell.py`.
+Menu ứng dụng (nút ảnh đại diện, lối dễ bấm nhất trên điện thoại) suy ra từ trang ĐẦU của mỗi nhóm
+(`app_shell.trang_chinh`) và có nút «Tất cả chức năng» mở menu đầy đủ; đến 14-12-2026 nó là năm mục viết cứng nên thiếu
+`thong-ke.html`, `du-doan-ky-toi.html` và mọi nhóm thêm sau. Đổi khung thì chạy `scripts/web/refresh_navigation.py`:
+`test_every_published_page_offers_the_current_app_menu` đỏ khi trang xuất bản còn menu cũ
+(`documentation/qa/2026-12-14-menu-ung-dung-mobile.md`).
 
 **Tiền tố lớp phải là `app-`, không phải `vla-`.** Phép kiểm riêng tư
 `test_no_page_spells_out_where_the_data_lives` cấm chuỗi `vla` trong mọi tệp

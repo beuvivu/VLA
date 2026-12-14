@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -33,6 +34,18 @@ def test_no_published_page_carries_the_shell_twice(page: Path) -> None:
         assert text.count(dau) == 1, (
             f"{page.name} có {text.count(dau)} lần {dau}, phải đúng 1"
         )
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
+def test_every_published_page_offers_the_current_app_menu(page: Path) -> None:
+    from web.app_shell import trang_chinh
+
+    text = page.read_text(encoding="utf-8")
+    menu = re.search(r'id="app-profile-menu"[^>]*>(.*?)</nav>', text, re.S)
+    assert menu, f"{page.name} thiếu menu ứng dụng"
+    assert re.findall(r'href="([^"]+)"', menu.group(1)) == [href for href, _, _ in trang_chinh()], (
+        f"{page.name} còn menu ứng dụng cũ: chạy scripts/web/refresh_navigation.py"
+    )
 
 
 @pytest.mark.parametrize("query", ["?rev=0123456789abcdef", "?rev=old&amp;mode=fast#tail"])

@@ -151,6 +151,7 @@ def header_html(current: str) -> str:
         '<div class="app-dropdown-menu app-notifications-menu" id="app-notifications-menu" hidden>'
         '<h2>Cập nhật</h2>'
         '<a href="index.html#ket-qua">' + nexlink_icon('inbox') + '<span>Kết quả mới nhất<small>Xem bảng kết quả theo giải</small></span></a>'
+        '<a href="du-doan-ky-toi.html">' + nexlink_icon('robot') + '<span>Dự đoán kỳ tới<small>Mọi danh sách số cho kỳ quay sắp tới</small></span></a>'
         '<a href="model-quality.html">' + nexlink_icon('clipboard') + '<span>Chất lượng mô hình<small>Kiểm tra dữ liệu và độ chính xác</small></span></a>'
         '<a href="index.html#backtest">' + nexlink_icon('chart') + '<span>Kiểm định AI/ML<small>Đối chiếu với kết quả lịch sử</small></span></a>'
         '</div></div>'
@@ -163,14 +164,32 @@ def header_html(current: str) -> str:
         '<span class="app-profile-copy"><strong>Vietnam Lottery</strong><small>'
         + nexlink_icon('angle-down') + ' Analysis</small></span>'
         '<span class="app-avatar"><img src="assets/lottery-drum.webp" alt="" width="40" height="40"></span></button>'
+        + profile_menu_html(current)
+        + '</div></div></div></header>'
+    )
+
+
+def trang_chinh() -> tuple[tuple[str, str, str], ...]:
+    return tuple(cum[0][1][0] for _, cum in SITE_NAV_SECTIONS)
+
+
+def profile_menu_html(current: str) -> str:
+    lien_ket = "".join(
+        f'<a href="{escape(href, quote=True)}"'
+        + (' aria-current="page"' if href == current else "")
+        + f'>{navigation_icon(bieu_tuong)}<span>{escape(nhan)}</span></a>'
+        for href, nhan, bieu_tuong in trang_chinh()
+    )
+    return (
         '<div class="app-dropdown-menu app-profile-menu" id="app-profile-menu" hidden>'
-        '<a href="index.html">' + nexlink_icon('house-blank') + 'Trang tổng quan</a>'
-        '<a href="dashboard.html">' + nexlink_icon('circle-user') + 'Bảng điều khiển AI/ML</a>'
-        '<a href="model-quality.html">' + nexlink_icon('review') + 'Chất lượng mô hình</a>'
+        '<nav class="app-profile-pages" aria-label="Trang chính của từng nhóm">'
+        + lien_ket
+        + '</nav><div class="app-profile-actions">'
+        '<button id="app-profile-all" type="button">'
+        + nexlink_icon('apps') + '<span>Tất cả chức năng</span></button>'
         '<button id="app-fullscreen" type="button" aria-label="Toàn màn hình">'
         + nexlink_icon('arrows') + '<span>Toàn màn hình</span></button>'
-        '<a href="research-lab.html">' + nexlink_icon('sliders-h-square') + 'Công cụ nghiên cứu</a>'
-        '</div></div></div></div></header>'
+        '</div></div>'
     )
 
 
