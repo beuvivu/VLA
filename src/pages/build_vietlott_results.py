@@ -497,7 +497,11 @@ def comparisons_markup(product: str, comparisons: list[dict]) -> str:
         result = c.get("result") or {}
         total = max(1, len(tickets))
         rowspan = f' rowspan="{total}"' if total > 1 else ""
-        metadata = (f'<th scope="row"{rowspan} class="vl-comparison-meta">#{esc(c.get("target_id"))}</th>'
+        issued = c.get("issued_target") or {}
+        issued_note = (f'<small class="vl-comparison-issued">Phiếu ghi #{esc(issued.get("target_id"))}'
+                       + (f' · {day_label(issued.get("target_date"))}' if issued.get("target_date") != c.get("target_date") else "")
+                       + '</small>') if issued else ""
+        metadata = (f'<th scope="row"{rowspan} class="vl-comparison-meta">#{esc(c.get("target_id"))}{issued_note}</th>'
                     f'<td class="vl-comparison-meta vl-comparison-date"{rowspan}>{day_label(c.get("target_date"))}</td>'
                     f'<td class="vl-comparison-meta"{rowspan}><span class="vl-badge{state_class}">{status}</span></td>')
         for index, ticket in enumerate(tickets or [None], 1):
@@ -561,7 +565,7 @@ def comparisons_markup(product: str, comparisons: list[dict]) -> str:
               + ('<span><span class="vl-ball vl-ball--bonus" aria-hidden="true">+</span> Số đặc biệt / phụ</span>' if product in ("power655", "lotto535") else "") + '</div>')
     return (_comparison_summary(product, shown) + f'<p class="vl-comparison-note">{esc(note)}</p>' + legend
             + '<div class="vl-table-wrap"><table class="vl-table vl-comparison-table"><caption>Dự báo ghi TRƯỚC kỳ quay, '
-            f'chấm với kết quả đúng mã kỳ và ngày · {len(shown)} kỳ hiển thị</caption><thead><tr>'
+            f'chấm với kỳ quay đúng ngày đích của phiếu · {len(shown)} kỳ hiển thị</caption><thead><tr>'
             '<th scope="col">Kỳ</th><th scope="col">Ngày</th><th scope="col">Trạng thái</th>'
             '<th scope="col">Bộ số đã đăng ký</th><th scope="col">Kết quả theo từng vé</th><th scope="col">Mức trùng và hạng giải</th>'
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')

@@ -198,7 +198,7 @@ def _from_issue(code: ProductCode, event: dict, now: datetime) -> dict | None:
         tops, exact = law.top(PUBLISHED_TOP_N, max_nodes=event.get('config', {}).get('search_nodes', 1000))
         components.append({'name': name, 'kind': spec.kind, 'top': tops, 'ranking_exact': exact})
     components = _with_prize_coverage(code, components)
-    return {k: p[k] for k in ('target_id', 'target_date', 'target_time', 'made_at', 'based_on_id')} | {
+    return {k: p[k] for k in ('target_id', 'target_date', 'target_time', 'made_at', 'based_on_id', 'based_on_date')} | {
         'product': code.value, 'engine': 'ml', 'registered': True, 'components': components,
         'multi_agent': deepcopy(p.get('multi_agent') or {}),
         'confidence': deepcopy(p.get('confidence') or {}),
@@ -228,6 +228,7 @@ def _from_legacy(code: ProductCode, event: dict, now: datetime) -> dict | None:
     return {'product': code.value, 'engine': 'legacy', 'registered': True, 'status': 'registered',
             'target_id': p['target_id'], 'target_date': _time(p['target_time']).date().isoformat(),
             'target_time': p['target_time'], 'made_at': p['made_at'], 'based_on_id': p['based_on_id'],
+            'based_on_date': p['based_on_date'],
             'components': components, 'note': 'Bộ số từ sổ dự báo đã ghi trước kỳ quay.'}
 
 
@@ -248,6 +249,24 @@ def _predictions(directory: Path, now: datetime, warnings: list[str]) -> dict[tu
         for p in sorted(candidates, key=lambda row: _time(row['made_at'])):
             chosen.setdefault((p['product'], p['target_id']), p)
     return chosen
+
+
+def _day(record: DrawRecord) -> str:
+    return record.draw_date.date().isoformat()
+
+
+def target_draw(prediction: dict, known: dict[int, DrawRecord], by_day: dict[str, list[DrawRecord]]) -> DrawRecord | None:
+    day = prediction['target_date']
+    record = known.get(prediction['target_id'])
+    if record is not None and _day(record) == day:
+        return record
+    same_day = by_day.get(day, [])
+    if len(same_day) == 1:
+        based_on = prediction.get('based_on_date')
+        return same_day[0] if based_on is None or day > str(based_on) else None
+    if record is not None and not same_day and _day(record) > day:
+        return record
+    return None
 
 
 def compare_prediction(prediction: dict, draw: DrawRecord) -> dict:
@@ -363,10 +382,17 @@ def _result(record: DrawRecord, finance: PrizeRecord | None, warnings: list[str]
             'prizes': prizes, 'prize_source': finance.source if finance else None, 'facts': facts}
 
 
-def _load_results(data_dir: Path, seed_dir: Path, journal: Path, tracked: set[tuple[str, int]], now: datetime, warnings: list[str]):
+def _load_results(data_dir: Path, seed_dir: Path, journal: Path, tracked: set[tuple[str, int]], now: datetime, warnings: list[str],
+                  tracked_days: set[tuple[str, str]] = frozenset()):
     records: dict[str, dict[int, DrawRecord]] = {c.value: {} for c in ACTIVE}
     heaps: dict[str, list[int]] = {c.value: [] for c in ACTIVE}
+    days: dict[str, set[str]] = {c.value: set() for c in ACTIVE}
+    for code, day in tracked_days:
+        days.setdefault(code, set()).add(day)
     excluded = load_exclusions(seed_dir, data_dir / 'products')
+
+    def held(code: str, did: int, record: DrawRecord) -> bool:
+        return (code, did) in tracked or _day(record) in days[code]
 
     def add(code: str, row: dict):
         try:
@@ -374,16 +400,22 @@ def _load_results(data_dir: Path, seed_dir: Path, journal: Path, tracked: set[tu
             if did in excluded.get(code, ()) or row.get('draw_status', 'confirmed') != 'confirmed':
                 return
             known, heap = records[code], heaps[code]
-            if len(heap) >= RECENT_LIMIT and did < heap[0] and (code, did) not in tracked:
+            old = did < heap[0] if len(heap) >= RECENT_LIMIT else False
+            if old and not days[code] and did not in known and (code, did) not in tracked:
                 return
             rec = DrawRecord.model_validate(row) if 'game_type' in row else DrawRecord.from_legacy(code, row)
             if rec.draw_date > now:
                 return
-            if did not in known and (code, did) not in tracked:
+            keep = held(code, did, rec)
+            if old and not keep and did not in known:
+                return
+            if did not in known and not keep:
                 heapq.heappush(heap, did)
             known[did] = _reconcile(known[did], rec, warnings) if did in known else rec
             if len(heap) > RECENT_LIMIT:
-                known.pop(heapq.heappop(heap), None)
+                dropped = heapq.heappop(heap)
+                if not held(code, dropped, known[dropped]):
+                    known.pop(dropped, None)
         except (ValueError, TypeError, KeyError):
             if len(warnings) < 20:
                 warnings.append(f'{code}: kết quả không hợp lệ, đã bỏ qua')
@@ -473,7 +505,8 @@ def build_dashboard(data_dir: Path, seed_dir: Path, directory: Path, journal: Pa
     now = (now or datetime.now(VN)).astimezone(VN)
     warnings: list[str] = []
     predictions = _predictions(directory, now, warnings)
-    records, finance = _load_results(data_dir, seed_dir, journal or data_dir/'results'/'results.jsonl', set(predictions), now, warnings)
+    records, finance = _load_results(data_dir, seed_dir, journal or data_dir/'results'/'results.jsonl', set(predictions), now, warnings,
+                                     {(p['product'], p['target_date']) for p in predictions.values() if p.get('target_date')})
     products = []
     for code in ACTIVE:
         known = records[code.value]
@@ -481,12 +514,33 @@ def build_dashboard(data_dir: Path, seed_dir: Path, directory: Path, journal: Pa
         latest = recent[0] if recent else None
         draws = [_result(r, finance.get((code.value, r.draw_id)), warnings) for r in recent[:RECENT_LIMIT]]
         comparisons = []
+        by_day: dict[str, list[DrawRecord]] = {}
+        for record in known.values():
+            by_day.setdefault(_day(record), []).append(record)
+        shown: set[int] = set()
+        unresolved = []
         for (product, did), prediction in predictions.items():
-            if product == code.value and did in known:
+            if product != code.value:
+                continue
+            draw = target_draw(prediction, known, by_day)
+            if draw is None:
+                unresolved.append(prediction)
+                continue
+            if draw.draw_id in shown:
+                continue
+            shown.add(draw.draw_id)
+            result = compare_prediction({**prediction, 'target_id': draw.draw_id, 'target_date': _day(draw)}, draw)
+            if (did, prediction['target_date']) != (draw.draw_id, _day(draw)):
+                result['issued_target'] = {'target_id': did, 'target_date': prediction['target_date']}
+            result['result'] = _result(draw, finance.get((product, draw.draw_id)), warnings)
+            comparisons.append(result)
+        for prediction in unresolved:
+            did = prediction['target_id']
+            if did in known:
                 result = compare_prediction(prediction, known[did])
-                result['result'] = _result(known[did], finance.get((product, did)), warnings)
+                result['result'] = _result(known[did], finance.get((code.value, did)), warnings)
                 comparisons.append(result)
-            elif product == code.value and now >= _time(prediction['target_time']) - MARGIN:
+            elif now >= _time(prediction['target_time']) - MARGIN:
                 comparisons.append({**prediction, 'status': 'pending', 'tickets': []})
         nxt = predictions.get((code.value, latest.draw_id + 1)) if latest else None
         if nxt and now >= _time(nxt['target_time']) - MARGIN:

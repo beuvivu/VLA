@@ -62,6 +62,28 @@ def test_frozen_history_is_contiguous_and_stops_at_the_registered_draw(product):
         assert not series.obs['main']['X'][rows, series.obs['main']['bonus'] - 1].any()
 
 
+@pytest.mark.parametrize('wrong_first', [True, False])
+def test_the_last_journal_record_of_a_draw_is_the_one_the_benchmark_reads(tmp_path, wrong_first):
+    (tmp_path / 'data' / 'results').mkdir(parents=True)
+    shutil.copytree(ROOT / 'data' / 'seed', tmp_path / 'data' / 'seed')
+    lines = [line for line in (ROOT / 'data' / 'results' / 'results.jsonl').read_text(encoding='utf-8').splitlines()
+             if '"mega645"' in line]
+    seed_last = max(int(json.loads(r)['id']) for r in (ROOT / 'data' / 'seed' / 'power645.jsonl').read_text().splitlines())
+    last = hb.PROTOCOL['frozen_last_id']['mega645']
+    ids = [json.loads(line)['draw_id'] for line in lines]
+    target = next(i for i in ids if seed_last < i <= last)
+    right = json.loads(lines[ids.index(target)])
+    other = [1, 2, 3, 4, 5, 6] if sorted(right['winning_numbers']) != [1, 2, 3, 4, 5, 6] else [1, 2, 3, 4, 5, 7]
+    wrong = json.dumps({**right, 'winning_numbers': other})
+    at = ids.index(target) if wrong_first else len(ids) - ids[::-1].index(target)
+    lines.insert(at, wrong)
+    (tmp_path / 'data' / 'results' / 'results.jsonl').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    series, _ = hb.load_frozen_series('mega645', tmp_path)
+    row = list(series.draw_ids).index(right['draw_id'])
+    picked = sorted(int(n) + 1 for n in np.flatnonzero(series.obs['main']['X'][row]))
+    assert picked == sorted(right['winning_numbers'] if wrong_first else other)
+
+
 def test_a_journal_that_contradicts_the_seed_stops_the_benchmark(tmp_path):
     (tmp_path / 'data' / 'results').mkdir(parents=True)
     shutil.copytree(ROOT / 'data' / 'seed', tmp_path / 'data' / 'seed')

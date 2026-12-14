@@ -293,3 +293,89 @@ def test_lotto_catalogue_includes_zero_to_two_main_matches():
     from vlm.web.dashboard import prize_catalogue
     consolation=next(t for t in prize_catalogue(ProductCode.LOTTO_535) if t['code']=='consolation')
     assert consolation['condition'].startswith('0–2 số chính')
+
+
+def mega_issue(target, day, based, based_day, made, numbers):
+    entry = issue_entry(numbers, made)
+    entry['target_id'] = target
+    entry['pending'].update(target_id=target, target_date=day, target_time=day + 'T18:00:00+07:00',
+                            based_on_id=based, based_on_date=based_day)
+    return entry
+
+
+def mega_days(start, count):
+    from datetime import date, timedelta
+    day, out = date.fromisoformat(start), []
+    while len(out) < count:
+        if day.weekday() in (2, 4, 6):
+            out.append(day.isoformat())
+        day += timedelta(days=1)
+    return out
+
+
+def test_tickets_are_scored_against_the_draw_on_their_target_day(tmp_path):
+    from vlm.web.dashboard import build_dashboard
+    seed, directory = tmp_path/'seed', tmp_path/'forecasts'
+    write_rows(seed/'power645.jsonl', [{'id': 1, 'date': '2026-10-02', 'result': [1, 2, 3, 4, 5, 6]},
+                                      {'id': 2, 'date': '2026-10-04', 'result': [7, 8, 9, 10, 11, 12]},
+                                      {'id': 3, 'date': '2026-10-07', 'result': [13, 14, 15, 16, 17, 18]},
+                                      {'id': 4, 'date': '2026-10-09', 'result': [19, 20, 21, 22, 23, 24]}])
+    write_rows(directory/'ml-ledger.jsonl', [
+        mega_issue(2, '2026-10-04', 1, '2026-10-02', '2026-10-03T08:00:00+07:00', [7, 8, 9, 40, 41, 42]),
+        mega_issue(3, '2026-10-04', 2, '2026-10-02', '2026-10-03T09:00:00+07:00', [7, 8, 9, 10, 11, 12]),
+        mega_issue(4, '2026-10-07', 3, '2026-10-04', '2026-10-05T08:00:00+07:00', [13, 14, 40, 41, 42, 43]),
+        mega_issue(5, '2026-10-09', 4, '2026-10-07', '2026-10-08T08:00:00+07:00', [19, 40, 41, 42, 43, 44])])
+    snap = build_dashboard(tmp_path/'data', seed, directory, now=datetime(2026, 10, 9, 19, tzinfo=VN))
+    comparisons = next(p for p in snap['products'] if p['product'] == 'mega645')['comparisons']
+    assert [(c['target_id'], c['target_date'], c['status']) for c in comparisons] == [
+        (4, '2026-10-09', 'matched'), (3, '2026-10-07', 'matched'), (2, '2026-10-04', 'matched')]
+    assert [c['tickets'][0]['hits'] for c in comparisons] == [1, 2, 3]
+    assert [c.get('issued_target') for c in comparisons] == [
+        {'target_id': 5, 'target_date': '2026-10-09'}, {'target_id': 4, 'target_date': '2026-10-07'}, None]
+    assert [c['result']['draw_id'] for c in comparisons] == [4, 3, 2]
+
+
+@pytest.mark.parametrize('fix', ['none', 'early', 'late'])
+def test_a_mislabelled_ticket_finds_its_draw_beyond_the_recent_window(tmp_path, fix):
+    from vlm.web.dashboard import RECENT_LIMIT, build_dashboard
+    seed, data, directory = tmp_path/'seed', tmp_path/'data', tmp_path/'forecasts'
+    days = mega_days('2026-06-03', RECENT_LIMIT + 5)
+    rows = [{'id': i + 1, 'date': day, 'result': [i % 39 + 1 + k for k in range(6)]} for i, day in enumerate(days)]
+    rows[1]['result'] = [1, 2, 3, 4, 5, 6]
+    rows[2]['result'] = [40, 41, 42, 43, 44, 45]
+    if fix == 'none':
+        write_rows(seed/'power645.jsonl', rows)
+    else:
+        write_rows(seed/'power645.jsonl', [rows[0], {**rows[1], 'date': '2026-06-06', 'result': [40, 41, 42, 43, 44, 45]}])
+        rest = rows[2:]
+        write_rows(data/'products'/'power645.jsonl', [rows[1], *rest] if fix == 'early' else [*rest, rows[1]])
+    write_rows(directory/'ml-ledger.jsonl', [
+        mega_issue(3, days[1], 2, days[0], days[0] + 'T20:00:00+07:00', [1, 2, 3, 4, 5, 6])])
+    snap = build_dashboard(data, seed, directory, now=datetime(2026, 10, 9, 19, tzinfo=VN))
+    comparisons = next(p for p in snap['products'] if p['product'] == 'mega645')['comparisons']
+    assert [(c['target_id'], c['target_date'], c['status']) for c in comparisons] == [(2, days[1], 'matched')]
+    assert comparisons[0]['tickets'][0]['hits'] == 6
+
+
+def test_target_draw_follows_the_ledger_scoring_rule():
+    from vlm.web.dashboard import target_draw
+
+    def draw(game, did, when):
+        return DrawRecord.from_legacy(game, {'id': did, 'date': when, 'result': [1, 2, 3, 4, 5, 6]})
+
+    def index(*records):
+        known, by_day = {}, {}
+        for r in records:
+            known[r.draw_id] = r
+            by_day.setdefault(r.draw_date.date().isoformat(), []).append(r)
+        return known, by_day
+
+    issued = {'target_id': 2, 'target_date': '2026-10-04', 'based_on_date': '2026-10-02'}
+    assert target_draw(issued, *index(draw('mega645', 2, '2026-10-04'))).draw_id == 2
+    assert target_draw(issued, *index(draw('mega645', 1, '2026-10-04'), draw('mega645', 2, '2026-10-07'))).draw_id == 1
+    assert target_draw(issued, *index(draw('mega645', 2, '2026-10-07'))).draw_id == 2
+    assert target_draw(issued, *index(draw('mega645', 2, '2026-10-02'))) is None
+    assert target_draw({**issued, 'target_id': 3}, *index(draw('mega645', 2, '2026-10-07'))) is None
+    same_day = {'target_id': 8, 'target_date': '2026-10-04', 'based_on_date': '2026-10-04'}
+    assert target_draw(same_day, *index(draw('lotto535', 7, '2026-10-04'))) is None
+    assert target_draw(same_day, *index(draw('lotto535', 7, '2026-10-04'), draw('lotto535', 8, '2026-10-04'))).draw_id == 8

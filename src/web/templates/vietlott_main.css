@@ -214,6 +214,7 @@
 .vl-comparison-table th {white-space:nowrap}
 .vl-comparison-table tbody>tr>th,.vl-comparison-date {white-space:nowrap;font-variant-numeric:tabular-nums}
 .vl-comparison-meta {vertical-align:top!important}
+.vl-comparison-issued {display:block;color:var(--ui-ink-soft);font-size:11px;font-weight:400;line-height:1.6}
 .vl-comparison-table .vl-badge {white-space:nowrap}
 .vl-comparison-ticket,.vl-comparison-actual,.vl-comparison-score {min-width:0;margin:0 0 16px}
 .vl-comparison-ticket:last-child,.vl-comparison-actual:last-child,.vl-comparison-score:last-child {margin-bottom:0}
