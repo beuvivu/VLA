@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-13T11:37:33Z",
-  "anchor_date": "2026-12-13",
+  "generated_at_utc": "2026-12-14T11:35:35Z",
+  "anchor_date": "2026-12-14",
   "research_only": true,
   "rows": {
     "number_recency_loto.csv": 100,
@@ -14,23 +14,23 @@
   "pair_recency_cut_rows": 300,
   "transition_fdr_05_count": 0,
   "acf_fdr_05_count": 0,
-  "acf_bartlett_exceed_count": 31,
+  "acf_bartlett_exceed_count": 32,
   "ks_full_special": {
     "name": "ks_full_special_uniformity",
-    "statistic": 0.02038711292200235,
-    "p_value": 0.05552558952619191,
+    "statistic": 0.020252867783985107,
+    "p_value": 0.05814737445218987,
     "note": "H0: full five-digit special prize is Uniform[0,1) after scaling."
   },
   "ljung_box_even_tail_count": {
     "name": "ljung_box_even_tail_count",
-    "statistic": 7.030738749259645,
-    "p_value": 0.7225398757407941,
+    "statistic": 7.017050815377709,
+    "p_value": 0.7238342773267642,
     "lags": 10,
     "note": "H0: aggregate count of even-ending Loto entries has no serial autocorrelation through the tested lags."
   },
   "coverage": {
-    "draw_days": 4295,
-    "average_distinct_loto_per_day": 23.830267753201397,
+    "draw_days": 4296,
+    "average_distinct_loto_per_day": 23.830307262569832,
     "all_time_distinct_numbers": 100,
     "unseen_numbers": [],
     "first_full_coverage_day_from_start": 23,
@@ -42,7 +42,7 @@
       "99": 20,
       "100": 23
     },
-    "coupon_collector_expected_days_approx": 21.768020281445388,
+    "coupon_collector_expected_days_approx": 21.767984191237908,
     "coupon_note": "Heuristic context only: 100*H_100/average distinct numbers per draw assumes simplified independent coupon sampling and is not a prediction model."
   },
   "note": "Recovered legacy descriptive/falsification capabilities. These artifacts do not alter production ML, path, statistical or ensemble weights."

@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-13T11:37:35Z",
-  "anchor_date": "2026-12-13",
+  "generated_at_utc": "2026-12-14T11:35:36Z",
+  "anchor_date": "2026-12-14",
   "research_only": true,
   "aggregate_transition": {
     "name": "aggregate_loto_transition_independence",
     "table": {
-      "prev_hit_next_hit": 24475,
-      "prev_hit_next_miss": 77852,
-      "prev_miss_next_hit": 77852,
-      "prev_miss_next_miss": 249221
+      "prev_hit_next_hit": 24481,
+      "prev_hit_next_miss": 77870,
+      "prev_miss_next_hit": 77870,
+      "prev_miss_next_miss": 249279
     },
-    "statistic": 0.5692607711106777,
-    "p_value": 0.45055281584348206,
-    "expected_min": 24384.75763623661,
-    "p_next_given_hit": 0.23918418403744857,
-    "p_next_given_absent": 0.23802637331727167,
-    "effect": 0.0011578107201768995,
-    "lift": 1.0048642119108104,
+    "statistic": 0.5721787260901136,
+    "p_value": 0.44939444528201244,
+    "expected_min": 24390.51734807916,
+    "p_next_given_hit": 0.23918672020791198,
+    "p_next_given_absent": 0.2380260981999028,
+    "effect": 0.0011606220080091767,
+    "lift": 1.0048760283716218,
     "method": "2x2 chi-square with Yates continuity correction; all 00..99 transitions pooled"
   },
   "weekday_special_tail": {
     "name": "weekday_vs_full_special_tail",
-    "statistic": 47.08986900967498,
-    "p_value": 0.7358816878677454,
+    "statistic": 47.257083476017044,
+    "p_value": 0.7300954665620492,
     "dof": 54,
-    "min_expected_cell": 58.37415599534342,
+    "min_expected_cell": 58.36056797020484,
     "table": [
       [
         51,
@@ -35,7 +35,7 @@
         62,
         65,
         50,
-        65,
+        66,
         59,
         68
       ],

@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-13T11:37:38Z",
-  "anchor_date": "2026-12-13",
+  "generated_at_utc": "2026-12-14T11:35:38Z",
+  "anchor_date": "2026-12-14",
   "modes": {
     "loto": {
       "mode": "loto",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2576,
+      "train_days": 2577,
       "validation_days": 859,
       "holdout_days": 859,
       "fdr_significant_train": 0,
@@ -16,10 +16,10 @@
       "minimum_effect_gate": 0.004,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.046105313198050835,
-        "null_max_skill_mean": 0.044321423466133825,
-        "null_max_skill_p95": 0.05268027526178377,
-        "p_value": 0.328125,
+        "observed_max_skill": 0.04610905211631902,
+        "null_max_skill_mean": 0.04421363223682637,
+        "null_max_skill_p95": 0.05192293152473768,
+        "p_value": 0.34375,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },
       "gate_pass": false,
@@ -30,7 +30,7 @@
       "mode": "de",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2576,
+      "train_days": 2577,
       "validation_days": 859,
       "holdout_days": 859,
       "fdr_significant_train": 0,
@@ -39,9 +39,9 @@
       "minimum_effect_gate": 0.0005,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.01098887240356083,
-        "null_max_skill_mean": 0.011757059252979134,
-        "null_max_skill_p95": 0.014003449554896142,
+        "observed_max_skill": 0.010985539488320357,
+        "null_max_skill_mean": 0.011789119009363726,
+        "null_max_skill_p95": 0.014019391916944755,
         "p_value": 0.734375,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },

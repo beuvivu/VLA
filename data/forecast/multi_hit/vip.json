@@ -1,10 +1,10 @@
 {
   "version": 10,
-  "generated_at": "2026-12-13T11:41:26Z",
-  "source_date": "2026-12-13",
-  "target_date": "2026-12-14",
-  "draws": 4295,
-  "history_sha256": "6107e98dcac5c7480bb08dbcf669247e4519d3b752ded9807f790d38da74b3b0",
+  "generated_at": "2026-12-14T11:38:31Z",
+  "source_date": "2026-12-14",
+  "target_date": "2026-12-15",
+  "draws": 4296,
+  "history_sha256": "c1e367d5732a37c024c73f7906b88a446faabbc07d76b64e39dd1e9e70760e06",
   "base_theory": 0.02974563628550431,
   "rule": "lo-vip-cau-keo-v1",
   "config": {
@@ -108,15 +108,15 @@
   "experience": [
     {
       "label": "không có cầu",
-      "seen": 330227,
-      "observed": 9693,
-      "rate": 0.029352536285645936
+      "seen": 330305,
+      "observed": 9695,
+      "rate": 0.029351659829551475
     },
     {
       "label": "1–4 cầu",
-      "seen": 92685,
-      "observed": 2622,
-      "rate": 0.0282893672115229
+      "seen": 92707,
+      "observed": 2623,
+      "rate": 0.028293440624764042
     },
     {
       "label": "từ 5 cầu",
@@ -127,94 +127,122 @@
   ],
   "backtest": {
     "first_date": "2016-03-10",
-    "last_date": "2026-12-13",
-    "draws": 3869,
-    "picks": 19345,
+    "last_date": "2026-12-14",
+    "draws": 3870,
+    "picks": 19350,
     "hits": 578,
-    "rate": 0.029878521581804082,
+    "rate": 0.029870801033591732,
     "ci95": [
-      0.027604903581437936,
-      0.03233317454812937
+      0.027597726435504087,
+      0.0323248727743673
     ],
-    "design_effect": 0.9697919061451543,
-    "expected": 564.0,
-    "random_rate": 0.029154820367019902,
-    "lift": 1.024822695035461,
-    "z": 0.6127329119065954,
-    "p_value": 0.2700264784486351,
-    "predicted": 0.02859280637800971,
+    "design_effect": 0.9698239251206618,
+    "expected": 564.15,
+    "random_rate": 0.02915503875968992,
+    "lift": 1.0245502082779403,
+    "z": 0.6060868737786271,
+    "p_value": 0.27222853343265907,
+    "predicted": 0.028593472058150625,
     "days_hit": 552,
-    "day_rate": 0.14267252520031015,
-    "day_random_rate": 0.13845776739312593,
-    "day_z": 0.7710885966369584,
+    "day_rate": 0.14263565891472868,
+    "day_random_rate": 0.1384591998141764,
+    "day_z": 0.7641740464439992,
     "day_fair": 0.1411458666344927
   },
   "prospective": {
     "after": "2026-10-15",
-    "draws": 59,
-    "picks": 295,
+    "draws": 60,
+    "picks": 300,
     "hits": 9,
-    "expected": 8.200000000000001,
-    "lift": 1.097560975609756,
+    "expected": 8.350000000000001,
+    "lift": 1.0778443113772453,
     "p_anytime": 0.7818608287724784,
     "e_max": 1.2790000000000001,
     "days_hit": 8,
-    "days_expected": 7.8005059537091945
+    "days_expected": 7.944507190567574
   },
   "confidence": "Low",
   "picks": [
     {
-      "number": "53",
-      "probability": 0.033887659514019924,
-      "x_base": 1.1392480963849514,
+      "number": "82",
+      "probability": 0.03416049180977408,
+      "x_base": 1.1484202752260917,
       "confidence": "Low",
       "reasons": [
-        "bóng của Đặc Biệt 08",
-        "cùng tổng với Đặc Biệt 08"
-      ]
-    },
-    {
-      "number": "94",
-      "probability": 0.030906141928055835,
-      "x_base": 1.0390143156264258,
-      "confidence": "Low",
-      "reasons": [
-        "về ≥ 2 nháy ở kỳ mới nhất",
-        "đầu 9 về 19 lần/7 kỳ"
-      ]
-    },
-    {
-      "number": "99",
-      "probability": 0.030669799916538894,
-      "x_base": 1.0310688808995137,
-      "confidence": "Low",
-      "reasons": [
-        "cùng tổng với Đặc Biệt 08",
-        "đầu 9 về 19 lần/7 kỳ"
+        "bóng của Đặc Biệt 37",
+        "cùng tổng với Đặc Biệt 37"
       ]
     },
     {
       "number": "37",
-      "probability": 0.03023390905347732,
-      "x_base": 1.016414937750414,
+      "probability": 0.03159078053609838,
+      "x_base": 1.0620307541208405,
       "confidence": "Low",
       "reasons": [
-        "đầu 3 về 20 lần/7 kỳ",
-        "về ở kỳ trước nữa"
+        "cùng tổng với Đặc Biệt 37",
+        "đầu 3 về 22 lần/7 kỳ"
       ]
     },
     {
-      "number": "08",
-      "probability": 0.03014743220481982,
-      "x_base": 1.0135077264933583,
+      "number": "46",
+      "probability": 0.03142558188513189,
+      "x_base": 1.0564770436746802,
       "confidence": "Low",
       "reasons": [
         "về ≥ 2 nháy ở kỳ mới nhất",
-        "cùng tổng với Đặc Biệt 08"
+        "cùng tổng với Đặc Biệt 37"
+      ]
+    },
+    {
+      "number": "34",
+      "probability": 0.031265487805192484,
+      "x_base": 1.0510949406192003,
+      "confidence": "Low",
+      "reasons": [
+        "đầu 3 về 22 lần/7 kỳ",
+        "về 31/90 kỳ gần nhất"
+      ]
+    },
+    {
+      "number": "36",
+      "probability": 0.03062568510728545,
+      "x_base": 1.029585812632625,
+      "confidence": "Low",
+      "reasons": [
+        "đầu 3 về 22 lần/7 kỳ",
+        "cùng đầu với Đặc Biệt 37"
       ]
     }
   ],
   "recent": [
+    {
+      "date": "2026-12-14",
+      "picks": [
+        {
+          "number": "53",
+          "hits": 0
+        },
+        {
+          "number": "94",
+          "hits": 0
+        },
+        {
+          "number": "99",
+          "hits": 0
+        },
+        {
+          "number": "37",
+          "hits": 1
+        },
+        {
+          "number": "08",
+          "hits": 0
+        }
+      ],
+      "multi": 0,
+      "numbers_multi": 3,
+      "expected": 0.15
+    },
     {
       "date": "2026-12-13",
       "picks": [
@@ -466,34 +494,6 @@
       "multi": 0,
       "numbers_multi": 4,
       "expected": 0.2
-    },
-    {
-      "date": "2026-12-04",
-      "picks": [
-        {
-          "number": "13",
-          "hits": 0
-        },
-        {
-          "number": "63",
-          "hits": 0
-        },
-        {
-          "number": "66",
-          "hits": 0
-        },
-        {
-          "number": "68",
-          "hits": 1
-        },
-        {
-          "number": "69",
-          "hits": 0
-        }
-      ],
-      "multi": 0,
-      "numbers_multi": 5,
-      "expected": 0.25
     }
   ],
   "pairs": {
@@ -508,18 +508,18 @@
       {
         "pair": [
           "04",
-          "90"
-        ],
-        "together": 15,
-        "last_date": "2026-12-13"
-      },
-      {
-        "pair": [
-          "04",
           "53"
         ],
         "together": 15,
         "last_date": "2026-12-08"
+      },
+      {
+        "pair": [
+          "04",
+          "90"
+        ],
+        "together": 14,
+        "last_date": "2026-12-13"
       },
       {
         "pair": [
@@ -539,43 +539,85 @@
       },
       {
         "pair": [
-          "92",
-          "96"
+          "37",
+          "95"
         ],
         "together": 13,
-        "last_date": "2026-12-12"
+        "last_date": "2026-12-14"
       }
     ],
     "backtest": {
       "first_date": "2015-04-15",
-      "last_date": "2026-12-13",
-      "draws": 4195,
-      "picks": 20975,
+      "last_date": "2026-12-14",
+      "draws": 4196,
+      "picks": 20980,
       "hits": 1146,
-      "rate": 0.05463647199046484,
+      "rate": 0.054623450905624406,
       "ci95": [
-        0.05143432522514364,
-        0.05802577977212464
+        0.05142197535773366,
+        0.05801205698795758
       ],
-      "design_effect": 1.1475399194912526,
-      "expected": 1158.0909090909092,
-      "random_rate": 0.05521291580886337,
-      "lift": 0.9895596200643691,
-      "z": -0.3435456812983902,
-      "p_value": 0.6344060095962403
+      "design_effect": 1.1475929323184466,
+      "expected": 1158.369696969697,
+      "random_rate": 0.055213045613426937,
+      "lift": 0.9893214601503679,
+      "z": -0.35145624575812573,
+      "p_value": 0.6373769539127244
     },
     "prospective": {
       "after": "2026-10-12",
-      "draws": 62,
-      "picks": 310,
+      "draws": 63,
+      "picks": 315,
       "hits": 11,
-      "expected": 17.37777777777778,
-      "lift": 0.6329923273657289,
+      "expected": 17.656565656565657,
+      "lift": 0.6229977116704806,
       "p_anytime": 0.8079719903043361,
       "e_max": 1.2376666666666667
     },
     "confidence": "Low",
     "recent": [
+      {
+        "date": "2026-12-14",
+        "picks": [
+          {
+            "pair": [
+              "04",
+              "90"
+            ],
+            "hit": false
+          },
+          {
+            "pair": [
+              "04",
+              "53"
+            ],
+            "hit": false
+          },
+          {
+            "pair": [
+              "24",
+              "79"
+            ],
+            "hit": false
+          },
+          {
+            "pair": [
+              "06",
+              "24"
+            ],
+            "hit": false
+          },
+          {
+            "pair": [
+              "92",
+              "96"
+            ],
+            "hit": false
+          }
+        ],
+        "hits": 0,
+        "expected": 0.2787878787878788
+      },
       {
         "date": "2026-12-13",
         "picks": [
@@ -953,48 +995,6 @@
         ],
         "hits": 0,
         "expected": 0.25555555555555554
-      },
-      {
-        "date": "2026-12-04",
-        "picks": [
-          {
-            "pair": [
-              "39",
-              "52"
-            ],
-            "hit": false
-          },
-          {
-            "pair": [
-              "06",
-              "24"
-            ],
-            "hit": false
-          },
-          {
-            "pair": [
-              "04",
-              "53"
-            ],
-            "hit": false
-          },
-          {
-            "pair": [
-              "17",
-              "48"
-            ],
-            "hit": false
-          },
-          {
-            "pair": [
-              "70",
-              "77"
-            ],
-            "hit": false
-          }
-        ],
-        "hits": 0,
-        "expected": 0.23333333333333334
       }
     ]
   }
