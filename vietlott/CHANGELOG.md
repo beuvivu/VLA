@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — cận dưới phụ thuộc theo bản đang chạy (15-12-2026)
+
+- **Phụ thuộc:** `pydantic>=2.14.4,<3`, `sqlalchemy>=2.1.10,<3`, `duckdb>=2.0.1`, `mypy>=2.4.1` (dev), sửa cùng lúc ở
+  `requirements*.txt` và `pyproject.toml`; thay bốn PR Dependabot chỉ sửa tệp txt. CI vốn đã cài các bản này qua khoảng
+  `>=`; riêng duckdb thì cận mới còn chặn một bản 1.x mở tệp `vietlott.duckdb` mà 2.0 đã ghi. Bộ kiểm: 1 015 qua, 4 bỏ
+  qua, như trước khi nâng (`documentation/qa/2026-12-15-nang-phien-ban-thu-vien.md` ở gốc kho).
+
 ## Chưa phát hành — ân hạn đăng kết quả 90 phút (15-12-2026)
 
 - **`publication_pending`.** Thiếu đúng kỳ vừa đến hạn thì chưa phải «chậm lịch» cho tới giờ chốt + 90 phút
