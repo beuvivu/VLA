@@ -76,9 +76,10 @@ def _draw(spec: GameSpec, table) -> Draw | None:
                 numbers=tuple(values), bonus=bonus, jackpot1_value=jp1, jackpot2_value=jp2, source="xskt")
 
 
-def parse_page(spec: GameSpec, html: str) -> FetchResult:
+def parse_page(spec: GameSpec, html: str, since_id: int | None = None) -> FetchResult:
     out = FetchResult()
     seen: dict[int, Draw] = {}
+    stored_conflicts: set[int] = set()
     for table in BeautifulSoup(html or "", "html.parser").select("table.result"):
         try:
             draw = _draw(spec, table)
@@ -88,8 +89,11 @@ def parse_page(spec: GameSpec, html: str) -> FetchResult:
         if draw is None:
             continue
         if draw.draw_id in seen and seen[draw.draw_id] != draw:
-            raise SourceError(f"{spec.code.value} #{draw.draw_id}: trang đưa hai kết quả khác nhau")
+            if since_id is None or draw.draw_id > since_id:
+                raise SourceError(f"{spec.code.value} #{draw.draw_id}: trang đưa hai kết quả khác nhau")
+            stored_conflicts.add(draw.draw_id)
         seen[draw.draw_id] = draw
+    out.rejected += [(f"#{i}", "trang đưa hai kết quả khác nhau cho kỳ đã lưu") for i in sorted(stored_conflicts)]
     out.draws = [seen[i] for i in sorted(seen)]
     return out
 
@@ -106,7 +110,7 @@ class XsktDrawSource(DrawSource):
         url = self.base_url + PAGES[spec.code]
         log.info("downloading %s", url)
         response = await self.client.get(url)
-        result = parse_page(spec, response.text)
+        result = parse_page(spec, response.text, since_id)
         if not result.draws:
             raise SourceError(f"{url}: không đọc được kỳ nào")
         result.draws = [d for d in result.draws if since_id is None or d.draw_id > since_id]
