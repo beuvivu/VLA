@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 from core.atomic_io import atomic_write_text
 from ingest.sources import REGIONAL_SOURCE_NAMES
 from core.paths import REPO_ROOT
-from core.regional_domain import PRIZE_SPECS, REGIONS
+from core.regional_domain import PRIZE_SPECS, REGIONS, required_date
 
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 SOURCE = REGIONAL_SOURCE_NAMES[0]
@@ -236,7 +236,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     now = datetime.now(VN_TZ)
-    expected = now.date() - timedelta(days=int(now.hour < 18)) if args.require_latest else now.date()
+    expected = required_date(now) if args.require_latest else now.date()
     end = date.fromisoformat(args.end_date) if args.end_date else expected
     start = date.fromisoformat(args.start_date) if args.start_date else (
         end - timedelta(days=args.backfill_days - 1) if args.backfill_days > 0 else end

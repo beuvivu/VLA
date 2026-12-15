@@ -210,6 +210,20 @@ Hệ quả cần biết:
 - Lịch quanh ngày vẫn phụ thuộc hàng đợi của GitHub. Kỳ có thể về trễ tới khoảng một giờ nếu lượt rơi vào khoảng chờ
   bị GitHub bỏ. Bộ lập lịch ngoài ở mục dưới vẫn là cách duy nhất chắc chắn đúng phút.
 
+### Từ 15-12-2026 — `regional-results.yml` mỗi giờ một lượt
+
+- Trước đó workflow chỉ có một dòng `25 13 * * *` (20:25 giờ VN). Từ 10-12 → 15-12-2026 nó chạy lúc 11:18, 13:40,
+  13:37, 12:16, 11:27 và 17:53 giờ VN hôm sau, tức trễ 14 giờ 53 phút → 21 giờ 28 phút. Kết quả XSMT/XSMN vì thế về
+  sau 17,5–24 giờ.
+- Nay có **24 dòng cron, mỗi dòng một giờ cố định** (`51 H * * *`). Job `due` chỉ lấy `src/core` và `data/regions`
+  (sparse checkout) rồi bỏ lượt hẹn giờ khi cả hai miền đã có ngày đích. Ngày đích là `core.regional_domain.required_date`,
+  cùng luật với `regional_lottery.py --require-latest`: trước 18:00 giờ VN là hôm qua, sau đó là hôm nay. Lượt push và
+  chạy tay luôn chạy đủ.
+- `tests/repo/test_regional_results_schedule.py` buộc:
+  - mỗi dòng khớp đúng một lần mỗi ngày;
+  - với độ trễ 0–23 giờ, sau 18:00 giờ VN luôn có lượt trong vòng một giờ;
+  - cổng `due` chỉ trả `run=false` cho lượt hẹn giờ khi cả hai tệp có ngày đích. Phép kiểm chạy bước ấy bằng bash.
+
 ## Cách chạy đúng giờ chắc chắn
 
 Gọi `workflow_dispatch` từ một bộ lập lịch bên ngoài.
