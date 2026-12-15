@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta
 from fractions import Fraction
 from math import comb
 from typing import Final
@@ -10,6 +11,11 @@ PRIZE_SPECS: Final[tuple[tuple[str, int, int], ...]] = (
 )
 SPECIAL_PRIZE: Final[str] = "ĐB"
 REGIONS: Final[dict[str, str]] = {"mt": "Miền Trung", "mn": "Miền Nam"}
+RESULTS_FINAL_HOUR: Final[int] = 18
+
+
+def required_date(now: datetime) -> date:
+    return now.date() - timedelta(days=int(now.hour < RESULTS_FINAL_HOUR))
 
 SLOTS: Final[tuple[tuple[str, int], ...]] = tuple(
     (name, position) for name, count, _ in PRIZE_SPECS for position in range(1, count + 1)

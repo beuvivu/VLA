@@ -789,6 +789,9 @@ tần suất cũ `cau-giai-dac-biet.html` là thống kê khác, giữ nguyên (
 
 Chi tiết và số đo: `documentation/qa/2026-11-16-nang-cap-lottery-intelligence-v3.md`.
 
+- Lịch `regional-results.yml` (15-12-2026): 24 dòng cron mỗi giờ một mốc; job `due` bỏ lượt hẹn giờ khi cả hai miền đã
+  có ngày đích `core.regional_domain.required_date` (trước 18:00 giờ VN là hôm qua). Một dòng 20:25 cũ chạy trưa hôm
+  sau, kết quả miền về muộn 17,5–24 giờ (`documentation/qa/2026-12-15-lich-dong-bo-mien.md`).
 - Một ĐÀI miền Trung/Nam quay 18 giải: mức nền `core.regional_domain` (1 − 0,99¹⁸), không dùng hằng số XSMB. Bố cục giải
   khai MỘT lần ở đó; `ingest.regional_lottery` đọc cùng đối tượng. Mỗi đài là một bộ lồng cầu: kiểm riêng, không ghép kỳ
   của hai đài thành "hôm trước → hôm sau".
