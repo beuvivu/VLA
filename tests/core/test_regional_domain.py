@@ -70,3 +70,29 @@ def test_every_printed_digit_belongs_to_the_cage_of_its_place_value() -> None:
 def test_the_collector_reads_the_same_prize_layout_object() -> None:
     assert regional_lottery.PRIZE_SPECS is rd.PRIZE_SPECS
     assert regional_lottery.REGIONS is rd.REGIONS
+
+
+@pytest.mark.parametrize("clock, want", [
+    ("2026-12-15T00:00:00+07:00", "2026-12-14"),
+    ("2026-12-15T17:59:59+07:00", "2026-12-14"),
+    ("2026-12-15T18:00:00+07:00", "2026-12-15"),
+    ("2026-12-15T23:59:00+07:00", "2026-12-15"),
+])
+def test_both_regions_are_due_for_today_only_after_their_draws_have_finished(clock, want):
+    from datetime import datetime
+
+    from core.regional_domain import required_date
+
+    assert required_date(datetime.fromisoformat(clock)).isoformat() == want
+
+
+def test_the_sync_command_requires_the_same_day_the_workflow_gate_waits_for(monkeypatch, tmp_path):
+    from datetime import date
+
+    seen = []
+    monkeypatch.setattr(regional_lottery, "required_date", lambda now: date(2031, 3, 4))
+    monkeypatch.setattr(regional_lottery, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(regional_lottery, "sync_region",
+                        lambda root, region, start, end, delay: seen.append((region, start, end)) or (0, 0))
+    regional_lottery.main(["--region", "both", "--backfill-days", "2", "--require-latest"])
+    assert seen == [("mt", date(2031, 3, 3), date(2031, 3, 4)), ("mn", date(2031, 3, 3), date(2031, 3, 4))]

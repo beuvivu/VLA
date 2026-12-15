@@ -41,7 +41,9 @@ xong 11:32 UTC; năm lượt đến lúc 07:34 → 10:36 UTC bị thay (0 job); 
 
 ## 3. Kết quả miền Trung, miền Nam
 
-`regional-results.yml` chạy 20:25. Nó tự dựng trang, commit và triển khai Pages; không chuỗi nào chờ nó.
+`regional-results.yml` có 24 dòng cron, mỗi giờ một lượt (`51 H * * *`). Job `due` bỏ lượt hẹn giờ khi cả XSMT lẫn XSMN
+đã có ngày đích (`core.regional_domain.required_date`: trước 18:00 giờ VN là hôm qua, sau đó là hôm nay). Lượt còn
+lại tự dựng trang, commit và triển khai Pages; không chuỗi nào chờ nó.
 
 ## 4. Cổng chất lượng và công cụ tay
 
@@ -121,7 +123,7 @@ flowchart LR
 | `live-results.yml` | Kết quả XSMB gần thời gian thực | cron `23 0 * * *`, `23 1 * * *`, `23 2 * * *`, `23 3 * * *`, `23 4 * * *`, `23 5 * * *`, `23 6 * * *`, `23 7 * * *`, `23 8 * * *`, `23 9 * * *`, `23 10 * * *`, `23 11 * * *`, `23 12 * * *`, `23 13 * * *`, `23 14 * * *`, `23 15 * * *`, `23 16 * * *`, `23 17 * * *`, `23 18 * * *`, `23 19 * * *`, `23 20 * * *`, `23 21 * * *`, `23 22 * * *`, `23 23 * * *`; hẹn giờ ngoài `live-window`; workflow_dispatch | `update-data.yml` (API) | có | — |
 | `pages.yml` | Triển khai GitHub Pages | push (2 bộ lọc đường dẫn); workflow_dispatch | — | — | có |
 | `post-finalization.yml` | Kiểm toán sau hoàn tất và đối soát trực tiếp | workflow_dispatch | — | có | — |
-| `regional-results.yml` | Đồng bộ XSMT và XSMN | cron `25 13 * * *`; push (12 bộ lọc đường dẫn); workflow_dispatch | — | có | có |
+| `regional-results.yml` | Đồng bộ XSMT và XSMN | cron `51 0 * * *`, `51 1 * * *`, `51 2 * * *`, `51 3 * * *`, `51 4 * * *`, `51 5 * * *`, `51 6 * * *`, `51 7 * * *`, `51 8 * * *`, `51 9 * * *`, `51 10 * * *`, `51 11 * * *`, `51 12 * * *`, `51 13 * * *`, `51 14 * * *`, `51 15 * * *`, `51 16 * * *`, `51 17 * * *`, `51 18 * * *`, `51 19 * * *`, `51 20 * * *`, `51 21 * * *`, `51 22 * * *`, `51 23 * * *`; push (12 bộ lọc đường dẫn); workflow_dispatch | — | có | có |
 | `repo-growth.yml` | Theo dõi dung lượng kho | cron `41 3 * * 1`; workflow_dispatch | — | — | — |
 | `update-data.yml` | Hoàn tất XSMB, thống kê và AI/ML | cron `33 11 * * *`, `41 11 * * *`, `53 11 * * *`, `7 12 * * *`, `19 12 * * *`, `27 12 * * *`, `39 12 * * *`, `51 12 * * *`, `9 13 * * *`; hẹn giờ ngoài `daily-finalize`; push (7 bộ lọc đường dẫn); workflow_dispatch | `post-finalization.yml` (API), `daily_prediction.yml` (workflow_run), `vlm-results.yml` (workflow_run) | có | có |
 | `vietlott-results.yml` | Trang Vietlott (dựng từ engine) | cron `25 6 * * *`, `40 11 * * *`, `30 12 * * *`, `25 14 * * *`, `20 15 * * *`; sau «VLM · Tự cập nhật kết quả từng sản phẩm Vietlott», «VLM · Cập nhật dữ liệu, dự báo và trang Vietlott»; push (12 bộ lọc đường dẫn); workflow_dispatch | — | có | có |
