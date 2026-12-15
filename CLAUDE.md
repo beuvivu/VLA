@@ -606,7 +606,8 @@ Luật phải giữ:
 - Lịch quay chặn mã kỳ lệch (14-12-2026): Mega/Power/Lotto chỉ nhận kỳ hợp `crawler.plausibility` (thứ có quay; hiệu mã kỳ ≤
   số lượt quay theo `GameSpec` giữa hai ngày). `auto` lấy ứng viên ĐẦU TIÊN HỢP LỊCH của mỗi mã kỳ, neo vào kỳ đã lưu;
   `SyncPipeline` loại kỳ trái lịch (`implausible_ids`), trừ `--full` có thẩm quyền. Ngày 04-12 xskt đánh số kỳ 04-12 thành
-  #1598, sổ lệch #1598–#1600 và mất kỳ 11-12. Đừng nới luật cho fixture: fixture dùng ngày quay thật. Ngoại lệ DUY NHẤT của
+  #1598, sổ lệch #1598–#1600 và mất kỳ 11-12. Trang xskt tự mâu thuẫn ở kỳ ĐÃ LƯU (≤ `since_id`) chỉ ghi `rejected`, ở kỳ cần
+  lấy vẫn làm nguồn hỏng (15-12-2026). Đừng nới luật cho fixture: fixture dùng ngày quay thật. Ngoại lệ DUY NHẤT của
   «nguồn không sửa kỳ đã lưu» khi vietlott.vn không với tới là `vietlott/data/seed/corrections.json`: mỗi mục ≥ 2 nguồn độc
   lập kèm địa chỉ và ngày kiểm, cả dãy hợp lịch; `replay_results` áp trước VÀ sau khi đọc nhật ký, chỉ sửa kỳ đã có, không
   đè kỳ nhãn `vietlott`, ghi nhật ký và xoá jackpot cũ. Đừng sửa thẳng nhật ký hay cache. Sổ dự báo thống kê chấm phiếu với
