@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import warnings
+
 import pandas as pd
+import pytest
 
 from stats.statistical_matrices import (
     _de_sparse_from_raw,
     _period_frequency_from_sparse,
+    _period_series,
     _prepare_sparse,
     _reverse_pair_frequency,
     _rhythm_from_sparse,
@@ -108,3 +112,20 @@ def test_reverse_pair_frequency_has_all_five_kep_bong_families() -> None:
     for source, pair in expected.items():
         row = out[out["pair"] == pair].iloc[0]
         assert int(row["freq"]) == 1, source
+
+
+@pytest.mark.parametrize("columns", [range(100), range(0, 100, 3)])
+def test_prepared_sparse_frame_takes_new_columns_without_fragmenting(columns: range) -> None:
+    sparse = pd.DataFrame(
+        {"date": ["2026-01-01", "2026-01-02", "2026-01-03"], **{str(n): [n % 2, 1, n % 5] for n in columns}}
+    )
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", pd.errors.PerformanceWarning)
+        prepared = _prepare_sparse(sparse)
+        prepared["period_key"] = _period_series(prepared["date"], "month")
+        frequency = _period_frequency_from_sparse(sparse, period="week", mode="loto")
+        pairs = _reverse_pair_frequency(sparse, period="month")
+    assert list(prepared.columns[:3]) == ["date", 0, 1]
+    assert prepared[list(range(100))].dtypes.unique().tolist() == [prepared[0].dtype]
+    assert int(frequency["freq"].sum()) == int(sparse.drop(columns="date").to_numpy().sum())
+    assert len(pairs) == 50
