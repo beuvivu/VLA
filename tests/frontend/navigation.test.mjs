@@ -214,6 +214,24 @@ test('Header dropdowns exclude each other, dismiss outside and return focus with
   dom.window.close();
 });
 
+test('App menu lists the new lead pages and opens the full menu on mobile', () => {
+  const dom = setup({ narrow: true }), d = dom.window.document;
+  const links = [...d.querySelectorAll('#app-profile-menu a')].map(a => a.getAttribute('href'));
+  assert.ok(links.includes('thong-ke.html') && links.includes('du-doan-ky-toi.html'));
+  assert.equal(d.getElementById('app-panel').inert, true);
+  d.getElementById('app-profile-toggle').click();
+  d.getElementById('app-profile-all').click();
+  assert.equal(d.getElementById('app-profile-menu').hidden, true);
+  assert.equal(d.getElementById('app-profile-toggle').getAttribute('aria-expanded'), 'false');
+  assert.equal(d.body.classList.contains('app-nav-open'), true);
+  assert.equal(d.getElementById('app-panel').inert, false);
+  assert.equal(d.getElementById('app-rail').inert, false);
+  assert.equal(d.getElementById('app-main').inert, true);
+  assert.equal(d.activeElement.getAttribute('role'), 'tab');
+  assert.equal(d.activeElement.getAttribute('aria-selected'), 'true');
+  dom.window.close();
+});
+
 test('Rail plus opens global search and exit closes the mobile menu', () => {
   const dom = setup({ narrow: true }), d = dom.window.document;
   d.getElementById('app-toggle').click();

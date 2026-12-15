@@ -236,7 +236,17 @@ def check_registered_comparisons(page, label):
             target = first.get_attribute('data-vl-comparison-target')
             status = first.get_attribute('data-vl-comparison-status')
             assert target and status in ('matched', 'pending', 'date_mismatch'), (label, target, status)
-            expect(first.locator('th')).to_have_text(f'#{target}')
+            draw_cell = first.locator('th')
+            issued = draw_cell.locator('.vl-comparison-issued')
+            if issued.count():
+                expect(issued).to_have_count(1)
+                note = issued.text_content()
+                match = re.fullmatch(r'Phiếu ghi #(\d+)(?: · \d{2}/\d{2}/\d{4})?', note)
+                assert match and (match.group(1) != target or ' · ' in note), (label, target, note)
+                assert issued.evaluate('el => getComputedStyle(el).display') == 'block', (label, note)
+                expect(draw_cell).to_have_text(f'#{target}{note}')
+            else:
+                expect(draw_cell).to_have_text(f'#{target}')
             for cell in metadata.all():
                 assert cell.evaluate('el => el.rowSpan') == span, (label, 'metadata spans different ticket groups')
             for index in range(span):

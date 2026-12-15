@@ -79,3 +79,29 @@ def test_header_has_the_reference_controls_and_real_dropdown_links():
     assert soup.select_one('#app-fullscreen')
     for link in soup.select('a[href]'):
         assert (ROOT / 'docs' / link['href'].split('#')[0]).is_file()
+
+
+def test_the_app_menu_offers_the_lead_page_of_every_navigation_group():
+    from web.app_shell import header_html
+    from web.ui_theme import SITE_NAV_SECTIONS
+
+    lead = [groups[0][1][0] for _, groups in SITE_NAV_SECTIONS]
+    assert len(lead) == 6
+    assert ('thong-ke.html', 'Tổng quan thống kê') in [(h, n) for h, n, _ in lead]
+    assert ('du-doan-ky-toi.html', 'Dự đoán kỳ tới') in [(h, n) for h, n, _ in lead]
+    for current in ('index.html', 'thong-ke.html', 'du-doan-ky-toi.html', 'lo-gan.html'):
+        menu = BeautifulSoup(header_html(current), 'html.parser').select_one('#app-profile-menu')
+        links = menu.select('a[href]')
+        assert [(a['href'], a.get_text(strip=True)) for a in links] == [(h, n) for h, n, _ in lead]
+        assert [a['href'] for a in menu.select('a[aria-current=page]')] == [h for h, _, _ in lead if h == current]
+        assert [b['id'] for b in menu.select('.app-profile-actions button')] == ['app-profile-all', 'app-fullscreen']
+        for a in links:
+            assert (ROOT / 'docs' / a['href']).is_file()
+
+
+def test_the_updates_menu_leads_to_the_next_draw_forecast():
+    from web.app_shell import header_html
+
+    menu = BeautifulSoup(header_html('index.html'), 'html.parser').select_one('#app-notifications-menu')
+    assert [a['href'] for a in menu.select('a[href]')] == [
+        'index.html#ket-qua', 'du-doan-ky-toi.html', 'model-quality.html', 'index.html#backtest']
