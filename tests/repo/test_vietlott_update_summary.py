@@ -70,3 +70,38 @@ def test_summary_names_the_kind_of_error_from_a_fixed_list_never_the_message(tmp
     text = run_summary(tmp_path)
     assert '| keno | 301336 | 2026-11-01 | date_only | có | khoảng hở lịch sử |' in text
     assert '| bingo18 | 193999 | 2026-11-01 | date_only | có | kỳ chưa xác minh, bản sao chưa đủ tin |' in text
+
+
+def test_summary_shows_every_freshness_status_the_engine_can_report(tmp_path):
+    import ast
+    import re
+    engine = Path(__file__).resolve().parents[2] / 'vietlott/src/vlm/updates'
+    reported = set()
+    for name in ('schedule.py', 'runner.py'):
+        for node in ast.walk(ast.parse((engine / name).read_text(encoding='utf-8'))):
+            if isinstance(node, ast.Dict):
+                pairs = zip(node.keys, node.values)
+            elif isinstance(node, ast.Call):
+                pairs = ((ast.Constant(k.arg), k.value) for k in node.keywords if k.arg)
+            else:
+                continue
+            for key, value in pairs:
+                if isinstance(key, ast.Constant) and key.value == 'status':
+                    for leaf in ast.walk(value):
+                        if isinstance(leaf, ast.Constant) and isinstance(leaf.value, str):
+                            reported.add(leaf.value)
+    assert {'caught_up', 'behind_schedule', 'publication_pending', 'not_advancing'} <= reported
+    reported -= {'running'}
+    products = ('mega645', 'power655', 'lotto535', 'max3d', 'max3dpro', 'keno', 'bingo18')
+    rows = sorted(reported)
+    data = {'products': {product: {'last_draw_id': 1, 'last_draw_date': '2026-10-07',
+                                   'freshness': {'status': rows[i % len(rows)]}, 'error': None}
+                         for i, product in enumerate(products)}}
+    for start in range(0, len(rows), len(products)):
+        for i, product in enumerate(products):
+            data['products'][product]['freshness']['status'] = rows[(start + i) % len(rows)]
+        (tmp_path / 'results-status.json').write_text(json.dumps(data))
+        text = run_summary(tmp_path)
+        for i, product in enumerate(products):
+            status = rows[(start + i) % len(rows)]
+            assert re.search(rf'\| {product} \| 1 \| 2026-10-07 \| {status} \|', text), status

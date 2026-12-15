@@ -5,6 +5,7 @@ from vietlott_engine.forecast.schedule import VN, WEEKLY
 
 LIVE_PRODUCTS = ('mega645', 'power655', 'lotto535', 'max3d', 'max3dpro', 'keno', 'bingo18')
 FAST = (ProductCode.KENO, ProductCode.BINGO18)
+PUBLICATION_GRACE = timedelta(minutes=90)
 
 
 def vietnam_time(now: datetime) -> datetime:
@@ -45,22 +46,36 @@ def slot_key(product: str, now: datetime) -> str:
     return f'{slot.isoformat() if slot else now.date()}:{poll_interval(product, now)}'
 
 
+def _expected(product: str, now: datetime) -> tuple[datetime | None, date]:
+    slot = latest_completed_slot(product, now)
+    return slot, slot.date() if slot else now.date() if now.hour >= 6 else now.date() - timedelta(days=1)
+
+
+def _behind(code: ProductCode, slot: datetime | None, expected: date, observed: date | None, draws: int) -> bool:
+    required_count = 2 if code == ProductCode.LOTTO_535 and slot.hour == 21 else 1
+    return observed is None or observed < expected or (observed == expected and draws < required_count)
+
+
 def freshness(product: str, now: datetime, last_date: str | None, draws_on_last_date: int = 0) -> dict:
     now = vietnam_time(now)
     code = get_product(product)
-    slot = latest_completed_slot(product, now)
-    expected = slot.date() if slot else now.date() if now.hour >= 6 else now.date() - timedelta(days=1)
+    slot, expected = _expected(product, now)
     observed = date.fromisoformat(last_date[:10]) if last_date else None
     if observed and code in WEEKLY and observed.weekday() not in WEEKLY[code]:
         return {'status':'invalid_schedule', 'verified':False, 'expected_through':slot.isoformat(),
                 'note':'Stored result date is outside this product draw schedule'}
     required_count = 2 if code == ProductCode.LOTTO_535 and slot.hour == 21 else 1
-    behind = observed is None or observed < expected or (observed == expected and draws_on_last_date < required_count)
+    behind = _behind(code, slot, expected, observed, draws_on_last_date)
     if observed and observed > now.date():
         behind = True
     if observed and code not in FAST and (observed > expected or
         (code == ProductCode.LOTTO_535 and observed == expected and required_count == 1 and draws_on_last_date > 1)):
         return {'status':'awaiting_publication', 'verified':False, 'expected_through':slot.isoformat(), 'note':None}
+    if behind and slot:
+        earlier_slot, earlier = _expected(product, now - PUBLICATION_GRACE)
+        if not _behind(code, earlier_slot, earlier, observed, draws_on_last_date):
+            return {'status':'publication_pending', 'verified':False, 'expected_through':slot.isoformat(),
+                    'note':f'Sources have not published this draw yet; overdue after {(slot + PUBLICATION_GRACE).isoformat()}'}
     verified = not behind and code not in FAST and code != ProductCode.MAX4D
     return {'status': 'behind_schedule' if behind else 'date_only' if code in FAST else 'caught_up',
             'verified': verified, 'expected_through': slot.isoformat() if slot else expected.isoformat(),

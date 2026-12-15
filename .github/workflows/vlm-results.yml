@@ -150,7 +150,7 @@ jobs:
 
           products = ('mega645', 'power655', 'lotto535', 'max3d', 'max3dpro', 'keno', 'bingo18')
           statuses = {'caught_up', 'behind_schedule', 'not_advancing', 'invalid_schedule',
-                      'awaiting_publication', 'date_only'}
+                      'awaiting_publication', 'publication_pending', 'date_only'}
           kinds = (('historical verified draw gaps', 'khoảng hở lịch sử'),
                    ('missing verified draw ranges', 'thiếu kỳ'),
                    ('conflicting source results', 'nguồn mâu thuẫn'),

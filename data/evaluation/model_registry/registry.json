@@ -111,7 +111,7 @@
       "mode": null,
       "role": "Bộ máy Bayes theo đoạn (lồng chục, đơn vị)",
       "artifact": "data/forecast/cage_bayes/summary.json",
-      "artifact_sha256": "31f660a8a754f20d0e62acadf64cf03661c0795823bee6f4b5e390627307d8fc",
+      "artifact_sha256": "ee365f0acca4992c9edd46153a4c1c5cda85bf39ddcd2c8ec65511793c6226bd",
       "definition": {
         "version": 1,
         "config": {
@@ -143,7 +143,7 @@
         "de_gain_nats": 2.5417179592,
         "de_z": 1.8191693046,
         "prospective_draws": 22,
-        "prospective_log10_e": 0.0301175639,
+        "prospective_log10_e": 0.030117564,
         "prospective_evidence": false,
         "eligible": false
       },

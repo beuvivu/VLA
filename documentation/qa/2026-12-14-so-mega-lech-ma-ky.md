@@ -143,3 +143,23 @@ Năm sản phẩm còn lại và danh sách cảnh báo giữ nguyên từng dò
 
 - **Khi vietlott.vn mở lại cho runner,** `--full` chính thức sẽ thay ba mục đính chính, vì kỳ nhãn `vietlott` thắng.
 - **Thêm đính chính về sau** thì thêm mục vào `corrections.json`, kèm hai nguồn. Đừng sửa thẳng nhật ký hay cache.
+
+## Theo dõi 15-12-2026 — xskt tự mâu thuẫn ở kỳ đã lưu
+
+- **Hiện tượng.** Sau đợt đánh số sai, trang Mega của xskt có hai bảng khác nhau cùng mang mã #1600 (09-12 và 11-12). `parse_page` gặp một mã kỳ có hai kết quả thì loại CẢ trang («mega645 #1600: trang đưa hai kết quả khác nhau»). Vì thế, mọi lượt Mega từ đó chỉ còn kho cộng đồng làm dự phòng. Lượt 13-12 lúc 20:31 ghi rõ lỗi này, và kỳ #1601 vào sổ lúc 20:35 qua `github_mirror`.
+- **Sửa.** `parse_page` nhận `since_id`:
+  - Mâu thuẫn ở kỳ không mới hơn `since_id` là kỳ đã lưu. Kỳ ấy đằng nào cũng bị lọc khỏi lượt lấy, nên chỉ ghi vào `rejected`.
+  - Mâu thuẫn ở kỳ cần lấy, hoặc khi không có cursor, vẫn làm nguồn hỏng như cũ.
+  - Kỳ mới từ xskt vẫn phải qua luật lịch quay (neo vào kỳ đã lưu) và bước giữ kỳ đã lưu của `SyncPipeline`.
+- **Kiểm.** `tests/test_xskt_source.py` dựng trang giống trang thật (#1600 hai lần, #1601, #1602):
+  - Với cursor 1600 hoặc 1601, kỳ mới vẫn được lấy.
+  - Với cursor 1599 hoặc không có cursor, nguồn hỏng.
+  - Qua `SyncPipeline`, #1602 vào sổ và #1600 đã lưu giữ nguyên.
+  - Đột biến:
+    - luôn loại cả trang: đỏ;
+    - không bao giờ loại: đỏ;
+    - đổi `>` thành `>=`: đỏ;
+    - bỏ dòng `rejected`: đỏ;
+    - `fetch` không truyền cursor: đỏ.
+  - Bỏ kỳ mâu thuẫn khỏi danh sách trả về là đột biến tương đương, vì `fetch` đã lọc kỳ ≤ cursor, nên dòng ấy không được giữ.
+

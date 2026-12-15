@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — ân hạn đăng kết quả 90 phút (15-12-2026)
+
+- **`publication_pending`.** Thiếu đúng kỳ vừa đến hạn thì chưa phải «chậm lịch» cho tới giờ chốt + 90 phút
+  (`vlm.updates.schedule.PUBLICATION_GRACE`); runner vẫn thăm dò lại sau 5 phút, CLI không thoát mã lỗi. Thiếu kỳ cũ
+  hơn hoặc quá ân hạn vẫn là `behind_schedule`. Phát lại trên 41 lượt buổi tối 28-11 → 15-12-2026: lượt đỏ từ 21 còn
+  11, cả 11 là sự cố thật (Max 3D Pro và Lotto 03-12 trễ cả đêm, sổ Mega lệch mã kỳ 11 → 12-12).
+
 ## Chưa phát hành — Vietlott là mã của VLA, gỡ phần phát hành riêng (25-11-2026)
 
 - Kho VLM đã bỏ hẳn; mã Vietlott là một phần của VLA. Gỡ `vlm-release.yml` (phát hành bằng tag `vlm-v…`, chưa từng
@@ -30,6 +37,10 @@
   lưu bị giữ lại, trừ khi tải lại toàn bộ từ vietlott.vn chính thức; mã kỳ ghi vào `SyncReport.conflicting_ids`.
   Quyền sửa xét theo nhãn `source` của từng kỳ, vì `auto` ghép kỳ của nhiều nguồn vào một lô. Lượt thường cũng được
   canh: nguồn trả kỳ không mới hơn cursor là trái hợp đồng `since_id`, không phải quyền sửa.
+- **xskt tự mâu thuẫn ở kỳ đã lưu (15-12-2026).** Sau đợt đánh số sai 04-12, trang Mega của xskt đưa hai bảng khác
+  nhau cùng mã #1600, và `parse_page` loại CẢ trang. Từ 06-12 Mega chỉ còn kho cộng đồng làm dự phòng: kỳ 13-12 về lúc
+  20:35. Nay mâu thuẫn ở kỳ không mới hơn `since_id` chỉ ghi vào `rejected`; mâu thuẫn ở kỳ cần lấy (hay khi không có
+  cursor) vẫn làm nguồn hỏng. Kỳ mới vẫn qua luật lịch quay và bước giữ kỳ đã lưu (`tests/test_xskt_source.py`).
 
 ## Chưa phát hành — Keno/Bingo18 đồng bộ lại, Python 3.15 (01-11-2026)
 

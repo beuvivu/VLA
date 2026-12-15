@@ -282,3 +282,44 @@ def test_cold_start_retains_the_first_available_batch_without_inferring_its_pref
     got = asyncio.run(FallbackDrawSource([primary, backup]).fetch(get_game("mega645"), since_id=None))
     assert [draw.draw_id for draw in got.draws] == [927, 929, 930]
     assert primary.cursors == [None] and backup.cursors == [929]
+
+
+def _mega_table(draw_id: int, day: date, numbers: str) -> str:
+    return (f'<table class="result"><tr><td class="kmt" colspan="2"><a href="/xsmega645/ngay-{day.day}-{day.month}-'
+            f'{day.year}"><b>#{draw_id:05d}</b></a></td></tr><tr><td class="megaresult"><em>{numbers}</em></td></tr>'
+            '</table>')
+
+
+MEGA_RENUMBERED = (_mega_table(1602, date(2026, 12, 16), "02 11 19 24 36 41")
+                   + _mega_table(1601, date(2026, 12, 13), "15 29 33 37 42 43")
+                   + _mega_table(1600, date(2026, 12, 11), "03 08 09 13 15 38")
+                   + _mega_table(1600, date(2026, 12, 9), "20 22 30 33 34 44"))
+
+
+@pytest.mark.parametrize("since_id", [1600, 1601])
+def test_a_page_contradicting_itself_on_a_stored_draw_still_gives_the_new_draws(since_id):
+    client = _Client({"https://xskt.com.vn/xsmega645": MEGA_RENUMBERED})
+    got = asyncio.run(XsktDrawSource(client, "https://xskt.com.vn").fetch(get_game(GameCode.MEGA_645), since_id=since_id))
+    assert [(d.draw_id, d.draw_date) for d in got.draws] == [
+        (i, day) for i, day in ((1601, date(2026, 12, 13)), (1602, date(2026, 12, 16))) if i > since_id]
+    assert got.rejected == [("#1600", "trang đưa hai kết quả khác nhau cho kỳ đã lưu")]
+
+
+@pytest.mark.parametrize("since_id", [None, 1599])
+def test_a_page_contradicting_itself_on_a_draw_still_to_take_fails_the_source(since_id):
+    client = _Client({"https://xskt.com.vn/xsmega645": MEGA_RENUMBERED})
+    with pytest.raises(SourceError, match="#1600: trang đưa hai kết quả khác nhau$"):
+        asyncio.run(XsktDrawSource(client, "https://xskt.com.vn").fetch(get_game(GameCode.MEGA_645), since_id=since_id))
+
+
+def test_the_renumbered_page_feeds_the_next_mega_draw_into_the_ledger():
+    stored = [Draw(game=GameCode.MEGA_645, draw_id=i, draw_date=day, numbers=numbers, source="github_mirror")
+              for i, day, numbers in ((1600, date(2026, 12, 11), (3, 8, 9, 13, 15, 38)),
+                                      (1601, date(2026, 12, 13), (15, 29, 33, 37, 42, 43)))]
+    repo = InMemoryRepository(stored)
+    client = _Client({"https://xskt.com.vn/xsmega645": MEGA_RENUMBERED})
+    chain = FallbackDrawSource([XsktDrawSource(client, "https://xskt.com.vn")])
+    report = asyncio.run(SyncPipeline(chain, repo).run(get_game(GameCode.MEGA_645)))
+    draws = repo.load(GameCode.MEGA_645)
+    assert [(d.draw_id, d.draw_date, d.source) for d in draws][-1] == (1602, date(2026, 12, 16), "xskt")
+    assert draws[0].numbers == (3, 8, 9, 13, 15, 38) and report.inserted == 1

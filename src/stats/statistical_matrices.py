@@ -84,8 +84,8 @@ def _prepare_sparse(sparse_df: pd.DataFrame) -> pd.DataFrame:
         if n not in df.columns:
             df[n] = 0
 
-    out = df[["date", *NUMBER_COLS]].copy()
-    out[NUMBER_COLS] = out[NUMBER_COLS].apply(pd.to_numeric, errors="coerce").fillna(0).astype(int)
+    numbers = df[NUMBER_COLS].apply(pd.to_numeric, errors="coerce").fillna(0).astype(int)
+    out = pd.concat([df[["date"]], numbers], axis=1)
     return out.sort_values("date", kind="stable").reset_index(drop=True)
 
 
