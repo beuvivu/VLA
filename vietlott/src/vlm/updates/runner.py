@@ -141,7 +141,7 @@ class UpdateRunner:
                 if result.get('inserted', 0) > 0:
                     entry['last_new_result'] = entry['last_success']
                 delay = poll_interval(product, now)
-                if entry['freshness']['status'] in ('behind_schedule', 'not_advancing', 'invalid_schedule'):
+                if entry['freshness']['status'] in ('behind_schedule', 'publication_pending', 'not_advancing', 'invalid_schedule'):
                     delay = min(delay, 300)
             except asyncio.CancelledError:
                 raise

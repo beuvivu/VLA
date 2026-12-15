@@ -80,7 +80,9 @@ def test_date_only_fast_results_and_one_lotto_draw_cannot_certify_current_result
     from vlm.updates.schedule import freshness
     now=datetime.fromisoformat('2026-10-03T22:00:00+07:00')
     assert freshness('keno',now,'2026-10-03',100)['verified'] is False
-    assert freshness('lotto535',now,'2026-10-03',1)['status']=='behind_schedule'
+    assert freshness('lotto535',now,'2026-10-03',1)['status']=='publication_pending'
+    assert freshness('lotto535',now,'2026-10-03',1)['verified'] is False
+    assert freshness('lotto535',now+timedelta(minutes=40),'2026-10-03',1)['status']=='behind_schedule'
     assert freshness('lotto535',now,'2026-10-03',2)['verified'] is True
     assert freshness('power655',now,'2026-10-01',1)['status']=='behind_schedule'
 
@@ -138,7 +140,8 @@ def test_empty_success_is_stale_and_new_due_slot_overrides_old_next_attempt(tmp_
         await r.tick()
         entry=r.status()['products']['lotto535']
         assert entry['last_attempt']!=before
-        assert entry['freshness']['status']=='behind_schedule'
+        assert entry['freshness']['status']=='publication_pending'
+        assert datetime.fromisoformat(entry['next_attempt'])-now<=timedelta(minutes=5)
     asyncio.run(run())
 
 
@@ -153,6 +156,65 @@ def test_overdue_weekly_result_is_retried_within_five_minutes_after_live_window(
         assert entry['freshness']['status'] == 'behind_schedule'
         assert datetime.fromisoformat(entry['next_attempt']) - now <= timedelta(minutes=5)
     asyncio.run(run())
+
+
+@pytest.mark.parametrize('product,now,last_date,draws,want', [
+    ('power655','2026-10-03T18:30:00+07:00','2026-10-01',1,'publication_pending'),
+    ('power655','2026-10-03T19:59:00+07:00','2026-10-01',1,'publication_pending'),
+    ('power655','2026-10-03T20:00:00+07:00','2026-10-01',1,'behind_schedule'),
+    ('power655','2026-10-03T18:30:00+07:00','2026-09-29',1,'behind_schedule'),
+    ('power655','2026-10-03T18:29:00+07:00','2026-10-01',1,'caught_up'),
+    ('mega645','2026-10-04T19:15:00+07:00','2026-10-02',1,'publication_pending'),
+    ('max3dpro','2026-10-03T19:45:00+07:00','2026-10-01',1,'publication_pending'),
+    ('lotto535','2026-10-03T14:39:00+07:00','2026-10-02',2,'publication_pending'),
+    ('lotto535','2026-10-03T14:40:00+07:00','2026-10-02',2,'behind_schedule'),
+    ('lotto535','2026-10-03T13:20:00+07:00','2026-10-02',1,'behind_schedule'),
+    ('lotto535','2026-10-03T22:39:00+07:00','2026-10-03',1,'publication_pending'),
+    ('lotto535','2026-10-03T22:40:00+07:00','2026-10-03',1,'behind_schedule'),
+    ('power655','2026-10-03T19:00:00+07:00',None,0,'behind_schedule'),
+])
+def test_only_the_draw_just_due_gets_a_publication_grace(product,now,last_date,draws,want):
+    from vlm.updates.schedule import PUBLICATION_GRACE, freshness, latest_completed_slot
+    at=datetime.fromisoformat(now)
+    result=freshness(product,at,last_date,draws)
+    assert result['status']==want
+    if want=='publication_pending':
+        slot=latest_completed_slot(product,at)
+        assert result['verified'] is False
+        assert result['expected_through']==slot.isoformat()
+        assert (slot+PUBLICATION_GRACE).isoformat() in result['note']
+
+
+def test_pending_weekly_result_is_still_retried_within_five_minutes_after_live_window(tmp_path):
+    from vlm.updates.runner import UpdateRunner
+    async def run():
+        now = datetime.fromisoformat('2026-10-03T19:30:00+07:00')
+        async def update(product):
+            return {'last_draw_id':1, 'last_draw_date':'2026-10-01', 'draws_on_last_date':1, 'inserted':0}
+        r = UpdateRunner(tmp_path / 'status.json', update, products=('power655',), clock=lambda:now)
+        entry = (await r.tick())['products']['power655']
+        assert entry['freshness']['status'] == 'publication_pending'
+        assert datetime.fromisoformat(entry['next_attempt']) - now <= timedelta(minutes=5)
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize('clock,code,status', [('2026-10-03T19:00:00+07:00', 0, 'publication_pending'),
+                                               ('2026-10-03T20:00:00+07:00', 1, 'behind_schedule')])
+def test_cli_once_waits_for_publication_before_failing(tmp_path,monkeypatch,capsys,clock,code,status):
+    from vietlott_engine.core.config import Settings
+    from vlm.updates.cli import main
+    from vlm.updates.runner import UpdateRunner
+    import vlm.updates.cli as cli
+    import vlm.updates.service as service
+    settings = Settings(storage_backend='memory', data_dir=tmp_path, seed_file_dir=None)
+    monkeypatch.setattr(cli, 'get_settings', lambda: settings)
+    async def update(product):
+        return {'last_draw_id':1, 'last_draw_date':'2026-10-01', 'draws_on_last_date':1, 'inserted':0}
+    monkeypatch.setattr(service, 'make_runner', lambda state: UpdateRunner(
+        tmp_path / 'updates' / 'status.json', update, products=('power655',),
+        clock=lambda:datetime.fromisoformat(clock)))
+    assert main(['--once', '--product', 'power655']) == code
+    assert json.loads(capsys.readouterr().out)['products']['power655']['freshness']['status'] == status
 
 
 def test_api_starts_periodic_updater_and_cancels_it_before_closing_storage(tmp_path,monkeypatch):
@@ -583,7 +645,7 @@ def test_cli_once_returns_failure_for_stale_results_or_failed_checkpoint(tmp_pat
                 'draws_on_last_date':1, 'inserted':0}
     def make(state):
         runner = UpdateRunner(tmp_path / 'updates' / 'status.json', update, products=('power655',),
-                              clock=lambda:datetime.fromisoformat('2026-10-03T19:00:00+07:00'))
+                              clock=lambda:datetime.fromisoformat('2026-10-03T20:00:00+07:00'))
         if worker_error:
             def save(): raise OSError('secret disk path')
             monkeypatch.setattr(runner, '_save', save)
