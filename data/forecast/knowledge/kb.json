@@ -1,9 +1,9 @@
 {
   "version": 1,
   "alpha_budget": 0.01,
-  "generated_at": "2026-12-13T11:41:31Z",
-  "source_date": "2026-12-13",
-  "draws": 4295,
+  "generated_at": "2026-12-15T11:42:00Z",
+  "source_date": "2026-12-15",
+  "draws": 4297,
   "config": {
     "window": 30,
     "neighbours": 50,
@@ -129,7 +129,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 19,
         "hits": 7,
         "expected": 4.52,
@@ -156,11 +156,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 19,
-        "hits": 5,
-        "expected": 4.540000000000001,
-        "e_value": 0.6595475806283078,
+        "draws_after": 64,
+        "fired": 20,
+        "hits": 6,
+        "expected": 4.790000000000001,
+        "e_value": 0.839291760396358,
         "e_max": 1.1647902,
         "p_anytime": 0.8585237066726694
       },
@@ -183,11 +183,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 16,
+        "draws_after": 64,
+        "fired": 17,
         "hits": 4,
-        "expected": 3.8499999999999996,
-        "e_value": 0.6211946210322017,
+        "expected": 4.09,
+        "e_value": 0.56761118779475,
         "e_max": 1.7111225276632713,
         "p_anytime": 0.5844116852143906
       },
@@ -210,7 +210,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 13,
         "hits": 3,
         "expected": 3.1299999999999994,
@@ -237,11 +237,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 13,
+        "draws_after": 64,
+        "fired": 15,
         "hits": 0,
-        "expected": 3.1000000000000005,
-        "e_value": 0.2802831950152435,
+        "expected": 3.5900000000000007,
+        "e_value": 0.25118421679733466,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -264,7 +264,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 6,
         "hits": 4,
         "expected": 1.42,
@@ -291,7 +291,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 14,
         "hits": 2,
         "expected": 3.3400000000000007,
@@ -318,11 +318,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 18,
+        "draws_after": 64,
+        "fired": 19,
         "hits": 5,
-        "expected": 4.3,
-        "e_value": 0.7181713242395042,
+        "expected": 4.54,
+        "e_value": 0.651923644879105,
         "e_max": 5.4362082763,
         "p_anytime": 0.18395174525590866
       },
@@ -345,7 +345,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 14,
         "hits": 3,
         "expected": 3.4000000000000004,
@@ -372,11 +372,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 15,
-        "hits": 5,
-        "expected": 3.66,
-        "e_value": 0.9703654114174789,
+        "draws_after": 64,
+        "fired": 16,
+        "hits": 6,
+        "expected": 3.91,
+        "e_value": 1.3203157213299677,
         "e_max": 1.9086137243999999,
         "p_anytime": 0.523940484769575
       },
@@ -399,11 +399,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 18,
+        "draws_after": 64,
+        "fired": 19,
         "hits": 5,
-        "expected": 4.39,
-        "e_value": 0.6919382558445271,
+        "expected": 4.64,
+        "e_value": 0.6273221381596965,
         "e_max": 1.9829707425000003,
         "p_anytime": 0.5042938751276104
       },
@@ -426,7 +426,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 18,
         "hits": 4,
         "expected": 4.4,
@@ -453,7 +453,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 17,
         "hits": 4,
         "expected": 4.07,
@@ -480,11 +480,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 10,
+        "draws_after": 64,
+        "fired": 12,
         "hits": 3,
-        "expected": 2.4,
-        "e_value": 0.8355342188016236,
+        "expected": 2.8899999999999997,
+        "e_value": 0.6573429928258485,
         "e_max": 2.0032626183,
         "p_anytime": 0.49918567384271145
       },
@@ -507,7 +507,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 11,
         "hits": 2,
         "expected": 2.6099999999999994,
@@ -534,7 +534,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 13,
         "hits": 1,
         "expected": 3.1299999999999994,
@@ -561,7 +561,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 13,
         "hits": 6,
         "expected": 3.1299999999999994,
@@ -588,7 +588,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 16,
         "hits": 2,
         "expected": 3.92,
@@ -615,7 +615,7 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
+        "draws_after": 64,
         "fired": 16,
         "hits": 2,
         "expected": 3.8899999999999997,
@@ -642,11 +642,11 @@
       "alpha": 0.0003039635509270133,
       "threshold_e": 3289.8681336964532,
       "prospective": {
-        "draws_after": 62,
-        "fired": 16,
+        "draws_after": 64,
+        "fired": 17,
         "hits": 5,
-        "expected": 3.7699999999999996,
-        "e_value": 0.918690771183201,
+        "expected": 4.02,
+        "e_value": 0.8123014158719319,
         "e_max": 1.2220254,
         "p_anytime": 0.8183135964277012
       },
@@ -669,11 +669,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 7,
+        "draws_after": 34,
+        "fired": 8,
         "hits": 0,
-        "expected": 1.68,
-        "e_value": 0.4114194377837631,
+        "expected": 1.92,
+        "e_value": 0.38178465146246615,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -696,7 +696,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 7,
         "hits": 3,
         "expected": 1.5999999999999999,
@@ -723,7 +723,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 7,
         "hits": 2,
         "expected": 1.72,
@@ -750,7 +750,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 2,
         "hits": 1,
         "expected": 0.46,
@@ -777,11 +777,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 7,
-        "hits": 1,
-        "expected": 1.66,
-        "e_value": 0.5612362172580816,
+        "draws_after": 34,
+        "fired": 8,
+        "hits": 2,
+        "expected": 1.91,
+        "e_value": 0.722880946406508,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -804,11 +804,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 7,
+        "draws_after": 34,
+        "fired": 8,
         "hits": 0,
-        "expected": 1.68,
-        "e_value": 0.4114541226577114,
+        "expected": 1.92,
+        "e_value": 0.38181049446872584,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -831,11 +831,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 5,
+        "draws_after": 34,
+        "fired": 7,
         "hits": 0,
-        "expected": 1.17,
-        "e_value": 0.49415795091788006,
+        "expected": 1.66,
+        "e_value": 0.41435896088209834,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -858,7 +858,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 5,
         "hits": 1,
         "expected": 1.21,
@@ -885,11 +885,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 4,
-        "hits": 1,
-        "expected": 1.0,
-        "e_value": 0.7928165763552,
+        "draws_after": 34,
+        "fired": 5,
+        "hits": 2,
+        "expected": 1.25,
+        "e_value": 1.12182479535684,
         "e_max": 1.5698,
         "p_anytime": 0.6370238246910435
       },
@@ -912,7 +912,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 11,
         "hits": 3,
         "expected": 2.7,
@@ -939,7 +939,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 9,
         "hits": 1,
         "expected": 2.16,
@@ -966,7 +966,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 10,
         "hits": 2,
         "expected": 2.41,
@@ -993,7 +993,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 7,
         "hits": 3,
         "expected": 1.72,
@@ -1020,11 +1020,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 10,
+        "draws_after": 34,
+        "fired": 11,
         "hits": 3,
-        "expected": 2.44,
-        "e_value": 0.8148623384830955,
+        "expected": 2.69,
+        "e_value": 0.7180347784695699,
         "e_max": 2.482243223454735,
         "p_anytime": 0.40286140800022835
       },
@@ -1047,11 +1047,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 5,
+        "draws_after": 34,
+        "fired": 7,
         "hits": 1,
-        "expected": 1.2,
-        "e_value": 0.7029995231068349,
+        "expected": 1.69,
+        "e_value": 0.5545659038540103,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1074,7 +1074,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 5,
         "hits": 0,
         "expected": 1.26,
@@ -1101,7 +1101,7 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
+        "draws_after": 34,
         "fired": 7,
         "hits": 0,
         "expected": 1.72,
@@ -1128,11 +1128,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 10,
+        "draws_after": 34,
+        "fired": 11,
         "hits": 3,
-        "expected": 2.3499999999999996,
-        "e_value": 0.8630569312399953,
+        "expected": 2.5999999999999996,
+        "e_value": 0.7541657951372038,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1155,11 +1155,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 8,
+        "draws_after": 34,
+        "fired": 10,
         "hits": 2,
-        "expected": 1.8699999999999999,
-        "e_value": 0.7316634393871455,
+        "expected": 2.36,
+        "e_value": 0.582943941489446,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1182,11 +1182,11 @@
       "alpha": 7.599088773175332e-05,
       "threshold_e": 13159.472534785813,
       "prospective": {
-        "draws_after": 32,
-        "fired": 6,
+        "draws_after": 34,
+        "fired": 7,
         "hits": 0,
-        "expected": 1.48,
-        "e_value": 0.4393019036942113,
+        "expected": 1.72,
+        "e_value": 0.40571711872420524,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1209,7 +1209,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 1,
         "hits": 1,
         "expected": 0.24,
@@ -1236,11 +1236,11 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 1,
+        "draws_after": 4,
+        "fired": 2,
         "hits": 0,
-        "expected": 0.24,
-        "e_value": 0.8152000000000001,
+        "expected": 0.48,
+        "e_value": 0.6917152,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1263,7 +1263,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 0,
         "hits": 0,
         "expected": 0.0,
@@ -1290,7 +1290,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 0,
         "hits": 0,
         "expected": 0.0,
@@ -1317,7 +1317,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 1,
         "hits": 0,
         "expected": 0.24,
@@ -1344,11 +1344,11 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 0,
+        "draws_after": 4,
+        "fired": 1,
         "hits": 0,
-        "expected": 0.0,
-        "e_value": 1.0,
+        "expected": 0.24,
+        "e_value": 0.8152000000000001,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1371,11 +1371,11 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 0,
+        "draws_after": 4,
+        "fired": 2,
         "hits": 0,
-        "expected": 0.0,
-        "e_value": 1.0,
+        "expected": 0.49,
+        "e_value": 0.68657,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1398,13 +1398,13 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 0,
-        "hits": 0,
-        "expected": 0.0,
-        "e_value": 1.0,
-        "e_max": 1.0,
-        "p_anytime": 1.0
+        "draws_after": 4,
+        "fired": 1,
+        "hits": 1,
+        "expected": 0.25,
+        "e_value": 1.5775000000000001,
+        "e_max": 1.5775000000000001,
+        "p_anytime": 0.6339144215530903
       },
       "status": "dang-kiem"
     },
@@ -1425,7 +1425,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 1,
         "hits": 0,
         "expected": 0.27,
@@ -1452,13 +1452,13 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 1,
-        "hits": 0,
-        "expected": 0.24,
-        "e_value": 0.8152000000000001,
-        "e_max": 1.0,
-        "p_anytime": 1.0
+        "draws_after": 4,
+        "fired": 2,
+        "hits": 1,
+        "expected": 0.49,
+        "e_value": 1.20109,
+        "e_max": 1.20109,
+        "p_anytime": 0.8325770758227943
       },
       "status": "dang-kiem"
     },
@@ -1479,7 +1479,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 0,
         "hits": 0,
         "expected": 0.0,
@@ -1506,7 +1506,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 0,
         "hits": 0,
         "expected": 0.0,
@@ -1533,11 +1533,11 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 0,
+        "draws_after": 4,
+        "fired": 1,
         "hits": 0,
-        "expected": 0.0,
-        "e_value": 1.0,
+        "expected": 0.25,
+        "e_value": 0.8074999999999999,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1560,7 +1560,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 2,
         "hits": 0,
         "expected": 0.51,
@@ -1587,11 +1587,11 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 0,
+        "draws_after": 4,
+        "fired": 2,
         "hits": 0,
-        "expected": 0.0,
-        "e_value": 1.0,
+        "expected": 0.49,
+        "e_value": 0.68657,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1614,7 +1614,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 1,
         "hits": 1,
         "expected": 0.24,
@@ -1641,11 +1641,11 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 0,
+        "draws_after": 4,
+        "fired": 2,
         "hits": 0,
-        "expected": 0.0,
-        "e_value": 1.0,
+        "expected": 0.49,
+        "e_value": 0.68657,
         "e_max": 1.0,
         "p_anytime": 1.0
       },
@@ -1668,11 +1668,11 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 2,
+        "draws_after": 4,
+        "fired": 3,
         "hits": 1,
-        "expected": 0.51,
-        "e_value": 1.1588645999999998,
+        "expected": 0.76,
+        "e_value": 0.9297564225,
         "e_max": 1.1588645999999998,
         "p_anytime": 0.8629135793776082
       },
@@ -1695,7 +1695,7 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
+        "draws_after": 4,
         "fired": 0,
         "hits": 0,
         "expected": 0.0,
@@ -1722,13 +1722,13 @@
       "alpha": 3.3773727880779254e-05,
       "threshold_e": 29608.81320326808,
       "prospective": {
-        "draws_after": 2,
-        "fired": 1,
-        "hits": 1,
-        "expected": 0.27,
-        "e_value": 1.5621,
-        "e_max": 1.5621,
-        "p_anytime": 0.6401638819537802
+        "draws_after": 4,
+        "fired": 3,
+        "hits": 2,
+        "expected": 0.76,
+        "e_value": 1.8952696725000002,
+        "e_max": 2.7378846,
+        "p_anytime": 0.365245489163422
       },
       "status": "dang-kiem"
     }
@@ -1740,27 +1740,27 @@
       "kind": "snapshot",
       "title": "Tần suất LOTO — con về nhiều nhất (z)",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.3306693306693307,
+      "p": 0.3596403596403597,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.331; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.36; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-freq_chi2",
       "kind": "snapshot",
       "title": "Tần suất LOTO — χ² toàn bảng",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.8151848151848152,
+      "p": 0.8231768231768232,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.815; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.823; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-bayes_post_max",
       "kind": "snapshot",
       "title": "Bayes LOTO — hậu nghiệm cao nhất",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.3306693306693307,
+      "p": 0.3596403596403597,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.331; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.36; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-bayes60_post_max",
@@ -1776,27 +1776,27 @@
       "kind": "snapshot",
       "title": "Markov LOTO — về rồi về lại (z)",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.21478521478521484,
+      "p": 0.21978021978021978,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.215; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.22; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-pair_z_max",
       "kind": "snapshot",
       "title": "Bạc nhớ i hôm nay → j ngày mai (z)",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.7382617382617382,
+      "p": 0.7242757242757243,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.738; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.724; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-cau_loto_max",
       "kind": "snapshot",
       "title": "Cầu vị trí → LOTO — tỉ lệ trúng cao nhất",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.6413586413586414,
+      "p": 0.5494505494505495,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.641; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.549; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-cau_de_max",
@@ -1812,9 +1812,9 @@
       "kind": "snapshot",
       "title": "Tần suất Đặc Biệt — χ²",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.8151848151848152,
+      "p": 0.8341658341658342,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.815; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.834; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-de_bayes_post_max",
@@ -1839,18 +1839,18 @@
       "kind": "snapshot",
       "title": "Đặc Biệt hôm nay → về LOTO ngày mai",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.11988011988011993,
+      "p": 0.12787212787212787,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.12; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.128; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-cusum_max",
       "kind": "snapshot",
       "title": "Xu hướng dài hạn / đứt gãy từng con (CUSUM)",
       "status": "khong-hon-ngau-nhien",
-      "p": 0.6543456543456543,
+      "p": 0.6553446553446554,
       "p_holm": 1.0,
-      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.654; sau Holm trên 15 họ: 1"
+      "summary": "tín hiệu mạnh nhất so với lịch sử công bằng: p = 0.655; sau Holm trên 15 họ: 1"
     },
     {
       "id": "ho-year_persist",
@@ -1875,14 +1875,14 @@
       "kind": "hypothesis",
       "title": "Giả thuyết đuôi nóng",
       "status": "dang-kiem",
-      "summary": "76/180 kỳ tiến cứu đã đăng ký, z = -0,04"
+      "summary": "78/180 kỳ tiến cứu đã đăng ký, z = -0,22"
     },
     {
       "id": "gia-thuyet-tong-bong-cham",
       "kind": "hypothesis",
       "title": "Giả thuyết tổng – bóng – chạm",
       "status": "dang-kiem",
-      "summary": "69/180 kỳ tiến cứu đã đăng ký"
+      "summary": "71/180 kỳ tiến cứu đã đăng ký"
     },
     {
       "id": "bo-loc-lo-nhieu-nhay",
@@ -1896,108 +1896,108 @@
       "kind": "challenger",
       "title": "Cặp xiên 2 cùng về",
       "status": "chua-co-bang-chung",
-      "summary": "hồi cứu 0.0546 so với chọn bừa 0.0552"
+      "summary": "hồi cứu 0.0547 so với chọn bừa 0.0552"
     },
     {
       "id": "tu-hoc-loto",
       "kind": "self-learning",
       "title": "Tự học trực tuyến (LOTO)",
       "status": "bong-mo",
-      "summary": "77 kỳ đã chốt; Giữ đương nhiệm; chưa đủ bằng chứng hoặc vừa suy giảm"
+      "summary": "79 kỳ đã chốt; Giữ đương nhiệm; chưa đủ bằng chứng hoặc vừa suy giảm"
     },
     {
       "id": "tu-hoc-de",
       "kind": "self-learning",
       "title": "Tự học trực tuyến (Đặc Biệt)",
       "status": "bong-mo",
-      "summary": "77 kỳ đã chốt; Giữ đương nhiệm; chưa đủ bằng chứng hoặc vừa suy giảm"
+      "summary": "79 kỳ đã chốt; Giữ đương nhiệm; chưa đủ bằng chứng hoặc vừa suy giảm"
     }
   ],
   "analog": {
-    "first_date": "2024-03-11",
-    "last_date": "2026-12-13",
+    "first_date": "2024-03-13",
+    "last_date": "2026-12-15",
     "draws": 1000,
-    "constant_logloss": 54.9031987555166,
+    "constant_logloss": 54.90436432206788,
     "analog": {
-      "logloss": 55.16077630945001,
-      "skill": -0.004691485373746529,
-      "gain_per_draw": -0.25757755393340087,
-      "z": -11.301658589201708
+      "logloss": 55.16328266991369,
+      "skill": -0.004715806312354465,
+      "gain_per_draw": -0.2589183478458156,
+      "z": -11.356412541796782
     },
     "bayes_30": {
-      "logloss": 55.12338673037639,
-      "skill": -0.0040104762536750105,
-      "gain_per_draw": -0.2201879748597893,
-      "z": -10.343462875853897
+      "logloss": 55.12417987550789,
+      "skill": -0.004003608021952099,
+      "gain_per_draw": -0.21981555344001372,
+      "z": -10.320840574472726
     },
     "top_k": {
       "k": 10,
-      "hits": 2358,
-      "expected": 2382.3,
-      "rate": 0.2358,
-      "random_rate": 0.23823000000000003,
-      "z": -0.5970649468235661
+      "hits": 2360,
+      "expected": 2382.3999999999996,
+      "rate": 0.236,
+      "random_rate": 0.23823999999999995,
+      "z": -0.5506506756596538
     }
   },
   "insights": {
     "loto": {
       "mode": "loto",
-      "target_date": "2026-12-14",
+      "target_date": "2026-12-16",
       "items": [
         {
           "number": "04",
           "mode": "loto",
-          "probability": 0.2385889954365237,
+          "probability": 0.23882211986643706,
           "base": 0.23765728565289646,
-          "x_base": 1.0039203922617717,
-          "mixture": 0.23899504593748783,
+          "x_base": 1.0049013191846425,
+          "mixture": 0.23895376637089916,
           "contributions": [
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.2458546345165945,
-              "delta": 0.0011704830407547274
+              "weight": 0.14293945423221238,
+              "prob": 0.2447996794582415,
+              "delta": 0.0010209298724475542
             },
             {
               "expert": "incumbent",
               "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.2385889954365237,
-              "delta": 0.00013337827571720796
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.23784735911639907,
-              "delta": 2.715742333459278e-05
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.23767945240481775,
-              "delta": 3.1733788220186182e-06
+              "weight": 0.14320524615375493,
+              "prob": 0.23882211986643706,
+              "delta": 0.00016681037027839793
             },
             {
               "expert": "lag_special",
               "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.23767628161958163,
-              "delta": 2.743890829351394e-06
+              "weight": 0.14403051238482878,
+              "prob": 0.23834137640939212,
+              "delta": 9.852994217579648e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.23769924298695536,
+              "delta": 5.9960797086738255e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.2376799748011758,
+              "delta": 3.249070057409857e-06
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376631557582237,
-              "delta": 8.242751334996338e-07
+              "weight": 0.1405200509132971,
+              "prob": 0.2376641557282246,
+              "delta": 9.653833348901808e-07
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
+              "weight": 0.14319646295696936,
               "prob": 0.23765728565289646,
               "delta": 0.0
             }
@@ -2007,7 +2007,262 @@
             "components": {
               "c_bayes": 0.0,
               "c_markov": 0.0,
-              "c_cau": 0.017982017982017984
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": {
+            "k": 50,
+            "hits": 6,
+            "similar_dates": [
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
+            ]
+          },
+          "reasons": [
+            "Xác suất đã công bố 23,88% so với mức nền 23,77% (×1,005).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,48%, trọng số 0,143).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
+            "Ngữ cảnh tương tự quá khứ: 6/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+          ]
+        },
+        {
+          "number": "24",
+          "mode": "loto",
+          "probability": 0.23860923353855854,
+          "base": 0.23765728565289646,
+          "x_base": 1.0040055489275108,
+          "mixture": 0.23860190790525077,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14293945423221238,
+              "prob": 0.24263886807298163,
+              "delta": 0.0007120646723397584
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.23860923353855854,
+              "delta": 0.00013632393129178473
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14403051238482878,
+              "prob": 0.23831879015774224,
+              "delta": 9.527683277781065e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.2376613715944045,
+              "delta": 5.839177230105072e-07
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1405200509132971,
+              "prob": 0.237660155848221,
+              "delta": 4.03319993136907e-07
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.237657073209316,
+              "delta": -3.042177113169958e-08
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14319646295696936,
+              "prob": 0.23765728565289646,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": {
+            "k": 50,
+            "hits": 22,
+            "similar_dates": [
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
+            ]
+          },
+          "reasons": [
+            "Xác suất đã công bố 23,86% so với mức nền 23,77% (×1,004).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,26%, trọng số 0,143).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
+            "Ngữ cảnh tương tự quá khứ: 22/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+          ]
+        },
+        {
+          "number": "34",
+          "mode": "loto",
+          "probability": 0.23834915645023996,
+          "base": 0.23765728565289646,
+          "x_base": 1.0029112122333754,
+          "mixture": 0.23872294037643194,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14293945423221238,
+              "prob": 0.24588008515087142,
+              "delta": 0.0011753624725014521
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14403051238482878,
+              "prob": 0.23631540465475606,
+              "delta": -0.00019327180772162633
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.23834915645023996,
+              "delta": 9.907952784017174e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.23758695697309512,
+              "delta": -1.005059971881468e-05
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.23762023151806333,
+              "delta": -5.30612601703912e-06
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1405200509132971,
+              "prob": 0.2376561559682174,
+              "delta": -1.5874334861636668e-07
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14319646295696936,
+              "prob": 0.23765728565289646,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": {
+            "k": 50,
+            "hits": 19,
+            "similar_dates": [
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
+            ]
+          },
+          "reasons": [
+            "Xác suất đã công bố 23,83% so với mức nền 23,77% (×1,003).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,59%, trọng số 0,143).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
+            "Ngữ cảnh tương tự quá khứ: 19/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+          ]
+        },
+        {
+          "number": "53",
+          "mode": "loto",
+          "probability": 0.23832494772756063,
+          "base": 0.23765728565289646,
+          "x_base": 1.0028093482294471,
+          "mixture": 0.23813476462799155,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14293945423221238,
+              "prob": 0.24209866522666665,
+              "delta": 0.0006348483723128075
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14403051238482878,
+              "prob": 0.2359416346539504,
+              "delta": -0.0002471060924517429
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.23832494772756063,
+              "delta": 9.561271174981018e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.23763347052896197,
+              "delta": -3.403395010337171e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.2376401459457675,
+              "delta": -2.454393992222794e-06
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1405200509132971,
+              "prob": 0.2376571559382183,
+              "delta": -1.8227513179998366e-08
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14319646295696936,
+              "prob": 0.23765728565289646,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
             }
           },
           "online_active": false,
@@ -2016,668 +2271,73 @@
             "k": 50,
             "hits": 11,
             "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
             ]
           },
           "reasons": [
-            "Xác suất đã công bố 23,86% so với mức nền 23,77% (×1,004).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,59%, trọng số 0,143).",
+            "Xác suất đã công bố 23,83% so với mức nền 23,77% (×1,003).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,21%, trọng số 0,143).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
             "Ngữ cảnh tương tự quá khứ: 11/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
           ]
         },
         {
-          "number": "24",
-          "mode": "loto",
-          "probability": 0.23825331868562855,
-          "base": 0.23765728565289646,
-          "x_base": 1.0025079518647815,
-          "mixture": 0.2384639912882654,
-          "contributions": [
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.24275467159863515,
-              "delta": 0.0007278455389511171
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.23825331868562855,
-              "delta": 8.532470043065392e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.23761382928141034,
-              "delta": -6.208983912252418e-06
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.23765555504398253,
-              "delta": -2.4775292727346354e-07
-            },
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.2376563851938784,
-              "delta": -1.3006767608970104e-07
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376581559082192,
-              "delta": 1.222005027762052e-07
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
-              "prob": 0.23765728565289646,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": {
-            "k": 50,
-            "hits": 10,
-            "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
-            ]
-          },
-          "reasons": [
-            "Xác suất đã công bố 23,83% so với mức nền 23,77% (×1,003).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,28%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 10/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
-          ]
-        },
-        {
-          "number": "34",
-          "mode": "loto",
-          "probability": 0.23820303497281423,
-          "base": 0.23765728565289646,
-          "x_base": 1.0022963710892283,
-          "mixture": 0.23893648013164315,
-          "contributions": [
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.24647462710018636,
-              "delta": 0.001259010541115447
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.23820303497281423,
-              "delta": 7.812636997444351e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.2373317017849469,
-              "delta": -4.6518955197020605e-05
-            },
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.23761654102530153,
-              "delta": -5.885397245423916e-06
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.23761970900272972,
-              "delta": -5.379450551209599e-06
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376561559682174,
-              "delta": -1.5862934951394572e-07
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
-              "prob": 0.23765728565289646,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.12787212787212787
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": {
-            "k": 50,
-            "hits": 12,
-            "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
-            ]
-          },
-          "reasons": [
-            "Xác suất đã công bố 23,82% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,65%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 12/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
-          ]
-        },
-        {
-          "number": "63",
-          "mode": "loto",
-          "probability": 0.23818450493183468,
-          "base": 0.23765728565289646,
-          "x_base": 1.0022184014998314,
-          "mixture": 0.2384748930370923,
-          "contributions": [
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.24275467159863515,
-              "delta": 0.0007278455389511171
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.23818450493183468,
-              "delta": 7.547371465381495e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.2377491115769744,
-              "delta": 1.3119956080774132e-05
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.2376605336608232,
-              "delta": 4.649828538302124e-07
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.237660155848221,
-              "delta": 4.0303035506635613e-07
-            },
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.2376593636707307,
-              "delta": 3.001613012450711e-07
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
-              "prob": 0.23765728565289646,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": {
-            "k": 50,
-            "hits": 15,
-            "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
-            ]
-          },
-          "reasons": [
-            "Xác suất đã công bố 23,82% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,28%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 15/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
-          ]
-        },
-        {
-          "number": "53",
-          "mode": "loto",
-          "probability": 0.2381830019117843,
-          "base": 0.23765728565289646,
-          "x_base": 1.002212077182669,
-          "mixture": 0.2384458151801755,
-          "contributions": [
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.24275467159863515,
-              "delta": 0.0007278455389511171
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.2381830019117843,
-              "delta": 7.525855084829046e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.23758811503749885,
-              "delta": -9.882998131620634e-06
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.23764061919346052,
-              "delta": -2.385960270580518e-06
-            },
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.2376414500453084,
-              "delta": -2.287389694781524e-06
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376571559382183,
-              "delta": -1.8214423370818973e-08
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
-              "prob": 0.23765728565289646,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": {
-            "k": 50,
-            "hits": 9,
-            "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
-            ]
-          },
-          "reasons": [
-            "Xác suất đã công bố 23,82% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,28%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 9/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
-          ]
-        },
-        {
-          "number": "52",
-          "mode": "loto",
-          "probability": 0.23814349011956992,
-          "base": 0.23765728565289646,
-          "x_base": 1.0020458218452581,
-          "mixture": 0.23879606278692023,
-          "contributions": [
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.24461464934941077,
-              "delta": 0.000993428040033284
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.23814349011956992,
-              "delta": 6.960226730521929e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.23809403911124538,
-              "delta": 6.240270652545005e-05
-            },
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.2377031819927312,
-              "delta": 6.629541315822303e-06
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.23770235404228485,
-              "delta": 6.451963415092349e-06
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376591558782201,
-              "delta": 2.6261542891933196e-07
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
-              "prob": 0.23765728565289646,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.002997002997002997,
-              "c_markov": 0.7972027972027972,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": {
-            "k": 50,
-            "hits": 10,
-            "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
-            ]
-          },
-          "reasons": [
-            "Xác suất đã công bố 23,81% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,46%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 10/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
-          ]
-        },
-        {
-          "number": "48",
-          "mode": "loto",
-          "probability": 0.23813452576511618,
-          "base": 0.23765728565289646,
-          "x_base": 1.0020081021749812,
-          "mixture": 0.23834105405685002,
-          "contributions": [
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.2421346790150433,
-              "delta": 0.0006393180385903975
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.23813452576511618,
-              "delta": 6.831898128529204e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.23751314708014687,
-              "delta": -2.059431215105283e-05
-            },
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.23764242433972538,
-              "delta": -2.1466567928902787e-06
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.23764659353366935,
-              "delta": -1.5306773332545174e-06
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.237660155848221,
-              "delta": 4.0303035506635613e-07
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
-              "prob": 0.23765728565289646,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": {
-            "k": 50,
-            "hits": 16,
-            "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
-            ]
-          },
-          "reasons": [
-            "Xác suất đã công bố 23,81% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,21%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 16/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
-          ]
-        },
-        {
-          "number": "14",
-          "mode": "loto",
-          "probability": 0.23807336867203668,
-          "base": 0.23765728565289646,
-          "x_base": 1.0017507690454226,
-          "mixture": 0.2378430410818514,
-          "contributions": [
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.23841472351349208,
-              "delta": 0.00010815303642606761
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.23807336867203668,
-              "delta": 5.95640795270819e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.237748281757593,
-              "delta": 1.3001392679988184e-05
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.2376744737879771,
-              "delta": 2.4606430409189156e-06
-            },
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.2376733031427294,
-              "delta": 2.3136618520246403e-06
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376591558782201,
-              "delta": 2.6261542891933196e-07
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
-              "prob": 0.23765728565289646,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.002997002997002997
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": {
-            "k": 50,
-            "hits": 7,
-            "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
-            ]
-          },
-          "reasons": [
-            "Xác suất đã công bố 23,81% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (23,84%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 7/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
-          ]
-        },
-        {
           "number": "75",
           "mode": "loto",
-          "probability": 0.23805930818404653,
+          "probability": 0.2383143741991998,
           "base": 0.23765728565289646,
-          "x_base": 1.0016916061716585,
-          "mixture": 0.23840786794219046,
+          "x_base": 1.002764857574209,
+          "mixture": 0.23848277700986514,
           "contributions": [
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.2421346790150433,
-              "delta": 0.0006393180385903975
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.23805930818404653,
-              "delta": 5.7551260002348724e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.2379407624083786,
-              "delta": 4.050275147451066e-05
+              "weight": 0.14293945423221238,
+              "prob": 0.2415584623803517,
+              "delta": 0.0005576320722858605
             },
             {
               "expert": "lag_special",
               "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.23770518617516648,
-              "delta": 6.91903739126182e-06
+              "weight": 0.14403051238482878,
+              "prob": 0.23875639086973233,
+              "delta": 0.00015830468754570893
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.2383143741991998,
+              "delta": 9.409852701818223e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.23771989758021533,
+              "delta": 8.947806511983225e-06
             },
             {
               "expert": "bayes_all",
               "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.2377013583189167,
-              "delta": 6.309416258870024e-06
+              "weight": 0.14319929586631652,
+              "prob": 0.23770188067165038,
+              "delta": 6.38597528470702e-06
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376571559382183,
-              "delta": -1.8214423370818973e-08
+              "weight": 0.1405200509132971,
+              "prob": 0.2376581559082192,
+              "delta": 1.2228832226027016e-07
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
+              "weight": 0.14319646295696936,
               "prob": 0.23765728565289646,
               "delta": 0.0
             }
@@ -2694,75 +2354,179 @@
           "rules": [],
           "analog": {
             "k": 50,
-            "hits": 9,
+            "hits": 11,
             "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
             ]
           },
           "reasons": [
-            "Xác suất đã công bố 23,81% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,21%, trọng số 0,143).",
+            "Xác suất đã công bố 23,83% so với mức nền 23,77% (×1,003).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,16%, trọng số 0,143).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 9/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+            "Ngữ cảnh tương tự quá khứ: 11/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+          ]
+        },
+        {
+          "number": "14",
+          "mode": "loto",
+          "probability": 0.23828172111690488,
+          "base": 0.23765728565289646,
+          "x_base": 1.0026274619029372,
+          "mixture": 0.238022520408965,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14293945423221238,
+              "prob": 0.23885744814877688,
+              "delta": 0.00017155057215111774
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14403051238482878,
+              "prob": 0.2383364663546856,
+              "delta": 9.782274448057974e-05
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.23828172111690488,
+              "delta": 8.942243433046019e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.23768275685814472,
+              "delta": 3.6400638975337946e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.23767499619424975,
+              "delta": 2.5361370512037885e-06
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1405200509132971,
+              "prob": 0.2376591558782201,
+              "delta": 2.628041576966385e-07
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14319646295696936,
+              "prob": 0.23765728565289646,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [
+            {
+              "id": "tre-22-14-2026-10-12",
+              "text": "22 về hôm nay → 14 về kỳ sau",
+              "status": "dang-kiem"
+            },
+            {
+              "id": "tre-22-14-2026-11-11",
+              "text": "22 về hôm nay → 14 về kỳ sau",
+              "status": "dang-kiem"
+            },
+            {
+              "id": "tre-22-14-2026-12-11",
+              "text": "22 về hôm nay → 14 về kỳ sau",
+              "status": "dang-kiem"
+            }
+          ],
+          "analog": {
+            "k": 50,
+            "hits": 14,
+            "similar_dates": [
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
+            ]
+          },
+          "reasons": [
+            "Xác suất đã công bố 23,83% so với mức nền 23,77% (×1,003).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (23,89%, trọng số 0,143).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
+            "Luật «22 về hôm nay → 14 về kỳ sau» đang bắn — Đang kiểm tiến cứu (e = 4,51).",
+            "Luật «22 về hôm nay → 14 về kỳ sau» đang bắn — Đang kiểm tiến cứu (e = 1,23).",
+            "Luật «22 về hôm nay → 14 về kỳ sau» đang bắn — Đang kiểm tiến cứu (e = 1,00).",
+            "Ngữ cảnh tương tự quá khứ: 14/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
           ]
         },
         {
           "number": "32",
           "mode": "loto",
-          "probability": 0.2380203896934724,
+          "probability": 0.23825389755813506,
           "base": 0.23765728565289646,
-          "x_base": 1.0015278472931237,
-          "mixture": 0.23852959034844773,
+          "x_base": 1.0025103876096186,
+          "mixture": 0.2383673587541814,
           "contributions": [
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14278799892709337,
-              "prob": 0.24337466418222703,
-              "delta": 0.0008163730393118408
+              "weight": 0.14293945423221238,
+              "prob": 0.24209866522666665,
+              "delta": 0.0006348483723128075
             },
             {
               "expert": "incumbent",
               "label": "Tổ hợp sản xuất",
-              "weight": 0.14315431485322777,
-              "prob": 0.2380203896934724,
-              "delta": 5.1979910149086514e-05
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.1431593962564405,
-              "prob": 0.2376744737879771,
-              "delta": 2.4606430409189156e-06
+              "weight": 0.14320524615375493,
+              "prob": 0.23825389755813506,
+              "delta": 8.543795474795488e-05
             },
             {
               "expert": "lag_special",
               "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14444596975912233,
-              "prob": 0.23767230318972718,
-              "delta": 2.169222670907383e-06
+              "weight": 0.14403051238482878,
+              "prob": 0.23754964591542235,
+              "delta": -1.5503406541363406e-05
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.23767499619424975,
+              "delta": 2.5361370512037885e-06
             },
             {
               "expert": "lag_repeat",
               "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.14287856302581572,
-              "prob": 0.23764873598052572,
-              "delta": -1.221564902672708e-06
+              "weight": 0.14290897749262083,
+              "prob": 0.23767176824235067,
+              "delta": 2.0696920503476744e-06
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.1404191385927754,
-              "prob": 0.2376611558182219,
-              "delta": 5.434452812094829e-07
+              "weight": 0.1405200509132971,
+              "prob": 0.2376621557882228,
+              "delta": 6.843516640135439e-07
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14315461858552483,
+              "weight": 0.14319646295696936,
               "prob": 0.23765728565289646,
               "delta": 0.0
             }
@@ -2779,309 +2543,336 @@
           "rules": [],
           "analog": {
             "k": 50,
-            "hits": 7,
+            "hits": 13,
             "similar_dates": [
-              "2020-10-03",
-              "2020-09-21",
-              "2020-10-05"
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
             ]
           },
           "reasons": [
-            "Xác suất đã công bố 23,80% so với mức nền 23,77% (×1,002).",
-            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,34%, trọng số 0,143).",
+            "Xác suất đã công bố 23,83% so với mức nền 23,77% (×1,003).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,21%, trọng số 0,143).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
-            "Ngữ cảnh tương tự quá khứ: 7/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+            "Ngữ cảnh tương tự quá khứ: 13/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+          ]
+        },
+        {
+          "number": "48",
+          "mode": "loto",
+          "probability": 0.23825253797058674,
+          "base": 0.23765728565289646,
+          "x_base": 1.002504666819092,
+          "mixture": 0.2383886297379437,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14293945423221238,
+              "prob": 0.2415584623803517,
+              "delta": 0.0005576320722858605
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14403051238482878,
+              "prob": 0.238307988037388,
+              "delta": 9.37209978483482e-05
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.23825253797058674,
+              "delta": 8.524325467842987e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.23762988240918861,
+              "delta": -3.916169538268633e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.23764612027407872,
+              "delta": -1.5988743847802811e-06
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1405200509132971,
+              "prob": 0.2376591558782201,
+              "delta": 2.628041576966385e-07
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14319646295696936,
+              "prob": 0.23765728565289646,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": {
+            "k": 50,
+            "hits": 12,
+            "similar_dates": [
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
+            ]
+          },
+          "reasons": [
+            "Xác suất đã công bố 23,83% so với mức nền 23,77% (×1,003).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,16%, trọng số 0,143).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
+            "Ngữ cảnh tương tự quá khứ: 12/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+          ]
+        },
+        {
+          "number": "92",
+          "mode": "loto",
+          "probability": 0.23824493868541916,
+          "base": 0.23765728565289646,
+          "x_base": 1.0024726910050676,
+          "mixture": 0.23785988850514705,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14293945423221238,
+              "prob": 0.24047805668772176,
+              "delta": 0.0004031994722319626
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14403051238482878,
+              "prob": 0.23559536095950104,
+              "delta": -0.0002969800700886729
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.23824493868541916,
+              "delta": 8.415499717541385e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.2377073478570076,
+              "delta": 7.154338400549077e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.23768794057225745,
+              "delta": 4.3897628673332075e-06
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1405200509132971,
+              "prob": 0.2376621557882228,
+              "delta": 6.843516640135439e-07
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14319646295696936,
+              "prob": 0.23765728565289646,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": {
+            "k": 50,
+            "hits": 10,
+            "similar_dates": [
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
+            ]
+          },
+          "reasons": [
+            "Xác suất đã công bố 23,82% so với mức nền 23,77% (×1,002).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,05%, trọng số 0,143).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
+            "Ngữ cảnh tương tự quá khứ: 10/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
+          ]
+        },
+        {
+          "number": "63",
+          "mode": "loto",
+          "probability": 0.23821658385526542,
+          "base": 0.23765728565289646,
+          "x_base": 1.0023533812600463,
+          "mixture": 0.2385245135682031,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14293945423221238,
+              "prob": 0.24209866522666665,
+              "delta": 0.0006348483723128075
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14403051238482878,
+              "prob": 0.23871514641019784,
+              "delta": 0.00015236422690592107
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.14320524615375493,
+              "prob": 0.23821658385526542,
+              "delta": 8.009443674360078e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14290897749262083,
+              "prob": 0.23765112943586356,
+              "delta": -8.797786813942256e-07
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1405200509132971,
+              "prob": 0.237660155848221,
+              "delta": 4.03319993136907e-07
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14319929586631652,
+              "prob": 0.23766006037347165,
+              "delta": 3.973380325935315e-07
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14319646295696936,
+              "prob": 0.23765728565289646,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": {
+            "k": 50,
+            "hits": 18,
+            "similar_dates": [
+              "2020-02-24",
+              "2022-01-13",
+              "2026-10-21"
+            ]
+          },
+          "reasons": [
+            "Xác suất đã công bố 23,82% so với mức nền 23,77% (×1,002).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (24,21%, trọng số 0,143).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng.",
+            "Ngữ cảnh tương tự quá khứ: 18/50 kỳ giống nhất có con này về ở kỳ sau (nền 23,8%)."
           ]
         }
       ]
     },
     "de": {
       "mode": "de",
-      "target_date": "2026-12-14",
+      "target_date": "2026-12-16",
       "items": [
-        {
-          "number": "83",
-          "mode": "de",
-          "probability": 0.010213531634998016,
-          "base": 0.01,
-          "x_base": 1.0213531634998014,
-          "mixture": 0.013586522280465798,
-          "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.03336849102550864,
-              "delta": 0.003346880727994641
-            },
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.011455969590508546,
-              "delta": 0.00020850226993288402
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010213531634998016,
-              "delta": 3.064414871650916e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010002726909136613,
-              "delta": 3.872391027460899e-07
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.01000104550953654,
-              "delta": 1.5014493494868492e-07
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
-              "prob": 0.009999700008999728,
-              "delta": -4.2250215932222065e-08
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
-              "prob": 0.01,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.42857142857142855,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": null,
-          "reasons": [
-            "Xác suất đã công bố 1,02% so với mức nền 1,00% (×1,021).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (3,34%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
-          ]
-        },
         {
           "number": "38",
           "mode": "de",
-          "probability": 0.010152306566829321,
+          "probability": 0.010125977199805774,
           "base": 0.01,
-          "x_base": 1.015230656682932,
-          "mixture": 0.011685218586734276,
+          "x_base": 1.0125977199805773,
+          "mixture": 0.010124698844974103,
           "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.020133762299738116,
-              "delta": 0.0014513771430962102
-            },
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.011455969590508546,
-              "delta": 0.00020850226993288402
+              "weight": 0.14352880507232196,
+              "prob": 0.01128491620111731,
+              "delta": 0.0001844224869644347
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.009419695047512968,
+              "delta": -8.133620132083131e-05
             },
             {
               "expert": "incumbent",
               "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010152306566829321,
-              "delta": 2.1857675020668624e-05
+              "weight": 0.1440210932678019,
+              "prob": 0.010125977199805774,
+              "delta": 1.814337404284385e-05
             },
             {
               "expert": "lag_repeat",
               "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010016707939525625,
-              "delta": 2.3726377325044242e-06
+              "weight": 0.14257147885400603,
+              "prob": 0.01001654615653568,
+              "delta": 2.3590100066417006e-06
             },
             {
               "expert": "bayes_all",
               "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.010008015573113477,
-              "delta": 1.151111167940914e-06
+              "weight": 0.14415287292483994,
+              "prob": 0.010007995642723219,
+              "delta": 1.152594869432555e-06
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
+              "weight": 0.1414028700228966,
               "prob": 0.009999700008999728,
-              "delta": -4.2250215932222065e-08
+              "delta": -4.241958841948719e-08
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
-              "prob": 0.01,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": null,
-          "reasons": [
-            "Xác suất đã công bố 1,02% so với mức nền 1,00% (×1,015).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (2,01%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
-          ]
-        },
-        {
-          "number": "54",
-          "mode": "de",
-          "probability": 0.010146985193121152,
-          "base": 0.01,
-          "x_base": 1.0146985193121152,
-          "mixture": 0.010800709972174827,
-          "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.013513311274386873,
-              "delta": 0.000503183272846167
-            },
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.011910960087542466,
-              "delta": 0.00027365922928691014
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010146985193121152,
-              "delta": 2.109399910308957e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010012729021937238,
-              "delta": 1.8076051627938458e-06
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.010007019849745344,
-              "delta": 1.0081159917993094e-06
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
-              "prob": 0.009999700008999728,
-              "delta": -4.2250215932222065e-08
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
-              "prob": 0.01,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.0,
-              "c_cau": 0.06793206793206794
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": null,
-          "reasons": [
-            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,015).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (1,35%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
-          ]
-        },
-        {
-          "number": "51",
-          "mode": "de",
-          "probability": 0.010129216732171448,
-          "base": 0.01,
-          "x_base": 1.0129216732171449,
-          "mixture": 0.009845764263744804,
-          "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.006887372849096104,
-              "delta": -0.000445796513494237
-            },
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.011910960087542466,
-              "delta": 0.00027365922928691014
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010129216732171448,
-              "delta": 1.8544028651117636e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.009996745053163456,
-              "delta": -4.622239426852391e-07
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.00999805833943214,
-              "delta": -2.7884059347637827e-07
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
-              "prob": 0.010000699979000629,
-              "delta": 9.858383717437044e-08
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
+              "weight": 0.14416174393770748,
               "prob": 0.01,
               "delta": 0.0
             }
@@ -3099,141 +2890,65 @@
           "analog": null,
           "reasons": [
             "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,013).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (0,69%, trọng số 0,143).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,13%, trọng số 0,144).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
           ]
         },
         {
-          "number": "81",
+          "number": "83",
           "mode": "de",
-          "probability": 0.010087386582556325,
+          "probability": 0.010114760227431411,
           "base": 0.01,
-          "x_base": 1.0087386582556324,
-          "mixture": 0.013309750689784789,
+          "x_base": 1.011476022743141,
+          "mixture": 0.010119165842593586,
           "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.0333712347254784,
-              "delta": 0.0033472736860398213
-            },
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.009636007602372864,
-              "delta": -5.2125567483221005e-05
+              "weight": 0.14352880507232196,
+              "prob": 0.01128491620111731,
+              "delta": 0.0001844224869644347
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.009413134718656875,
+              "delta": -8.225570446531279e-05
             },
             {
               "expert": "incumbent",
               "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010087386582556325,
-              "delta": 1.2540940042483163e-05
+              "weight": 0.1440210932678019,
+              "prob": 0.010114760227431411,
+              "delta": 1.6527893418333363e-05
             },
             {
               "expert": "lag_repeat",
               "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010009730221936727,
-              "delta": 1.3817557621221535e-06
+              "weight": 0.14257147885400603,
+              "prob": 0.01000256533835681,
+              "delta": 3.6574408329117867e-07
             },
             {
               "expert": "bayes_all",
               "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.010005028403009077,
-              "delta": 7.22125639515851e-07
+              "weight": 0.14415287292483994,
+              "prob": 0.010001025593026763,
+              "delta": 1.4784218125958267e-07
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
+              "weight": 0.1414028700228966,
               "prob": 0.009999700008999728,
-              "delta": -4.2250215932222065e-08
+              "delta": -4.241958841948719e-08
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
-              "prob": 0.01,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.0,
-              "c_markov": 0.07492507492507493,
-              "c_cau": 0.0
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": null,
-          "reasons": [
-            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,009).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (3,34%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
-          ]
-        },
-        {
-          "number": "22",
-          "mode": "de",
-          "probability": 0.010081015550050833,
-          "base": 0.01,
-          "x_base": 1.0081015550050834,
-          "mixture": 0.011541000992514813,
-          "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.020128960824791032,
-              "delta": 0.0014506894665171448
-            },
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.010545988596440705,
-              "delta": 7.81883512248315e-05
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010081015550050833,
-              "delta": 1.162662649087382e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010002736869660783,
-              "delta": 3.886535629458935e-07
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.01000104550953654,
-              "delta": 1.5014493494868492e-07
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
-              "prob": 0.009999700008999728,
-              "delta": -4.2250215932222065e-08
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
+              "weight": 0.14416174393770748,
               "prob": 0.01,
               "delta": 0.0
             }
@@ -3250,66 +2965,66 @@
           "rules": [],
           "analog": null,
           "reasons": [
-            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,008).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (2,01%, trọng số 0,143).",
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,011).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,13%, trọng số 0,144).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
           ]
         },
         {
-          "number": "39",
+          "number": "54",
           "mode": "de",
-          "probability": 0.010079649508970822,
+          "probability": 0.010113380218951504,
           "base": 0.01,
-          "x_base": 1.007964950897082,
-          "mixture": 0.009780317083754125,
+          "x_base": 1.0113380218951504,
+          "mixture": 0.010179674475660662,
           "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.006896289873997832,
-              "delta": -0.000444519399847401
-            },
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.011455969590508546,
-              "delta": 0.00020850226993288402
+              "weight": 0.14352880507232196,
+              "prob": 0.011686452513966468,
+              "delta": 0.00024205451414082053
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.009418757857676383,
+              "delta": -8.146755891290016e-05
             },
             {
               "expert": "incumbent",
               "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010079649508970822,
-              "delta": 1.1430584503890805e-05
+              "weight": 0.1440210932678019,
+              "prob": 0.010113380218951504,
+              "delta": 1.632914308833839e-05
             },
             {
               "expert": "lag_repeat",
               "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010022709849871022,
-              "delta": 3.2249486312095523e-06
+              "weight": 0.14257147885400603,
+              "prob": 0.010012567297303094,
+              "delta": 1.791738161699986e-06
             },
             {
               "expert": "bayes_all",
               "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.01001100274321788,
-              "delta": 1.5800966963662266e-06
+              "weight": 0.14415287292483994,
+              "prob": 0.01000699992133801,
+              "delta": 1.0090587711220232e-06
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
-              "prob": 0.010000699979000629,
-              "delta": 9.858383717437044e-08
+              "weight": 0.1414028700228966,
+              "prob": 0.009999700008999728,
+              "delta": -4.241958841948719e-08
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
+              "weight": 0.14416174393770748,
               "prob": 0.01,
               "delta": 0.0
             }
@@ -3317,83 +3032,7 @@
           "confidence": {
             "tier": "Low/Noise",
             "components": {
-              "c_bayes": 0.005994005994005994,
-              "c_markov": 0.0,
-              "c_cau": 0.002997002997002997
-            }
-          },
-          "online_active": false,
-          "rules": [],
-          "analog": null,
-          "reasons": [
-            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,008).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (0,69%, trọng số 0,143).",
-            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
-            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
-          ]
-        },
-        {
-          "number": "68",
-          "mode": "de",
-          "probability": 0.010074801482698278,
-          "base": 0.01,
-          "x_base": 1.007480148269828,
-          "mixture": 0.009649832287016099,
-          "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.006896975798990272,
-              "delta": -0.00044442116033610607
-            },
-            {
-              "expert": "bayes_180",
-              "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.010545988596440705,
-              "delta": 7.81883512248315e-05
-            },
-            {
-              "expert": "incumbent",
-              "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010074801482698278,
-              "delta": 1.0734839172859468e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010024707169769867,
-              "delta": 3.5085812448310167e-06
-            },
-            {
-              "expert": "bayes_all",
-              "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.010011998466586012,
-              "delta": 1.7230918725078312e-06
-            },
-            {
-              "expert": "bayes_30",
-              "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
-              "prob": 0.010000699979000629,
-              "delta": 9.858383717437044e-08
-            },
-            {
-              "expert": "constant",
-              "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
-              "prob": 0.01,
-              "delta": 0.0
-            }
-          ],
-          "confidence": {
-            "tier": "Low/Noise",
-            "components": {
-              "c_bayes": 0.026973026973026972,
+              "c_bayes": 0.0,
               "c_markov": 0.0,
               "c_cau": 0.0
             }
@@ -3402,8 +3041,8 @@
           "rules": [],
           "analog": null,
           "reasons": [
-            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,007).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (0,69%, trọng số 0,143).",
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,011).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,17%, trọng số 0,144).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
           ]
@@ -3411,57 +3050,57 @@
         {
           "number": "21",
           "mode": "de",
-          "probability": 0.010073469526559626,
+          "probability": 0.01010008923529909,
           "base": 0.01,
-          "x_base": 1.0073469526559626,
-          "mixture": 0.009708499725617598,
+          "x_base": 1.010008923529909,
+          "mixture": 0.010059004057798231,
           "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.006888744699080984,
-              "delta": -0.00044560003447164715
-            },
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.011000979093474625,
-              "delta": 0.00014334531057885765
+              "weight": 0.14352880507232196,
+              "prob": 0.01088337988826815,
+              "delta": 0.00012679045978804889
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.00941219752882029,
+              "delta": -8.238706205738165e-05
             },
             {
               "expert": "incumbent",
               "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010073469526559626,
-              "delta": 1.0543688751531381e-05
-            },
-            {
-              "expert": "lag_repeat",
-              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010000739593517322,
-              "delta": 1.0502716287797068e-07
+              "weight": 0.1440210932678019,
+              "prob": 0.01010008923529909,
+              "delta": 1.4414961092113264e-05
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
+              "weight": 0.1414028700228966,
               "prob": 0.010000699979000629,
-              "delta": 9.858383717437044e-08
+              "delta": 9.897903964465246e-08
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14257147885400603,
+              "prob": 0.010000578052872288,
+              "delta": 8.241385285783302e-08
             },
             {
               "expert": "bayes_all",
               "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.010000049786168407,
-              "delta": 7.149758807080234e-09
+              "weight": 0.14415287292483994,
+              "prob": 0.010000029871641556,
+              "delta": 4.30608294930095e-09
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
+              "weight": 0.14416174393770748,
               "prob": 0.01,
               "delta": 0.0
             }
@@ -3478,66 +3117,142 @@
           "rules": [],
           "analog": null,
           "reasons": [
-            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,007).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (0,69%, trọng số 0,143).",
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,010).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,09%, trọng số 0,144).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
           ]
         },
         {
-          "number": "04",
+          "number": "51",
           "mode": "de",
-          "probability": 0.010072472061856238,
+          "probability": 0.01009664173738333,
           "base": 0.01,
-          "x_base": 1.0072472061856237,
-          "mixture": 0.009710071997422891,
+          "x_base": 1.009664173738333,
+          "mixture": 0.010172652313470008,
           "contributions": [
-            {
-              "expert": "lag_special",
-              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
-              "weight": 0.14322194464080906,
-              "prob": 0.006890802474058307,
-              "delta": -0.0004453053159377617
-            },
             {
               "expert": "bayes_180",
               "label": "Bayes tần suất 180 kỳ",
-              "weight": 0.14320509940050163,
-              "prob": 0.011000979093474625,
-              "delta": 0.00014334531057885765
+              "weight": 0.14352880507232196,
+              "prob": 0.011686452513966468,
+              "delta": 0.00024205451414082053
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.00941032314914712,
+              "delta": -8.264977724151936e-05
             },
             {
               "expert": "incumbent",
               "label": "Tổ hợp sản xuất",
-              "weight": 0.1435110479849694,
-              "prob": 0.010072472061856238,
-              "delta": 1.0400541546620192e-05
+              "weight": 0.1440210932678019,
+              "prob": 0.01009664173738333,
+              "delta": 1.3918448673246915e-05
             },
             {
               "expert": "lag_repeat",
               "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
-              "weight": 0.1420066028408517,
-              "prob": 0.010006731433880828,
-              "delta": 9.559080576642288e-07
+              "weight": 0.14257147885400603,
+              "prob": 0.009996583573149209,
+              "delta": -4.870850285139075e-07
             },
             {
               "expert": "bayes_all",
               "label": "Bayes tần suất toàn lịch sử",
-              "weight": 0.14360934042326962,
-              "prob": 0.010003036956272809,
-              "delta": 4.3613528723239253e-07
+              "weight": 0.14415287292483994,
+              "prob": 0.00999803842887114,
+              "delta": -2.827661136715126e-07
             },
             {
               "expert": "bayes_30",
               "label": "Bayes tần suất 30 kỳ",
-              "weight": 0.14083827812810104,
-              "prob": 0.010001699949001528,
-              "delta": 2.394178902807186e-07
+              "weight": 0.1414028700228966,
+              "prob": 0.010000699979000629,
+              "delta": 9.897903964465246e-08
             },
             {
               "expert": "constant",
               "label": "Hằng số (mức nền)",
-              "weight": 0.14360768658149747,
+              "weight": 0.14416174393770748,
+              "prob": 0.01,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": null,
+          "reasons": [
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,010).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,17%, trọng số 0,144).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
+          ]
+        },
+        {
+          "number": "37",
+          "mode": "de",
+          "probability": 0.010074439510907189,
+          "base": 0.01,
+          "x_base": 1.007443951090719,
+          "mixture": 0.010049713547822192,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14352880507232196,
+              "prob": 0.01088337988826815,
+              "delta": 0.00012679045978804889
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.009402825630454444,
+              "delta": -8.370063797806945e-05
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.1440210932678019,
+              "prob": 0.010074439510907189,
+              "delta": 1.0720859743173806e-05
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14257147885400603,
+              "prob": 0.009980605813359899,
+              "delta": -2.765057870449898e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14415287292483994,
+              "prob": 0.009990072657789478,
+              "delta": -1.4310549001547667e-06
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1414028700228966,
+              "prob": 0.010000699979000629,
+              "delta": 9.897903964465246e-08
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14416174393770748,
               "prob": 0.01,
               "delta": 0.0
             }
@@ -3555,7 +3270,311 @@
           "analog": null,
           "reasons": [
             "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,007).",
-            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (0,69%, trọng số 0,143).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,09%, trọng số 0,144).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
+          ]
+        },
+        {
+          "number": "59",
+          "mode": "de",
+          "probability": 0.010068348298720149,
+          "base": 0.01,
+          "x_base": 1.006834829872015,
+          "mixture": 0.009941123850363708,
+          "contributions": [
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.00941594628816663,
+              "delta": -8.186163168910648e-05
+            },
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14352880507232196,
+              "prob": 0.01008030726256983,
+              "delta": 1.1526405435276966e-05
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.1440210932678019,
+              "prob": 0.010068348298720149,
+              "delta": 9.843596704670113e-06
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14257147885400603,
+              "prob": 0.010007571283076897,
+              "delta": 1.0794490250954592e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14415287292483994,
+              "prob": 0.010004012757182388,
+              "delta": 5.78450476190928e-07
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1414028700228966,
+              "prob": 0.009999700008999728,
+              "delta": -4.241958841948719e-08
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14416174393770748,
+              "prob": 0.01,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": null,
+          "reasons": [
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,007).",
+            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (0,94%, trọng số 0,140).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
+          ]
+        },
+        {
+          "number": "04",
+          "mode": "de",
+          "probability": 0.010066821303648735,
+          "base": 0.01,
+          "x_base": 1.0066821303648734,
+          "mixture": 0.010056033106185669,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14352880507232196,
+              "prob": 0.01088337988826815,
+              "delta": 0.00012679045978804889
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.009415009098330044,
+              "delta": -8.199298928117533e-05
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.1440210932678019,
+              "prob": 0.010066821303648735,
+              "delta": 9.623677205070506e-06
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14257147885400603,
+              "prob": 0.010006569802289101,
+              "delta": 9.366664281355844e-07
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14415287292483994,
+              "prob": 0.010003017035797179,
+              "delta": 4.349143778803962e-07
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1414028700228966,
+              "prob": 0.010001699949001528,
+              "delta": 2.403776677085468e-07
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14416174393770748,
+              "prob": 0.01,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": null,
+          "reasons": [
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,007).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,09%, trọng số 0,144).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
+          ]
+        },
+        {
+          "number": "39",
+          "mode": "de",
+          "probability": 0.010065373889860969,
+          "base": 0.01,
+          "x_base": 1.006537388986097,
+          "mixture": 0.010117792457960859,
+          "contributions": [
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14352880507232196,
+              "prob": 0.01128491620111731,
+              "delta": 0.0001844224869644347
+            },
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.009422506617022722,
+              "delta": -8.094212854462499e-05
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.1440210932678019,
+              "prob": 0.010065373889860969,
+              "delta": 9.415219088945542e-06
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14257147885400603,
+              "prob": 0.010022547975751774,
+              "delta": 3.2146982480946897e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14415287292483994,
+              "prob": 0.010010982806878841,
+              "delta": 1.5832031643636503e-06
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1414028700228966,
+              "prob": 0.010000699979000629,
+              "delta": 9.897903964465246e-08
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14416174393770748,
+              "prob": 0.01,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.005994005994005994,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": null,
+          "reasons": [
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,007).",
+            "Nguồn kéo mạnh nhất: Bayes tần suất 180 kỳ (1,13%, trọng số 0,144).",
+            "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
+            "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
+          ]
+        },
+        {
+          "number": "17",
+          "mode": "de",
+          "probability": 0.010062969107165759,
+          "base": 0.01,
+          "x_base": 1.0062969107165758,
+          "mixture": 0.010175893967811222,
+          "contributions": [
+            {
+              "expert": "lag_special",
+              "label": "Điều kiện trễ: cùng Đặc Biệt kỳ trước",
+              "weight": 0.14016113592042606,
+              "prob": 0.011095462250666079,
+              "delta": 0.00015354123341130405
+            },
+            {
+              "expert": "bayes_180",
+              "label": "Bayes tần suất 180 kỳ",
+              "weight": 0.14352880507232196,
+              "prob": 0.01008030726256983,
+              "delta": 1.1526405435276966e-05
+            },
+            {
+              "expert": "incumbent",
+              "label": "Tổ hợp sản xuất",
+              "weight": 0.1440210932678019,
+              "prob": 0.010062969107165759,
+              "delta": 9.068879656109908e-06
+            },
+            {
+              "expert": "lag_repeat",
+              "label": "Điều kiện trễ: cùng trạng thái kỳ trước (Markov bậc 1)",
+              "weight": 0.14257147885400603,
+              "prob": 0.010008567060050006,
+              "delta": 1.2214184207604145e-06
+            },
+            {
+              "expert": "bayes_all",
+              "label": "Bayes tần suất toàn lịch sử",
+              "weight": 0.14415287292483994,
+              "prob": 0.010004012757182388,
+              "delta": 5.78450476190928e-07
+            },
+            {
+              "expert": "bayes_30",
+              "label": "Bayes tần suất 30 kỳ",
+              "weight": 0.1414028700228966,
+              "prob": 0.009999700008999728,
+              "delta": -4.241958841948719e-08
+            },
+            {
+              "expert": "constant",
+              "label": "Hằng số (mức nền)",
+              "weight": 0.14416174393770748,
+              "prob": 0.01,
+              "delta": 0.0
+            }
+          ],
+          "confidence": {
+            "tier": "Low/Noise",
+            "components": {
+              "c_bayes": 0.0,
+              "c_markov": 0.0,
+              "c_cau": 0.0
+            }
+          },
+          "online_active": false,
+          "rules": [],
+          "analog": null,
+          "reasons": [
+            "Xác suất đã công bố 1,01% so với mức nền 1,00% (×1,006).",
+            "Nguồn kéo mạnh nhất: Điều kiện trễ: cùng Đặc Biệt kỳ trước (1,11%, trọng số 0,140).",
             "Độ tin cậy Thấp / nhiễu (đã hiệu chỉnh đa kiểm trên 10 000 lịch sử công bằng).",
             "Tự học trực tuyến đang ở chế độ bóng mờ: chưa thắng hằng số đủ chắc để được dùng."
           ]
