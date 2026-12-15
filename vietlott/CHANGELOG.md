@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — ân hạn đăng kết quả 90 phút (15-12-2026)
+
+- **`publication_pending`.** Thiếu đúng kỳ vừa đến hạn thì chưa phải «chậm lịch» cho tới giờ chốt + 90 phút
+  (`vlm.updates.schedule.PUBLICATION_GRACE`); runner vẫn thăm dò lại sau 5 phút, CLI không thoát mã lỗi. Thiếu kỳ cũ
+  hơn hoặc quá ân hạn vẫn là `behind_schedule`. Phát lại trên 41 lượt buổi tối 28-11 → 15-12-2026: lượt đỏ từ 21 còn
+  11, cả 11 là sự cố thật (Max 3D Pro và Lotto 03-12 trễ cả đêm, sổ Mega lệch mã kỳ 11 → 12-12).
+
 ## Chưa phát hành — Vietlott là mã của VLA, gỡ phần phát hành riêng (25-11-2026)
 
 - Kho VLM đã bỏ hẳn; mã Vietlott là một phần của VLA. Gỡ `vlm-release.yml` (phát hành bằng tag `vlm-v…`, chưa từng
