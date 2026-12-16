@@ -43,9 +43,9 @@
     "p_stable"
   ],
   "tier_maturity_days": {
-    "five_component": 72,
-    "four_with_cau": 72,
-    "four_with_stat": 106
+    "five_component": 73,
+    "four_with_cau": 73,
+    "four_with_stat": 107
   },
   "tier_trust_cap": 0.25,
   "selected_candidate": {
@@ -59,38 +59,38 @@
   "quality_pass": false,
   "meta_trust": 0.0,
   "holdout_gate": {
-    "logloss_skill": -0.0006115673777216113,
-    "brier_skill": -6.536358391318053e-05,
-    "constant_logloss_skill": -0.0007987750053657372,
-    "constant_brier_skill": -8.283836359246344e-05,
+    "logloss_skill": 6.998711786865286e-05,
+    "brier_skill": 6.003316945335513e-06,
+    "constant_logloss_skill": -8.365802810472722e-05,
+    "constant_brier_skill": -8.344601285292796e-06,
     "quality_pass": false,
-    "gate_skill": -0.0007987750053657372,
-    "blend_logloss_skill": -0.0001140159021619791,
-    "blend_brier_skill": -1.1010788999010757e-05,
-    "blend_constant_logloss_skill": -0.0003011304413047533,
-    "blend_constant_brier_skill": -2.848461893734111e-05,
+    "gate_skill": -8.365802810472722e-05,
+    "blend_logloss_skill": 2.3626319696545828e-05,
+    "blend_brier_skill": 2.2846122773589883e-06,
+    "blend_constant_logloss_skill": -0.00013002594988709149,
+    "blend_constant_brier_skill": -1.2063359309255617e-05,
     "blend_quality_pass": false,
-    "blend_gate_skill": -0.0003011304413047533,
-    "blend_logloss": 4.60655694291848,
-    "blend_brier": 0.9900281997727474,
+    "blend_gate_skill": -0.00013002594988709149,
+    "blend_logloss": 4.605768977615915,
+    "blend_brier": 0.9900119427257156,
     "holdout_days": 21,
-    "linear_delta_ci95_low": -0.004363872489476795,
-    "linear_delta_ci95_high": 0.005259561746592634,
-    "constant_delta_ci95_low": -0.003462593931867182,
-    "constant_delta_ci95_high": 0.006268529955068886,
+    "linear_delta_ci95_low": -0.0017653349355841984,
+    "linear_delta_ci95_high": 0.0012165534106856582,
+    "constant_delta_ci95_low": -0.0024996550677788033,
+    "constant_delta_ci95_high": 0.003400874918259503,
     "bootstrap_block_days": 3,
     "uncertainty_pass": false
   },
-  "validation_logloss": 4.608848680828113,
-  "validation_brier": 0.9900820099799559,
-  "baseline_validation_logloss": 4.606031782049462,
-  "baseline_validation_brier": 0.9900172989011637,
-  "logloss_skill": -0.0006115673777216113,
-  "brier_skill": -6.536358391318053e-05,
+  "validation_logloss": 4.605555445444937,
+  "validation_brier": 0.9900082611552719,
+  "baseline_validation_logloss": 4.605877797557243,
+  "baseline_validation_brier": 0.990014204524322,
+  "logloss_skill": 6.998711786865286e-05,
+  "brier_skill": 6.003316945335513e-06,
   "constant_validation_logloss": 4.60517018598809,
   "constant_validation_brier": 0.9899999999999994,
-  "constant_logloss_skill": -0.0007987750053657372,
-  "constant_brier_skill": -8.283836359246344e-05,
+  "constant_logloss_skill": -8.365802810472722e-05,
+  "constant_brier_skill": -8.344601285292796e-06,
   "baseline_weights": {
     "p_ml": 0.25,
     "p_cau": 0.3,
@@ -104,9 +104,8 @@
     "b": 0.0,
     "temperature": 1.0
   },
-  "history_days": 106,
+  "history_days": 107,
   "selection_days": [
-    "2026-11-04",
     "2026-11-05",
     "2026-11-06",
     "2026-11-07",
@@ -126,10 +125,10 @@
     "2026-11-21",
     "2026-11-22",
     "2026-11-23",
-    "2026-11-24"
+    "2026-11-24",
+    "2026-11-25"
   ],
   "validation_days": [
-    "2026-11-25",
     "2026-11-26",
     "2026-11-27",
     "2026-11-28",
@@ -149,8 +148,9 @@
     "2026-12-12",
     "2026-12-13",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
-  "trained_through_target_date": "2026-12-15",
-  "trained_at_utc": "2026-12-15T11:41:19Z"
+  "trained_through_target_date": "2026-12-16",
+  "trained_at_utc": "2026-12-16T11:38:50Z"
 }

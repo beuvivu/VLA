@@ -3,60 +3,60 @@
   "benchmark": {
     "adaptive_cage": {
       "always": {
-        "mean_gain": -0.0002945483825839527,
+        "mean_gain": -0.00029447775182598257,
         "promoted": false,
-        "se": 5.060814315908325e-05,
-        "z": -5.82017762750275
+        "se": 5.059532325534905e-05,
+        "z": -5.820256357287919
       },
-      "draws": 3932,
+      "draws": 3933,
       "first": "2016-01-05",
       "gated": {
-        "mean_gain": 1.7027874133081035e-05,
+        "mean_gain": 1.702354464563301e-05,
         "promoted": false,
-        "se": 1.881041095847931e-05,
-        "z": 0.9052366889095133
+        "se": 1.8805628135489373e-05,
+        "z": 0.9052366941951132
       },
-      "last": "2026-12-15",
+      "last": "2026-12-16",
       "memory": 104.0
     },
-    "first": "2024-12-08",
-    "last": "2026-12-15",
+    "first": "2024-12-09",
+    "last": "2026-12-16",
     "modes": {
       "de": {
         "comparisons": {
           "pooled": {
             "vs_constant": {
-              "mean_gain": -0.010280945142042738,
-              "se": 0.005510512952976521,
-              "z": -1.8656965748514307
+              "mean_gain": -0.00999795030408804,
+              "se": 0.005513101107333237,
+              "z": -1.8134893791063058
             }
           },
           "thứ": {
             "kappa": 100000000.0,
             "promoted": false,
             "vs_constant": {
-              "mean_gain": -0.01028087756932455,
-              "se": 0.00551051823203469,
-              "z": -1.8656825250224178
+              "mean_gain": -0.00999787898296366,
+              "se": 0.005513106380010196,
+              "z": -1.81347470805473
             },
             "vs_pooled": {
-              "mean_gain": 6.75727181886453e-08,
-              "se": 8.29135498997142e-08,
-              "z": 0.8149779893681554
+              "mean_gain": 7.132112438047714e-08,
+              "se": 8.287992086584708e-08,
+              "z": 0.8605356235308248
             }
           },
           "đài": {
             "kappa": 100000000.0,
             "promoted": false,
             "vs_constant": {
-              "mean_gain": -0.010280832492172098,
-              "se": 0.005510521448709989,
-              "z": -1.8656732557639961
+              "mean_gain": -0.009997833905811208,
+              "se": 0.005513109592001346,
+              "z": -1.8134654751497217
             },
             "vs_pooled": {
-              "mean_gain": 1.12649870639551e-07,
-              "se": 8.946025095315442e-08,
-              "z": 1.2592170202891533
+              "mean_gain": 1.1639827683138284e-07,
+              "se": 8.942649197385181e-08,
+              "z": 1.3016084413265092
             }
           }
         },
@@ -66,16 +66,16 @@
             "skill_vs_constant": 0.0
           },
           "pooled": {
-            "log_loss": 4.615451131130134,
-            "skill_vs_constant": -0.0022324788719694233
+            "log_loss": 4.615168136292179,
+            "skill_vs_constant": -0.002171027323704111
           },
           "thứ": {
-            "log_loss": 4.6154510635574155,
-            "skill_vs_constant": -0.002232464198740125
+            "log_loss": 4.615168064971055,
+            "skill_vs_constant": -0.002171011836518577
           },
           "đài": {
-            "log_loss": 4.615451018480263,
-            "skill_vs_constant": -0.0022324544103606847
+            "log_loss": 4.615168019893902,
+            "skill_vs_constant": -0.002171002048139359
           }
         }
       },
@@ -83,56 +83,56 @@
         "comparisons": {
           "pooled": {
             "vs_constant": {
-              "mean_gain": -0.00013726584221322486,
-              "se": 5.499083285183551e-05,
-              "z": -2.4961586339866306
+              "mean_gain": -0.000135637652179506,
+              "se": 5.4954135801832097e-05,
+              "z": -2.468197346758823
             }
           },
           "thứ": {
             "kappa": 100000000.0,
             "promoted": false,
             "vs_constant": {
-              "mean_gain": -0.00013726048498470522,
-              "se": 5.498979718415158e-05,
-              "z": -2.4961082239500345
+              "mean_gain": -0.00013563115499432124,
+              "se": 5.4953081230140934e-05,
+              "z": -2.4681264809575336
             },
             "vs_pooled": {
-              "mean_gain": 5.357228519625951e-09,
-              "se": 2.015177101470497e-08,
-              "z": 0.26584405488315255
+              "mean_gain": 6.497185184762787e-09,
+              "se": 2.016605552658034e-08,
+              "z": 0.3221842355932731
             }
           },
           "đài": {
             "kappa": 100000000.0,
             "promoted": false,
             "vs_constant": {
-              "mean_gain": -0.00013723159260293688,
-              "se": 5.498831161087568e-05,
-              "z": -2.4956502315265667
+              "mean_gain": -0.0001356022626125529,
+              "se": 5.4951593489151625e-05,
+              "z": -2.46766752340536
             },
             "vs_pooled": {
-              "mean_gain": 3.424961028796846e-08,
-              "se": 2.370303646084447e-08,
-              "z": 1.444946108256893
+              "mean_gain": 3.538956695310529e-08,
+              "se": 2.3713276837383843e-08,
+              "z": 1.4923946275241828
             }
           }
         },
         "models": {
           "constant": {
-            "log_loss": 0.549067273885006,
+            "log_loss": 0.54905130721992,
             "skill_vs_constant": 0.0
           },
           "pooled": {
-            "log_loss": 0.5492045397272192,
-            "skill_vs_constant": -0.000249998221970138
+            "log_loss": 0.5491869448720995,
+            "skill_vs_constant": -0.00024704003140674224
           },
           "thứ": {
-            "log_loss": 0.5492045343699907,
-            "skill_vs_constant": -0.0002499884650082329
+            "log_loss": 0.5491869383749144,
+            "skill_vs_constant": -0.0002470281979314315
           },
           "đài": {
-            "log_loss": 0.549204505477609,
-            "skill_vs_constant": -0.00024993584416721504
+            "log_loss": 0.5491869094825327,
+            "skill_vs_constant": -0.0002469755755600822
           }
         }
       }
@@ -141,16 +141,16 @@
   },
   "cage_monitor": [
     {
-      "chi_square": 70.1548,
+      "chi_square": 70.2564,
       "detector_alarm_draws": 218,
       "detector_alarm_last": "2024-11-24",
       "detector_alarm_on": "2024-04-20",
       "detector_in_alarm": false,
-      "detector_log10": 0.6137,
+      "detector_log10": 0.5164,
       "detector_log10_max": 13.5037,
       "detector_log10_threshold": 6.9875,
       "df": 45,
-      "draws": 4297,
+      "draws": 4298,
       "draws_per_week": 7,
       "era_start": "2005-09-01",
       "first": "2015-01-01",
@@ -158,16 +158,16 @@
       "largest_deviation": {
         "cage": "trăm",
         "digit": 0,
-        "expected": 9883.1,
-        "observed": 9595,
-        "z": -3.055
+        "expected": 9885.4,
+        "observed": 9596,
+        "z": -3.068
       },
-      "last": "2026-12-15",
-      "log10_e": -83.4378,
+      "last": "2026-12-16",
+      "log10_e": -83.4173,
       "log10_e_max": -6.6185,
       "log10_threshold": 2.8451,
-      "p_holm": 0.06714166747624035,
-      "p_value": 0.009591666782320051,
+      "p_holm": 0.06571731321881802,
+      "p_value": 0.009388187602688289,
       "pooled": true,
       "venue": "Toàn miền Bắc"
     },
@@ -197,7 +197,7 @@
       "log10_e": -76.8392,
       "log10_e_max": -6.6185,
       "log10_threshold": 2.8451,
-      "p_holm": 0.7892725700787948,
+      "p_holm": 0.791072166886163,
       "p_value": 0.5083114332660167,
       "pooled": false,
       "venue": "Hà Nội"
@@ -321,22 +321,22 @@
       "log10_e": -64.6473,
       "log10_e_max": -8.7674,
       "log10_threshold": 2.8451,
-      "p_holm": 0.06714166747624035,
+      "p_holm": 0.06705800803375629,
       "p_value": 0.011176334672292716,
       "pooled": false,
       "venue": "Quảng Ninh"
     },
     {
-      "chi_square": 47.6072,
+      "chi_square": 46.8735,
       "detector_alarm_draws": 0,
       "detector_alarm_last": null,
       "detector_alarm_on": null,
       "detector_in_alarm": false,
-      "detector_log10": 0.7157,
+      "detector_log10": 0.2119,
       "detector_log10_max": 2.9677,
       "detector_log10_threshold": 6.1424,
       "df": 45,
-      "draws": 613,
+      "draws": 614,
       "draws_per_week": 1,
       "era_start": "2005-09-01",
       "first": "2015-01-07",
@@ -344,26 +344,26 @@
       "largest_deviation": {
         "cage": "chục",
         "digit": 2,
-        "expected": 1655.1,
-        "observed": 1547,
-        "z": -2.801
+        "expected": 1657.8,
+        "observed": 1552,
+        "z": -2.739
       },
-      "last": "2026-12-09",
-      "log10_e": -69.2989,
+      "last": "2026-12-16",
+      "log10_e": -69.4759,
       "log10_e_max": -8.6661,
       "log10_threshold": 2.8451,
-      "p_holm": 0.7892725700787948,
-      "p_value": 0.36704090018035845,
+      "p_holm": 0.791072166886163,
+      "p_value": 0.3955360834430815,
       "pooled": false,
       "venue": "Bắc Ninh"
     }
   ],
-  "draws": 4297,
+  "draws": 4298,
   "first": "2015-01-01",
   "heterogeneity": [
     {
       "group_sizes": {
-        "Bắc Ninh": 613,
+        "Bắc Ninh": 614,
         "Hà Nội": 1228,
         "Hải Phòng": 614,
         "Nam Định": 614,
@@ -374,16 +374,16 @@
       "groups": 6,
       "label": "số lần ra của 100 con LOTO",
       "min_attainable_p_holm": 0.005,
-      "null_median": 491.832101,
-      "observed": 485.675717,
+      "null_median": 491.606638,
+      "observed": 486.735514,
       "p_holm": 1.0,
-      "p_value": 0.5785,
+      "p_value": 0.5745,
       "rejected": false,
       "statistic": "loto"
     },
     {
       "group_sizes": {
-        "Bắc Ninh": 613,
+        "Bắc Ninh": 614,
         "Hà Nội": 1228,
         "Hải Phòng": 614,
         "Nam Định": 614,
@@ -394,16 +394,16 @@
       "groups": 6,
       "label": "2 số cuối Đặc Biệt",
       "min_attainable_p_holm": 0.005,
-      "null_median": 494.746784,
-      "observed": 547.772751,
-      "p_holm": 0.505,
-      "p_value": 0.0505,
+      "null_median": 493.425705,
+      "observed": 548.051266,
+      "p_holm": 0.495,
+      "p_value": 0.0495,
       "rejected": false,
       "statistic": "special"
     },
     {
       "group_sizes": {
-        "Bắc Ninh": 613,
+        "Bắc Ninh": 614,
         "Hà Nội": 1228,
         "Hải Phòng": 614,
         "Nam Định": 614,
@@ -414,16 +414,16 @@
       "groups": 6,
       "label": "chữ số ở 107 vị trí",
       "min_attainable_p_holm": 0.005,
-      "null_median": 4813.249269,
-      "observed": 4782.459164,
+      "null_median": 4811.296166,
+      "observed": 4783.343868,
       "p_holm": 1.0,
-      "p_value": 0.64,
+      "p_value": 0.621,
       "rejected": false,
       "statistic": "position_digits"
     },
     {
       "group_sizes": {
-        "Bắc Ninh": 613,
+        "Bắc Ninh": 614,
         "Hà Nội": 1228,
         "Hải Phòng": 614,
         "Nam Định": 614,
@@ -434,16 +434,16 @@
       "groups": 6,
       "label": "chữ số theo 5 lồng",
       "min_attainable_p_holm": 0.005,
-      "null_median": 224.579267,
-      "observed": 253.594126,
-      "p_holm": 0.676,
-      "p_value": 0.09,
+      "null_median": 223.294128,
+      "observed": 252.746655,
+      "p_holm": 0.68,
+      "p_value": 0.092,
       "rejected": false,
       "statistic": "cage_digits"
     },
     {
       "group_sizes": {
-        "Bắc Ninh": 613,
+        "Bắc Ninh": 614,
         "Hà Nội": 1228,
         "Hải Phòng": 614,
         "Nam Định": 614,
@@ -454,10 +454,10 @@
       "groups": 6,
       "label": "số con LOTO khác nhau mỗi kỳ",
       "min_attainable_p_holm": 0.005,
-      "null_median": 10.291509,
-      "observed": 4.763888,
+      "null_median": 10.192764,
+      "observed": 4.831201,
       "p_holm": 1.0,
-      "p_value": 0.843,
+      "p_value": 0.8265,
       "rejected": false,
       "statistic": "distinct"
     },
@@ -469,16 +469,16 @@
         "Thứ Hai": 614,
         "Thứ Năm": 614,
         "Thứ Sáu": 614,
-        "Thứ Tư": 613
+        "Thứ Tư": 614
       },
       "grouping": "thứ",
       "groups": 7,
       "label": "số lần ra của 100 con LOTO",
       "min_attainable_p_holm": 0.005,
-      "null_median": 590.18429,
-      "observed": 569.280454,
+      "null_median": 590.268557,
+      "observed": 570.337783,
       "p_holm": 1.0,
-      "p_value": 0.7385,
+      "p_value": 0.71,
       "rejected": false,
       "statistic": "loto"
     },
@@ -490,16 +490,16 @@
         "Thứ Hai": 614,
         "Thứ Năm": 614,
         "Thứ Sáu": 614,
-        "Thứ Tư": 613
+        "Thứ Tư": 614
       },
       "grouping": "thứ",
       "groups": 7,
       "label": "2 số cuối Đặc Biệt",
       "min_attainable_p_holm": 0.005,
-      "null_median": 593.063622,
-      "observed": 650.362915,
-      "p_holm": 0.5085000000000001,
-      "p_value": 0.0565,
+      "null_median": 592.871766,
+      "observed": 650.663877,
+      "p_holm": 0.4995,
+      "p_value": 0.0555,
       "rejected": false,
       "statistic": "special"
     },
@@ -511,16 +511,16 @@
         "Thứ Hai": 614,
         "Thứ Năm": 614,
         "Thứ Sáu": 614,
-        "Thứ Tư": 613
+        "Thứ Tư": 614
       },
       "grouping": "thứ",
       "groups": 7,
       "label": "chữ số ở 107 vị trí",
       "min_attainable_p_holm": 0.005,
-      "null_median": 5778.006088,
-      "observed": 5749.763784,
+      "null_median": 5772.913174,
+      "observed": 5750.654596,
       "p_holm": 1.0,
-      "p_value": 0.6015,
+      "p_value": 0.5905,
       "rejected": false,
       "statistic": "position_digits"
     },
@@ -532,16 +532,16 @@
         "Thứ Hai": 614,
         "Thứ Năm": 614,
         "Thứ Sáu": 614,
-        "Thứ Tư": 613
+        "Thứ Tư": 614
       },
       "grouping": "thứ",
       "groups": 7,
       "label": "chữ số theo 5 lồng",
       "min_attainable_p_holm": 0.005,
-      "null_median": 268.850047,
-      "observed": 302.827781,
-      "p_holm": 0.676,
-      "p_value": 0.0845,
+      "null_median": 267.310564,
+      "observed": 301.979368,
+      "p_holm": 0.68,
+      "p_value": 0.085,
       "rejected": false,
       "statistic": "cage_digits"
     },
@@ -553,27 +553,27 @@
         "Thứ Hai": 614,
         "Thứ Năm": 614,
         "Thứ Sáu": 614,
-        "Thứ Tư": 613
+        "Thứ Tư": 614
       },
       "grouping": "thứ",
       "groups": 7,
       "label": "số con LOTO khác nhau mỗi kỳ",
       "min_attainable_p_holm": 0.005,
-      "null_median": 12.678064,
-      "observed": 8.419425,
+      "null_median": 12.467194,
+      "observed": 8.486738,
       "p_holm": 1.0,
-      "p_value": 0.744,
+      "p_value": 0.718,
       "rejected": false,
       "statistic": "distinct"
     }
   ],
-  "last": "2026-12-15",
+  "last": "2026-12-16",
   "permutations": 1999,
   "profile_kappa": {
     "de": 100000000.0,
     "loto": 100000000.0
   },
-  "reading": "Trên 4297 kỳ (01/01/2015 → 15/12/2026), không thống kê nào cho thấy kết quả khác nhau giữa các đài hay các thứ: p sau Holm nhỏ nhất là 0,505 (2 số cuối Đặc Biệt theo đài). Tính trên toàn quãng từ kỳ đầu, chưa dãy nào lệch khỏi phân bố đều theo lồng. Bộ phát hiện thay đổi theo lồng từng báo động ở: Toàn miền Bắc (từ 20/04/2024 tới 24/11/2024, nay đã về dưới ngưỡng, đỉnh 10^13,5, ngưỡng 10^7,0). Mô hình lồng thích nghi chỉ bật khi báo động không thắng hằng số trên toàn lịch sử (z = +0,91). Xác suất riêng từng đài không thắng ngoài mẫu: so với tần suất gộp z = +1,44, so với hằng số z = −2,50 (chính tần suất gộp đã kém hằng số, z = −2,50). Vì vậy xác suất cho mọi đài giữ mức chung: mỗi con LOTO 23,77%, mỗi số Đặc Biệt 1%.",
+  "reading": "Trên 4298 kỳ (01/01/2015 → 16/12/2026), không thống kê nào cho thấy kết quả khác nhau giữa các đài hay các thứ: p sau Holm nhỏ nhất là 0,495 (2 số cuối Đặc Biệt theo đài). Tính trên toàn quãng từ kỳ đầu, chưa dãy nào lệch khỏi phân bố đều theo lồng. Bộ phát hiện thay đổi theo lồng từng báo động ở: Toàn miền Bắc (từ 20/04/2024 tới 24/11/2024, nay đã về dưới ngưỡng, đỉnh 10^13,5, ngưỡng 10^7,0). Mô hình lồng thích nghi chỉ bật khi báo động không thắng hằng số trên toàn lịch sử (z = +0,91). Xác suất riêng từng đài không thắng ngoài mẫu: so với tần suất gộp z = +1,49, so với hằng số z = −2,47 (chính tần suất gộp đã kém hằng số, z = −2,47). Vì vậy xác suất cho mọi đài giữ mức chung: mỗi con LOTO 23,77%, mỗi số Đặc Biệt 1%.",
   "schedule": [
     {
       "basis": "Quay chung từ 01-09-2005 (Quyết định 2564/QĐ-BTC); lịch luân phiên đang ghi nhận.",
@@ -593,7 +593,7 @@
   "seed": 20261123,
   "stat_version": 1,
   "venue_draws": {
-    "Bắc Ninh": 613,
+    "Bắc Ninh": 614,
     "Hà Nội": 1228,
     "Hải Phòng": 614,
     "Nam Định": 614,
