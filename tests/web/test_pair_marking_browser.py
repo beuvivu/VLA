@@ -1,19 +1,11 @@
 from __future__ import annotations
 
-
-import os
 from pathlib import Path
 
 import pytest
+from browser_helpers import chromium
 
 DOCS = Path(__file__).resolve().parents[2] / "docs"
-CHROMIUM = os.environ.get(
-    "VN_LOTTERY_CHROMIUM", "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
-)
-
-pytest.importorskip("playwright.sync_api", reason="cần playwright để đo trong trình duyệt")
-if not Path(CHROMIUM).exists():
-    pytest.skip(f"không có Chromium tại {CHROMIUM}", allow_module_level=True)
 
 PAIR_RE = r"/\|(?:n|c)([0-9]{2}(?:-[0-9]{2})?)/"
 
@@ -45,15 +37,14 @@ def _pages() -> list[Path]:
     )
 
 
+def test_some_published_page_offers_pair_marking() -> None:
+    assert _pages(), "không trang nào có ô #sp-pair-mode; phép kiểm đánh dấu cặp quét tập rỗng"
+
+
 @pytest.fixture(scope="module")
 def page():
-    from playwright.sync_api import sync_playwright
-
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=CHROMIUM, args=["--no-sandbox"])
-        pg = browser.new_page(viewport={"width": 1400, "height": 900})
-        yield pg
-        browser.close()
+    with chromium() as browser:
+        yield browser.new_page(viewport={"width": 1400, "height": 900})
 
 
 def _open(pg, path: Path) -> None:

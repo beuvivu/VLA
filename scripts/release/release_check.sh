@@ -101,7 +101,6 @@ from pathlib import Path
 import pandas as pd
 
 def _starts_a_gap(day: str, have: set[str]) -> bool:
-    """``day`` là ngày nghỉ ĐẦU TIÊN của một cụm, tức nơi chuỗi bị đứt một lần."""
     prev = (pd.Timestamp(day) - pd.Timedelta(days=1)).date().isoformat()
     return prev in have
 

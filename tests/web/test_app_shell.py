@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import json
-import os
 import re
 import sys
 from pathlib import Path
 
 import pytest
+from browser_helpers import chromium
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
@@ -179,24 +178,8 @@ def test_every_navigation_target_is_a_real_page() -> None:
 
 @pytest.fixture()
 def trinh_duyet():
-    if os.environ.get("UI_BROWSER_REQUIRED") == "1":
-        import playwright.sync_api as playwright
-    else:
-        playwright = pytest.importorskip("playwright.sync_api")
-    with playwright.sync_playwright() as pw:
-        options = {"args": ["--no-sandbox"]}
-        if os.environ.get("UI_CHROMIUM_EXECUTABLE"):
-            options["executable_path"] = os.environ["UI_CHROMIUM_EXECUTABLE"]
-        if os.environ.get("UI_CHROMIUM_ARGS_FILE"):
-            options["args"] = json.loads(Path(os.environ["UI_CHROMIUM_ARGS_FILE"]).read_text())
-        try:
-            b = pw.chromium.launch(**options)
-        except playwright.Error:
-            if os.environ.get("UI_BROWSER_REQUIRED") == "1" or options.get("executable_path"):
-                raise
-            pytest.skip("chưa cài Chromium; browser CI phải cài và chạy phép kiểm này")
+    with chromium() as b:
         yield b
-        b.close()
 
 
 def _mo(trinh_duyet, w: int, h: int, cam_ung: bool = False):
@@ -287,21 +270,29 @@ def test_touch_can_reach_every_navigation_link_on_a_phone(trinh_duyet) -> None:
 
 
 def test_page_widgets_never_cover_links_in_the_open_menu(trinh_duyet) -> None:
+    from web.ui_theme import SITE_NAV
+
     pg = _mo(trinh_duyet, 1440, 844)
     pg.goto(f"file://{DOCS / 'tan-suat-loto.html'}", wait_until="load")
-    pg.locator("#app-tab-4").click()
-    links = pg.locator("#app-panel-4 .app-nav-item")
-    assert links.count() == 13
-    covered = []
-    for link in links.all():
-        link.scroll_into_view_if_needed()
-        if not link.evaluate("""a => {
-            const r = a.getBoundingClientRect();
-            const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-            return e && (e === a || a.contains(e));
-        }"""):
-            covered.append(link.get_attribute("href"))
+    covered, seen = [], 0
+    for group, (_, items) in enumerate(SITE_NAV):
+        tab = pg.locator(f"#app-tab-{group}")
+        tab.click()
+        links = pg.locator(f"#app-panel-{group} .app-nav-item")
+        if not links.first.is_visible():
+            tab.click()
+        assert links.count() == len(items), f"nhóm {group}: {links.count()}/{len(items)} mục"
+        for link in links.all():
+            link.scroll_into_view_if_needed()
+            seen += 1
+            if not link.evaluate("""a => {
+                const r = a.getBoundingClientRect();
+                const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                return e && (e === a || a.contains(e));
+            }"""):
+                covered.append(link.get_attribute("href"))
     pg.close()
+    assert seen == sum(len(items) for _, items in SITE_NAV) > 0
     assert not covered, f"nội dung trang che mục menu: {covered}"
 
 

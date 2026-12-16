@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import subprocess
-from io import StringIO
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +10,7 @@ from ensemble import pick_diversity as pdv
 from forecast.modeling.stacking import build_picks
 from forecast.predict_nextday_2d import top_frames
 
-ROOT = Path(__file__).resolve().parents[2]
+VECTOR_28_09 = Path(__file__).resolve().parents[1] / "fixtures" / "predict_next_loto_all_2026-09-28.csv"
 
 
 def _tail_counts(numbers) -> list[int]:
@@ -68,18 +66,8 @@ def test_the_home_page_picks_respect_the_cap() -> None:
 
 
 def test_the_published_top_files_respect_the_cap_on_the_real_28_09_vector() -> None:
-    commit = subprocess.run(
-        ["git", "log", "--format=%H", "--diff-filter=A", "-1", "--",
-         "data/forecast/predict/predict_next_loto_all_2026-09-28.csv"],
-        cwd=ROOT, capture_output=True, text=True, check=True,
-    ).stdout.strip()
-    if not commit:
-        pytest.skip("không có lịch sử git của artifact 28-09-2026")
-    text = subprocess.run(
-        ["git", "show", f"{commit}:data/forecast/predict/predict_next_loto_all_2026-09-28.csv"],
-        cwd=ROOT, capture_output=True, text=True, check=True,
-    ).stdout
-    df_all = pd.read_csv(StringIO(text)).sort_values("prob", ascending=False).reset_index(drop=True)
+    df_all = pd.read_csv(VECTOR_28_09).sort_values("prob", ascending=False, kind="stable").reset_index(drop=True)
+    assert len(df_all) == 100 and sorted(df_all["number"].astype(int)) == list(range(100))
     assert _tail_counts(df_all["number"].head(10))[4] == 10, "mẫu phải đúng là cụm đuôi 4"
 
     frames = top_frames(df_all, "loto")

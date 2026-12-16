@@ -5,9 +5,6 @@ import csv
 import importlib.util
 import io
 import json
-import os
-import shutil
-import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -186,12 +183,9 @@ def test_bundled_exclusions_are_applied() -> None:
     assert len(excluded) == 31 and not set(h.draw_ids.tolist()) & excluded and set(full.draw_ids.tolist()) & excluded
 
 
-def _duckdb_cli() -> str | None:
-    return os.environ.get("VQE_DUCKDB_CLI") or shutil.which("duckdb")
-
-
-@pytest.mark.skipif(_duckdb_cli() is None, reason="needs the DuckDB CLI to write a test Parquet file")
 def test_v130_snapshot_import(tmp_path: Path) -> None:
+    import duckdb
+
     from vietlott_engine.crawler.sources.vqe130 import import_v130, v130_exclusions
 
     d = tmp_path / "data" / "products"
@@ -202,7 +196,8 @@ def test_v130_snapshot_import(tmp_path: Path) -> None:
     ]
     src = tmp_path / "keno.json"
     src.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
-    subprocess.run([_duckdb_cli(), "-c", f"COPY (SELECT * FROM read_json_auto('{src}')) TO '{d / 'keno.parquet'}' (FORMAT parquet)"], check=True, capture_output=True)
+    with duckdb.connect() as con:
+        con.execute(f"COPY (SELECT * FROM read_json_auto('{src}')) TO '{d / 'keno.parquet'}' (FORMAT parquet)")
     (d / "coverage.json").write_text("{}", encoding="utf-8")
     (d / "exclusions.json").write_text(json.dumps({"keno": [{"product": "keno", "draw_id": "0275986", "draw_status": "not_confirmed", "effective_date": "2026-04-02"}]}), encoding="utf-8")
     got = import_v130(tmp_path, ProductCode.KENO)

@@ -1,9 +1,18 @@
 from __future__ import annotations
 
 import ast
+import os
+import re
+import subprocess
+import sys
+import types
 from pathlib import Path
 
+import pytest
 import yaml
+
+import browser_helpers
+import conftest
 
 ROOT = Path(__file__).resolve().parents[2]
 CI = ROOT / ".github" / "workflows" / "ci.yml"
@@ -16,6 +25,7 @@ OLD_STEPS = (
     "scripts/browser/check_stat_tables_browser.py",
     "scripts/browser/check_bridge_workspace_browser.py",
 )
+BROWSER_MODULES = {"playwright", "pymupdf", "fitz"}
 
 
 def _jobs() -> dict:
@@ -63,3 +73,118 @@ def test_the_gate_keeps_the_old_check_name_and_needs_every_shard() -> None:
     assert 'test "${RESULT}" = "success"' in gate["steps"][0]["run"]
     assert gate["steps"][0]["env"]["RESULT"] == "${{ needs.browser.result }}"
     assert _jobs()["browser"]["strategy"]["fail-fast"] is False
+
+
+def browser_bypasses(tests: Path) -> list[str]:
+    bad = []
+    for path in sorted(tests.rglob("*.py")):
+        if path.name == "browser_helpers.py" or "__pycache__" in path.parts:
+            continue
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                names = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                names = [node.module or ""]
+            elif (isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant)
+                  and getattr(node.func, "attr", getattr(node.func, "id", None)) == "importorskip"):
+                names = [str(node.args[0].value)]
+            else:
+                continue
+            if any(name.split(".")[0] in BROWSER_MODULES for name in names):
+                bad.append(f"{path.relative_to(tests).as_posix()}:{node.lineno}")
+    return bad
+
+
+def test_browser_tests_reach_chromium_only_through_the_shared_helper(tmp_path: Path) -> None:
+    assert browser_bypasses(ROOT / "tests") == []
+    (tmp_path / "test_a.py").write_text(
+        'import pytest\nplaywright = pytest.importorskip("playwright.sync_api")\n', encoding="utf-8")
+    (tmp_path / "test_b.py").write_text("from playwright.sync_api import sync_playwright\nimport fitz\n",
+                                        encoding="utf-8")
+    (tmp_path / "test_c.py").write_text(
+        'from browser_helpers import browser_module\npymupdf = browser_module("pymupdf")\nx = "import playwright"\n',
+        encoding="utf-8")
+    (tmp_path / "browser_helpers.py").write_text("import playwright.sync_api\n", encoding="utf-8")
+    assert browser_bypasses(tmp_path) == ["test_a.py:2", "test_b.py:1", "test_b.py:2"]
+
+
+def test_the_full_suite_runs_every_browser_test_and_fails_without_chromium() -> None:
+    job = _jobs()["test"]
+    assert job["env"][browser_helpers.REQUIRED] == "1"
+    commands = "\n".join(step.get("run", "") for step in job["steps"])
+    installs = "\n".join(re.findall(r"pip install([^\n]*)", commands))
+    assert {"playwright", "pymupdf"} <= {name.lower() for name in re.findall(r"([A-Za-z0-9_.-]+)==", installs)}
+    assert "playwright install --with-deps chromium" in commands
+    assert commands.index("playwright install") < commands.index("release_check.sh")
+
+
+def _fake_playwright(monkeypatch: pytest.MonkeyPatch, required: bool) -> None:
+    def launch(**options):
+        raise RuntimeError("Executable doesn't exist")
+
+    class Session:
+        def __enter__(self):
+            return types.SimpleNamespace(chromium=types.SimpleNamespace(launch=launch))
+
+        def __exit__(self, *exc):
+            return False
+
+    api = types.SimpleNamespace(Error=RuntimeError, sync_playwright=Session)
+    monkeypatch.setattr(browser_helpers, "playwright_api", lambda: api)
+    monkeypatch.delenv("UI_CHROMIUM_EXECUTABLE", raising=False)
+    monkeypatch.setenv(browser_helpers.REQUIRED, "1" if required else "0")
+
+
+def _outcomes() -> tuple[str, str]:
+    def launch() -> None:
+        with browser_helpers.chromium():
+            pass
+
+    found = []
+    for action in (launch, lambda: browser_helpers.browser_module("khong_co_module_nay")):
+        try:
+            action()
+        except pytest.skip.Exception:
+            found.append("bỏ qua")
+        except (RuntimeError, ModuleNotFoundError):
+            found.append("đỏ")
+        else:
+            found.append("chạy")
+    return found[0], found[1]
+
+
+def test_a_required_browser_that_cannot_launch_is_a_failure_not_a_skip(monkeypatch: pytest.MonkeyPatch) -> None:
+    _fake_playwright(monkeypatch, required=True)
+    assert _outcomes() == ("đỏ", "đỏ")
+    _fake_playwright(monkeypatch, required=False)
+    assert _outcomes() == ("bỏ qua", "bỏ qua")
+
+
+PROBES = {
+    "test_trong_ham.py": 'import pytest\n\n\ndef test_a():\n    pytest.skip("mẫu")\n',
+    "test_ca_tep.py": 'import pytest\n\npytest.importorskip("khong_co_module_nay")\n\n\ndef test_b():\n    pass\n',
+    "test_tham_so_rong.py": 'import pytest\n\n\n@pytest.mark.parametrize("x", [])\ndef test_c(x):\n    pass\n',
+    "test_xfail.py": 'import pytest\n\n\n@pytest.mark.xfail(strict=True)\ndef test_d():\n    assert False\n',
+}
+
+
+def _probe(tmp_path: Path, name: str, forbid: str) -> int:
+    (tmp_path / name).write_text(PROBES[name], encoding="utf-8")
+    env = {**os.environ, "PYTHONPATH": str(ROOT / "tests"), conftest.FORBID_SKIPS: forbid}
+    run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "conftest", name],
+                         check=False, cwd=tmp_path, env=env, capture_output=True, text=True)
+    return run.returncode
+
+
+def test_a_skip_fails_the_run_only_where_ci_forbids_it(tmp_path: Path) -> None:
+    got = {name: (_probe(tmp_path, name, "1"), _probe(tmp_path, name, "0")) for name in PROBES}
+    assert got == {
+        "test_trong_ham.py": (pytest.ExitCode.TESTS_FAILED, pytest.ExitCode.OK),
+        "test_ca_tep.py": (pytest.ExitCode.INTERRUPTED, pytest.ExitCode.NO_TESTS_COLLECTED),
+        "test_tham_so_rong.py": (pytest.ExitCode.TESTS_FAILED, pytest.ExitCode.OK),
+        "test_xfail.py": (pytest.ExitCode.OK, pytest.ExitCode.OK),
+    }
+
+
+def test_the_ci_suite_treats_every_skip_as_a_failure() -> None:
+    assert _jobs()["test"]["env"][conftest.FORBID_SKIPS] == "1"

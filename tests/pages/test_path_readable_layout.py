@@ -1,7 +1,6 @@
 import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import os
 from pathlib import Path
 import shutil
 import threading
@@ -11,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader
 import pandas as pd
 import pytest
 
+from browser_helpers import chromium, playwright_api
 from core.path_models import FIELD_WIDTHS
 from pages import build_docs as page
 
@@ -137,7 +137,7 @@ def test_source_template_owns_clear_steps_and_token_colors():
 
 @pytest.fixture(scope="module")
 def path_layout_browser(tmp_path_factory):
-    playwright = pytest.importorskip("playwright.sync_api")
+    playwright_api()
     folder = tmp_path_factory.mktemp("path-layout")
     root = Path(__file__).resolve().parents[2]
     shutil.copytree(root / "docs/assets", folder / "assets")
@@ -174,20 +174,8 @@ def path_layout_browser(tmp_path_factory):
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(folder)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
-        with playwright.sync_playwright() as pw:
-            options = {"args": ["--no-sandbox", "--disable-dev-shm-usage"]}
-            if os.environ.get("APP_BROWSER_EXECUTABLE"):
-                options["executable_path"] = os.environ["APP_BROWSER_EXECUTABLE"]
-            try:
-                browser = pw.chromium.launch(**options)
-            except playwright.Error as error:
-                if "Executable doesn't exist" in str(error):
-                    pytest.skip("Cần playwright install chromium để đo hai cột đường cầu")
-                raise
-            try:
-                yield browser, f"http://127.0.0.1:{server.server_port}"
-            finally:
-                browser.close()
+        with chromium(("--disable-dev-shm-usage",)) as browser:
+            yield browser, f"http://127.0.0.1:{server.server_port}"
     finally:
         server.shutdown()
         server.server_close()

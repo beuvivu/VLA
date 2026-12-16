@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-import json
-import os
 from pathlib import Path
 
 import pytest
+from browser_helpers import chromium
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
@@ -65,26 +64,10 @@ _TEXT_UNDER_TOGGLE = """() => {
 }"""
 
 
-@pytest.fixture(scope="module")
-def chromium():
-    if os.environ.get("UI_BROWSER_REQUIRED") == "1":
-        import playwright.sync_api as playwright
-    else:
-        playwright = pytest.importorskip("playwright.sync_api")
-    with playwright.sync_playwright() as pw:
-        options = {"args": ["--no-sandbox"]}
-        if os.environ.get("UI_CHROMIUM_EXECUTABLE"):
-            options["executable_path"] = os.environ["UI_CHROMIUM_EXECUTABLE"]
-        if os.environ.get("UI_CHROMIUM_ARGS_FILE"):
-            options["args"] = json.loads(Path(os.environ["UI_CHROMIUM_ARGS_FILE"]).read_text())
-        try:
-            browser = pw.chromium.launch(**options)
-        except playwright.Error:
-            if os.environ.get("UI_BROWSER_REQUIRED") == "1" or options.get("executable_path"):
-                raise
-            pytest.skip("chưa cài Chromium; browser CI phải cài và chạy phép kiểm này")
+@pytest.fixture(scope="module", name="chromium")
+def chromium_fixture():
+    with chromium() as browser:
         yield browser
-        browser.close()
 
 
 def _pages_with_selects() -> list[str]:

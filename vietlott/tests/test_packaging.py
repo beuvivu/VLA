@@ -118,3 +118,14 @@ def test_requirements_files_say_the_same_as_pyproject() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     assert _requirement_lines(ROOT / "requirements.txt") == project["dependencies"]
     assert _requirement_lines(ROOT / "requirements-dev.txt") == project["optional-dependencies"]["dev"]
+
+
+def test_license_is_an_spdx_expression_setuptools_keeps_building() -> None:
+    import tomllib
+
+    data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    project = data["project"]
+    assert project["license"] == "MIT"
+    assert project["license-files"] == ["LICENSE"] and (ROOT / "LICENSE").is_file()
+    assert [c for c in project["classifiers"] if c.startswith("License ::")] == []
+    assert "setuptools>=77" in data["build-system"]["requires"]

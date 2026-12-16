@@ -4,6 +4,7 @@ import ast
 import io
 import re
 import subprocess
+import textwrap
 import tokenize
 from pathlib import Path
 
@@ -12,6 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 NOQA = re.compile(r"# noqa: [A-Z]+[0-9]+(?:, [A-Z]+[0-9]+)*")
 HTML_MARKERS = {"<!-- SNAPSHOT:BEGIN -->", "<!-- SNAPSHOT:END -->"}
+PY_HEREDOC = re.compile(r"\bpython3?\s+-\s+<<-?\s*(['\"]?)(\w+)\1[^\n]*\n(.*?)\n[ \t]*\2[ \t]*$", re.S | re.M)
 
 
 def tracked(*patterns: str) -> list[Path]:
@@ -130,6 +132,15 @@ def hash_comments(text: str) -> list[str]:
             if ln.lstrip().startswith("#") and not ln.lstrip().startswith("#!")]
 
 
+def embedded_python_comments(text: str) -> list[str]:
+    return [f"{m.group(2)} {item}" for m in PY_HEREDOC.finditer(text)
+            for item in python_comments(textwrap.dedent(m.group(3)))]
+
+
+def shell_comments(text: str) -> list[str]:
+    return hash_comments(text) + embedded_python_comments(text)
+
+
 def html_comments(text: str) -> list[str]:
     return [m.group(0)[:60] for m in re.finditer(r"<!--.*?-->", text, re.S) if m.group(0) not in HTML_MARKERS]
 
@@ -147,6 +158,12 @@ def test_the_comment_rules_catch_every_kind_on_samples() -> None:
     assert js_comments("// eslint-disable-next-line no-control-regex\nconst x = /\\x00/;\n") == []
     assert css_comments('a { content: "/* không */"; }\n/* có */\n') == ['2: /* có */\n']
     assert hash_comments("on:\n  # giải thích\n  push:\n#!/bin/bash\n") == ["2: # giải thích"]
+    assert shell_comments("run: |\n  python - <<'PY'\n  def f():\n      \"\"\"Vì sao.\"\"\"\n  PY\n") == [
+        "PY 2: chuỗi đứng riêng"]
+    assert shell_comments('python3 - <<PYX\nx = "$A"\nprint(x)\nPYX\n') == []
+    embedded = [m for path in tracked(".github/workflows/*.yml", "*.sh")
+                for m in PY_HEREDOC.finditer(path.read_text(encoding="utf-8"))]
+    assert len(embedded) >= 20
     assert html_comments("<!-- SNAPSHOT:BEGIN -->x<!-- giải thích -->") == ["<!-- giải thích -->"]
 
 
@@ -159,7 +176,7 @@ def test_the_comment_rules_catch_every_kind_on_samples() -> None:
         (("*.html", "*.j2"), html_comments, 4),
         ((".github/*.yml", ".github/workflows/*.yml", "*.sh", "*.toml", "requirements*.txt", "*/requirements*.txt",
           ".gitignore", "*/.gitignore", "*Makefile", "*Dockerfile", "*/.env.example", "vietlott/docker-compose.yml"),
-         hash_comments, 30),
+         shell_comments, 30),
     ],
     ids=["python", "js", "css", "html", "yaml-shell-config"],
 )

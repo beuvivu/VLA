@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 from bs4 import BeautifulSoup
+from browser_helpers import browser_module, chromium, playwright_api
 
 from pages.build_regional_results import render
 
@@ -197,8 +198,8 @@ def test_province_filter_hides_only_other_stations_and_keeps_saved_digits(region
 
 
 def test_a4_pdf_keeps_every_full_result_from_all_four_stations(tmp_path: Path) -> None:
-    playwright = pytest.importorskip("playwright.sync_api")
-    fitz = pytest.importorskip("fitz")
+    playwright_api()
+    pymupdf = browser_module("pymupdf")
     from web.page_output import write_page
 
     with (ROOT / "data/regions/xsmn.csv").open(encoding="utf-8", newline="") as handle:
@@ -210,19 +211,12 @@ def test_a4_pdf_keeps_every_full_result_from_all_four_stations(tmp_path: Path) -
     shutil.copyfile(ROOT / "docs/assets/ui.css", assets / "ui.css")
     target = tmp_path / "ket-qua-mien-nam.html"
     write_page(target, render("mn", rows))
-    with playwright.sync_playwright() as pw:
-        try:
-            browser = pw.chromium.launch()
-        except playwright.Error as error:
-            if "Executable doesn't exist" in str(error):
-                pytest.skip("Cần playwright install chromium để đối chiếu PDF")
-            raise
+    with chromium() as browser:
         page = browser.new_page(viewport={"width": 794, "height": 1123})
         page.goto(target.as_uri(), wait_until="networkidle")
         pdf = page.pdf(format="A4", margin={side: "10mm" for side in ("top", "right", "bottom", "left")}, print_background=True)
-        browser.close()
     printed = []
-    with fitz.open(stream=pdf, filetype="pdf") as document:
+    with pymupdf.open(stream=pdf, filetype="pdf") as document:
         for sheet in document:
             for block in sheet.get_text("dict")["blocks"]:
                 for line in block.get("lines", []):
