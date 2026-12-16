@@ -26,6 +26,7 @@ OLD_STEPS = (
     "scripts/browser/check_bridge_workspace_browser.py",
 )
 BROWSER_MODULES = {"playwright", "pymupdf", "fitz"}
+PLAYWRIGHT_RUNNER = "ubuntu-24.04"
 
 
 def _jobs() -> dict:
@@ -116,6 +117,33 @@ def test_the_full_suite_runs_every_browser_test_and_fails_without_chromium() -> 
     assert {"playwright", "pymupdf"} <= {name.lower() for name in re.findall(r"([A-Za-z0-9_.-]+)==", installs)}
     assert "playwright install --with-deps chromium" in commands
     assert commands.index("playwright install") < commands.index("release_check.sh")
+
+
+def python_playwright_runners(workflows: dict[str, dict]) -> dict[str, str | None]:
+    found: dict[str, str | None] = {}
+    for name, workflow in workflows.items():
+        for job_id, job in ((workflow or {}).get("jobs") or {}).items():
+            commands = "\n".join(step.get("run", "") for step in job.get("steps") or [])
+            if re.search(r"python3? -m playwright install", commands):
+                found[f"{name}:{job_id}"] = job.get("runs-on")
+    return found
+
+
+def test_every_job_installing_the_pinned_playwright_runs_on_an_image_it_supports() -> None:
+    workflows = {path.name: yaml.safe_load(path.read_text(encoding="utf-8"))
+                 for path in sorted((ROOT / ".github" / "workflows").glob("*.yml"))}
+    runners = python_playwright_runners(workflows)
+    assert len(runners) >= 5, runners
+    wrong = {job: runner for job, runner in runners.items() if runner != PLAYWRIGHT_RUNNER}
+    assert not wrong, f"playwright 1.55 không cài được Chromium trên ubuntu-latest (26.04): {wrong}"
+    sample = {
+        "a.yml": {"jobs": {
+            "x": {"runs-on": "ubuntu-latest", "steps": [{"run": "python -m playwright install --with-deps chromium"}]},
+            "y": {"runs-on": "ubuntu-latest", "steps": [{"run": "echo playwright"}]},
+            "z": {"runs-on": PLAYWRIGHT_RUNNER, "steps": [{"run": "pip install x\npython3 -m playwright install chromium"}]},
+        }},
+    }
+    assert python_playwright_runners(sample) == {"a.yml:x": "ubuntu-latest", "a.yml:z": PLAYWRIGHT_RUNNER}
 
 
 def _fake_playwright(monkeypatch: pytest.MonkeyPatch, required: bool) -> None:

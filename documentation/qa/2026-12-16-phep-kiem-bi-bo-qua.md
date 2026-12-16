@@ -81,6 +81,25 @@ Chạy lại các phép trình duyệt với Chromium thì 1 phép đỏ:
   `scripts/browser/check_vietlott_ui_browser.py`. Trên Windows chúng đọc theo mã trang của hệ điều hành. Sau sửa,
   `ruff --preview --select PLW1514` sạch trên `src`, `scripts`, `vietlott/src`.
 
+## Ảnh runner: playwright 1.55 không chạy trên `ubuntu-latest`
+
+Lượt CI đầu của PR đỏ ở bước cài Chromium của job `test`: `Playwright does not support chromium on ubuntu26.04-x64`.
+`ubuntu-latest` nay là Ubuntu 26.04, còn playwright 1.55.0 (bản ghim của kho) chỉ biết tới 24.04. Job Chromium đã ghim
+`ubuntu-24.04` từ trước nên không gặp.
+
+- Job `test` và ba workflow đo trang tham chiếu (`inspect-reference-icons/layout/shell.yml`, chạy tay, lần cuối 09-2026)
+  cùng cài playwright 1.55 trên `ubuntu-latest`. Cả bốn nay chạy trên `ubuntu-24.04`.
+- `test_every_job_installing_the_pinned_playwright_runs_on_an_image_it_supports` quét mọi workflow: job nào chạy
+  `python -m playwright install` phải ở `ubuntu-24.04`. Luật ghim trên mẫu dựng sẵn; 4 đột biến đều đỏ (trả job `test`
+  hoặc một workflow đo về `ubuntu-latest`, hỏng biểu thức dò, đảo điều kiện).
+- Job Website của `vlm-ci.yml` dùng playwright npm 1.62.1, cài được trên 26.04, nên không thuộc luật này.
+- Muốn bỏ ghim 24.04 thì nâng playwright ở MỌI chỗ ghim (job Chromium, job `test`, ba workflow đo) lên bản hỗ trợ 26.04
+  cùng lúc.
+
+Cùng lượt ấy, nhóm Chromium «khung, bảng thống kê và cầu» đỏ ở `apt-get update`: kho `packages.microsoft.com` trả 403
+trên runner ấy. Hai nhóm Vietlott chạy cùng ảnh, cùng lúc, cùng lệnh cài và đều qua, nên đây là lỗi của runner, không
+phải của thay đổi.
+
 ## Số đo
 
 Đo trên máy phiên làm việc, Python 3.15, các bản thư viện đã ghim.

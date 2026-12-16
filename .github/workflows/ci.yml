@@ -127,7 +127,7 @@ jobs:
     needs: route
     if: needs.route.outputs.run_checks == 'true'
     name: Kiểm thử thống kê, AI/ML và quy trình nghiên cứu
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
 
     env:
