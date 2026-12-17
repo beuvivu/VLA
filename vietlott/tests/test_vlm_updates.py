@@ -111,6 +111,28 @@ def test_runner_failure_isolated_persisted_and_retried_after_restart(tmp_path):
     asyncio.run(run())
 
 
+def test_a_failed_sync_report_is_recorded_with_its_own_message_but_an_exception_only_by_type(tmp_path):
+    from vlm.updates.runner import SOURCE_ERROR_CHARS, UpdateRunner
+    gap='missing verified draw ranges: [[306804, 306809]]'
+    async def run():
+        async def update(product):
+            if product=='power655': raise RuntimeError('secret proxy password')
+            error=gap if product=='keno' else 'x'*(SOURCE_ERROR_CHARS+50)
+            return {'last_draw_id':306803,'last_draw_date':'2026-12-16','draws_on_last_date':119,'inserted':0,
+                    'source':'mirror','error':error}
+        path=tmp_path/'updates.json'
+        r=UpdateRunner(path,update,products=('keno','bingo18','power655'),
+                       clock=lambda:datetime.fromisoformat('2026-12-17T20:00:00+07:00'))
+        await r.tick()
+        status=json.loads(path.read_text())['products']
+        assert status['keno']['error']==gap
+        assert (status['keno']['failures'],status['keno']['last_draw_id'])==(1,306803)
+        assert status['bingo18']['error']=='x'*SOURCE_ERROR_CHARS
+        assert status['power655']['error']=='RuntimeError'
+        assert 'secret' not in path.read_text()
+    asyncio.run(run())
+
+
 def test_stalled_source_cannot_starve_another_product_and_overlapping_ticks_skip(tmp_path):
     from vlm.updates.runner import UpdateRunner
     async def run():

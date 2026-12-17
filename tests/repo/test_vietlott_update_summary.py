@@ -72,6 +72,23 @@ def test_summary_names_the_kind_of_error_from_a_fixed_list_never_the_message(tmp
     assert '| bingo18 | 193999 | 2026-11-01 | date_only | có | kỳ chưa xác minh, bản sao chưa đủ tin |' in text
 
 
+def test_summary_names_the_kind_of_error_the_updater_actually_records(tmp_path):
+    import asyncio
+    from datetime import datetime
+    from vlm.updates.runner import UpdateRunner
+
+    async def update(product):
+        return {'last_draw_id': 306803, 'last_draw_date': '2026-12-16', 'draws_on_last_date': 119, 'inserted': 0,
+                'source': 'mirror', 'error': 'missing verified draw ranges: [[306804, 306809]]'}
+
+    runner = UpdateRunner(tmp_path / 'data/results/status.json', update, products=('keno',),
+                          clock=lambda: datetime.fromisoformat('2026-12-17T20:00:00+07:00'))
+    (tmp_path / 'results-status.json').write_text(json.dumps(asyncio.run(runner.tick())))
+    row = next(line for line in run_summary(tmp_path).splitlines() if line.startswith('| keno |'))
+    assert row.startswith('| keno | 306803 | 2026-12-16 |')
+    assert row.endswith('| có | thiếu kỳ |')
+
+
 def test_summary_shows_every_freshness_status_the_engine_can_report(tmp_path):
     import ast
     import re

@@ -371,9 +371,11 @@ xác thực `pending`. `confirmed` của kỳ quay và `valid` của cấu trúc
 Bản sao `mirror` và snapshot `v130` thiếu metadata xác thực không được dùng để đồng bộ live hai sản phẩm này;
 lịch sử và công cụ đọc archive phục vụ nghiên cứu vẫn được giữ nguyên.
 
-Cursor chỉ tiến qua các kỳ đã có kết quả xác thực hoặc thông báo `not_confirmed` có URL HTTPS chính thức.
-Báo cáo có `continuity.missing_ranges`, `historical_missing_ranges`, `latest_observed`, `latest_verified` và
-`attempts` với ngân sách/thời gian/lỗi từng nguồn. Khoảng thiếu lịch sử cũng làm lượt đồng bộ trả lỗi.
+Cursor chỉ tiến qua các kỳ đã có kết quả xác thực, thông báo `not_confirmed` có URL HTTPS chính thức, hoặc khoảng
+mã kỳ đã kiểm là không có ở mọi nguồn và đăng ký trong `data/seed/known_gaps.json` (khoảng hở phải nằm trọn trong
+khoảng đăng ký; lượt vượt ghi `continuity.crossed_known_gaps`). Báo cáo có `continuity.missing_ranges`,
+`historical_missing_ranges`, `crossed_known_gaps`, `latest_observed`, `latest_verified` và `attempts` với ngân
+sách/thời gian/lỗi từng nguồn. Khoảng thiếu lịch sử chưa đăng ký cũng làm lượt đồng bộ trả lỗi.
 Đoạn liên tục đã xác thực được lưu trước khi báo lỗi phần còn thiếu; không tự sinh kỳ hoặc số quay để lấp chỗ trống.
 Chỉ nhánh chính thức của lượt đọc lại tường minh `--full` mới được sửa số cũ và phải đi qua journal bền.
 

@@ -599,8 +599,13 @@ Luật phải giữ:
   bắt đầu lại; Max 3D/Max 3D Pro không có hệ ba tác tử và giữ nguyên mã. `documentation/qa/2026-12-08-meta-learner-vietlott.md`.
 - `bayes_mixture` (checkpoint ML version 5): đừng thay bằng Dirichlet đầy đủ. Challenger `vlm.forecast.patterns` mặc định
   TẮT, khoá tuỳ chọn — đừng tăng `VERSION` vì nó; muốn bật mặc định phải qua phép đo trước.
-- Keno/Bingo18: bản sao chỉ nhập qua cổng hồ sơ `product_store._vet_fast_mirror` (lệch một kỳ là loại cả lượt); khoảng hở
-  lịch sử đã biết ở `vietlott/data/seed/known_gaps.json` chỉ đổi báo cáo, khoảng hở mới vẫn đỏ.
+- Keno/Bingo18: bản sao chỉ nhập qua cổng hồ sơ `product_store._vet_fast_mirror` (lệch một kỳ là loại cả lượt). Đồng bộ
+  dừng ở khoảng hở mã kỳ đầu tiên sau kỳ đã lưu; khoảng hở chưa đăng ký vẫn chặn và vẫn đỏ. Khoảng đã kiểm là không có ở
+  mọi nguồn engine đọc thì đăng ký vào `vietlott/data/seed/known_gaps.json` (mục `additions` ghi ngày và tệp đã kiểm):
+  khoảng nằm TRỌN trong đó được vượt cả ở biên (`crossed_known_gaps`) lẫn trong lịch sử, chỉ trùng một phần thì vẫn chặn.
+  Đến 17-12-2026 tệp ấy chỉ được đọc cho khoảng hở lịch sử, nên 48 phút thiếu đầu ngày 17-12 kẹt Keno/Bingo18 ở 16-12 và
+  workflow đỏ 27 lượt. `vlm.updates.runner` ghi thông điệp của báo cáo đồng bộ (`SourceResultError`), chỉ ngoại lệ khác
+  mới ghi tên lớp: bảng tóm tắt workflow phân loại lỗi theo chuỗi ấy (`documentation/qa/2026-12-17-khoang-ho-keno-bingo18.md`).
 - Nguồn KHÔNG được sửa kỳ đã lưu, ở cả ba đường đồng bộ (Mega/Power/Lotto, Keno/Bingo18, Max 3D/3D Pro/4D): chỉ
   `--full` từ vietlott.vn chính thức được sửa; `auto` bỏ nguồn mâu thuẫn (Mega/Power/Lotto bỏ KỲ mâu thuẫn, vì `auto`
   ghép kỳ của nhiều nguồn vào một lô; quyền sửa xét theo nhãn `source` của từng kỳ, `pipeline.conflicting_draws`). Đến
