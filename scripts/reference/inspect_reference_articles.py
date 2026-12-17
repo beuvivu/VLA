@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import os
 import random
 import re
@@ -93,7 +94,8 @@ def dump_tables(root, limit: int = 8) -> None:
             print("    | " + " | ".join(cells))
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argparse.ArgumentParser().parse_args(argv)
     start = os.environ.get("START_URL", "").strip()
     extra = [u.strip() for u in os.environ.get("ARTICLE_URLS", "").split(",") if u.strip()]
     if not start and not extra:

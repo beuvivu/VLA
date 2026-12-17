@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import os
 import random
 import sys
@@ -82,7 +83,8 @@ def summarise_links(soup, base: str) -> None:
         print(f"      {path:44s} {label}")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argparse.ArgumentParser().parse_args(argv)
     urls = [u.strip() for u in os.environ.get("URLS", "").split(",") if u.strip()]
     if not urls:
         print("Không có URL nào.", file=sys.stderr)

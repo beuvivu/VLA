@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import html as html_lib
 import json
 import re
@@ -224,7 +225,8 @@ def optimize(html: str) -> tuple[str, dict[str, int]]:
     return html, stats
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    argparse.ArgumentParser().parse_args(argv)
     changed = 0
     for path in TARGETS:
         if not path.is_file():

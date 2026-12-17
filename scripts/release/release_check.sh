@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+if (($#)); then
+  if [[ $# -eq 1 && ($1 == -h || $1 == --help) ]]; then
+    printf 'usage: %s\n' "${0##*/}"
+    exit 0
+  fi
+  printf 'usage: %s\n%s: error: unrecognized arguments: %s\n' "${0##*/}" "${0##*/}" "$*" >&2
+  exit 2
+fi
+
 ROOT="${VN_LOTTERY_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 cd "$ROOT"
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import base64
 import hashlib
 import re
@@ -115,7 +116,8 @@ def rewrite_html(path: Path) -> bool:
     return False
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    argparse.ArgumentParser().parse_args(argv)
     docs = ROOT / "docs"
     n = 0
     if docs.is_dir():

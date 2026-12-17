@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 import subprocess
 import sys
@@ -6,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
 
 
-def main():
+def main(argv: list[str] | None = None):
+    argparse.ArgumentParser().parse_args(argv)
     from web.ui_theme import write_stylesheet
     write_stylesheet(ROOT / 'docs')
     subprocess.run([sys.executable, str(ROOT / 'scripts/web/extract_critical_css.py')], check=True)

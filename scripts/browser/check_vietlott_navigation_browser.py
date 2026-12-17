@@ -1,3 +1,4 @@
+import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,7 +16,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def main():
+def main(argv: list[str] | None = None):
+    argparse.ArgumentParser().parse_args(argv)
     OUT.mkdir(exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT / 'docs')))
     Thread(target=server.serve_forever, daemon=True).start()

@@ -87,8 +87,11 @@ hành CI, triển khai), `web` (công cụ dựng và hậu xử lý trang: crit
 DOM; tách khỏi `ops` 24-10-2026), `browser` (kiểm trên Chromium), `reference` (đọc trang tham
 chiếu), `release` (bốn kịch bản chốt phát hành), `research` (phép đo tái lập được). Script nằm
 đúng hai cấp dưới gốc kho (`parents[2]`), và mọi đường dẫn `scripts/…`
-được nhắc ở đâu trong kho phải trỏ tệp có thật. 21/46 script Python không có argparse (16-12-2026): `--help` là
-chạy thật và ghi đè tệp (`extract_critical_css`, `replicate_top5_special` từng bị chạy nhầm như thế).
+được nhắc ở đâu trong kho phải trỏ tệp có thật. Mọi script trả lời `--help` mà không làm việc thật (17-12-2026): script
+Python gọi `argparse.ArgumentParser().parse_args(argv)` ở dòng đầu `main(argv=None)`, trước mọi việc ghi; bốn `.sh` có chốt
+tham số trước `cd "$ROOT"`. `tests/repo/test_script_help.py` chạy `--help` của từng script trong bản sao riêng (không
+`VN_LOTTERY_ROOT`) và đỏ khi có tệp bị ghi. Trước đó 21/46 script Python không có argparse và `--help` là chạy thật
+(`extract_critical_css`, `replicate_top5_special` từng bị chạy nhầm như thế; `documentation/qa/2026-12-17-tham-so-script.md`).
 
 `tests/` chia theo chức năng (24-10-2026), bảng nhóm là `tests/repo/test_repo_layout.TEST_GROUPS`:
 mười một nhóm trùng tên gói `src/` mà phép kiểm kiểm (`tests/ensemble/`, `tests/web/`…), cộng

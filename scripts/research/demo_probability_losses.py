@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -140,7 +141,8 @@ def _train(objective, X_fit, y_fit, X_cal, X_test):
     return to_p(booster.predict(X_cal)), to_p(booster.predict(X_test))
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    argparse.ArgumentParser().parse_args(argv)
     X, y, dates = load_dataset()
     order = np.argsort(dates.to_numpy())
     X = X.iloc[order].reset_index(drop=True)

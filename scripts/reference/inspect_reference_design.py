@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import os
 import random
 import re
@@ -155,7 +156,8 @@ def doc_mot_trang(url: str, session: requests.Session) -> None:
         print(f"    {h}")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argparse.ArgumentParser().parse_args(argv)
     tho = os.environ.get("URLS", "").strip()
     if not tho:
         print("Thiếu biến môi trường URLS", file=sys.stderr)

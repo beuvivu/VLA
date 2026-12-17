@@ -520,12 +520,14 @@ def check_stat_tables(page, base, out: Path, width, dark):
 
 
 if __name__ == "__main__":
+    import argparse
     from functools import partial
     from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
     import json
     import threading
     from playwright.sync_api import sync_playwright
 
+    argparse.ArgumentParser().parse_args()
     root = Path(__file__).resolve().parents[2]
     out = root / "ui-browser-artifacts"
     out.mkdir(exist_ok=True)

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -18,7 +19,8 @@ from research.vla.models import BayesianLGBModel
 TESTS_READ = 30
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    argparse.ArgumentParser().parse_args(argv)
     history = load_history(ROOT / "data")
     T = len(history)
     feats = build_features(history, "de")
