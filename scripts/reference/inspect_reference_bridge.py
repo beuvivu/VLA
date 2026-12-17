@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import os
 import random
 import re
@@ -67,7 +68,8 @@ def dump_styles(soup, classes: set[str]) -> None:
             print(f"    css: {match.group(0).strip()[:200]}")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argparse.ArgumentParser().parse_args(argv)
     urls = [u.strip() for u in os.environ.get("URLS", "").split(",") if u.strip()]
     if not urls:
         print("Không có URL nào.", file=sys.stderr)

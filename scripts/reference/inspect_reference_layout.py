@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -93,7 +94,8 @@ JS_DO = r"""
 """
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argparse.ArgumentParser().parse_args(argv)
     urls = [u.strip() for u in os.environ.get("URLS", "").split(",") if u.strip()]
     if not urls:
         print("Thiếu biến môi trường URLS", file=sys.stderr)

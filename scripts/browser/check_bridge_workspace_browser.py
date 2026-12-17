@@ -1,3 +1,4 @@
+import argparse
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -181,7 +182,8 @@ def check_path_workspace(page):
     return {**initial, 'empty_filter_checked':numbers.get('missing') is not None}
 
 
-def main():
+def main(argv: list[str] | None = None):
+    argparse.ArgumentParser().parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT / "docs")))
     threading.Thread(target=server.serve_forever, daemon=True).start()

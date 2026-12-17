@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -208,7 +209,8 @@ def render(ui_css: str) -> dict[Path, str]:
     return {OUT_CSS: critical, OUT_PY: f'CRITICAL_CSS = r"""{critical}"""\n'}
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    argparse.ArgumentParser().parse_args(argv)
     if not UI_CSS.is_file():
         print(f"missing {UI_CSS}", file=sys.stderr)
         sys.exit(1)

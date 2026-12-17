@@ -1,3 +1,4 @@
+import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -395,7 +396,8 @@ def shard_states(spec: str | None) -> list[tuple[int, str]]:
     return states[index - 1::total]
 
 
-def main():
+def main(argv: list[str] | None = None):
+    argparse.ArgumentParser().parse_args(argv)
     OUT.mkdir(exist_ok=True)
     states = shard_states(os.environ.get('UI_SHARD'))
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT / 'docs')))

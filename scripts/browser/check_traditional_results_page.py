@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import csv
 import pathlib
 import sys
@@ -67,7 +68,8 @@ def _chromium(playwright):
     return playwright.chromium.launch(args=["--no-sandbox"])
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argparse.ArgumentParser().parse_args(argv)
     from playwright.sync_api import sync_playwright
 
     rows = list(csv.DictReader((ROOT / "data" / "xsmb.csv").open(encoding="utf-8")))
