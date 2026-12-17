@@ -13,6 +13,11 @@ from vietlott_engine.forecast.schedule import VN
 from vlm.updates.schedule import LIVE_PRODUCTS, freshness, poll_interval, slot_key, vietnam_time
 
 MIRROR_GRACE = timedelta(hours=13)
+SOURCE_ERROR_CHARS = 2000
+
+
+class SourceResultError(RuntimeError):
+    pass
 
 
 class UpdateRunner:
@@ -127,7 +132,7 @@ class UpdateRunner:
                     entry.update({key:result[key] for key in ('last_draw_id','last_draw_date',
                         'draws_on_last_date','inserted','source') if key in result})
                 if result.get('error'):
-                    raise RuntimeError('Source did not return a usable result')
+                    raise SourceResultError(str(result['error'])[:SOURCE_ERROR_CHARS])
                 if result.get('last_draw_date') and result['last_draw_date'][:10] > now.date().isoformat():
                     raise ValueError('Future result date')
                 previous_id = entry.get('last_draw_id')
@@ -147,7 +152,8 @@ class UpdateRunner:
                 raise
             except Exception as exc:
                 failures = int(entry.get('failures', 0)) + 1
-                entry.update(failures=failures, error=type(exc).__name__)
+                entry.update(failures=failures,
+                             error=str(exc) if isinstance(exc, SourceResultError) else type(exc).__name__)
                 delay = min(300, 30 * 2 ** min(failures - 1, 4))
             entry['next_attempt'] = (vietnam_time(self.clock()) + timedelta(seconds=delay)).isoformat()
             self._state['updated_at'] = vietnam_time(self.clock()).isoformat()

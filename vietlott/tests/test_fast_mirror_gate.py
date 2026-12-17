@@ -145,6 +145,57 @@ def test_only_gaps_audited_as_absent_everywhere_stop_counting_as_sync_errors(tmp
     assert ('historical verified draw gaps remain' in (report.error or '')) is expect_error
 
 
+@pytest.mark.parametrize('registered, advances', [([[11, 12]], True), ([[9, 13]], True), ([[11, 11]], False),
+                                                  ([[12, 14]], False), (None, False)])
+def test_a_gap_at_the_frontier_is_crossed_only_once_it_is_registered_as_absent_everywhere(tmp_path, registered,
+                                                                                         advances):
+    seed = tmp_path / 'seed'
+    seed.mkdir()
+    with gzip.open(seed / 'bingo18.jsonl.gz', 'wt', encoding='utf-8') as fh:
+        for did in range(1, 11):
+            fh.write(json.dumps({'id': did, 'date': day(did), 'result': digits(did), 'src': OFFICIAL}) + '\n')
+    if registered is not None:
+        (seed / 'known_gaps.json').write_text(json.dumps({'audited': '2026-12-17', 'products': {'bingo18': registered}}))
+    store = ProductStore(tmp_path / 'data', seed_dir=seed)
+    served = [13, 14]
+
+    class Source(ProductSyncPipeline):
+        async def fetch(self, product, source, max_pages, full):
+            return [{'id': did, 'date': day(did), 'result': digits(did)} for did in served]
+
+    def sync():
+        return asyncio.run(Source(None, store, vietlott_base_url='https://official.test', mirror_base_url='https://m.test',
+                                  canonical_base_url='https://c.test').run(ProductCode.BINGO18, 'vietlott'))
+
+    report = sync()
+    assert store.max_draw_id(ProductCode.BINGO18) == (14 if advances else 10)
+    assert report.attempts[0]['stale'] is not advances
+    assert report.continuity['crossed_known_gaps'] == ([[11, 12]] if advances else [])
+    assert ('missing verified draw ranges: [[11, 12]]' in (report.error or '')) is not advances
+    assert bool(report.error) is not advances
+    again = sync()
+    assert bool(again.error) is not advances
+    if advances:
+        assert again.continuity['historical_missing_ranges'] == [[11, 12]]
+        assert again.continuity['acknowledged_gaps'] == 1
+        served[:] = [11]
+        late = sync()
+        assert 11 in store.load(ProductCode.BINGO18).draw_ids.tolist()
+        assert late.continuity['historical_missing_ranges'] == [[12, 12]] and late.error is None
+
+
+def test_a_registered_gap_behind_an_unregistered_one_is_not_crossed():
+    from vietlott_engine.crawler.product_integrity import contiguous_results
+    known = {did: (day(did), tuple(digits(did))) for did in range(1, 11)}
+    candidates = {did: (day(did), tuple(digits(did))) for did in (13, 14, 17)}
+    accepted, continuity = contiguous_results(known, candidates, set(), [(15, 16)])
+    assert (accepted, continuity['contiguous_through']) == ([], 10)
+    assert (continuity['missing_ranges'], continuity['crossed_known_gaps']) == ([[11, 12]], [])
+    accepted, continuity = contiguous_results(known, candidates, set(), [(11, 12), (15, 16)])
+    assert [row['id'] for row in accepted] == [13, 14, 17] and continuity['contiguous_through'] == 17
+    assert (continuity['missing_ranges'], continuity['crossed_known_gaps']) == ([], [[11, 12], [15, 16]])
+
+
 def _feb(did: int) -> str:
     return f'2026-01-{did:02d}' if did <= 31 else f'2026-02-{did - 31:02d}'
 

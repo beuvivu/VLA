@@ -10,6 +10,10 @@
    [
     115204,
     115204
+   ],
+   [
+    306804,
+    306809
    ]
   ],
   "bingo18": [
@@ -92,7 +96,36 @@
    [
     180154,
     180155
+   ],
+   [
+    201304,
+    201311
    ]
   ]
- }
+ },
+ "additions": [
+  {
+   "audited": "2026-12-17",
+   "products": {
+    "keno": [
+     [
+      306804,
+      306809
+     ]
+    ],
+    "bingo18": [
+     [
+      201304,
+      201311
+     ]
+    ]
+   },
+   "checked": [
+    "seed keno.jsonl.gz, bingo18.jsonl.gz (chỉ tới 02-10-2026)",
+    "vietvudanh/vietlott-data main: data/keno.jsonl, data/bingo18.jsonl",
+    "NhanAZ-Data/vietlott-data-collector datasets: draws/keno/2026-12.csv, draws/bingo18/2026-12.csv, exclusions.csv (mọi xuất xứ)"
+   ],
+   "finding": "Bản sao vietvudanh và kho NhanAZ (keno lấy từ xosovnm, bingo18 từ xemnhanh) cùng nhảy thẳng từ kỳ cuối ngày 16-12 (keno #306803, bingo18 #201303) sang kỳ đầu ngày 17-12 có trên nguồn (keno #306810, bingo18 #201312); hai sản phẩm cùng thiếu đúng 48 phút đầu ngày (6 kỳ × 8 phút, 8 kỳ × 6 phút). Chưa có thông báo loại kỳ."
+  }
+ ]
 }

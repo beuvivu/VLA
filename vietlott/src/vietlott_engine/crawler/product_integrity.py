@@ -32,12 +32,17 @@ def parse_fast_rows(product, rows, source):
     return parsed,rejected,sorted(duplicates)
 
 
-def contiguous_results(known, candidates, excluded):
+def covered(gap, ranges):
+    return any(a<=gap[0] and gap[1]<=b for a,b in ranges)
+
+
+def contiguous_results(known, candidates, excluded, acknowledged=()):
     last=max(known,default=0)
     latest=max(candidates,default=last)
     anchor=last if known else min(candidates,default=1)-1
     points={i for i in candidates if i>anchor} | {i for i in excluded if anchor<i<=latest}
-    gaps=missing_ranges({anchor, *points}) if points else []
+    found=missing_ranges({anchor, *points}) if points else []
+    gaps=[g for g in found if not covered(g, acknowledged)]
     through=gaps[0][0]-1 if gaps else max(last,latest)
     accepted=[{'id':did,'date':day,'result':list(values)}
               for did,(day,values) in sorted(candidates.items()) if did<=through and did not in excluded]
@@ -46,7 +51,8 @@ def contiguous_results(known, candidates, excluded):
     historical=missing_ranges(repaired, [i for i in excluded if first<=i<=last])
     return accepted, {'cursor_before':last or None, 'contiguous_through':through or None,
                       'latest_observed':max(last,latest) or None, 'missing_ranges':gaps,
-                      'historical_missing_ranges':historical}
+                      'historical_missing_ranges':historical,
+                      'crossed_known_gaps':[g for g in found if g[0]<=through and covered(g, acknowledged)]}
 
 
 async def finish_store_write(write):

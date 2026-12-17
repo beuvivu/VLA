@@ -27,7 +27,7 @@ from vietlott_engine.core.products import (
     write_text_atomic,
 )
 from vietlott_engine.crawler.http import AsyncHttpClient
-from vietlott_engine.crawler.product_integrity import contiguous_results, finish_store_write, identities, parse_fast_rows
+from vietlott_engine.crawler.product_integrity import contiguous_results, covered, finish_store_write, identities, parse_fast_rows
 from vietlott_engine.forecast.schedule import VN
 
 log = get_logger(__name__)
@@ -360,6 +360,7 @@ class ProductSyncPipeline:
         known = await asyncio.to_thread(identities, history)
         known_max = max(known,default=0)
         excluded = (await asyncio.to_thread(self.store.exclusions)).get(product.value, set())
+        known_gaps = (await asyncio.to_thread(self.store.known_gaps)).get(product.value, [])
         candidates, origins, attempts = {}, {}, []
         blocked_ids = set()
         conflicts = set()
@@ -422,7 +423,7 @@ class ProductSyncPipeline:
                         candidates.setdefault(did, value)
                     origins.setdefault(did, s)
                 excluded.update(int(e['draw_id']) for e in self._pending_exclusions if e['product']==product.value)
-                accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded)
+                accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded, known_gaps)
                 new = [r for r in accepted if r['id'] not in known]
                 attempt['ok'] = bool(incoming) and not (rejected or invalid or bad)
                 advanced = any(r['id']>known_max for r in new)
@@ -438,7 +439,7 @@ class ProductSyncPipeline:
                 log.warning('%s: source %s failed (%s)', product.value, s, attempt['error'])
             finally:
                 attempt['elapsed_s'] = round(time.perf_counter()-started,3)
-        accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded)
+        accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded, known_gaps)
         delta = [r for r in accepted if known.get(r['id']) != (r['date'],tuple(r['result']))]
         used = '+'.join(dict.fromkeys(origins[r['id']] for r in delta)) or next(
             (a['source'] for a in attempts if a['ok']), None)
@@ -447,9 +448,7 @@ class ProductSyncPipeline:
             errors.append('missing verified draw ranges: '+str(continuity['missing_ranges'][:10]))
         if conflicts:
             errors.append('conflicting source results: '+str(sorted(conflicts)[:20]))
-        known_gaps = self.store.known_gaps().get(product.value, [])
-        unexplained = [g for g in continuity['historical_missing_ranges']
-                       if not any(a <= g[0] and g[1] <= b for a, b in known_gaps)]
+        unexplained = [g for g in continuity['historical_missing_ranges'] if not covered(g, known_gaps)]
         continuity['acknowledged_gaps'] = len(continuity['historical_missing_ranges']) - len(unexplained)
         if unexplained:
             errors.append('historical verified draw gaps remain: '+str(unexplained[:10]))
