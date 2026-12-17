@@ -87,7 +87,7 @@ hành CI, triển khai), `web` (công cụ dựng và hậu xử lý trang: crit
 DOM; tách khỏi `ops` 24-10-2026), `browser` (kiểm trên Chromium), `reference` (đọc trang tham
 chiếu), `release` (bốn kịch bản chốt phát hành), `research` (phép đo tái lập được). Script nằm
 đúng hai cấp dưới gốc kho (`parents[2]`), và mọi đường dẫn `scripts/…`
-được nhắc ở đâu trong kho phải trỏ tệp có thật. 22/40 script Python không có argparse: `--help` là
+được nhắc ở đâu trong kho phải trỏ tệp có thật. 21/46 script Python không có argparse (16-12-2026): `--help` là
 chạy thật và ghi đè tệp (`extract_critical_css`, `replicate_top5_special` từng bị chạy nhầm như thế).
 
 `tests/` chia theo chức năng (24-10-2026), bảng nhóm là `tests/repo/test_repo_layout.TEST_GROUPS`:
@@ -851,6 +851,12 @@ quét qua tập rỗng là phép kiểm không thể đỏ: khi tập có thể 
 LUẬT trên dữ liệu dựng sẵn.
 
 Chạy bộ kiểm: `PYTHONPATH=src python3 -m pytest tests -q`
+
+Phép kiểm bị bỏ qua cũng là phép kiểm không thể đỏ (16-12-2026). Job `test` của `ci.yml` cài Chromium và chạy với
+`UI_BROWSER_REQUIRED=1`, `TESTS_FORBID_SKIPS=1`: ở đó mọi phép bỏ qua (trong hàm, cả tệp, tham số rỗng) là ĐỎ
+(`tests/conftest.py`). Playwright và PyMuPDF CHỈ đi qua `tests/browser_helpers.py`. Dữ liệu một phép kiểm cần thì ghim trong
+`tests/fixtures`, đừng đọc lịch sử git: CI clone nông. Đến ngày ấy 26 phép kiểm bỏ qua ở mọi lượt CI, một đã mục
+(`documentation/qa/2026-12-16-phep-kiem-bi-bo-qua.md`).
 
 Khối `run:` của workflow là MÃ, không phải văn bản:
 `tests/repo/test_workflow_shell_behaviour.py` chạy nguyên khối lấy từ YAML bằng

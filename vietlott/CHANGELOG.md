@@ -1,5 +1,15 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — giấy phép SPDX, phép kiểm Parquet chạy trên CI (16-12-2026)
+
+- **Đóng gói.** `license = "MIT"` (biểu thức SPDX) kèm `license-files = ["LICENSE"]`, bỏ phân loại
+  `License :: OSI Approved :: MIT License`, `setuptools>=77`. setuptools báo bảng `project.license` và phân loại giấy phép
+  thôi được nhận khi dựng gói sau 18-02-2027; mỗi lần `pip install -e vietlott` trên runner in 9 cảnh báo ấy, nay 0. Wheel
+  dựng ra mang `License-Expression: MIT` và tệp `LICENSE` (`tests/test_packaging.py`).
+- **Kiểm thử.** `test_v130_snapshot_import` ghi Parquet mẫu bằng gói `duckdb` (phụ thuộc chính) thay cho chương trình
+  DuckDB CLI: runner không có chương trình ấy nên phép kiểm bị bỏ qua ở mọi lượt CI
+  (`documentation/qa/2026-12-16-phep-kiem-bi-bo-qua.md` ở gốc kho).
+
 ## Chưa phát hành — cận dưới phụ thuộc theo bản đang chạy (15-12-2026)
 
 - **Phụ thuộc:** `pydantic>=2.14.4,<3`, `sqlalchemy>=2.1.10,<3`, `duckdb>=2.0.1`, `mypy>=2.4.1` (dev), sửa cùng lúc ở

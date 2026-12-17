@@ -2,13 +2,7 @@ import os
 from pathlib import Path
 
 import pytest
-
-pytest.importorskip("playwright.sync_api", reason="cần playwright để đo trong trình duyệt")
-CHROMIUM = os.environ.get(
-    "VN_LOTTERY_CHROMIUM", "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
-)
-if not Path(CHROMIUM).exists():
-    pytest.skip(f"không có Chromium tại {CHROMIUM}", allow_module_level=True)
+from browser_helpers import chromium
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(os.environ.get("APP_EVIDENCE_SCRIPT", ROOT / "src/web/assets/app-evidence.js"))
@@ -16,12 +10,8 @@ SCRIPT = Path(os.environ.get("APP_EVIDENCE_SCRIPT", ROOT / "src/web/assets/app-e
 
 @pytest.fixture(scope="module")
 def browser():
-    from playwright.sync_api import sync_playwright
-
-    with sync_playwright() as pw:
-        instance = pw.chromium.launch(executable_path=CHROMIUM)
+    with chromium() as instance:
         yield instance
-        instance.close()
 
 
 @pytest.fixture

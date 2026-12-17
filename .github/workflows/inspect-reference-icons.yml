@@ -18,7 +18,7 @@ concurrency:
 jobs:
   inspect:
     name: Đo biểu tượng từng mục menu — lối vẽ, cỡ, nét, màu
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:

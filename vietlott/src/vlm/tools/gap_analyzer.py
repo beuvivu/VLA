@@ -303,7 +303,7 @@ async def _run(args: argparse.Namespace) -> int:
     from vlm.crawler.async_scraper import AsyncScraper, ScraperConfig, FlareSolverrSolver
     from vlm.crawler.sources import OfficialSource, TargetedFetcher, default_sources
     as_of=datetime.fromisoformat(args.as_of) if args.as_of else datetime.now(VN)
-    latest=json.loads(Path(args.latest_ids).read_text()) if args.latest_ids else {}
+    latest=json.loads(Path(args.latest_ids).read_text(encoding="utf-8")) if args.latest_ids else {}
     exclusions={}
     exclusion_path=args.seed_dir/"exclusions.json"
     if exclusion_path.exists():

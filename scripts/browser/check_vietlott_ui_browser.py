@@ -405,7 +405,7 @@ def main():
     if os.environ.get('UI_CHROMIUM_EXECUTABLE'):
         options['executable_path'] = os.environ['UI_CHROMIUM_EXECUTABLE']
     if os.environ.get('UI_CHROMIUM_ARGS_FILE'):
-        options['args'] = json.loads(Path(os.environ['UI_CHROMIUM_ARGS_FILE']).read_text())
+        options['args'] = json.loads(Path(os.environ['UI_CHROMIUM_ARGS_FILE']).read_text(encoding='utf-8'))
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(**options)
