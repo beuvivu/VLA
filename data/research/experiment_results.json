@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T11:38:07Z",
+  "generated_at": "2026-12-17T11:39:48Z",
   "baseline": "HistGradientBoosting cầu-kèo với 39 đặc trưng production",
   "common_parameters": {
     "screening_folds": [
@@ -22,7 +22,7 @@
   },
   "experiments": [
     {
-      "experiment_id": "EXP-LOTO-PARTNER-20261216",
+      "experiment_id": "EXP-LOTO-PARTNER-20261217",
       "algorithm_group": "partner",
       "mode": "loto",
       "parameters": {
@@ -31,8 +31,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -40,159 +40,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.18058461526581393,
-      "challenger_brier": 0.18060529344955684,
-      "brier_improvement": -2.0678183742905976e-05,
-      "brier_skill": -0.00011450689590842746,
+      "baseline_brier": 0.18075258081312873,
+      "challenger_brier": 0.18074096865084224,
+      "brier_improvement": 1.1612162286483985e-05,
+      "brier_skill": 6.424341071228871e-05,
       "brier_ci": null,
-      "baseline_logloss": 0.5470587140250095,
-      "challenger_logloss": 0.5471170060546131,
-      "logloss_improvement": -5.829202960361268e-05,
-      "logloss_skill": -0.00010655534426044768,
-      "logloss_ci": null,
-      "promoted": false,
-      "rejection_reason": [
-        "negative_brier_skill",
-        "negative_logloss_skill"
-      ],
-      "ci_status": "not_computed_candidate_failed_before_final_gate"
-    },
-    {
-      "experiment_id": "EXP-LOTO-CAP-50-20261216",
-      "algorithm_group": "cap_50",
-      "mode": "loto",
-      "parameters": {
-        "baseline_features": 39,
-        "challenger_features": 46,
-        "positive_skill_threshold": 0.0001
-      },
-      "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
-      },
-      "folds": [
-        1,
-        2
-      ],
-      "oos_dates": 60,
-      "oos_rows": 6000,
-      "baseline_brier": 0.18058461526581393,
-      "challenger_brier": 0.18058719820592473,
-      "brier_improvement": -2.5829401107957395e-06,
-      "brier_skill": -1.4303212413713905e-05,
-      "brier_ci": null,
-      "baseline_logloss": 0.5470587140250095,
-      "challenger_logloss": 0.5470657318111232,
-      "logloss_improvement": -7.017786113672209e-06,
-      "logloss_skill": -1.282821374334489e-05,
-      "logloss_ci": null,
-      "promoted": false,
-      "rejection_reason": [
-        "negative_brier_skill",
-        "negative_logloss_skill"
-      ],
-      "ci_status": "not_computed_candidate_failed_before_final_gate"
-    },
-    {
-      "experiment_id": "EXP-LOTO-BO-20261216",
-      "algorithm_group": "bo",
-      "mode": "loto",
-      "parameters": {
-        "baseline_features": 39,
-        "challenger_features": 47,
-        "positive_skill_threshold": 0.0001
-      },
-      "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
-      },
-      "folds": [
-        1,
-        2
-      ],
-      "oos_dates": 60,
-      "oos_rows": 6000,
-      "baseline_brier": 0.18058461526581393,
-      "challenger_brier": 0.18061331740406805,
-      "brier_improvement": -2.8702138254121934e-05,
-      "brier_skill": -0.00015894010800351647,
-      "brier_ci": null,
-      "baseline_logloss": 0.5470587140250095,
-      "challenger_logloss": 0.5471392025700041,
-      "logloss_improvement": -8.048854499465019e-05,
-      "logloss_skill": -0.00014712962782815767,
-      "logloss_ci": null,
-      "promoted": false,
-      "rejection_reason": [
-        "negative_brier_skill",
-        "negative_logloss_skill"
-      ],
-      "ci_status": "not_computed_candidate_failed_before_final_gate"
-    },
-    {
-      "experiment_id": "EXP-LOTO-BONG-20261216",
-      "algorithm_group": "bong",
-      "mode": "loto",
-      "parameters": {
-        "baseline_features": 39,
-        "challenger_features": 47,
-        "positive_skill_threshold": 0.0001
-      },
-      "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
-      },
-      "folds": [
-        1,
-        2
-      ],
-      "oos_dates": 60,
-      "oos_rows": 6000,
-      "baseline_brier": 0.18058461526581393,
-      "challenger_brier": 0.18059534816733835,
-      "brier_improvement": -1.0732901524423966e-05,
-      "brier_skill": -5.943419658770781e-05,
-      "brier_ci": null,
-      "baseline_logloss": 0.5470587140250095,
-      "challenger_logloss": 0.5470886351706358,
-      "logloss_improvement": -2.9921145626277124e-05,
-      "logloss_skill": -5.469457822201739e-05,
-      "logloss_ci": null,
-      "promoted": false,
-      "rejection_reason": [
-        "negative_brier_skill",
-        "negative_logloss_skill"
-      ],
-      "ci_status": "not_computed_candidate_failed_before_final_gate"
-    },
-    {
-      "experiment_id": "EXP-LOTO-CHAM-20261216",
-      "algorithm_group": "cham",
-      "mode": "loto",
-      "parameters": {
-        "baseline_features": 39,
-        "challenger_features": 45,
-        "positive_skill_threshold": 0.0001
-      },
-      "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
-      },
-      "folds": [
-        1,
-        2
-      ],
-      "oos_dates": 60,
-      "oos_rows": 6000,
-      "baseline_brier": 0.18058461526581393,
-      "challenger_brier": 0.18058165714419439,
-      "brier_improvement": 2.9581216195451177e-06,
-      "brier_skill": 1.6380806389242357e-05,
-      "brier_ci": null,
-      "baseline_logloss": 0.5470587140250095,
-      "challenger_logloss": 0.5470503877825404,
-      "logloss_improvement": 8.326242469047784e-06,
-      "logloss_skill": 1.5220016162044244e-05,
+      "baseline_logloss": 0.5474282808171754,
+      "challenger_logloss": 0.5473969266180274,
+      "logloss_improvement": 3.135419914801485e-05,
+      "logloss_skill": 5.727544638580009e-05,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
@@ -201,7 +57,146 @@
       "ci_status": "not_computed_candidate_failed_before_final_gate"
     },
     {
-      "experiment_id": "EXP-LOTO-TONG-20261216",
+      "experiment_id": "EXP-LOTO-CAP-50-20261217",
+      "algorithm_group": "cap_50",
+      "mode": "loto",
+      "parameters": {
+        "baseline_features": 39,
+        "challenger_features": 46,
+        "positive_skill_threshold": 0.0001
+      },
+      "evaluation_period": {
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
+      },
+      "folds": [
+        1,
+        2
+      ],
+      "oos_dates": 60,
+      "oos_rows": 6000,
+      "baseline_brier": 0.18075258081312873,
+      "challenger_brier": 0.18074617112557367,
+      "brier_improvement": 6.409687555053445e-06,
+      "brier_skill": 3.546111223540486e-05,
+      "brier_ci": null,
+      "baseline_logloss": 0.5474282808171754,
+      "challenger_logloss": 0.5474101695516831,
+      "logloss_improvement": 1.8111265492337658e-05,
+      "logloss_skill": 3.308427081133259e-05,
+      "logloss_ci": null,
+      "promoted": false,
+      "rejection_reason": [
+        "insufficient_support"
+      ],
+      "ci_status": "not_computed_candidate_failed_before_final_gate"
+    },
+    {
+      "experiment_id": "EXP-LOTO-BO-20261217",
+      "algorithm_group": "bo",
+      "mode": "loto",
+      "parameters": {
+        "baseline_features": 39,
+        "challenger_features": 47,
+        "positive_skill_threshold": 0.0001
+      },
+      "evaluation_period": {
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
+      },
+      "folds": [
+        1,
+        2
+      ],
+      "oos_dates": 60,
+      "oos_rows": 6000,
+      "baseline_brier": 0.18075258081312873,
+      "challenger_brier": 0.180750808482341,
+      "brier_improvement": 1.7723307877137717e-06,
+      "brier_skill": 9.80528620803538e-06,
+      "brier_ci": null,
+      "baseline_logloss": 0.5474282808171754,
+      "challenger_logloss": 0.547423581507133,
+      "logloss_improvement": 4.699310042433069e-06,
+      "logloss_skill": 8.58433918579829e-06,
+      "logloss_ci": null,
+      "promoted": false,
+      "rejection_reason": [
+        "insufficient_support"
+      ],
+      "ci_status": "not_computed_candidate_failed_before_final_gate"
+    },
+    {
+      "experiment_id": "EXP-LOTO-BONG-20261217",
+      "algorithm_group": "bong",
+      "mode": "loto",
+      "parameters": {
+        "baseline_features": 39,
+        "challenger_features": 47,
+        "positive_skill_threshold": 0.0001
+      },
+      "evaluation_period": {
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
+      },
+      "folds": [
+        1,
+        2
+      ],
+      "oos_dates": 60,
+      "oos_rows": 6000,
+      "baseline_brier": 0.18075258081312873,
+      "challenger_brier": 0.1807390367800974,
+      "brier_improvement": 1.3544033031331892e-05,
+      "brier_skill": 7.493133968213935e-05,
+      "brier_ci": null,
+      "baseline_logloss": 0.5474282808171754,
+      "challenger_logloss": 0.5473908512103635,
+      "logloss_improvement": 3.7429606811967275e-05,
+      "logloss_skill": 6.837353517084303e-05,
+      "logloss_ci": null,
+      "promoted": false,
+      "rejection_reason": [
+        "insufficient_support"
+      ],
+      "ci_status": "not_computed_candidate_failed_before_final_gate"
+    },
+    {
+      "experiment_id": "EXP-LOTO-CHAM-20261217",
+      "algorithm_group": "cham",
+      "mode": "loto",
+      "parameters": {
+        "baseline_features": 39,
+        "challenger_features": 45,
+        "positive_skill_threshold": 0.0001
+      },
+      "evaluation_period": {
+        "start": "2026-10-18",
+        "end_exclusive": "2026-11-17"
+      },
+      "folds": [
+        3
+      ],
+      "oos_dates": 30,
+      "oos_rows": 3000,
+      "baseline_brier": 0.1827404390277167,
+      "challenger_brier": 0.18272467717516225,
+      "brier_improvement": 1.576185255444673e-05,
+      "brier_skill": 8.625267969316902e-05,
+      "brier_ci": null,
+      "baseline_logloss": 0.5518314397936336,
+      "challenger_logloss": 0.5517914545751637,
+      "logloss_improvement": 3.9985218469928974e-05,
+      "logloss_skill": 7.245911629261664e-05,
+      "logloss_ci": null,
+      "promoted": false,
+      "rejection_reason": [
+        "unstable_across_folds"
+      ],
+      "ci_status": "not_computed_candidate_failed_before_final_gate"
+    },
+    {
+      "experiment_id": "EXP-LOTO-TONG-20261217",
       "algorithm_group": "tong",
       "mode": "loto",
       "parameters": {
@@ -210,8 +205,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -219,15 +214,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.18058461526581393,
-      "challenger_brier": 0.1805941169158135,
-      "brier_improvement": -9.501649999577033e-06,
-      "brier_skill": -5.261605472642812e-05,
+      "baseline_brier": 0.18075258081312873,
+      "challenger_brier": 0.1807639052120262,
+      "brier_improvement": -1.1324398897477606e-05,
+      "brier_skill": -6.26513814991408e-05,
       "brier_ci": null,
-      "baseline_logloss": 0.5470587140250095,
-      "challenger_logloss": 0.5470859404514052,
-      "logloss_improvement": -2.7226426395743353e-05,
-      "logloss_skill": -4.976874638450355e-05,
+      "baseline_logloss": 0.5474282808171754,
+      "challenger_logloss": 0.5474581791933304,
+      "logloss_improvement": -2.989837615496871e-05,
+      "logloss_skill": -5.4616060592152464e-05,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
@@ -237,7 +232,7 @@
       "ci_status": "not_computed_candidate_failed_before_final_gate"
     },
     {
-      "experiment_id": "EXP-DE-PARTNER-20261216",
+      "experiment_id": "EXP-DE-PARTNER-20261217",
       "algorithm_group": "partner",
       "mode": "de",
       "parameters": {
@@ -246,8 +241,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -255,15 +250,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.009900113957650405,
-      "challenger_brier": 0.009901514286183258,
-      "brier_improvement": -1.400328532852324e-06,
-      "brier_skill": -0.0001414456983871592,
+      "baseline_brier": 0.00989966683633985,
+      "challenger_brier": 0.009901042762650324,
+      "brier_improvement": -1.375926310474146e-06,
+      "brier_skill": -0.00013898713292283477,
       "brier_ci": null,
-      "baseline_logloss": 0.056007484934591276,
-      "challenger_logloss": 0.05608320029353573,
-      "logloss_improvement": -7.571535894445452e-05,
-      "logloss_skill": -0.0013518792895785131,
+      "baseline_logloss": 0.05598410589490348,
+      "challenger_logloss": 0.05605872828873838,
+      "logloss_improvement": -7.462239383490554e-05,
+      "logloss_skill": -0.0013329210611131472,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
@@ -273,7 +268,7 @@
       "ci_status": "not_computed_candidate_failed_before_final_gate"
     },
     {
-      "experiment_id": "EXP-DE-CAP-50-20261216",
+      "experiment_id": "EXP-DE-CAP-50-20261217",
       "algorithm_group": "cap_50",
       "mode": "de",
       "parameters": {
@@ -282,8 +277,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -291,15 +286,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.009900113957650405,
-      "challenger_brier": 0.009899863685384546,
-      "brier_improvement": 2.5027226585941365e-07,
-      "brier_skill": 2.527973586263756e-05,
+      "baseline_brier": 0.00989966683633985,
+      "challenger_brier": 0.00989894957708095,
+      "brier_improvement": 7.172592588998439e-07,
+      "brier_skill": 7.245286844067495e-05,
       "brier_ci": null,
-      "baseline_logloss": 0.056007484934591276,
-      "challenger_logloss": 0.05599460697700256,
-      "logloss_improvement": 1.287795758871807e-05,
-      "logloss_skill": 0.00022993279565682482,
+      "baseline_logloss": 0.05598410589490348,
+      "challenger_logloss": 0.055939078165636126,
+      "logloss_improvement": 4.5027729267350936e-05,
+      "logloss_skill": 0.0008042948716887527,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
@@ -308,7 +303,7 @@
       "ci_status": "not_computed_candidate_failed_before_final_gate"
     },
     {
-      "experiment_id": "EXP-DE-BO-20261216",
+      "experiment_id": "EXP-DE-BO-20261217",
       "algorithm_group": "bo",
       "mode": "de",
       "parameters": {
@@ -317,8 +312,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -326,15 +321,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.009900113957650405,
-      "challenger_brier": 0.009900514787274356,
-      "brier_improvement": -4.008296239504938e-07,
-      "brier_skill": -4.048737475801973e-05,
+      "baseline_brier": 0.00989966683633985,
+      "challenger_brier": 0.009900382338148658,
+      "brier_improvement": -7.155018088081389e-07,
+      "brier_skill": -7.227534225512154e-05,
       "brier_ci": null,
-      "baseline_logloss": 0.056007484934591276,
-      "challenger_logloss": 0.056027533887568676,
-      "logloss_improvement": -2.004895297740006e-05,
-      "logloss_skill": -0.00035796917145653595,
+      "baseline_logloss": 0.05598410589490348,
+      "challenger_logloss": 0.0560244014300389,
+      "logloss_improvement": -4.0295535135424776e-05,
+      "logloss_skill": -0.0007197674141848372,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
@@ -344,7 +339,7 @@
       "ci_status": "not_computed_candidate_failed_before_final_gate"
     },
     {
-      "experiment_id": "EXP-DE-BONG-20261216",
+      "experiment_id": "EXP-DE-BONG-20261217",
       "algorithm_group": "bong",
       "mode": "de",
       "parameters": {
@@ -353,8 +348,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -362,15 +357,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.009900113957650405,
-      "challenger_brier": 0.009900609254079417,
-      "brier_improvement": -4.952964290112077e-07,
-      "brier_skill": -5.0029366442642084e-05,
+      "baseline_brier": 0.00989966683633985,
+      "challenger_brier": 0.009899962204538737,
+      "brier_improvement": -2.9536819888716093e-07,
+      "brier_skill": -2.9836175678449985e-05,
       "brier_ci": null,
-      "baseline_logloss": 0.056007484934591276,
-      "challenger_logloss": 0.05603346693422511,
-      "logloss_improvement": -2.598199963383535e-05,
-      "logloss_skill": -0.0004639022742081457,
+      "baseline_logloss": 0.05598410589490348,
+      "challenger_logloss": 0.05599900091111515,
+      "logloss_improvement": -1.4895016211671774e-05,
+      "logloss_skill": -0.00026605794579685776,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
@@ -380,7 +375,7 @@
       "ci_status": "not_computed_candidate_failed_before_final_gate"
     },
     {
-      "experiment_id": "EXP-DE-CHAM-20261216",
+      "experiment_id": "EXP-DE-CHAM-20261217",
       "algorithm_group": "cham",
       "mode": "de",
       "parameters": {
@@ -389,8 +384,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -398,15 +393,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.009900113957650405,
-      "challenger_brier": 0.009900833486447512,
-      "brier_improvement": -7.195287971065167e-07,
-      "brier_skill": -7.267883987845354e-05,
+      "baseline_brier": 0.00989966683633985,
+      "challenger_brier": 0.009900202830494165,
+      "brier_improvement": -5.359941543155861e-07,
+      "brier_skill": -5.414264572501071e-05,
       "brier_ci": null,
-      "baseline_logloss": 0.056007484934591276,
-      "challenger_logloss": 0.05604272505723422,
-      "logloss_improvement": -3.5240122642943295e-05,
-      "logloss_skill": -0.0006292038052431512,
+      "baseline_logloss": 0.05598410589490348,
+      "challenger_logloss": 0.056011852045405194,
+      "logloss_improvement": -2.774615050171736e-05,
+      "logloss_skill": -0.0004956076382429685,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
@@ -416,7 +411,7 @@
       "ci_status": "not_computed_candidate_failed_before_final_gate"
     },
     {
-      "experiment_id": "EXP-DE-TONG-20261216",
+      "experiment_id": "EXP-DE-TONG-20261217",
       "algorithm_group": "tong",
       "mode": "de",
       "parameters": {
@@ -425,8 +420,8 @@
         "positive_skill_threshold": 0.0001
       },
       "evaluation_period": {
-        "start": "2026-08-18",
-        "end_exclusive": "2026-10-17"
+        "start": "2026-08-19",
+        "end_exclusive": "2026-10-18"
       },
       "folds": [
         1,
@@ -434,15 +429,15 @@
       ],
       "oos_dates": 60,
       "oos_rows": 6000,
-      "baseline_brier": 0.009900113957650405,
-      "challenger_brier": 0.009900219179322914,
-      "brier_improvement": -1.0522167250871794e-07,
-      "brier_skill": -1.0628329427198857e-05,
+      "baseline_brier": 0.00989966683633985,
+      "challenger_brier": 0.009900739160045257,
+      "brier_improvement": -1.0723237054074963e-06,
+      "brier_skill": -0.0001083191710524231,
       "brier_ci": null,
-      "baseline_logloss": 0.056007484934591276,
-      "challenger_logloss": 0.05601270061932183,
-      "logloss_improvement": -5.215684730552894e-06,
-      "logloss_skill": -9.312478031541796e-05,
+      "baseline_logloss": 0.05598410589490348,
+      "challenger_logloss": 0.0560362386882558,
+      "logloss_improvement": -5.213279335232468e-05,
+      "logloss_skill": -0.0009312070366934377,
       "logloss_ci": null,
       "promoted": false,
       "rejection_reason": [
