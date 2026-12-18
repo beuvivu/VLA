@@ -4,6 +4,8 @@ import os
 import re
 import shutil
 import subprocess
+import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -109,18 +111,28 @@ def test_cache_purge_is_explicit_and_not_scheduled() -> None:
     assert "scripts/ops/purge_github_caches.py --confirm" in text
 
 
-def test_regional_workflow_refreshes_pages_through_the_shared_pipeline(tmp_path: Path) -> None:
+def _regional_build_step() -> dict:
     workflow = yaml.safe_load(_text("regional-results.yml"))
     steps = workflow["jobs"]["sync"]["steps"]
-    step = next(step for step in steps if "src/pages/build_regional_results.py" in step.get("run", ""))
+    return next(step for step in steps if "src/pages/build_regional_results.py" in step.get("run", ""))
+
+
+def _python_on_path(tmp_path: Path, body: str) -> Path:
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    for name in ("python", "python3"):
+        fake = fake_bin / name
+        fake.write_text("#!/bin/bash\n" + body + "\n")
+        fake.chmod(0o755)
+    return fake_bin
+
+
+def test_regional_workflow_builds_its_pages_and_seals_the_bundle_without_rewrapping_others(tmp_path: Path) -> None:
+    step = _regional_build_step()
     assert "wrap_page" not in step["run"]
     assert "app_shell" not in step["run"]
 
-    fake_bin = tmp_path / "bin"
-    fake_bin.mkdir()
-    fake_python = fake_bin / "python"
-    fake_python.write_text('#!/bin/bash\nprintf "%s\\n" "$*" >> "$PYTHON_CALLS"\n')
-    fake_python.chmod(0o755)
+    fake_bin = _python_on_path(tmp_path, 'printf "%s\\n" "$*" >> "$PYTHON_CALLS"')
     calls = tmp_path / "python-calls"
     env = dict(os.environ, PATH=f"{fake_bin}:{os.environ['PATH']}", PYTHON_CALLS=str(calls))
     result = subprocess.run(
@@ -129,8 +141,53 @@ def test_regional_workflow_refreshes_pages_through_the_shared_pipeline(tmp_path:
     )
     assert result.returncode == 0, result.stderr
     assert calls.read_text().splitlines() == [
-        "src/pages/build_regional_results.py", "scripts/web/refresh_navigation.py"
+        "src/pages/build_regional_results.py", "src/web/site_assets.py --refresh docs --check"
     ]
+
+
+REGIONAL_OUTPUTS = {"docs/ket-qua-mien-trung.html", "docs/ket-qua-mien-nam.html", "docs/assets/release.json"}
+
+
+def test_regional_build_leaves_xsmb_pages_alone_while_the_draw_ledger_is_ahead_of_them(tmp_path: Path) -> None:
+    copy = tmp_path / "repo"
+    for part in ("src", "scripts", "docs", "data"):
+        shutil.copytree(ROOT / part, copy / part, ignore=shutil.ignore_patterns("__pycache__"))
+
+    draws = copy / "data/xsmb.csv"
+    lines = draws.read_text(encoding="utf-8").splitlines()
+    latest = lines[-1].split(",")
+    latest[0] = (date.fromisoformat(latest[0]) + timedelta(days=1)).isoformat()
+    draws.write_text("\n".join([*lines, ",".join(latest)]) + "\n", encoding="utf-8")
+    ledger = copy / "data/regions/xsmt.csv"
+    rows = ledger.read_text(encoding="utf-8").splitlines()
+    last_day = max(row.split(",", 1)[0] for row in rows[1:])
+    ledger.write_text("\n".join(row for row in rows if not row.startswith(last_day + ",")) + "\n", encoding="utf-8")
+
+    def published() -> dict[str, bytes]:
+        return {path.relative_to(copy).as_posix(): path.read_bytes()
+                for path in (copy / "docs").rglob("*") if path.is_file()}
+
+    before = published()
+    fake_bin = _python_on_path(tmp_path, f'exec "{sys.executable}" "$@"')
+    env = dict(os.environ, PATH=f"{fake_bin}:{os.environ['PATH']}", PYTHONPATH=str(copy / "src"),
+               PYTHONDONTWRITEBYTECODE="1")
+    result = subprocess.run(
+        ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c", _regional_build_step()["run"]],
+        cwd=copy, env=env, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    after = published()
+    changed = {path for path in before.keys() | after.keys() if before.get(path) != after.get(path)}
+    assert "docs/ket-qua-mien-trung.html" in changed
+    assert changed <= REGIONAL_OUTPUTS, sorted(changed - REGIONAL_OUTPUTS)
+
+    rewrap = subprocess.run(
+        [sys.executable, "-c", "from pathlib import Path\nfrom web.page_output import write_page\n"
+         "page = Path('docs/index.html')\nwrite_page(page, page.read_text(encoding='utf-8'))"],
+        cwd=copy, env=env, capture_output=True, text=True, check=False,
+    )
+    assert rewrap.returncode == 0, rewrap.stderr
+    assert (copy / "docs/index.html").read_bytes() != after["docs/index.html"]
 
 
 @pytest.mark.parametrize("with_station_analysis", [True, False])
