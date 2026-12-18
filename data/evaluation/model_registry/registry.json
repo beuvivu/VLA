@@ -111,7 +111,7 @@
       "mode": null,
       "role": "Bộ máy Bayes theo đoạn (lồng chục, đơn vị)",
       "artifact": "data/forecast/cage_bayes/summary.json",
-      "artifact_sha256": "8a0ee6d432416c51931ea87d5e5bdf3a93ce86bc9eb6d8041c84bbaca224cf10",
+      "artifact_sha256": "a1c0cf741c09437a7aff5f3fb761dc13cc378946fb26ee69d7d2936c8f81a00d",
       "definition": {
         "version": 1,
         "config": {
@@ -143,7 +143,7 @@
         "de_gain_nats": 2.5369040377,
         "de_z": 1.815704732,
         "prospective_draws": 25,
-        "prospective_log10_e": 0.051162614,
+        "prospective_log10_e": 0.0511626139,
         "prospective_evidence": false,
         "eligible": false
       },
@@ -315,7 +315,7 @@
       "mode": "de",
       "role": "Trọng số tổ hợp",
       "artifact": "data/ensemble/weights_de.json",
-      "artifact_sha256": "e4820c7f1204e2eb035e2c15acaea20b24be4db227c43b65ad171829d5ccbbea",
+      "artifact_sha256": "3322d1a5cd83a2e51648ff100aa724912762ac153fc2b72f1dc47a2b51155dec",
       "definition": {
         "window_days": 180,
         "half_life_days": 45,
@@ -349,9 +349,9 @@
         "logloss_ngoai_mau": {
           "mac_dinh": 4.606021591302,
           "dang_hieu_luc": 4.606021591302,
-          "ung_vien": 4.606492137195
+          "ung_vien": 4.606492134831
         },
-        "loi_tuong_doi": -0.000102158855
+        "loi_tuong_doi": -0.000102158342
       },
       "deployment": "production",
       "deployment_reason": "cổng đã đo và từ chối đề bạt: đang chạy vector mặc định",
