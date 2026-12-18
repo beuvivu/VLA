@@ -13,8 +13,7 @@ on:
       - 'src/research/regional_cage_test.py'
       - 'scripts/ops/push_generated_site.py'
       - 'scripts/ops/pages_deploy_window.py'
-      - 'scripts/web/refresh_navigation.py'
-      - 'scripts/web/extract_critical_css.py'
+      - 'src/web/site_assets.py'
       - '.github/workflows/regional-results.yml'
   workflow_dispatch:
     inputs:
@@ -153,7 +152,7 @@ jobs:
       - name: Dựng trang từ kết quả đã thu thập
         run: |
           python src/pages/build_regional_results.py
-          python scripts/web/refresh_navigation.py
+          python3 src/web/site_assets.py --refresh docs --check
 
       - name: Kiểm tra dữ liệu trước khi ghi
         run: |

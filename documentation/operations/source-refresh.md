@@ -54,8 +54,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/web/refresh_navigation.py
 Lệnh dựng stylesheet, sinh Critical CSS rồi mở tiến trình Python mới để
 đồng bộ khung từng trang. Tiến trình mới đọc module Critical CSS vừa sinh;
 không tái sử dụng module đã nạp trong lượt trước. Cuối cùng chốt và kiểm gói.
-Workflow cập nhật vùng cũng dùng chính lệnh này, không gọi trực tiếp
-`app_shell.wrap_page`; HTML, tài nguyên và manifest được ghi cùng commit.
+Workflow cập nhật vùng KHÔNG dùng lệnh này (18-12-2026). Nó dựng hai trang miền qua
+`write_page`, rồi chốt gói bằng `src/web/site_assets.py --refresh docs --check`, như bot Vietlott.
+Lệnh này bọc lại mọi trang, kể cả khối bằng chứng đọc `data/xsmb.csv`. Chạy giữa hai commit của
+chuỗi chốt XSMB, nó ghi đè trang XSMB, và lượt đẩy của chuỗi ấy xung đột
+(`documentation/qa/2026-12-18-mien-ghi-trang-xsmb.md`).
 Đuôi khung nhận cả URL script có tham số phiên bản để sửa được trang cũ đã lồng.
 Muốn dựng lại cả nội dung thống kê, dùng pipeline theo đúng thứ tự hiện có;
 landing phải sau `build_docs`, mô phỏng phải sau landing, thống kê chi tiết
