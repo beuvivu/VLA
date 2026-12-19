@@ -1,2 +1,2 @@
 mode,component_tier,components,candidate,history_days,validation_days,meta_logloss,linear_logloss,logloss_skill,meta_brier,linear_brier,brier_skill,quality_pass,tier_trust_cap,meta_trust
-de,four_with_stat,p_ml+p_stat+p_active+p_stable,meta_balanced,109,21,4.606260169451228,4.605766869002387,-0.00010710495404375742,0.9900218074622008,0.9900119875037829,-9.919029811511493e-06,False,0.25,0.0
+de,four_with_stat,p_ml+p_stat+p_active+p_stable,meta_shallow,110,22,4.603807664829341,4.6058633657523425,0.00044632260224808373,0.989973137077567,0.9900139221456772,4.1196459158676646e-05,False,0.25,0.0
