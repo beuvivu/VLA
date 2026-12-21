@@ -842,6 +842,24 @@ qua `diagnose-live-sources.yml` khi khai `crosscheck_start`). Kỳ 2015 → 08-2
 kỳ (bổ sung lịch sử, `min_agreement = 1`): một bất thường trên chúng phải đối chiếu như thế trước khi kết luận. `randomness_battery.weekday_effect` nhận thứ THẬT: chỉ số hàng chia 7 lệch nhãn sau mỗi ngày vắng.
 Chi tiết: `documentation/research/2026-11-23-dai-quay-mien-bac.md`.
 
+## Lịch nghỉ Tết và ngày của kỳ đã lưu — 20-12-2026
+
+XSMB nghỉ bốn ngày mỗi Tết, từ ngày cuối năm âm lịch tới hết mùng 3 (`data/non_draw_days.json`). Trang của ngày nghỉ hiện
+kỳ gần nhất ĐÃ quay, nên trong một chuỗi ngày nguồn trả bộ số trùng khít, ngày ĐẦU là kỳ thật. Đến 20-12-2026, năm kỳ cuối
+trước Tết 2015–2019 nằm ở mùng 3 và lịch nghỉ các năm ấy lệch sớm một ngày. Ba điều gây ra lỗi: lần bổ sung lịch sử
+16-09-2026 hỏi từ ngày mới về ngày cũ; bộ bóc gán ngày được hỏi cho kết quả (`sources._parse_result_from_prize_map`); và
+`Lottery.fetch` một nguồn loại kỳ trùng khít mọi kỳ đã lưu, nên giữ ngày CUỐI của chuỗi. Khi bộ bóc chưa đọc ngày in trên
+trang, đừng bổ sung lịch sử lùi qua dải có ngày nghỉ. `tests/ingest/test_shipped_history_calendar.py` buộc mọi Tết trong
+sổ theo đúng luật ấy, dùng mùng 1 Tết ghim trong `tests/fixtures/tet_calendar.json` (tới 2035).
+
+Dời ngày một kỳ đã lưu thì đăng ký vào `data/date_corrections.json`. Mỗi lần dời cần ít nhất hai nơi ghi độc lập, đối
+chiếu bằng `diagnose-live-sources.yml` với `crosscheck_start`. Lý do: dấu vân tay lịch sử của bộ học trực tuyến băm cả
+ngày, và `online_learning.advance` chỉ nhận tiền tố khác sổ đúng bằng các lần dời đã đăng ký
+(`test_every_shipped_learner_accepts_the_shipped_history`). Thiếu đăng ký thì lượt pipeline kế tiếp đỏ ở bộ học. Lô VIP
+(`multi_hit_report.history_fingerprint`) cũng băm ngày. Dời ngày làm `benchmark.json` được đo lại trên CÙNG dải đóng
+băng; đó là thiết kế, không phải dời `SECOND_ROUND_UNTIL`. Đừng dùng sổ đính chính để sửa ô. Chi tiết:
+`documentation/qa/2026-12-20-ngay-tet-2015-2019.md`.
+
 ## Bộ máy Bayes theo đoạn của lồng cầu — 24-11-2026
 
 `forecast.cage_bayes` (bước pipeline sau `xsmb_venue_effects`) dự báo chữ số lồng chục/đơn vị bằng BOCPD

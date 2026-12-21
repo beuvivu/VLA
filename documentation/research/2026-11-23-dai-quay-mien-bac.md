@@ -74,6 +74,10 @@ nắm bắt được cách quay của từng địa điểm trong tuần, để 
 - **Báo cáo ngẫu nhiên** (4 273 kỳ, thứ thật): 0/7 phép kiểm bác bỏ tính ngẫu nhiên. Hiệu ứng thứ trong
   tuần p = 0,77 (bản cũ 0,024 do lệch nhãn). Tín hiệu duy nhất từng sống sót Bonferroni ở bản 08-09-2026
   (đỉnh phổ, p = 0,001) không còn trên lịch sử dài gấp đôi (p = 0,092).
+- **Đính chính 20-12-2026.** Năm kỳ quay cuối trước Tết 2015–2019 từng nằm ở mùng 3, nay mang ngày quay thật
+  ([`../qa/2026-12-20-ngay-tet-2015-2019.md`](../qa/2026-12-20-ngay-tet-2015-2019.md)). Trên cùng 4 273 kỳ, hiệu ứng thứ
+  trong tuần có p = 0,70 thay vì 0,77. Trên sổ 4 302 kỳ, p Holm nhỏ nhất của phép kiểm đài và thứ là 0,465 thay vì
+  0,430. Mọi kết luận ở trên giữ nguyên.
 
 ## Hiệu chuẩn bộ phát hiện (hai lỗi đã sửa trong lúc làm)
 

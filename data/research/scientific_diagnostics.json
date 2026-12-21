@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-20T11:37:02Z",
+  "generated_at_utc": "2026-12-20T12:36:45Z",
   "start_date": "2015-01-01",
   "end_date": "2026-12-20",
   "draw_days": 4302,
@@ -29,8 +29,8 @@
     },
     {
       "name": "weekday_vs_de_tail",
-      "statistic": 47.55334573523246,
-      "p_value": 0.6640625,
+      "statistic": 47.08546147888952,
+      "p_value": 0.6953125,
       "q_value_fdr": 0.8429893635764018,
       "fdr_05": false
     },
@@ -45,10 +45,10 @@
   "de_entropy_ratio": 0.9978257516618266,
   "all_prize_entropy_ratio": 0.9999106663232288,
   "weekday_test": {
-    "statistic": 47.55334573523246,
-    "p_value_asymptotic": 0.7197249531208825,
-    "p_value_permutation": 0.6640625,
-    "min_expected_cell": 58.51696885169689,
+    "statistic": 47.08546147888952,
+    "p_value_asymptotic": 0.7360335312748914,
+    "p_value_permutation": 0.6953125,
+    "min_expected_cell": 58.42166434216644,
     "method": "weekday labels permuted; DE tail distribution preserved"
   },
   "loto_repeat_test": {

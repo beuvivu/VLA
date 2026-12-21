@@ -10,7 +10,7 @@
 ![Meta LOTO](https://img.shields.io/badge/META_LO_TO-NEN-22c55e?style=for-the-badge)
 ![Meta Đặc Biệt](https://img.shields.io/badge/META_DAC_BIET-DA_CHAN-fb7185?style=for-the-badge)
 
-<sub>Tạo lúc 2026-12-20T11:40:09Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
+<sub>Tạo lúc 2026-12-20T12:46:39Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
 
 </div>
 
@@ -462,28 +462,28 @@
 | Mức gan | Tỷ suất xuất hiện | Trúng / số lần quan sát | Ý nghĩa | Thanh so sánh |
 | --- | --- | --- | --- | --- |
 | 0 | 0.00% | 0 / 0 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▱▱▱▱▱▱▱▱▱▱ |
-| 1 | 23.92% | 24446 / 102182 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 2 | 23.82% | 18454 / 77480 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 3 | 23.98% | 14109 / 58832 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 4 | 23.63% | 10536 / 44583 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 5 | 23.83% | 8156 / 34226 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 6 | 23.45% | 6149 / 26218 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 7 | 24.15% | 4873 / 20175 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | 24.44% | 3754 / 15360 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 9 | 23.26% | 2710 / 11653 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 10 | 23.63% | 2119 / 8969 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 11 | 24.01% | 1651 / 6876 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 12 | 23.34% | 1227 / 5258 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 13 | 23.93% | 971 / 4058 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 14 | 23.22% | 722 / 3109 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 15 | 23.01% | 553 / 2403 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 16 | 23.82% | 443 / 1860 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 17 | 22.90% | 325 / 1419 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 18 | 24.77% | 273 / 1102 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 19 | 23.29% | 194 / 833 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 1 | 23.93% | 24448 / 102174 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 2 | 23.82% | 18458 / 77485 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 3 | 23.98% | 14106 / 58830 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 4 | 23.64% | 10536 / 44574 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 5 | 23.80% | 8146 / 34226 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 6 | 23.44% | 6144 / 26216 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 7 | 24.16% | 4875 / 20180 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | 24.42% | 3755 / 15374 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 9 | 23.30% | 2718 / 11666 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 10 | 23.64% | 2122 / 8978 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 11 | 24.03% | 1653 / 6878 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 12 | 23.33% | 1226 / 5256 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 13 | 23.99% | 972 / 4052 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 14 | 23.32% | 723 / 3101 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 15 | 23.02% | 552 / 2398 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 16 | 23.86% | 443 / 1857 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 17 | 22.80% | 324 / 1421 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 18 | 24.50% | 269 / 1098 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 19 | 23.29% | 194 / 833 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
 | 20 | 22.81% | 146 / 640 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 21 | 22.49% | 112 / 498 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 22 | 27.25% | 106 / 389 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
+| 21 | 22.54% | 112 / 497 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 22 | 27.51% | 107 / 389 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
 | 23 | 24.27% | 75 / 309 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
 | 24 | 24.51% | 62 / 253 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
 | 25 | 25.12% | 52 / 207 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
@@ -498,25 +498,25 @@
 | 4 | 1.21% | 50 / 4126 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
 | 5 | 1.18% | 48 / 4074 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
 | 6 | 1.02% | 41 / 4024 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 7 | 1.05% | 42 / 3985 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | 1.04% | 41 / 3944 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 7 | 1.05% | 42 / 3983 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | 1.04% | 41 / 3943 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
 | 9 | 1.23% | 48 / 3901 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
 | 10 | 0.75% | 29 / 3851 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▱▱▱▱ |
-| 11 | 1.20% | 46 / 3818 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 12 | 0.98% | 37 / 3768 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
+| 11 | 1.20% | 46 / 3819 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
+| 12 | 0.98% | 37 / 3769 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
 | 13 | 0.75% | 28 / 3730 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▱▱▱▱ |
-| 14 | 0.81% | 30 / 3702 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
+| 14 | 0.81% | 30 / 3701 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
 | 15 | 1.04% | 38 / 3671 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 16 | 1.13% | 41 / 3634 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 16 | 1.10% | 40 / 3631 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
 | 17 | 1.03% | 37 / 3592 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 18 | 1.10% | 39 / 3551 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 19 | 0.88% | 31 / 3510 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
-| 20 | 0.83% | 29 / 3475 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
-| 21 | 1.19% | 41 / 3445 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 22 | 0.82% | 28 / 3406 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
-| 23 | 1.13% | 38 / 3376 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 24 | 1.08% | 36 / 3336 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 25 | 1.12% | 37 / 3300 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 18 | 1.10% | 39 / 3553 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 19 | 0.85% | 30 / 3511 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
+| 20 | 0.86% | 30 / 3479 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
+| 21 | 1.19% | 41 / 3447 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
+| 22 | 0.82% | 28 / 3405 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
+| 23 | 1.15% | 39 / 3378 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 24 | 1.08% | 36 / 3337 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| 25 | 1.12% | 37 / 3299 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
 
 ---
 
@@ -767,21 +767,21 @@
 
 | # | Số | Độ nâng | P(trúng\|trúng) / P(trúng\|trượt) | Ý nghĩa | Thanh so sánh |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **52** | 1.183 | P1 28.08% · P0 23.74% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▰ |
-| 2 | **73** | 1.161 | P1 26.46% · P0 22.78% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▰ |
-| 3 | **22** | 1.119 | P1 26.49% · P0 23.66% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 4 | **82** | 1.113 | P1 25.69% · P0 23.07% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 5 | **77** | 1.111 | P1 25.81% · P0 23.22% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 1 | **52** | 1.181 | P1 28.08% · P0 23.77% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▰ |
+| 2 | **73** | 1.167 | P1 26.55% · P0 22.75% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▰ |
+| 3 | **22** | 1.121 | P1 26.51% · P0 23.65% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 4 | **77** | 1.111 | P1 25.81% · P0 23.22% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 5 | **82** | 1.109 | P1 25.64% · P0 23.12% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
 | 6 | **06** | 1.108 | P1 25.42% · P0 22.95% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 7 | **58** | 1.106 | P1 24.77% · P0 22.41% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | **26** | 1.100 | P1 25.63% · P0 23.30% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 9 | **91** | 1.099 | P1 26.20% · P0 23.84% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 10 | **80** | 1.097 | P1 25.63% · P0 23.36% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 11 | **68** | 1.093 | P1 26.75% · P0 24.48% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 12 | **30** | 1.089 | P1 25.39% · P0 23.32% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 13 | **55** | 1.089 | P1 24.83% · P0 22.80% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 14 | **17** | 1.079 | P1 24.50% · P0 22.70% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
-| 15 | **50** | 1.076 | P1 24.37% · P0 22.64% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 7 | **58** | 1.104 | P1 24.75% · P0 22.41% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | **91** | 1.101 | P1 26.15% · P0 23.74% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 9 | **80** | 1.100 | P1 25.68% · P0 23.35% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 10 | **26** | 1.099 | P1 25.63% · P0 23.33% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 11 | **30** | 1.095 | P1 25.49% · P0 23.29% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 12 | **68** | 1.093 | P1 26.75% · P0 24.48% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 13 | **55** | 1.084 | P1 24.80% · P0 22.87% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 14 | **17** | 1.082 | P1 24.50% · P0 22.64% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
+| 15 | **04** | 1.078 | P1 25.77% · P0 23.89% | Có tính duy trì dương | ▰▰▰▰▰▰▰▰▰▱ |
 
 ### Độ nâng chuyển tiếp LOTO · bỏ cặp tự thân
 | # | Quan hệ | Giá trị | Chỉ số | Ý nghĩa | Thanh so sánh |
@@ -1066,67 +1066,67 @@
 | **28**<br>`15` | **29**<br>`51` | **30**<br>`42` |  |  |  |  |
 
 ### Đặc Biệt hôm trước → LOTO hôm sau
-> Xếp theo p tăng dần: ô lệch khỏi mức nền mạnh nhất lên đầu. Không ô nào lệch khỏi mức nền có ý nghĩa sau hiệu chỉnh đa kiểm trên 100 × 100 ô (q nhỏ nhất 0,92): tỉ lệ thô ở đầu bảng là ô may mắn nhất trong cả bảng, ước lượng sau co ≈ mức nền.
+> Xếp theo p tăng dần: ô lệch khỏi mức nền mạnh nhất lên đầu. Không ô nào lệch khỏi mức nền có ý nghĩa sau hiệu chỉnh đa kiểm trên 100 × 100 ô (q nhỏ nhất 0,89): tỉ lệ thô ở đầu bảng là ô may mắn nhất trong cả bảng, ước lượng sau co ≈ mức nền.
 
 | # | Điều kiện → kết quả | Tỷ lệ thô | Về/mẫu | Mức nền | Sau co về nền | q (FDR) | Ý nghĩa |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `42` → **`96`** | 52.50% | 21/40 | 23.97% | 23.98% | 0.92 | Chưa có bằng chứng lệch khỏi mức nền |
+| 1 | `42` → **`96`** | 52.50% | 21/40 | 23.93% | 23.93% | 0.89 | Chưa có bằng chứng lệch khỏi mức nền |
 | 2 | `82` → **`70`** | 47.83% | 22/46 | 24.04% | 24.04% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 3 | `22` → **`67`** | 47.73% | 21/44 | 24.09% | 24.09% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 4 | `33` → **`80`** | 47.62% | 20/42 | 23.88% | 23.88% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 3 | `33` → **`80`** | 48.78% | 20/41 | 23.88% | 23.88% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 4 | `22` → **`67`** | 47.73% | 21/44 | 24.09% | 24.09% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
 | 5 | `47` → **`22`** | 46.67% | 21/45 | 24.32% | 24.32% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 6 | `27` → **`55`** | 48.57% | 17/35 | 23.25% | 23.25% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 6 | `27` → **`55`** | 48.57% | 17/35 | 23.30% | 23.30% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
 | 7 | `53` → **`07`** | 47.37% | 18/38 | 23.60% | 23.60% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 8 | `31` → **`89`** | 47.37% | 18/38 | 23.90% | 23.90% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 8 | `31` → **`89`** | 47.37% | 18/38 | 23.95% | 23.95% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
 | 9 | `01` → **`71`** | 44.68% | 21/47 | 24.07% | 24.07% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 10 | `27` → **`93`** | 48.57% | 17/35 | 24.46% | 24.46% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 11 | `13` → **`19`** | 46.15% | 18/39 | 24.56% | 24.56% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 12 | `57` → **`54`** | 42.86% | 21/49 | 24.16% | 24.16% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 13 | `81` → **`47`** | 41.67% | 20/48 | 23.20% | 23.21% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 14 | `77` → **`28`** | 40.43% | 19/47 | 22.11% | 22.11% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 15 | `01` → **`33`** | 42.55% | 20/47 | 23.97% | 23.97% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 10 | `27` → **`93`** | 48.57% | 17/35 | 24.51% | 24.51% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 11 | `13` → **`19`** | 46.15% | 18/39 | 24.51% | 24.51% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 12 | `83` → **`27`** | 43.18% | 19/44 | 23.34% | 23.35% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 13 | `57` → **`54`** | 42.86% | 21/49 | 24.14% | 24.14% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 14 | `81` → **`47`** | 41.67% | 20/48 | 23.16% | 23.16% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 15 | `77` → **`28`** | 40.43% | 19/47 | 22.11% | 22.11% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
 
 ### LOTO hôm trước → LOTO hôm sau
 > Xếp theo p tăng dần: ô lệch khỏi mức nền mạnh nhất lên đầu. Không ô nào lệch khỏi mức nền có ý nghĩa sau hiệu chỉnh đa kiểm trên 100 × 100 ô (q nhỏ nhất 0,97): tỉ lệ thô ở đầu bảng là ô may mắn nhất trong cả bảng, ước lượng sau co ≈ mức nền.
 
 | # | Điều kiện → kết quả | Tỷ lệ thô | Về/mẫu | Mức nền | Sau co về nền | q (FDR) | Ý nghĩa |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `96` → **`52`** | 29.11% | 299/1.027 | 24.79% | 24.79% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 2 | `94` → **`10`** | 28.86% | 303/1.050 | 24.65% | 24.65% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 3 | `51` → **`36`** | 28.30% | 272/961 | 24.16% | 24.16% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 4 | `47` → **`80`** | 27.86% | 278/998 | 23.88% | 23.88% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 5 | `22` → **`14`** | 28.08% | 292/1.040 | 24.18% | 24.19% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 6 | `86` → **`87`** | 27.28% | 272/997 | 23.46% | 23.46% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 7 | `76` → **`49`** | 29.17% | 308/1.056 | 25.40% | 25.40% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 8 | `34` → **`04`** | 28.21% | 277/982 | 24.35% | 24.35% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 9 | `03` → **`15`** | 26.57% | 267/1.005 | 22.85% | 22.86% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 10 | `51` → **`62`** | 28.72% | 276/961 | 24.86% | 24.86% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 11 | `29` → **`39`** | 27.88% | 281/1.008 | 24.16% | 24.16% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 12 | `37` → **`71`** | 27.83% | 273/981 | 24.07% | 24.07% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 13 | `69` → **`35`** | 27.91% | 271/971 | 24.25% | 24.26% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 14 | `01` → **`03`** | 26.93% | 276/1.025 | 23.44% | 23.44% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 15 | `61` → **`95`** | 28.24% | 288/1.020 | 24.70% | 24.70% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 1 | `96` → **`52`** | 29.09% | 299/1.028 | 24.81% | 24.82% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 2 | `94` → **`10`** | 28.91% | 303/1.048 | 24.70% | 24.70% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 3 | `22` → **`14`** | 28.19% | 294/1.043 | 24.23% | 24.23% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 4 | `51` → **`36`** | 28.22% | 272/964 | 24.16% | 24.16% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 5 | `47` → **`80`** | 27.83% | 278/999 | 23.88% | 23.88% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 6 | `76` → **`49`** | 29.26% | 309/1.056 | 25.44% | 25.45% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 7 | `34` → **`04`** | 28.13% | 276/981 | 24.32% | 24.33% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 8 | `51` → **`62`** | 28.73% | 277/964 | 24.88% | 24.89% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 9 | `37` → **`71`** | 27.83% | 273/981 | 24.07% | 24.07% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 10 | `86` → **`87`** | 27.15% | 271/998 | 23.46% | 23.46% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 11 | `03` → **`15`** | 26.49% | 266/1.004 | 22.85% | 22.86% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 12 | `29` → **`39`** | 27.83% | 280/1.006 | 24.14% | 24.14% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 13 | `01` → **`03`** | 27.05% | 277/1.024 | 23.46% | 23.46% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 14 | `69` → **`35`** | 27.97% | 271/969 | 24.25% | 24.26% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 15 | `64` → **`23`** | 27.58% | 289/1.048 | 24.11% | 24.12% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
 
 ### Đặc Biệt hôm trước → Đặc Biệt hôm sau
 > Xếp theo p tăng dần: ô lệch khỏi mức nền mạnh nhất lên đầu. Không ô nào lệch khỏi mức nền có ý nghĩa sau hiệu chỉnh đa kiểm trên 100 × 100 ô (q nhỏ nhất 0,97): tỉ lệ thô ở đầu bảng là ô may mắn nhất trong cả bảng, ước lượng sau co ≈ mức nền.
 
 | # | Điều kiện → kết quả | Tỷ lệ thô | Về/mẫu | Mức nền | Sau co về nền | q (FDR) | Ý nghĩa |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `88` → **`93`** | 10.42% | 5/48 | 0.96% | 1.02% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
-| 2 | `27` → **`34`** | 11.43% | 4/35 | 1.00% | 1.05% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 3 | `60` → **`83`** | 9.30% | 4/43 | 1.03% | 1.07% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 4 | `97` → **`98`** | 8.89% | 4/45 | 1.00% | 1.05% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 5 | `45` → **`54`** | 9.52% | 4/42 | 1.17% | 1.21% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 6 | `48` → **`16`** | 8.16% | 4/49 | 1.00% | 1.05% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 7 | `08` → **`83`** | 8.33% | 4/48 | 1.03% | 1.07% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 8 | `04` → **`81`** | 8.70% | 4/46 | 1.10% | 1.14% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 9 | `38` → **`97`** | 8.00% | 4/50 | 1.05% | 1.10% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 10 | `08` → **`81`** | 8.33% | 4/48 | 1.10% | 1.14% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 11 | `01` → **`57`** | 8.51% | 4/47 | 1.14% | 1.19% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 12 | `72` → **`66`** | 10.34% | 3/29 | 0.98% | 1.02% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 13 | `37` → **`53`** | 8.82% | 3/34 | 0.89% | 0.92% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 14 | `74` → **`42`** | 9.09% | 3/33 | 0.93% | 0.97% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
-| 15 | `44` → **`37`** | 7.69% | 3/39 | 0.79% | 0.83% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 1 | `88` → **`93`** | 10.42% | 5/48 | 0.96% | 1.04% | 0.97 | Chưa có bằng chứng lệch khỏi mức nền |
+| 2 | `27` → **`34`** | 11.43% | 4/35 | 1.00% | 1.07% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 3 | `60` → **`83`** | 9.30% | 4/43 | 1.03% | 1.09% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 4 | `97` → **`98`** | 8.89% | 4/45 | 1.00% | 1.07% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 5 | `45` → **`54`** | 9.52% | 4/42 | 1.17% | 1.23% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 6 | `48` → **`16`** | 8.16% | 4/49 | 1.00% | 1.07% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 7 | `08` → **`83`** | 8.33% | 4/48 | 1.03% | 1.09% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 8 | `04` → **`81`** | 8.70% | 4/46 | 1.07% | 1.14% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 9 | `08` → **`81`** | 8.33% | 4/48 | 1.07% | 1.14% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 10 | `38` → **`97`** | 7.84% | 4/51 | 1.05% | 1.11% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 11 | `01` → **`57`** | 8.51% | 4/47 | 1.14% | 1.21% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 12 | `72` → **`66`** | 10.34% | 3/29 | 0.98% | 1.03% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 13 | `37` → **`53`** | 8.82% | 3/34 | 0.89% | 0.94% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 14 | `74` → **`42`** | 9.09% | 3/33 | 0.93% | 0.98% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
+| 15 | `44` → **`37`** | 7.69% | 3/39 | 0.79% | 0.84% | 1.00 | Chưa có bằng chứng lệch khỏi mức nền |
 
 ---
 

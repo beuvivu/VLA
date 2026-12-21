@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from core.atomic_io import atomic_write_bytes
-from core.calendar_alignment import known_non_draw_days
+from core.calendar_alignment import known_non_draw_days, registered_date_moves
 from ensemble.hierarchical_pooling import fit_shrinkage_to_prior
 from core.time_policy import DEFAULT_DRAW_CUTOFF, VIETNAM_TZ, now_vietnam
 from core.xsmb_domain import FIELD_WIDTHS, baseline_rate
@@ -146,6 +146,19 @@ def _fingerprint(frame: pd.DataFrame) -> dict:
         "last_date": frame.iloc[-1]["date"],
         "digest": _digest(frame.to_numpy().tolist()),
     }
+
+
+def _before_corrections(frame: pd.DataFrame) -> pd.DataFrame:
+    moves = registered_date_moves()
+    restored = frame.assign(date=[moves.get(day, day) for day in frame["date"]])
+    return restored.sort_values("date", kind="stable").reset_index(drop=True)
+
+
+def _prefix_holds(old: dict, frame: pd.DataFrame) -> bool:
+    prefix = frame.loc[frame["date"] <= old["last_date"]]
+    if prefix.empty:
+        return False
+    return old in (_fingerprint(prefix), _fingerprint(_before_corrections(prefix)))
 
 
 def _outcomes(mode: str, frame: pd.DataFrame) -> np.ndarray:
@@ -490,10 +503,8 @@ def advance(
     ):
         raise ValueError("Lịch sử chứa kết quả tương lai hoặc kỳ chưa hết giờ quay")
     old_prefix = state["history"]
-    if old_prefix is not None:
-        prefix = frame.loc[frame["date"] <= old_prefix["last_date"]]
-        if prefix.empty or _fingerprint(prefix) != old_prefix:
-            raise ValueError("Tiền tố lịch sử đã bị đổi hoặc bị cắt (history prefix)")
+    if old_prefix is not None and not _prefix_holds(old_prefix, frame):
+        raise ValueError("Tiền tố lịch sử đã bị đổi hoặc bị cắt (history prefix)")
     existing = next((r for r in state["records"] if r["target_date"] == target_date), None)
     if existing is not None:
         if local < _clock(datetime.fromisoformat(existing["generated_at"])):
