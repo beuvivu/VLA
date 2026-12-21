@@ -30,6 +30,56 @@ def test_special_gaps_count_the_cycle_and_the_draws_since_the_last_hit() -> None
     assert gaps["current"][99] == 6 and gaps["hits"][99] == 0
 
 
+def test_position_gaps_take_the_longest_absent_digit_of_each_position() -> None:
+    specials = [str(d) * 5 for d in range(10)] + ["00000", "11111"]
+    draws = [_draw(f"2026-02-{i + 1:02d}", s, []) for i, s in enumerate(specials)]
+    assert page.position_gaps(draws) == [{"digit": 2, "current": 9, "last": 2}] * 5
+    draws.append(_draw("2026-02-13", "23456", []))
+    rows = page.position_gaps(draws)
+    assert rows[0] == {"digit": 3, "current": 9, "last": 3}
+    assert rows[4] == {"digit": 2, "current": 10, "last": 2}
+    short = [_draw("2026-03-01", "12345", []), _draw("2026-03-02", "92340", [])]
+    assert page.position_gaps(short)[0] == {"digit": 0, "current": 2, "last": -1}
+    assert page.position_gaps(short)[4] == {"digit": 1, "current": 2, "last": -1}
+
+
+def test_position_gaps_match_the_current_column_of_the_trend_page() -> None:
+    import numpy as np
+
+    from stats import special_trend as trend
+
+    rng = random.Random(20261221)
+    specials = [f"{rng.randrange(100000):05d}" for _ in range(400)]
+    draws = [_draw(f"d{i:04d}", s, []) for i, s in enumerate(specials)]
+    digits = np.array([[int(c) for c in s] for s in reversed(specials)], dtype=np.int64)
+    current = trend.omissions(digits)[0]
+    for position, row in enumerate(page.position_gaps(draws)):
+        assert row["current"] == current[position].max()
+        assert row["digit"] == int(np.flatnonzero(current[position] == current[position].max())[0])
+        assert specials[row["last"]][position] == str(row["digit"])
+        assert all(s[position] != str(row["digit"]) for s in specials[row["last"] + 1:])
+
+
+def test_the_overview_table_prints_every_position_and_its_last_hit() -> None:
+    specials = [str(d) * 5 for d in range(10)] + ["00000", "11111", "23456"]
+    draws = [_draw(f"2026-02-{i + 1:02d}", s, []) for i, s in enumerate(specials)]
+    table = BeautifulSoup(page.position_table(draws), "html.parser")
+    rows = [[c.get_text(strip=True) for c in tr.find_all(["th", "td"])] for tr in table.select("tbody tr")]
+    assert rows == [
+        ["Chục nghìn", "3", "9", "04/02/2026"],
+        ["Nghìn", "2", "10", "03/02/2026"],
+        ["Trăm", "2", "10", "03/02/2026"],
+        ["Chục", "2", "10", "03/02/2026"],
+        ["Đơn vị", "2", "10", "03/02/2026"],
+    ]
+    first = BeautifulSoup(page.position_table(draws[:10]), "html.parser").select_one("tbody tr")
+    assert [c.get_text(strip=True) for c in first.find_all(["th", "td"])] == ["Chục nghìn", "0", "9", "01/02/2026"]
+    fresh = [_draw("2026-03-01", "12345", [])]
+    rows = [[c.get_text(strip=True) for c in tr.find_all(["th", "td"])]
+            for tr in BeautifulSoup(page.position_table(fresh), "html.parser").select("tbody tr")]
+    assert rows[0] == ["Chục nghìn", "0", "1", "—"]
+
+
 def test_loto_gaps_count_the_draws_missed_between_two_hits() -> None:
     draws = [_draw("2026-01-01", "00000", ["05", "05"]), _draw("2026-01-02", "00000", ["17"]),
              _draw("2026-01-03", "00000", ["17"]), _draw("2026-01-04", "00000", ["05"]),

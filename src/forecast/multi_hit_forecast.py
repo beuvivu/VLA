@@ -11,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 
 from ml import cau_keo_ml as ck
 from soi_cau.bridge_rules import step_matrix
-from core.calendar_alignment import known_non_draw_days
+from core.calendar_alignment import next_draw_date
 from forecast.multi_hit_vip import N_NUMBERS, counts_matrix, draws_from_frame, tie_keys
 from soi_cau.position_bridges import COLUMNS, WIDTHS, load_draws, pair_index, run_lengths
 
@@ -82,16 +82,6 @@ def multi_features(counts: np.ndarray) -> dict[str, np.ndarray]:
         "nhieu_nhay_30": window(30),
         "nhieu_nhay_100": window(100),
     }
-
-
-def next_draw_date(last: str, closed: frozenset[str] | None = None) -> str:
-    closed = known_non_draw_days() if closed is None else closed
-    day = pd.Timestamp(last) + pd.Timedelta(days=1)
-    for _ in range(366):
-        if day.strftime("%Y-%m-%d") not in closed:
-            return day.strftime("%Y-%m-%d")
-        day += pd.Timedelta(days=1)
-    raise ValueError(f"không có kỳ quay nào trong một năm sau {last}")
 
 
 @dataclass

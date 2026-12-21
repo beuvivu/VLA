@@ -88,6 +88,10 @@ def _brief(filename: str) -> tuple[str, str]:
         return 'Công cụ in & lưu', 'Chọn số lượng và kiểu chữ, xem trước phôi tuần rồi dùng các nút in hoặc tải ảnh ngay bên dưới.'
     if filename.startswith(('soi-cau-', 'soi-path-')):
         return 'Soi cầu · đối chiếu vị trí', 'Chọn mốc dữ liệu và điều kiện, đọc phân bố rồi mở từng số để đối chiếu đường cầu với kết quả gốc.'
+    if filename == 'tao-dan.html':
+        return 'Công cụ tạo dàn', 'Chọn một công cụ, lọc hoặc nhập dàn rồi chép kết quả. Chỉ bộ lọc «Loại theo thống kê» đọc sổ kết quả đã lưu.'
+    if filename == 'dan-dac-biet.html':
+        return 'Dàn theo phương pháp', 'Chọn phương pháp và cỡ dàn, đọc thành tích đi tiến so với chọn bừa trước khi dùng dàn; bấm một ô của bảng cuối trang để chuyển sang đúng phương pháp ấy.'
     if filename == 'du-doan-ky-toi.html':
         return 'Dự báo kỳ tới', 'Đọc Đặc Biệt trước rồi LOTO. Mỗi danh sách kèm luật trúng, xác suất chọn bừa và thành tích đã chấm; bấm một số trên bản đồ để xem danh sách nào nêu nó.'
     if filename == 'research-lab.html':
@@ -100,6 +104,10 @@ def _guide(filename: str) -> str:
     links = [('tan-suat-loto.html', 'Tần suất LOTO'), ('soi-cau-vi-tri.html', 'Đối chiếu vị trí'), ('model-quality.html', 'Kiểm chứng mô hình')]
     if filename == 'tao-phoi-tuan.html':
         links = [('bang-dac-biet.html', 'Bảng Đặc Biệt'), ('tan-suat-loto.html', 'Tần suất LOTO')]
+    if filename == 'tao-dan.html':
+        links = [('tao-phoi-tuan.html', 'Tạo phôi tuần'), ('lo-gan.html', 'Lô gan'), ('chu-ky-dac-biet.html', 'Chu kỳ Đặc Biệt')]
+    if filename == 'dan-dac-biet.html':
+        links = [('xu-huong-dac-biet.html', 'Xu hướng Đặc Biệt'), ('du-doan-ky-toi.html', 'Dự đoán kỳ tới'), ('model-quality.html', 'Kiểm chứng mô hình')]
     if filename == 'du-doan-ky-toi.html':
         links = [('live.html', 'Đối chiếu trực tiếp'), ('model-quality.html', 'Kiểm chứng mô hình'), ('thong-ke.html', 'Tổng quan thống kê')]
     anchors = ''.join(f'<a href="{href}">{text}<span aria-hidden="true"> ↗</span></a>' for href, text in links if href != filename)
