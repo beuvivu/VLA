@@ -187,3 +187,69 @@ def test_a_page_is_read_as_utf8_and_abandoned_past_the_total_deadline(monkeypatc
     trickle = _Response(200, [b"x"] * 10, clock=clock)
     assert cc.fetch_with_deadline(_Session(trickle), "u", deadline=45.0) == ""
     assert clock[0] == 50.0
+
+
+def _shifted(ledger: dict[date, dict[str, str]], day: date, to: date) -> dict[date, dict[str, str]]:
+    moved = {other: row for other, row in ledger.items() if other != day}
+    moved[to] = ledger[day]
+    return moved
+
+
+def _latest_drawn(ledger: dict[date, dict[str, str]]):
+    def get(url: str) -> str:
+        if "minhngoc" in url:
+            return _minhngoc_page(ledger)
+        asked = date(*reversed([int(part) for part in url.rsplit("/", 1)[1].removesuffix(".html").split("-")]))
+        shown = max(day for day in ledger if day <= asked)
+        return _mketqua_page(shown, ledger[shown])
+    return get
+
+
+@pytest.mark.parametrize("reader", ["minhngoc", "mketqua"])
+def test_a_draw_the_ledger_dates_after_a_break_is_reported_where_the_source_dates_it(
+        ledger: dict[date, dict[str, str]], reader: str) -> None:
+    days = cc.calendar_days(date(2024, 6, 9), date(2024, 6, 19))
+    other = cc.READERS[reader](days, _latest_drawn(ledger), lambda: None)
+    assert other == ledger
+    late = _shifted(ledger, date(2024, 6, 15), date(2024, 6, 19))
+    result = cc.compare(late, other)
+    assert result["differences"] == []
+    assert result["moved"] == [(date(2024, 6, 19), date(2024, 6, 15))]
+    assert result["extra"] == [date(2024, 6, 15)] and result["missing"] == [date(2024, 6, 19)]
+    assert cc.disagrees(result) and not cc.disagrees(cc.compare(ledger, other))
+    lines = cc.report(reader, late, other)
+    assert f"   LỆCH NGÀY: sổ ghi kỳ ĐB {ledger[date(2024, 6, 15)]['special']} ở 2024-06-19 (Thứ Tư), " \
+           f"{reader} ghi cùng 27 ô ở 2024-06-15 (Thứ Bảy)" in lines
+
+
+def test_a_source_that_repeats_a_draw_on_two_days_is_flagged(ledger: dict[date, dict[str, str]]) -> None:
+    twice = dict(ledger)
+    twice[date(2024, 6, 16)] = ledger[date(2024, 6, 15)]
+    result = cc.compare(ledger, twice)
+    assert result["repeated"] == [[date(2024, 6, 15), date(2024, 6, 16)]]
+    assert cc.disagrees(result)
+
+
+def _write_ledger(path: Path, rows: dict[date, dict[str, str]]) -> Path:
+    lines = [",".join(("date", *cc.FIELDS))]
+    lines += [",".join((day.isoformat(), *(row[field] for field in cc.FIELDS))) for day, row in sorted(rows.items())]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def test_main_asks_about_every_calendar_day_and_fails_on_a_moved_draw(
+        ledger: dict[date, dict[str, str]], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str]) -> None:
+    asked: list[list[date]] = []
+
+    def reader(days: list[date], get: object, pause: object) -> dict[date, dict[str, str]]:
+        asked.append(list(days))
+        return dict(ledger)
+
+    monkeypatch.setitem(cc.READERS, "mketqua", reader)
+    argv = ["--start", "2024-06-09", "--end", "2024-06-19", "--source", "mketqua"]
+    late = _write_ledger(tmp_path / "late.csv", _shifted(ledger, date(2024, 6, 15), date(2024, 6, 19)))
+    assert cc.main([*argv, "--ledger", str(late)]) == 1
+    assert asked == [cc.calendar_days(date(2024, 6, 9), date(2024, 6, 19))]
+    assert "LỆCH NGÀY" in capsys.readouterr().out
+    assert cc.main([*argv, "--ledger", str(_write_ledger(tmp_path / "same.csv", ledger))]) == 0

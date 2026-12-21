@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from core.xsmb_schedule import WEEKDAY_NAMES
 from ingest.sources import (
     EXPECTED_COUNTS,
     EXPECTED_WIDTHS,
@@ -88,6 +89,17 @@ def read_ledger(path: Path, start: date, end: date) -> dict[date, dict[str, str]
     return rows
 
 
+def calendar_days(start: date, end: date) -> list[date]:
+    return [start + timedelta(days=offset) for offset in range((end - start).days + 1)]
+
+
+def within(found: dict[date, dict[str, str]], days: list[date]) -> dict[date, dict[str, str]]:
+    if not days:
+        return {}
+    low, high = min(days), max(days)
+    return {day: found[day] for day in sorted(found) if low <= day <= high}
+
+
 def minhngoc_anchors(days: Iterable[date]) -> list[date]:
     pending = sorted(set(days), reverse=True)
     anchors: list[date] = []
@@ -140,7 +152,7 @@ def read_minhngoc(days: list[date], get: Callable[[str], str], pause: Callable[[
             pause()
         for day, row in _page_days(source.date_url(anchor), get, _MN_DAY).items():
             found.setdefault(day, row)
-    return {day: found[day] for day in days if day in found}
+    return within(found, days)
 
 
 def read_mketqua(days: list[date], get: Callable[[str], str], pause: Callable[[], None]) -> dict[date, dict[str, str]]:
@@ -148,13 +160,16 @@ def read_mketqua(days: list[date], get: Callable[[str], str], pause: Callable[[]
     for n, day in enumerate(sorted(days, reverse=True)):
         if n:
             pause()
-        rows = _page_days(source.date_url(day), get, _MK_DAY)
-        if day in rows:
-            found[day] = rows[day]
-    return found
+        for shown, row in _page_days(source.date_url(day), get, _MK_DAY).items():
+            found.setdefault(shown, row)
+    return within(found, days)
 
 
 READERS: dict[str, Callable[..., dict[date, dict[str, str]]]] = {"minhngoc": read_minhngoc, "mketqua": read_mketqua}
+
+
+def signature(row: dict[str, str]) -> tuple[str, ...]:
+    return tuple(row[field] for field in FIELDS)
 
 
 def compare(ledger: dict[date, dict[str, str]], other: dict[date, dict[str, str]]) -> dict[str, object]:
@@ -162,13 +177,28 @@ def compare(ledger: dict[date, dict[str, str]], other: dict[date, dict[str, str]
                    for day in sorted(other) if day in ledger
                    for field in FIELDS if ledger[day][field] != other[day][field]]
     compared = [day for day in sorted(other) if day in ledger]
+    placed: dict[tuple[str, ...], list[date]] = {}
+    for day in sorted(other):
+        placed.setdefault(signature(other[day]), []).append(day)
     return {
         "draws": len(compared),
         "cells": len(compared) * len(FIELDS),
         "matching_draws": len(compared) - len({day for day, *_ in differences}),
         "differences": differences,
         "missing": sorted(set(ledger) - set(other)),
+        "moved": [(day, elsewhere) for day in sorted(ledger)
+                  for elsewhere in placed.get(signature(ledger[day]), []) if elsewhere != day],
+        "extra": sorted(set(other) - set(ledger)),
+        "repeated": [days for days in placed.values() if len(days) > 1],
     }
+
+
+def disagrees(result: dict[str, object]) -> bool:
+    return bool(result["differences"] or result["moved"] or result["extra"] or result["repeated"])
+
+
+def _day(day: date) -> str:
+    return f"{day} ({WEEKDAY_NAMES[day.weekday()]})"
 
 
 def units_digits(rows: dict[date, dict[str, str]]) -> tuple[list[int], float]:
@@ -182,12 +212,17 @@ def units_digits(rows: dict[date, dict[str, str]]) -> tuple[list[int], float]:
 def report(name: str, ledger: dict[date, dict[str, str]], other: dict[date, dict[str, str]]) -> list[str]:
     result = compare(ledger, other)
     lines = [
-        f"== {name}: đọc được {len(other)}/{len(ledger)} kỳ; so {result['draws']} kỳ, {result['cells']} ô; "
-        f"{result['matching_draws']} kỳ trùng đủ 27 ô; {len(result['differences'])} ô khác",
+        f"== {name}: đọc được {len(other)} kỳ trong dải (sổ có {len(ledger)}); so {result['draws']} kỳ chung, "
+        f"{result['cells']} ô; {result['matching_draws']} kỳ trùng đủ 27 ô; {len(result['differences'])} ô khác",
     ]
     lines += [f"   KHÁC {day} {field}: sổ={mine} {name}={theirs}" for day, field, mine, theirs in result["differences"]]
+    lines += [f"   LỆCH NGÀY: sổ ghi kỳ ĐB {ledger[day]['special']} ở {_day(day)}, {name} ghi cùng 27 ô ở {_day(elsewhere)}"
+              for day, elsewhere in result["moved"]]
+    lines += [f"   {name} có kỳ {_day(day)} (ĐB {other[day]['special']}) mà sổ không có" for day in result["extra"]]
+    lines += [f"   {name} ghi cùng 27 ô ở nhiều ngày: " + ", ".join(map(str, days)) for days in result["repeated"]]
     if result["missing"]:
-        lines.append(f"   không đọc được {len(result['missing'])} kỳ: " + ", ".join(map(str, result["missing"])))
+        lines.append(f"   {name} không cho {len(result['missing'])} kỳ của sổ (trang lỗi hoặc không ghi kỳ ấy): "
+                     + ", ".join(map(str, result["missing"])))
     observed, chi2 = units_digits(other)
     lines.append(f"   lồng đơn vị trên bản ghi của {name}: {observed}, χ² = {chi2:.2f} (9 bậc tự do)")
     return lines
@@ -218,13 +253,14 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(random.uniform(*DELAY_RANGE))
 
     exit_code = 0
+    days = calendar_days(args.start, args.end)
     for name in dict.fromkeys(args.source):
         began = time.monotonic()
-        other = READERS[name](sorted(ledger), get, pause)
+        other = READERS[name](days, get, pause)
         print(f"   ({name}: {time.monotonic() - began:.0f}s)", flush=True)
         for line in report(name, ledger, other):
             print(line, flush=True)
-        if compare(ledger, other)["differences"]:
+        if disagrees(compare(ledger, other)):
             exit_code = 1
     return exit_code
 

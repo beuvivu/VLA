@@ -5,6 +5,7 @@ import importlib
 import json
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -580,3 +581,68 @@ def test_a_real_change_to_a_settled_score_is_still_rejected(online, tmp_path):
     scores["mixture"]["logloss"] *= 1 + 1e-9
     with pytest.raises(ValueError, match="lệch khỏi vector đóng băng"):
         online.save_state(tmp_path / "tampered.json", state)
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SHIPPED_LEARNERS = (
+    ("de.json", "de", "legacy"),
+    ("loto.json", "loto", "legacy"),
+    ("agents_de.json", "de", "agents"),
+    ("agents_loto.json", "loto", "agents"),
+)
+
+
+def _moved_history():
+    drawn = history(21)
+    drawn = drawn.loc[~drawn["date"].isin(["2025-01-05", "2025-01-06", "2025-01-07"])].reset_index(drop=True)
+    wrong = drawn.assign(date=drawn["date"].replace({"2025-01-04": "2025-01-07"}))
+    return wrong, drawn
+
+
+@pytest.mark.parametrize(
+    ("moves", "accepted"),
+    [
+        ({"2025-01-04": "2025-01-07"}, True),
+        ({}, False),
+        ({"2025-01-04": "2025-01-06"}, False),
+        ({"2025-01-07": "2025-01-04"}, False),
+    ],
+    ids=["đã đăng ký", "chưa đăng ký", "sai ngày cũ", "ngược chiều"],
+)
+def test_only_a_registered_date_move_may_change_the_history_prefix(online, monkeypatch, moves, accepted):
+    wrong, fixed = _moved_history()
+    state, _ = issue(online, online.new_state("de"), wrong.iloc[:10])
+    monkeypatch.setattr(online, "registered_date_moves", lambda: moves)
+    if not accepted:
+        with pytest.raises(ValueError, match="prefix"):
+            issue(online, state, fixed.iloc[:11])
+        return
+    state, record = issue(online, state, fixed.iloc[:11])
+    anchored = online._fingerprint(online._history(fixed.iloc[:11]))
+    assert record["anchor_fingerprint"] == state["history"] == anchored
+    monkeypatch.setattr(online, "registered_date_moves", lambda: {})
+    issue(online, state, fixed.iloc[:12])
+
+
+def test_a_registered_date_move_does_not_let_a_changed_cell_through(online, monkeypatch):
+    wrong, fixed = _moved_history()
+    state, _ = issue(online, online.new_state("de"), wrong.iloc[:10])
+    monkeypatch.setattr(online, "registered_date_moves", lambda: {"2025-01-04": "2025-01-07"})
+    moved = fixed["date"] == "2025-01-04"
+    fixed.loc[moved, "prize1"] = (fixed.loc[moved, "prize1"] + 1) % 10**5
+    with pytest.raises(ValueError, match="prefix"):
+        issue(online, state, fixed.iloc[:11])
+
+
+@pytest.mark.parametrize(("name", "mode", "profile"), SHIPPED_LEARNERS)
+def test_every_shipped_learner_accepts_the_shipped_history(online, name, mode, profile):
+    folder = ROOT / "data" / "forecast" / "online"
+    active = {path.name for path in folder.glob("*.json") if "." not in path.stem}
+    assert active == {learner[0] for learner in SHIPPED_LEARNERS}
+    state = online.load_state(folder / name, mode, profile=profile)
+    frame = online._history(pd.read_csv(ROOT / "data" / "xsmb.csv", dtype={"date": str}))
+    assert state["history"] is not None
+    assert online._prefix_holds(state["history"], frame), (
+        f"{name}: tiền tố lịch sử trong sổ khác data/xsmb.csv, lượt pipeline kế tiếp sẽ dừng ở bộ học trực "
+        "tuyến. Dời ngày một kỳ đã lưu thì đăng ký vào data/date_corrections.json."
+    )

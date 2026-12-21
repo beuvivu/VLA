@@ -2,8 +2,9 @@ from __future__ import annotations
 
 
 import json
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from functools import lru_cache
+from types import MappingProxyType
 
 import numpy as np
 import pandas as pd
@@ -68,6 +69,15 @@ def known_non_draw_days() -> frozenset[str]:
         return frozenset()
     payload = json.loads(path.read_text(encoding="utf-8"))
     return frozenset(payload.get("ngay_khong_quay", ()))
+
+
+@lru_cache(maxsize=1)
+def registered_date_moves() -> Mapping[str, str]:
+    path = REPO_ROOT / "data" / "date_corrections.json"
+    if not path.exists():
+        return MappingProxyType({})
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return MappingProxyType({entry["den"]: entry["tu"] for entry in payload.get("doi_ngay", ())})
 
 
 def unexpected_gap_dates(

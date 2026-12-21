@@ -1,0 +1,41 @@
+{
+  "_ghi_chu": "Đính chính NGÀY của kỳ đã lưu trong sổ chuẩn (data/xsmb*). Mỗi mục là một kỳ quay mà sổ từng ghi ở ngày `tu` và nay ghi ở ngày `den`; 27 ô không đổi, chỉ ngày đổi. Chỉ thêm mục khi ít nhất hai nơi ghi độc lập đặt kỳ ở ngày `den` (diagnose-live-sources.yml với crosscheck_start). Bộ học trực tuyến (online_learning.advance) nhận tiền tố lịch sử khác sổ của nó ĐÚNG bằng các lần dời ngày này rồi neo lại ở lần dự báo kế tiếp; mọi thay đổi khác của tiền tố vẫn bị từ chối. Không dùng tệp này để sửa ô.",
+  "doi_ngay": [
+    {
+      "tu": "2015-02-21",
+      "den": "2015-02-17",
+      "giai_dac_biet": "29111",
+      "kiem_ngay": "2026-12-20",
+      "doi_chieu": "diagnose-live-sources.yml run 50624753316: hai nơi ghi độc lập trùng đủ 27 ô ở ngày `den`"
+    },
+    {
+      "tu": "2016-02-10",
+      "den": "2016-02-06",
+      "giai_dac_biet": "90033",
+      "kiem_ngay": "2026-12-20",
+      "doi_chieu": "diagnose-live-sources.yml run 50624883274: hai nơi ghi độc lập trùng đủ 27 ô ở ngày `den`"
+    },
+    {
+      "tu": "2017-01-30",
+      "den": "2017-01-26",
+      "giai_dac_biet": "40519",
+      "kiem_ngay": "2026-12-20",
+      "doi_chieu": "diagnose-live-sources.yml run 50625003899: hai nơi ghi độc lập trùng đủ 27 ô ở ngày `den`"
+    },
+    {
+      "tu": "2018-02-18",
+      "den": "2018-02-14",
+      "giai_dac_biet": "83871",
+      "kiem_ngay": "2026-12-20",
+      "doi_chieu": "diagnose-live-sources.yml run 50625124046: hai nơi ghi độc lập trùng đủ 27 ô ở ngày `den`"
+    },
+    {
+      "tu": "2019-02-07",
+      "den": "2019-02-03",
+      "giai_dac_biet": "61090",
+      "kiem_ngay": "2026-12-20",
+      "doi_chieu": "diagnose-live-sources.yml run 50625248061: hai nơi ghi độc lập trùng đủ 27 ô ở ngày `den`"
+    }
+  ],
+  "tai_lieu": "documentation/qa/2026-12-20-ngay-tet-2015-2019.md"
+}

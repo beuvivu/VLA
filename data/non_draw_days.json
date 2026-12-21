@@ -2,26 +2,26 @@
   "_ghi_chu": "Những ngày XSMB KHÔNG quay. Vào các ngày này trang nguồn vẫn trả kết quả gần nhất, nên trình cào từng ghi lại như thể đó là kỳ của ngày ấy — 50 bản ghi bịa, trong đó 4 bản đã lọt qua cả kiểm đồng thuận hai nguồn. Danh sách này cho phép kiểm tra chuỗi ngày phân biệt 'không quay' (hợp lệ) với 'cào hụt' (phải báo lỗi).",
   "_phat_hien": "Suy ra từ dữ liệu chứ không tra lịch: hai kỳ liền kề trùng khít có xác suất 10^-107 (107 chữ số giải), nên trùng khít luôn là hiện vật.",
   "ngay_khong_quay": [
-    "2015-02-17",
     "2015-02-18",
     "2015-02-19",
     "2015-02-20",
-    "2016-02-06",
+    "2015-02-21",
     "2016-02-07",
     "2016-02-08",
     "2016-02-09",
-    "2017-01-26",
+    "2016-02-10",
     "2017-01-27",
     "2017-01-28",
     "2017-01-29",
-    "2018-02-14",
+    "2017-01-30",
     "2018-02-15",
     "2018-02-16",
     "2018-02-17",
-    "2019-02-03",
+    "2018-02-18",
     "2019-02-04",
     "2019-02-05",
     "2019-02-06",
+    "2019-02-07",
     "2020-01-24",
     "2020-01-25",
     "2020-01-26",
@@ -73,5 +73,5 @@
     "2026-02-18",
     "2026-02-19"
   ],
-  "_nguon_2015_2019": "20 ngày 2015-2019 do lần backfill 2026-09-16 (run 35086529783) tự phát hiện: trình cào ĐÃ hỏi nguồn từng ngày, nguồn trả về bộ số TRÙNG KHÍT với kỳ quay thật kế tiếp (2015-02-21, 2016-02-10, 2017-01-30, ...), nên bị loại theo đúng quy tắc 10^-107 ở trên. Đây là 'không quay', không phải 'cào hụt'."
+  "_nguon_2015_2019": "20 ngày 2015-2019 là kỳ nghỉ Tết mỗi năm: từ ngày cuối năm âm lịch tới hết mùng 3, như mọi năm 2020-2026. Lần backfill 2026-09-16 (run 35086529783) hỏi nguồn từ ngày mới về ngày cũ và loại mọi kỳ trùng khít một kỳ đã lưu, nên bộ số của kỳ quay cuối trước Tết bị giữ ở mùng 3 (ngày CUỐI của chuỗi trùng), còn ngày quay thật bị khai là không quay. Ngày 20-12-2026 năm kỳ được dời về ngày quay thật (2015-02-17, 2016-02-06, 2017-01-26, 2018-02-14, 2019-02-03) sau khi đối chiếu với hai nơi ghi độc lập. Luật: trong một chuỗi ngày nguồn trả bộ số trùng khít, ngày ĐẦU là kỳ quay thật, vì trang của ngày không quay hiện kỳ gần nhất ĐÃ quay (backfill_history.repeated_draw_dates). Chi tiết: documentation/qa/2026-12-20-ngay-tet-2015-2019.md."
 }
