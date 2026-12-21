@@ -2,8 +2,8 @@
   "schema_version": 1,
   "data_through": "2026-12-20",
   "summary": {
-    "gated": 7,
-    "production": 7,
+    "gated": 6,
+    "production": 8,
     "shadow": 6
   },
   "models": [
@@ -460,7 +460,7 @@
       "mode": "de",
       "role": "Thành phần ML",
       "artifact": "models/ml_de.joblib",
-      "artifact_sha256": "d08b77ab0985e7b559c750ec07236b2458f9f84cc6a2af0e85fda3f5ed25a1a3",
+      "artifact_sha256": "4482bfc8619bd33ad2d2775fe62a8d00d3926d87b64c9787a361565d3a4126a4",
       "definition": {
         "model_type": "platt_temporal_hgb",
         "feature_schema_version": 2,
@@ -491,19 +491,19 @@
         }
       },
       "validation": {
-        "val_logloss": 0.055600744455,
-        "val_brier": 0.009891478617,
+        "val_logloss": 0.05564057661,
+        "val_brier": 0.009892103425,
         "baseline_logloss": 0.056001534355,
         "baseline_brier": 0.0099,
-        "logloss_skill": 0.00715676641,
-        "brier_skill": 0.000860745711,
+        "logloss_skill": 0.006445497419,
+        "brier_skill": 0.000797633833,
         "quality_pass": true,
-        "model_trust": 0.017214914229,
-        "selection_logloss": 0.056012958509,
-        "selection_brier": 0.009900383404
+        "model_trust": 0.015952676664,
+        "selection_logloss": 0.05605041389,
+        "selection_brier": 0.009900884437
       },
       "deployment": "production",
-      "deployment_reason": "trust 1,72%: xác suất công bố của thành phần ML là 1,72% xác suất thô cộng phần còn lại ở mức nền",
+      "deployment_reason": "trust 1,6%: xác suất công bố của thành phần ML là 1,6% xác suất thô cộng phần còn lại ở mức nền",
       "continuous_trust": true
     },
     {
@@ -512,7 +512,7 @@
       "mode": "loto",
       "role": "Thành phần ML",
       "artifact": "models/ml_loto.joblib",
-      "artifact_sha256": "94b091fbca44d55c6e8692bd0d7dc2210b549f43fb4699f5f83a288e0b5415c0",
+      "artifact_sha256": "4fd4578dd960c5627f6f7db001e0276ad1304e6fa38548fb784f3e9b80361dad",
       "definition": {
         "model_type": "platt_temporal_hgb",
         "feature_schema_version": 2,
@@ -534,28 +534,28 @@
         "selection_start": "2026-09-21 00:00:00",
         "val_start": "2026-11-05 00:00:00",
         "selected_candidate": {
-          "name": "balanced",
-          "max_depth": 3,
-          "learning_rate": 0.04,
-          "max_iter": 220,
-          "l2_regularization": 0.6,
-          "min_samples_leaf": 20
+          "name": "shallow_smooth",
+          "max_depth": 2,
+          "learning_rate": 0.05,
+          "max_iter": 180,
+          "l2_regularization": 0.45,
+          "min_samples_leaf": 25
         }
       },
       "validation": {
-        "val_logloss": 0.54956353482,
-        "val_brier": 0.181715470554,
+        "val_logloss": 0.549535520701,
+        "val_brier": 0.181704671575,
         "baseline_logloss": 0.549539665447,
         "baseline_brier": 0.181705441522,
-        "logloss_skill": -4.3435214e-05,
-        "brier_skill": -5.5193899e-05,
-        "quality_pass": false,
-        "model_trust": 0.0,
-        "selection_logloss": 0.549469165548,
-        "selection_brier": 0.181679741168
+        "logloss_skill": 7.542215e-06,
+        "brier_skill": 4.237337e-06,
+        "quality_pass": true,
+        "model_trust": 8.4746733e-05,
+        "selection_logloss": 0.549506297831,
+        "selection_brier": 0.181693158548
       },
-      "deployment": "gated",
-      "deployment_reason": "trust 0: kỹ năng thẩm định không dương, xác suất công bố của thành phần ML bằng mức nền",
+      "deployment": "production",
+      "deployment_reason": "trust 0,00847%: xác suất công bố của thành phần ML là 0,00847% xác suất thô cộng phần còn lại ở mức nền",
       "continuous_trust": true
     },
     {
