@@ -22,9 +22,9 @@ classifiers = [
 dependencies = [
   "numpy>=2.0,<3",
   "scipy>=1.11",
-  "scikit-learn>=1.4",
+  "scikit-learn>=1.10.0",
   "pydantic>=2.14.4,<3",
-  "pydantic-settings>=2.16.0",
+  "pydantic-settings>=2.16.4",
   "httpx[socks]>=0.27",
   "sqlalchemy>=2.1.10,<3",
   "beautifulsoup4>=4.12",
@@ -34,7 +34,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.2", "ruff>=0.6", "mypy>=2.4.1", "pyyaml>=6"]
+dev = ["pytest>=8.2", "ruff>=0.6", "mypy>=2.4.1", "pyyaml>=6.0.5"]
 crawler = ["curl_cffi>=0.13,<1"]
 postgres = ["psycopg[binary]>=3.2,<4"]
 ml = ["xgboost>=2.0,<4", "lightgbm>=4.0,<5"]

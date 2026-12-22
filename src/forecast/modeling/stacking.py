@@ -95,7 +95,7 @@ def _base_learners() -> list[tuple[str, object]]:
         ),
         (
             "linear",
-            LogisticRegression(max_iter=1000, C=0.5, random_state=20260906),
+            LogisticRegression(max_iter=1000, alpha=2.0, random_state=20260906),
         ),
     ]
 

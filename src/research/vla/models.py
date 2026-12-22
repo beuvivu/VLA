@@ -90,7 +90,7 @@ class Calibrator:
     def fit(self, p: np.ndarray, y: np.ndarray) -> Calibrator:
         p, y = p.reshape(-1), y.reshape(-1)
         if self.method == "platt":
-            self._model = LogisticRegression(C=1e6, max_iter=1000).fit(logit(p)[:, None], y)
+            self._model = LogisticRegression(alpha=1e-6, max_iter=1000).fit(logit(p)[:, None], y)
         elif self.method == "isotonic":
             self._model = IsotonicRegression(y_min=EPS, y_max=1 - EPS, out_of_bounds="clip").fit(p, y)
         return self

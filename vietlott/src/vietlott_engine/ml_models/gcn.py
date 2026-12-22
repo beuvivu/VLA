@@ -208,6 +208,6 @@ def _logistic_predict(snaps: Snapshots, t0: int, t1: int, t2: int) -> np.ndarray
     n, f = snaps.x.shape[1], snaps.x.shape[2]
     x_train = snaps.x[t0:t1].reshape(-1, f)
     y_train = snaps.y[t0:t1].reshape(-1)
-    clf = LogisticRegression(C=0.1, max_iter=500)
+    clf = LogisticRegression(alpha=10.0, max_iter=500)
     clf.fit(x_train, y_train)
     return clf.predict_proba(snaps.x[t1:t2].reshape(-1, f))[:, 1].reshape(t2 - t1, n)
