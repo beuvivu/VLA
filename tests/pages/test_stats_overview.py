@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 from scipy.stats import chisquare
 
 from pages import build_stats_overview as page
+from pages.build_stat_pages import PAGES as STAT_PAGES, render_page
 from web.ui_theme import SITE_NAV_SECTIONS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -172,6 +173,19 @@ def test_the_overview_links_every_page_of_the_statistics_menu() -> None:
     hub = published.select_one('[data-hub="stats"]')
     links = {a["href"].split("#")[0] for a in hub.select("a[href]")}
     assert menu <= links, sorted(menu - links)
+
+
+@pytest.mark.parametrize("slug", ["cau-giai-dac-biet", "cap-lon-loto"])
+def test_the_family_link_lands_on_the_family_table(slug: str) -> None:
+    href = BeautifulSoup(page.family_link(f"{slug}.html", "Bộ"), "html.parser").a["href"]
+    target, ident = href.split("#")
+    assert target == f"{slug}.html"
+    spec = next(item for item in STAT_PAGES if item.slug == slug)
+    draws = [{"d": "2026-10-01", "s": "00007", "n": ["07"] * 27}]
+    heading = BeautifulSoup(render_page(spec, draws, generated=""), "html.parser").find(id=ident)
+    assert heading is not None and heading.find_parent("section").select_one("table#sp-bo") is not None
+    published = BeautifulSoup((ROOT / "docs" / page.PAGE).read_text(encoding="utf-8"), "html.parser")
+    assert published.select_one(f'[data-hub="stats"] a[href="{href}"]') is not None
 
 
 def test_the_published_overview_reads_special_first_then_loto() -> None:

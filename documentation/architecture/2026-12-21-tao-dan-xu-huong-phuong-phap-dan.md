@@ -13,8 +13,9 @@ Ba trang mới:
 | `docs/xu-huong-dac-biet.html` «Xu hướng Đặc Biệt» | Thống kê › Đặc Biệt | `stats.special_trend` | `pages.build_special_trend` | `web/templates/special_trend.js` |
 | `docs/dan-dac-biet.html` «Dàn Đặc Biệt theo phương pháp» | Dự báo › Tham khảo theo lịch sử | `forecast.special_methods` | `pages.build_special_methods` | `web/templates/special_methods.js` |
 
-Phần không làm: thẻ thống kê của trang tham chiếu (VLA đã có cả nhóm «Thống kê»), ô kết quả trực tiếp (VLA có trang Live),
-bộ đếm lượt xem, ủng hộ, trang quản trị và lớp chống máy của nó.
+Phần không làm: ô kết quả trực tiếp (VLA có trang Live), bộ đếm lượt xem, ủng hộ, trang quản trị và lớp chống máy của nó.
+Thẻ thống kê của trang tham chiếu không cần trang riêng: VLA đã có số liệu ấy trong nhóm «Thống kê», trừ bảng theo 15 bộ số,
+được thêm ngày 22-12-2026 (mục 4).
 
 ## 1. Tạo dàn
 
@@ -45,6 +46,8 @@ Chỗ VLA làm khác trang tham chiếu (cố ý):
   rỗng.
 - Số nhập vào được bỏ trùng. Số đếm của ba dàn dư chia 3 và nhãn «Tổng tài» in đúng tập mà chúng chứa.
 - Ghép xiên từ chối kết quả quá 30 000 bộ để trình duyệt không treo. Tách dàn 4D đọc thêm «càng 3D».
+- Tiêu chí «LOTO hot» lấy từ ô nhập tay. Trang tham chiếu điền sẵn ô ấy bằng danh sách lấy từ máy chủ của nó. Danh sách ấy
+  không kèm công thức nên VLA không dựng lại được. Nút «Chuẩn hoá số» làm đúng việc của trang tham chiếu.
 
 ## 2. Xu hướng Đặc Biệt
 
@@ -119,4 +122,39 @@ cũng trong mức của chọn bừa (p Holm nhỏ nhất 0,79). Muốn đưa m�
 
 Đổi định nghĩa một phương pháp, `LEVELS` hay `START` thì tăng `VERSION`.
 
-Kiểm chứng: `documentation/qa/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`.
+## 4. Thống kê theo 15 bộ số — 22-12-2026
+
+Bảng `#sp-bo` nằm trên hai trang có sẵn: `cau-giai-dac-biet.html` (hai số cuối Đặc Biệt) và `cap-lon-loto.html` (LOTO).
+`thong-ke.html` có liên kết tới từng bảng. Mã ở `renderFamilies` của `web/templates/stat_pages.js`. Bộ lấy từ bảng tra
+`BO_LOOKUP` của các trang ấy, và phép kiểm so nó với `core.number_reference.unique_bo_catalog`: 10 bộ có 8 số, 5 bộ có 4 số.
+
+| Cột | Cách tính |
+| --- | --- |
+| Lượt trong dải | tổng lượt của mọi số trong bộ, trên dải kỳ đang chọn |
+| Mức chọn bừa | số kỳ trong dải × số giải được đếm mỗi kỳ (Đặc Biệt 1, LOTO 27) × cỡ bộ ÷ 100 |
+| 7, 10, 30, 100 kỳ cuối | tổng lượt của bộ trong các kỳ gần nhất, lùi từ kỳ cuối của dải; sổ ngắn hơn cửa sổ thì in «—» |
+| Bộ chưa về | số kỳ chưa về nhỏ nhất trong các số của bộ, tức số kỳ kể từ lần gần nhất một số bất kỳ của bộ về |
+| Số gan nhất | số kỳ chưa về lớn nhất trong bộ, kèm số ấy; hoà thì lấy số nhỏ hơn |
+
+Hai cột cuối là «gan nhỏ / gan lớn nhất» của trang tham chiếu, đổi tên cho rõ và in kèm số. Cột «Mức chọn bừa» là phần VLA
+thêm: cỡ bộ khác nhau nên không so lượt trần được. Số kỳ chưa về đếm trên toàn sổ tới kỳ cuối của dải, không dừng ở mép dải.
+
+Phần còn lại của thẻ thống kê ở trang tham chiếu và chỗ có nó trong VLA:
+
+| Trang tham chiếu | VLA |
+| --- | --- |
+| Bảng 100 số: số kỳ vắng, tần suất theo cửa sổ | «Chu kỳ Đặc Biệt», «Tần suất Đặc Biệt», «Lô gan», «Tần suất LOTO»; cửa sổ là dải kỳ đang chọn |
+| Về nhiều gần đây, lâu chưa về | `thong-ke.html` |
+| Đầu, đuôi | «Đầu đuôi LOTO»; hai vị trí cuối của «Xu hướng Đặc Biệt» |
+| Tổng | «Đặc Biệt theo tổng», «Đầu đuôi LOTO» |
+| Chi tiết một số: lần về gần nhất, vắng hiện tại, vắng dài nhất | cột của «Chu kỳ Đặc Biệt» và «Lô gan» |
+
+Ba thứ VLA không bày như trang tham chiếu:
+
+- thứ tự xếp theo «độ nhiệt»: máy chủ của trang ấy trả sẵn con số, không thấy công thức nên không dựng lại được;
+- thẻ gộp sáu cửa sổ cho một số: VLA đổi dải kỳ trên trang Tần suất;
+- gan lớn nhất trong từng đầu, đuôi, tổng: VLA in số kỳ chưa về của cả nhóm, còn từng số thì đọc ở «Chu kỳ Đặc Biệt» và
+  «Lô gan».
+
+Kiểm chứng: `documentation/qa/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md` (mục 1–3) và
+`documentation/qa/2026-12-22-thong-ke-15-bo-so.md` (mục 4).

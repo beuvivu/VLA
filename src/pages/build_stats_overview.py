@@ -180,6 +180,10 @@ def card(title: str, body: str, *, href: str = "", link_label: str = "Xem bảng
     return f'<article class="app-hub-card"{attr}{span}><header><h4>{h(title)}</h4>{link}</header>{body}</article>'
 
 
+def family_link(page: str, kind: str) -> str:
+    return f'<p class="app-hub-note">{ui.link(f"{page}#app-family-title", f"{kind} theo 15 bộ số")}</p>'
+
+
 def significance(data_dir: Path) -> dict[tuple[str, int], pd.DataFrame]:
     out = {}
     for mode in ("de", "loto"):
@@ -481,8 +485,9 @@ def render(draws: list[dict], data_dir: Path) -> str:
                  + card(f"{RECENT} kỳ gần nhất", recent_specials(draws), href="bang-dac-biet.html",
                         link_label="Bảng Đặc Biệt", wide=True) + "</div>")
         + ui.group("Tần suất hai số cuối", "Các số về nhiều nhất trong ba cửa sổ; q là p sau hiệu chỉnh trên 100 số.",
-                   '<div class="app-hub-cards">' + card("Về nhiều nhất", frequency_table(tables, "de"),
-                                                         href="cau-giai-dac-biet.html", wide=True) + "</div>")
+                   '<div class="app-hub-cards">'
+                   + card("Về nhiều nhất", frequency_table(tables, "de") + family_link("cau-giai-dac-biet.html", "Đặc Biệt"),
+                          href="cau-giai-dac-biet.html", wide=True) + "</div>")
         + ui.group("Đầu · đuôi · tổng", "", '<div class="app-hub-cards">'
                    + card(f"{SHAPE_DRAWS} kỳ gần nhất", shape_block(special_shape(draws), expected=SHAPE_DRAWS / 10,
                                                                    scope=f"{SHAPE_DRAWS} kỳ gần nhất"),
@@ -507,6 +512,7 @@ def render(draws: list[dict], data_dir: Path) -> str:
         f'<p class="app-hub-note">Trong {LOTO_DRAWS} kỳ gần nhất. Khi quay công bằng, một cặp lộn cùng về trung bình '
         f"{ui.decimal(expected_pair, 1)} kỳ.</p>"
         f'<p class="app-hub-note">{ui.link("tan-suat-cap-loto.html", "Tần suất cặp LOTO")}</p>'
+        + family_link("cap-lon-loto.html", "LOTO")
     )
     loto_body = (
         ui.group("Tần suất 30 ngày", "Mỗi ô là số kỳ con ấy có về; bấm một ô để xem kỳ vọng, p và q của nó.",

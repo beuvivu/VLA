@@ -721,8 +721,12 @@ và các chỗ cố ý làm khác: `documentation/architecture/2026-12-21-tao-da
   số nhỏ hơn, trên điểm làm tròn 9 chữ số.
 - Kỳ quay tới CHỈ qua `core.calendar_alignment.next_draw_date` (bỏ ngày nghỉ; chuyển khỏi `forecast.multi_hit_forecast` để
   mô-đun đọc nó không kéo theo scikit-learn).
+- Bảng 15 bộ số (`#sp-bo`, `renderFamilies` của `stat_pages.js`, 22-12-2026) trên `cau-giai-dac-biet.html` và
+  `cap-lon-loto.html`: cửa sổ 7–100 kỳ và số kỳ chưa về lùi từ kỳ CUỐI của dải đang chọn, trên toàn sổ trước đó; cỡ bộ 4 hoặc
+  8 số nên luôn in cạnh «Mức chọn bừa». Quy tắc màu cho ô `.sp-table` phải mang đủ `table.sp-table.sp-grid-lines.sp-crosshair`,
+  nếu không quy tắc sọc hàng chẵn thắng và nửa số ô mất màu nhiệt (`tests/web/test_stat_heat_browser.py`).
 
-Kiểm chứng: `documentation/qa/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`.
+Kiểm chứng: `documentation/qa/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`, `documentation/qa/2026-12-22-thong-ke-15-bo-so.md`.
 
 ## Phương pháp "tổng – bóng – chạm" của chuyên mục bài dự đoán — 05-10-2026
 

@@ -74,6 +74,12 @@ body.app-lotostats-page .app-lotostats-shell[data-stat-view="lo-gan"] #sp-pair-g
 body.app-lotostats-page .app-lotostats-shell[data-stat-view="lo-gan"] :is(#sp-grid,#sp-pair-gan) td:nth-child(2){color:var(--ui-ink-2);font-size:13px}
 body.app-lotostats-page .app-lotostats-shell :is(#sp-max-lo,#sp-max-hi){min-width:0}
 body.app-lotostats-page .app-lotostats-shell :is(#sp-max-lo,#sp-max-hi) td:first-child{width:50%;color:var(--ui-brand-ink);font-size:22px;font-weight:700}
+body.app-lotostats-page .app-lotostats-shell .sp-scroll:has(>#sp-bo){max-height:none}
+body.app-lotostats-page .app-lotostats-shell #sp-bo{min-width:780px;table-layout:fixed}
+body.app-lotostats-page .app-lotostats-shell #sp-bo td:first-child{color:var(--ui-brand-ink);font-size:22px;font-weight:700}
+body.app-lotostats-page .app-lotostats-shell #sp-bo td:nth-child(2){color:var(--ui-ink-2);font-size:13px}
+body.app-lotostats-page .app-lotostats-shell #sp-bo .app-family-part{display:block;white-space:nowrap}
+body.app-lotostats-page .app-lotostats-shell #sp-bo .sp-times{color:inherit;font-size:12px}
 body.app-lotostats-page .app-lotostats-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:0 24px 16px;color:var(--ui-ink-soft);font-size:12px}
 body.app-lotostats-page .app-lotostats-legend>strong{color:var(--ui-ink-2);font-weight:650}
 body.app-lotostats-page .app-lotostats-legend>span{display:inline-flex;align-items:center;gap:8px;line-height:1.5}
