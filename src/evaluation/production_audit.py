@@ -45,6 +45,7 @@ REQUIRED_PATHS = [
     "data/forecast/online/agents_loto.json",
     "data/forecast/online/agents_de.json",
     "data/forecast/knowledge/kb.json",
+    "data/forecast/self_study/summary.json",
     "data/forecast/agents/report.json",
     "data/ensemble/meta_report_loto.json",
     "data/ensemble/meta_report_de.json",
@@ -126,6 +127,7 @@ ADAPTIVE_LEARNERS = (
     ("agents_online_de", "data/forecast/online/agents_de.json", ("history", "last_date")),
     ("agents_report", "data/forecast/agents/report.json", ("anchor_date",)),
     ("knowledge_base", "data/forecast/knowledge/kb.json", ("source_date",)),
+    ("self_study", "data/forecast/self_study/summary.json", ("as_of",)),
 )
 
 

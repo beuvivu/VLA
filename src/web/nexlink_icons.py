@@ -40,7 +40,7 @@ _NAVIGATION = {
     'bo-so': 'tab-folder', 'ngay-mai': 'calendar-lines', 'cap-loto': 'flux-capacitor',
     'cap-lon-loto': 'arrows', 'cau-giai-db': 'marker', 'theo-tong': 'percent-100',
     'dau-duoi': 'table-list', 'lo-gan': 'calendar', 'tong-hop': 'chart-pie-alt',
-    'nghien-cuu': 'sliders-h-square', 'kiem-dinh': 'form',
+    'nghien-cuu': 'sliders-h-square', 'kiem-dinh': 'form', 'tu-hoc': 'note',
 }
 
 

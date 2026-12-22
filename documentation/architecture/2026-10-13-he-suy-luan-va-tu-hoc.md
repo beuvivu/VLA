@@ -9,6 +9,9 @@ Ngày 13-10-2026. Đây là câu trả lời cho yêu cầu thiết kế "hệ t
 
 Ba phần đã có trong kho và đang chạy hằng ngày. Phần 2 chưa có, nay được bổ sung bằng `src/forecast/knowledge_base.py`.
 
+Từ 22-12-2026 có thêm bộ tự học hằng ngày `src/forecast/self_study.py`: nó chấm các căn cứ chọn số trên cả 100 số, nên học
+nhanh hơn luật «số này → số kia» của kho tri thức. Thiết kế: [`2026-12-22-tu-hoc-hang-ngay.md`](2026-12-22-tu-hoc-hang-ngay.md).
+
 ## 0. Nguyên tắc trước khi đọc sơ đồ
 
 **Máy quay công bằng không có quy luật nào để học.** Mọi phép đo của kho đều ra cùng một kết quả:

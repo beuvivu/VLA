@@ -155,6 +155,18 @@ def test_prospective_scores_only_later_draws_and_never_rewrites_a_row(tmp_path: 
     assert ledger.read_text(encoding="utf-8").splitlines()[:4] == rows
 
 
+def test_a_rerun_on_the_same_draws_reports_the_total_already_in_the_ledger(tmp_path: Path) -> None:
+    registry, ledger = tmp_path / "reg.json", tmp_path / "led.csv"
+    dates = tuple(date(2026, 11, 20) + timedelta(days=i) for i in range(8))
+    values = np.full(8, 1 / 3) * 1e-3
+    cb.prospective(dates[:1], values[:1], registry, ledger)
+    first = cb.prospective(dates, values, registry, ledger)
+    written = ledger.read_bytes()
+    assert cb.prospective(dates, values, registry, ledger) == first and ledger.read_bytes() == written
+    last = ledger.read_text(encoding="utf-8").splitlines()[-1].split(",")[-1]
+    assert first["log10_e"] == float(last) / math.log(10) and float(last) != values[1:].sum()
+
+
 def test_the_summary_reads_from_its_own_numbers_and_is_deterministic(tmp_path: Path) -> None:
     draws = _draws(_digits(500, seed=8, biased=slice(300, 500)))
     first = cb.summarize(draws, config=SMALL, warmup=50, registry_path=tmp_path / "r.json", ledger_path=tmp_path / "l.csv")

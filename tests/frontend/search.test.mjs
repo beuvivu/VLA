@@ -70,6 +70,8 @@ test('Global search hỗ trợ nhãn nhóm, không dấu và trạng thái rỗn
     'bang-dac-biet.html', 'cau-giai-dac-biet.html', 'giai-dac-biet-theo-tong.html', 'chu-ky-dac-biet.html',
     'xu-huong-dac-biet.html',
   ]);
+  type(dom, 'app-global-search-input', 'tu hoc');
+  assert.deepEqual(results(dom).map(node => node.getAttribute('href')), ['tu-hoc.html']);
   type(dom, 'app-global-search-input', '<img src=x onerror=alert(1)>');
   assert.equal(results(dom).length, 0);
   assert.equal(d.getElementById('app-global-search-empty').hidden, false);

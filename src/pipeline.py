@@ -162,6 +162,7 @@ def main() -> None:
         "src/stats/weekday_loto.py",
         "src/forecast/cage_bayes.py",
         "src/forecast/special_methods.py",
+        "src/forecast/self_study.py",
     ]:
         _run(_py(script), allow_fail=soft_fail)
 
@@ -405,6 +406,7 @@ def main() -> None:
         _run(_py("src/pages/build_stats_overview.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_special_trend.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_special_methods.py"), allow_fail=soft_fail)
+        _run(_py("src/pages/build_self_study.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_number_tools.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_not_found_page.py"), allow_fail=soft_fail)
         _run(_py("src/pages/build_traditional_results.py"), allow_fail=soft_fail)
