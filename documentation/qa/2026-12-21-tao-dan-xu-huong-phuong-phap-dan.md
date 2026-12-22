@@ -27,6 +27,13 @@ Trên cả 67 cặp phương pháp × cỡ dàn: p nhỏ nhất 0,054 (V4 an to�
 trượt nhỏ nhất 0,012 (V2, dàn 64, trượt liền 12 kỳ), sau Holm 0,79. Trang in câu kết luận từ hai họ p ấy: không phương pháp
 nào trúng khác chọn bừa, chuỗi trượt cũng trong mức của chọn bừa.
 
+## Dàn chốt trước giờ quay so với điểm đi tiến
+
+Dàn cho kỳ 22-12-2026 nằm trong commit `335f53f10`, đẩy lên lúc 20:19 ngày 21-12, tức gần một ngày trước giờ quay. Kỳ ấy về
+22. Tệp số đo tính lại sau kỳ 22-12 chấm đúng dàn đã chốt ở cả 22 mục: thứ hạng của số 22 theo chín phương pháp xếp hạng, sáu
+dàn đồng thuận, sáu dàn hợp (cả cỡ dàn) và dàn động 43 số. Một kỳ không nói gì về tỉ lệ trúng; nó chỉ cho thấy phép chấm đi
+tiến dùng đúng thứ trang đã in trước giờ quay.
+
 ## Phép kiểm
 
 | Tệp | Số phép | Canh |
@@ -79,6 +86,8 @@ Không lỗi console ở cả ba trang.
 - Danh mục bằng chứng có mục cho cả ba trang; hai trang thuộc nhóm làm việc có khối hướng dẫn riêng.
 - Pipeline: `forecast/special_methods.py` sau `cage_bayes`; ba trình dựng sau `build_stats_overview`.
 - `core.calendar_alignment.next_draw_date` là bản duy nhất của hàm kỳ tới.
+- `stats.special_trend` tự đọc cột Đặc Biệt của `xsmb.csv`. Bản đầu mượn `load_draws` của `soi_cau`, mà `soi_cau` đã dùng hiệu
+  chỉnh đa kiểm của `stats`, nên hai gói phụ thuộc vòng (`tests/repo/test_src_layout.py` bắt được). Đừng gộp lại hai hàm đọc.
 
 ## Chưa làm
 
