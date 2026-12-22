@@ -16,20 +16,20 @@ PR này sửa đồng bộ mọi chỗ ghim, kể cả `pyproject.toml`.
 | Gói | Cũ | Mới | Phát hành | Chỗ sửa |
 | --- | --- | --- | --- | --- |
 | scikit-learn | 1.9.1 | 1.10.0 | 09-12-2026 | `requirements.txt` |
-| scikit-learn (engine) | `>=1.4` | `>=1.10.0` | | `vietlott/requirements.txt`, `vietlott/pyproject.toml` |
 | tzdata | 2026.4 | 2026.6 | 28-10-2026 | `requirements.txt`, `requirements-live.txt` |
 | PyYAML (dev) | 6.0.3 | 6.0.5 | 15-12-2026 | `requirements-dev.txt` |
 | pyyaml (engine, dev) | `>=6` | `>=6.0.5` | | `vietlott/requirements-dev.txt`, `vietlott/pyproject.toml` |
 | pydantic-settings (engine) | `>=2.16.0` | `>=2.16.4` | 03-12-2026 | `vietlott/requirements.txt`, `vietlott/pyproject.toml` |
 
-Cận dưới `>=1.10.0` của engine là cần thật, không chỉ ghi lại bản đang chạy: `vietlott_engine.ml_models.gcn` nay
-dùng tham số `alpha`, chỉ có từ 1.10.
+Cận `scikit-learn>=1.4` của engine giữ nguyên, khác PR #268. scikit-learn 1.10 cần Python ≥ 3.12, còn sàn
+`requires-python` của engine là 3.11 và `vlm-ci.yml` kiểm cả 3.11. Lượt CI đầu của PR này đặt cận `>=1.10.0` và job
+Python 3.11 không cài được engine. Engine chạy trên 3.15 vẫn cài 1.10 qua khoảng `>=`.
 
 ## `LogisticRegression(C=…)` → `alpha=1/C`
 
 scikit-learn 1.10 đánh dấu `C` sắp gỡ (gỡ ở 1.14) và báo `FutureWarning` mỗi lần `fit`. Ghi chú của bản phát hành:
 `alpha = 1/C` cho đúng cùng kết quả. Lượt chạy production trên bản mới in cảnh báo ấy 95 lần, tất cả trong
-`multi_hit_report` (Lô VIP). Mọi chỗ khởi tạo đều đã đổi:
+`multi_hit_report` (Lô VIP). Mọi chỗ khởi tạo trong VLA đều đã đổi:
 
 | Tệp | Cũ | Mới |
 | --- | --- | --- |
@@ -39,11 +39,14 @@ scikit-learn 1.10 đánh dấu `C` sắp gỡ (gỡ ở 1.14) và báo `FutureWa
 | `src/forecast/modeling/stacking.py` | `C=0.5` | `alpha=2.0` |
 | `src/evaluation/regional_benchmark.py` | `C=1.0` | `alpha=1.0` |
 | `src/research/vla/models.py`, `scripts/research/demo_probability_losses.py` | `C=1e6` | `alpha=1e-6` |
-| `vietlott/src/vietlott_engine/ml_models/gcn.py` | `C=0.1` | `alpha=10.0` |
 | `tests/core/test_model_pack_equivalence.py` | `C=c` | `alpha=alpha` |
 
 Tên `C` của các cấu hình riêng (`C_GRID`, `Model.C`, `calibration_c`, khoá `"C"` trong `vip.json`) giữ nguyên: chúng là
 hợp đồng dữ liệu của kho, không phải tham số của scikit-learn. Sau khi đổi, lượt chạy thô không còn `FutureWarning` nào.
+
+`vietlott_engine.ml_models.gcn` giữ `C=0.1`: engine còn chạy trên Python 3.11, nơi chỉ có scikit-learn ≤ 1.9, và `alpha`
+chưa có ở đó. Trên 1.10 nó báo `FutureWarning` nhưng vẫn chạy đúng. Muốn bỏ `C` ở engine thì phải nâng sàn `requires-python`
+lên 3.12 trước scikit-learn 1.14; đó là quyết định riêng.
 
 ## Phép so đầu ra pipeline cũ/mới
 
@@ -87,6 +90,7 @@ cùng tệp), nên PR này không ép ghi lại gói.
 
 ## Kiểm thử
 
-- Engine Vietlott, bản mới (scikit-learn 1.10.0, pydantic-settings 2.16.4, PyYAML 6.0.5): 1 024 qua, 3 bỏ qua.
+- Engine Vietlott, bản mới (scikit-learn 1.10.0, pydantic-settings 2.16.4, PyYAML 6.0.5): 1 024 qua, 3 bỏ qua. Sau khi trả `gcn.py` về
+  `C=0.1`, bốn tệp kiểm chạm `gcn` (`test_ml`, `test_api_security`, `test_forecast_causality_inference`, `test_packaging`): 114 qua.
 - VLA, bản mới, chạy với `-W error::FutureWarning:sklearn` để mọi cảnh báo sắp gỡ của scikit-learn thành lỗi: xem mô tả PR.
 - Phép kiểm khớp ghim (`tests/repo/test_python_version.py`, `vietlott/tests/test_packaging.py`): xanh.

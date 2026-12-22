@@ -1,11 +1,11 @@
 # Nhật ký thay đổi
 
-## Chưa phát hành — scikit-learn 1.10, pydantic-settings 2.16.4, PyYAML 6.0.5 (22-12-2026)
+## Chưa phát hành — pydantic-settings 2.16.4, PyYAML 6.0.5 (22-12-2026)
 
-- **Phụ thuộc:** `scikit-learn>=1.10.0`, `pydantic-settings>=2.16.4`, `pyyaml>=6.0.5` (dev), sửa cùng lúc ở `requirements*.txt` và
-  `pyproject.toml`; thay ba PR Dependabot chỉ sửa tệp txt. `ml_models.gcn` dùng `LogisticRegression(alpha=10.0)` thay
-  `C=0.1` (`C` bị gỡ ở scikit-learn 1.14; `alpha = 1/C` cho cùng kết quả), nên cận dưới 1.10 là bắt buộc. Bộ kiểm: 1 024 qua,
-  3 bỏ qua (`documentation/qa/2026-12-22-nang-scikit-learn-1-10.md` ở gốc kho).
+- **Phụ thuộc:** `pydantic-settings>=2.16.4`, `pyyaml>=6.0.5` (dev), sửa cùng lúc ở `requirements*.txt` và `pyproject.toml`;
+  thay hai PR Dependabot chỉ sửa tệp txt. Cận `scikit-learn>=1.4` GIỮ NGUYÊN: scikit-learn 1.10 cần Python ≥ 3.12 mà sàn
+  `requires-python` của engine là 3.11, nên `ml_models.gcn` vẫn dùng `C=0.1` (1.10 báo `FutureWarning`, `C` bị gỡ ở 1.14).
+  Bộ kiểm trên scikit-learn 1.10: 1 024 qua, 3 bỏ qua (`documentation/qa/2026-12-22-nang-scikit-learn-1-10.md` ở gốc kho).
 
 ## Chưa phát hành — giấy phép SPDX, phép kiểm Parquet chạy trên CI (16-12-2026)
 
