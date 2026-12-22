@@ -80,6 +80,16 @@ def registered_date_moves() -> Mapping[str, str]:
     return MappingProxyType({entry["den"]: entry["tu"] for entry in payload.get("doi_ngay", ())})
 
 
+def next_draw_date(last: str, closed: frozenset[str] | None = None) -> str:
+    closed = known_non_draw_days() if closed is None else closed
+    day = pd.Timestamp(last) + pd.Timedelta(days=1)
+    for _ in range(366):
+        if day.strftime("%Y-%m-%d") not in closed:
+            return day.strftime("%Y-%m-%d")
+        day += pd.Timedelta(days=1)
+    raise ValueError(f"không có kỳ quay nào trong một năm sau {last}")
+
+
 def unexpected_gap_dates(
     dates: Sequence[object] | pd.Series | pd.Index,
     *,

@@ -9,6 +9,7 @@ import pandas as pd
 from scipy.stats import chi2
 
 from core.xsmb_domain import LOTO_BASELINE_RATE
+from stats.special_trend import POSITIONS
 from pages.build_stat_pages import load_draws
 from web import hub_ui as ui
 from web.evidence_catalog import values_block
@@ -30,7 +31,7 @@ h = ui.h
 
 PAGES_LINKED = (
     "bang-dac-biet.html", "cau-giai-dac-biet.html", "giai-dac-biet-theo-tong.html", "chu-ky-dac-biet.html",
-    "tan-suat-loto.html", "tan-suat-cap-loto.html", "dau-duoi-loto.html", "cap-lon-loto.html", "lo-gan.html",
+    "xu-huong-dac-biet.html", "tan-suat-loto.html", "tan-suat-cap-loto.html", "dau-duoi-loto.html", "cap-lon-loto.html", "lo-gan.html",
 )
 
 
@@ -59,6 +60,34 @@ def special_gaps(draws: list[dict]) -> dict[str, list[int]]:
         last[k] = t
     n = len(draws)
     return {"last": last, "max": max_gap, "hits": hits, "current": [n if t < 0 else n - 1 - t for t in last]}
+
+
+def position_gaps(draws: list[dict]) -> list[dict[str, int]]:
+    n = len(draws)
+    rows = []
+    for position in range(len(POSITIONS)):
+        last = [-1] * 10
+        for t, row in enumerate(draws):
+            last[int(str(row["s"])[position])] = t
+        current = [n if t < 0 else n - 1 - t for t in last]
+        top = min(range(10), key=lambda d: (-current[d], d))
+        rows.append({"digit": top, "current": current[top], "last": last[top]})
+    return rows
+
+
+def position_table(draws: list[dict]) -> str:
+    rows = "".join(
+        f"<tr><th scope=\"row\">{h(name)}</th><td><b>{row['digit']}</b></td><td>{ui.count(row['current'])}</td>"
+        f"<td>{ui.day(draws[row['last']]['d']) if row['last'] >= 0 else '—'}</td></tr>"
+        for name, row in zip(POSITIONS, position_gaps(draws), strict=True)
+    )
+    return (
+        f'<div class="app-hub-table-wrap" tabindex="0" role="region" aria-label="Chữ số gan theo vị trí">'
+        f'<table class="app-hub-table"><thead><tr><th scope="col">Vị trí</th><th scope="col">Chữ số gan nhất</th>'
+        f'<th scope="col">Chưa về (kỳ)</th><th scope="col">Về gần nhất</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        f'<p class="app-hub-note">Khi quay công bằng, mỗi chữ số có xác suất 1/10 ở mỗi vị trí, trung bình 9 kỳ chưa về '
+        f"giữa hai lần về; với 50 cặp vị trí và chữ số, vài chữ số gan dài là điều luôn có.</p>"
+    )
 
 
 def loto_gaps(draws: list[dict]) -> dict[str, list[int]]:
@@ -462,6 +491,10 @@ def render(draws: list[dict], data_dir: Path) -> str:
                    '<div class="app-hub-cards">' + card("Gan hiện tại", gan_table(
                        s_gaps, draws, record_label="Chu kỳ dài nhất", mean=100.0, cycle=True), href="chu-ky-dac-biet.html", wide=True)
                    + "</div>")
+        + ui.group("Năm chữ số", "Chữ số lâu chưa về nhất ở từng vị trí của giải Đặc Biệt, đếm trên toàn sổ.",
+                   '<div class="app-hub-cards">' + card("Gan theo vị trí", position_table(draws),
+                                                         href="xu-huong-dac-biet.html", link_label="Xu hướng Đặc Biệt",
+                                                         wide=True) + "</div>")
     )
     grid, evidence = heat_grid(tables.get(("loto", 30)))
     expected_pair = reverse_pair_chance() * LOTO_DRAWS

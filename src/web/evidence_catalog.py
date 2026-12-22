@@ -854,6 +854,29 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             ])),
         ]),
         "tao-phoi-tuan.html": (_ev([_ket_qua(f), _DAC_BIET], ["Lấy giải Đặc Biệt đã lưu, xếp Thứ Hai → Chủ Nhật theo tuần.", "Tách 3 chữ số đầu và 2 chữ số cuối theo tuỳ chọn của phôi."]), []),
+        "tao-dan.html": (_ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+            "Lọc theo đầu, đuôi, tổng, chạm, bộ số, ghép chạm và dàn mẫu chỉ tính trên 100 số 00–99, không đọc sổ kết quả.",
+            "«Loại theo thống kê» đọc sổ kết quả đã lưu: lô gan từ 10 kỳ, lô về hai kỳ liền, Đặc Biệt gan từ 150 kỳ, và "
+            "gan của đầu, đuôi, tổng, chạm hai số cuối Đặc Biệt theo ngưỡng của chế độ đang chọn.",
+            "Ghép hai dàn, mức số, dàn 3D/4D và bộ xiên tính lại trong trình duyệt từ dàn đang nhập.",
+            "Dàn chỉ là một tập số: chọn theo cách nào thì mỗi số vẫn có cùng xác suất về trong một kỳ quay công bằng.",
+        ]), []),
+        "xu-huong-dac-biet.html": (_ev([_ket_qua(f), _DAC_BIET], [
+            "Đọc giải Đặc Biệt của mọi kỳ đã lưu và tách năm chữ số, từ hàng chục nghìn tới hàng đơn vị.",
+            "Ô của chữ số chưa về ghi số kỳ tính tới lần về gần nhất trước đó, đếm trên toàn sổ chứ không dừng ở mép bảng.",
+            "Tần số, không xuất hiện lâu nhất, trung bình không xuất hiện = (số kỳ − số lần về) ÷ (số lần về + 1) và liên tiếp "
+            "tối đa tính trên đúng số kỳ đang chọn.",
+            "Mỗi chữ số có xác suất 1/10 ở mỗi vị trí khi quay công bằng; bảng chỉ mô tả lịch sử.",
+        ]), []),
+        "dan-dac-biet.html": (_ev([_ket_qua(f), _DAC_BIET], [
+            "Mỗi phương pháp chấm điểm 100 số hai số cuối Đặc Biệt từ tần suất 30/100/365 kỳ, gan, thứ trong tuần và gan của "
+            "đầu, đuôi, tổng, chạm; dàn là các số điểm cao nhất ở mỗi cỡ.",
+            "Đi tiến: dàn của mỗi kỳ chỉ dùng các kỳ quay trước nó, rồi so số lần trúng với chọn bừa cùng cỡ dàn (p hai phía; "
+            "dàn đổi cỡ theo kỳ dùng phân phối Poisson-nhị thức).",
+            "Chuỗi trượt dài nhất so với chọn bừa cùng cỡ; Holm hiệu chỉnh riêng số lần trúng và chuỗi trượt trên mọi cặp "
+            "phương pháp × cỡ dàn.",
+            "Kết luận đầu trang in từ p sau Holm của phép đi tiến; dàn không vào tổ hợp xác suất và sổ phỏng đoán.",
+        ]), []),
     }
 
 

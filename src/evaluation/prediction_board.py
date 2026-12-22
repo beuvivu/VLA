@@ -14,9 +14,8 @@ from typing import Any
 import pandas as pd
 
 from core.atomic_io import atomic_write_text
-from core.calendar_alignment import known_non_draw_days
+from core.calendar_alignment import known_non_draw_days, next_draw_date
 from evaluation.fun_draw_ledger import VN, cutoff_utc, show_data_at
-from forecast.multi_hit_forecast import next_draw_date
 from core.xsmb_domain import LOTO_DRAWS_PER_DAY
 from soi_cau import bridge_rules
 from soi_cau.position_bridges import WIDTHS

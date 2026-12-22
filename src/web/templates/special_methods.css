@@ -1,0 +1,39 @@
+.app-dd-verdict{margin:0;color:var(--ui-ink);font-size:15px;font-weight:600;line-height:1.65}
+.app-dd-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end}
+.app-dd-field{display:grid;gap:6px;align-content:start;color:var(--ui-ink-soft);font-size:12px;font-weight:700}
+.app-dd-field select{min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--ui-border-strong);border-radius:12px;
+background:var(--ui-surface-2);color:var(--ui-ink);font:inherit;font-size:14px;font-weight:600}
+.app-dd-field select:disabled{opacity:.55;cursor:not-allowed}
+.app-dd-field select:focus-visible,.app-dd-copy button:focus-visible,.app-dd-cell:focus-visible,.app-dd-scroll:focus-visible{
+outline:2px solid var(--ui-brand);outline-offset:2px}
+.app-dd-text{margin:12px 0 0;color:var(--ui-ink-2);font-size:13px;line-height:1.65}
+.app-dd-dan{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.app-dd-dan li{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border-radius:50px;
+background:var(--ui-brand-soft);color:var(--ui-brand-ink);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.app-dd-copy{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px}
+.app-dd-copy button{min-height:44px;padding:0 18px;border:0;border-radius:50px;background:var(--ui-brand);color:var(--ui-on-brand);
+font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.app-dd-copy output{color:var(--ui-ink-2);font-size:13px}
+.app-dd-scroll{max-height:70vh;overflow:auto;overscroll-behavior:contain}
+.app-dd-track-wrap{max-height:440px}
+.app-dd-table{width:100%;border-collapse:collapse;color:var(--ui-ink-2);font-size:13px;font-variant-numeric:tabular-nums}
+.app-dd-table :is(th,td){padding:8px 10px;border-bottom:1px solid var(--ui-border);text-align:right;white-space:nowrap}
+.app-dd-table :is(th,td):first-child{text-align:left}
+.app-dd-table thead th{position:sticky;top:0;z-index:1;background:var(--ui-surface);color:var(--ui-ink);font-weight:800}
+.app-dd-table tbody th{color:var(--ui-ink);font-weight:700}
+.app-dd-num{color:var(--ui-ink);font-weight:800}
+.app-dd-hit{color:var(--ui-ink);font-weight:800}
+.app-dd-hit::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--ui-brand)}
+.app-dd-miss{color:var(--ui-ink-soft)}
+.app-dd-matrix :is(th,td){padding:4px 6px;text-align:center}
+.app-dd-matrix td[colspan]{text-align:left}
+.app-dd-cell{min-width:56px;min-height:40px;padding:0 10px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface-2);
+color:var(--ui-ink);font:inherit;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.app-dd-cell.app-dd-flag{border:2px solid var(--ui-ink)}
+.app-dd-cell[aria-pressed="true"]{border-color:var(--ui-brand);background:var(--ui-brand-soft);color:var(--ui-brand-ink)}
+.app-dd-reading{display:grid;gap:10px;margin:0;padding-left:20px;color:var(--ui-ink-2);font-size:13px;line-height:1.65}
+@media (max-width:640px){
+  .app-dd-field,.app-dd-field select{width:100%}
+  .app-dd-dan li{min-width:40px;height:40px;font-size:15px}
+  .app-dd-table :is(th,td){padding:7px 6px}
+}

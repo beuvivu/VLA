@@ -211,18 +211,19 @@ các phép kiểm bất biến trang trên mỗi commit của pipeline.
 
 Giao diện đang phát triển theo yêu cầu ngày 26-09-2026 kết hợp Crafto Application
 với khung Nexlink. Dark/Light phải đồng bộ trên mọi trang; KHÔNG khôi phục
-khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười lăm
+khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười tám
 trình dựng rời (`build_docs`, `build_dashboard`,
 `build_model_quality`, `build_confidence_page`, `build_position_bridges`,
 `build_bridge_pages`,
 `build_markdown_dashboard_v3`,
 `build_landing_page`, `build_fun_prediction`,
 `build_research_lab`, `build_stat_pages`, `build_traditional_results`,
-`build_multi_hit_page`, `build_next_draw_page`, `build_stats_overview`) sinh ra 32 trang trong `docs/`, gọi từ khối
+`build_multi_hit_page`, `build_next_draw_page`, `build_stats_overview`, `build_special_trend`, `build_special_methods`,
+`build_number_tools`) sinh ra 35 trang trong `docs/`, gọi từ khối
 `if not args.skip_docs` của `src/pipeline.py`; `build_not_found_page` dựng `docs/404.html`.
 
 Hai trang tổng hợp (13-12-2026, `documentation/qa/2026-12-13-trang-thong-ke-va-du-doan.md`): `thong-ke.html` «Tổng quan
-thống kê» (Đặc Biệt → LOTO → quan hệ giữa các kỳ → kiểm định, dẫn tới đủ chín trang của nhóm «Thống kê») và
+thống kê» (Đặc Biệt → LOTO → quan hệ giữa các kỳ → kiểm định, dẫn tới đủ mười trang của nhóm «Thống kê») và
 `du-doan-ky-toi.html` «Dự đoán kỳ tới» (mọi danh sách của sổ phỏng đoán kỳ tới, Đặc Biệt trước LOTO sau, mỗi danh sách kèm
 luật trúng, xác suất chọn bừa và thành tích từ `board_record`). Khung dùng chung `web.hub_ui` + `templates/hub_pages.css`
 (lớp `app-hub-*`). Danh sách mới thêm vào `prediction_board.SOURCES` thì xếp chỗ trong `build_next_draw_page.SECTIONS`
@@ -698,6 +699,30 @@ thích, không vào tổ hợp. `explain()` in đúng xác suất đã công b�
 Đổi bất kỳ tham số nào trong `rule_config()` (kể cả `VERSION`, `HORIZON`, lưới cược) thì `carry_over`
 cất nguyên lô cũ vào `retired` — KHÔNG chấm lại bằng luật chấm mới — và đăng ký lô mới ngay.
 Ngân sách α (`alpha_budget`) chốt khi tạo kho: đổi `ALPHA` trên kho đã có bị `run` từ chối.
+
+## Tạo dàn, Xu hướng Đặc Biệt, Dàn Đặc Biệt theo phương pháp — 21-12-2026
+
+Ba trang bóc tách từ một trang tạo dàn số công khai theo yêu cầu chủ dự án; trang xuất bản không nêu tên trang ấy. Thiết kế
+và các chỗ cố ý làm khác: `documentation/architecture/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`.
+
+- `tao-dan.html` (`soi_cau.number_sets`, `build_number_tools`, `templates/number_tools.js`): mười thẻ lọc, ghép, mức, 3D/4D,
+  xiên, loại theo thống kê. Phép tính tập chạy trong trình duyệt; dàn mẫu và tiêu chí đọc sổ dựng bằng Python, và phép kiểm
+  buộc JS khớp phép vét cạn lẫn bản Python. Chỉ có ô Thêm thì kết quả chỉ gồm số đã thêm (trang tham chiếu trả cả 100 số).
+- `xu-huong-dac-biet.html` (`stats.special_trend`, `build_special_trend`, `templates/special_trend.js`, `?ky=`): số kỳ chưa về
+  đếm trên TOÀN sổ, không dừng ở mép bảng; trung bình không xuất hiện = (số kỳ − số lần về) ÷ (số lần về + 1). Thẻ «Gan theo vị
+  trí» của `thong-ke.html` dùng cùng định nghĩa.
+- `dan-dac-biet.html` (`forecast.special_methods` ghi `data/forecast/special_methods/latest.json`, bước pipeline sau
+  `cage_bayes`; `build_special_methods`, `templates/special_methods.js`, `?pp=`/`?muc=`): mười hai phương pháp chọn dàn hai số
+  cuối Đặc Biệt, chấm ĐI TIẾN từ kỳ thứ 365 (mỗi kỳ chỉ đọc kỳ trước nó; phép kiểm đổi một kỳ giữa sổ và buộc mọi điểm trước
+  nó giữ nguyên). p chính xác so với chọn bừa cùng cỡ dàn; Holm riêng cho số lần trúng và cho chuỗi trượt trên 67 cặp phương
+  pháp × cỡ dàn; câu kết luận in TỪ hai họ p ấy. Số đo 21-12-2026: không cặp nào khác chọn bừa. Dàn là MÔ TẢ: không vào tổ hợp,
+  sổ phỏng đoán (`prediction_board.SOURCES`) hay sổ đăng ký mô hình; muốn đưa vào sổ phỏng đoán thì xếp chỗ trong
+  `build_next_draw_page.SECTIONS`. Đổi định nghĩa một phương pháp, `LEVELS` hay `START` thì tăng `VERSION`. Hoà điểm xếp theo
+  số nhỏ hơn, trên điểm làm tròn 9 chữ số.
+- Kỳ quay tới CHỈ qua `core.calendar_alignment.next_draw_date` (bỏ ngày nghỉ; chuyển khỏi `forecast.multi_hit_forecast` để
+  mô-đun đọc nó không kéo theo scikit-learn).
+
+Kiểm chứng: `documentation/qa/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`.
 
 ## Phương pháp "tổng – bóng – chạm" của chuyên mục bài dự đoán — 05-10-2026
 
