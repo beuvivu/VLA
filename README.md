@@ -9,56 +9,56 @@ Bộ mã nguồn vận hành hoàn toàn trên GitHub để tự động thu th�
 <!-- SNAPSHOT:BEGIN -->
 | Xổ số | LOTO |
 | :------------: | :----------: |
-| <table><tr><td>Ngày</td><td>21-12-2026</td></tr><tr><td>Giải Đặc Biệt</td><td>13735</td></tr><tr><td>Giải nhất</td><td>68232</td></tr><tr><td>Giải nhì</td><td>26406, 15323</td></tr><tr><td>Giải ba</td><td>07307, 95639, 36651, 44208, 58775, 43611</td></tr><tr><td>Giải tư</td><td>6229, 4098, 1054, 5827</td></tr><tr><td>Giải năm</td><td>6354, 8124, 3611, 6881, 5360, 4660</td></tr><tr><td>Giải sáu</td><td>677, 552, 842</td></tr><tr><td>Giải bảy</td><td>55, 67, 22, 24</td></tr></table> | <table><tr><td>Đầu</td><td>Đuôi</td></tr><tr><td>0</td><td>6, 7, 8</td></tr><tr><td>1</td><td>1, 1</td></tr><tr><td>2</td><td>3, 9, 7, 4, 2, 4</td></tr><tr><td>3</td><td>5, 2, 9</td></tr><tr><td>4</td><td>2</td></tr><tr><td>5</td><td>1, 4, 4, 2, 5</td></tr><tr><td>6</td><td>0, 0, 7</td></tr><tr><td>7</td><td>5, 7</td></tr><tr><td>8</td><td>1</td></tr><tr><td>9</td><td>8</td></tr></table> |
+| <table><tr><td>Ngày</td><td>22-12-2026</td></tr><tr><td>Giải Đặc Biệt</td><td>47422</td></tr><tr><td>Giải nhất</td><td>24804</td></tr><tr><td>Giải nhì</td><td>61070, 91823</td></tr><tr><td>Giải ba</td><td>64088, 00866, 73845, 02347, 82837, 19346</td></tr><tr><td>Giải tư</td><td>8814, 1573, 4181, 9156</td></tr><tr><td>Giải năm</td><td>7121, 9082, 4677, 7833, 4332, 1598</td></tr><tr><td>Giải sáu</td><td>714, 238, 701</td></tr><tr><td>Giải bảy</td><td>93, 38, 52, 46</td></tr></table> | <table><tr><td>Đầu</td><td>Đuôi</td></tr><tr><td>0</td><td>4, 1</td></tr><tr><td>1</td><td>4, 4</td></tr><tr><td>2</td><td>2, 3, 1</td></tr><tr><td>3</td><td>7, 3, 2, 8, 8</td></tr><tr><td>4</td><td>5, 7, 6, 6</td></tr><tr><td>5</td><td>6, 2</td></tr><tr><td>6</td><td>6</td></tr><tr><td>7</td><td>0, 3, 7</td></tr><tr><td>8</td><td>8, 1, 2</td></tr><tr><td>9</td><td>8, 3</td></tr></table> |
 <!-- SNAPSHOT:END -->
 
 <!-- FUN_PREDICTION:BEGIN -->
-## 🎲 Dự đoán vui ngày 22-12-2026
+## 🎲 Dự đoán vui ngày 23-12-2026
 
-> **Ngày neo:** kết quả thực đến **21-12-2026**. **Không phải kết quả thật.** Dự đoán vui/mô phỏng để tham khảo. Mô hình chỉ ước lượng xác suất 2 số cuối; các chữ số tiền tố trong bảng giải đầy đủ là số tổng hợp tất định, không phải xác suất dự đoán giải 3–5 chữ số và không bảo đảm kết quả thực tế.
+> **Ngày neo:** kết quả thực đến **22-12-2026**. **Không phải kết quả thật.** Dự đoán vui/mô phỏng để tham khảo. Mô hình chỉ ước lượng xác suất 2 số cuối; các chữ số tiền tố trong bảng giải đầy đủ là số tổng hợp tất định, không phải xác suất dự đoán giải 3–5 chữ số và không bảo đảm kết quả thực tế.
 
 ### Bảng mô phỏng đầy đủ
 
 | Giải | Dự đoán vui |
 |---|---|
-| Đặc Biệt | `06472` |
-| Giải nhất | `06938` |
-| Giải nhì | `97641` · `86577` |
-| Giải ba | `75809` · `33969` · `84219` · `05327` · `34511` · `30995` |
-| Giải tư | `1454` · `3838` · `2183` · `4996` |
-| Giải năm | `2253` · `8297` · `4131` · `0193` · `7907` · `4835` |
-| Giải sáu | `259` · `766` · `165` |
-| Giải bảy | `52` · `40` · `81` · `17` |
+| Đặc Biệt | `47409` |
+| Giải nhất | `86887` |
+| Giải nhì | `59917` · `18855` |
+| Giải ba | `61905` · `11273` · `10917` · `01679` · `57451` · `28655` |
+| Giải tư | `6512` · `9364` · `9385` · `1106` |
+| Giải năm | `0295` · `4169` · `5209` · `6662` · `9835` · `8813` |
+| Giải sáu | `168` · `345` · `671` |
+| Giải bảy | `35` · `72` · `30` · `56` |
 
 ### LOTO đứng đầu cho ngày mai
 
 | # | Số | Xác suất mô hình |
 |---:|:---:|---:|
-| 1 | **04** | **23.84%** |
-| 2 | **24** | **23.82%** |
-| 3 | **97** | **23.81%** |
-| 4 | **75** | **23.81%** |
-| 5 | **32** | **23.80%** |
-| 6 | **14** | **23.80%** |
-| 7 | **06** | **23.80%** |
-| 8 | **48** | **23.80%** |
-| 9 | **92** | **23.79%** |
-| 10 | **52** | **23.79%** |
+| 1 | **04** | **23.87%** |
+| 2 | **24** | **23.84%** |
+| 3 | **32** | **23.84%** |
+| 4 | **14** | **23.83%** |
+| 5 | **97** | **23.82%** |
+| 6 | **48** | **23.82%** |
+| 7 | **75** | **23.82%** |
+| 8 | **52** | **23.81%** |
+| 9 | **92** | **23.80%** |
+| 10 | **33** | **23.80%** |
 
 ### Đặc Biệt đứng đầu cho ngày mai
 
 | # | Số | Xác suất mô hình |
 |---:|:---:|---:|
-| 1 | **54** | **1.012%** |
-| 2 | **51** | **1.011%** |
-| 3 | **83** | **1.010%** |
-| 4 | **39** | **1.009%** |
-| 5 | **37** | **1.009%** |
-| 6 | **38** | **1.008%** |
-| 7 | **04** | **1.007%** |
-| 8 | **68** | **1.006%** |
-| 9 | **21** | **1.006%** |
-| 10 | **79** | **1.006%** |
+| 1 | **21** | **1.015%** |
+| 2 | **38** | **1.012%** |
+| 3 | **37** | **1.012%** |
+| 4 | **54** | **1.012%** |
+| 5 | **83** | **1.011%** |
+| 6 | **51** | **1.010%** |
+| 7 | **67** | **1.010%** |
+| 8 | **39** | **1.008%** |
+| 9 | **04** | **1.007%** |
+| 10 | **59** | **1.006%** |
 
 > Xác suất ở bảng LOTO là xác suất mô hình cho số 00–99 xuất hiện trong kỳ; xác suất Đặc Biệt là phân phối riêng cho 2 số cuối giải Đặc Biệt. Các chữ số tiền tố trong bảng mô phỏng đầy đủ được sinh tất định để tạo bảng vui, không phải dự báo xác suất cho toàn bộ số 3–5 chữ số.
 <!-- FUN_PREDICTION:END -->
@@ -237,10 +237,10 @@ Dữ liệu dẫn xuất:
 
 ## Thống kê 1 năm hiện tại
 
-- Tần suất lớn nhất: **126.0**
+- Tần suất lớn nhất: **127.0**
 - Tần suất nhỏ nhất: **79.0**
 - Trung bình: **97.47**
-- Độ lệch chuẩn: **9.61**
+- Độ lệch chuẩn: **9.63**
 
 ![Ma trận nhiệt tần suất](images/heatmap.jpg)
 

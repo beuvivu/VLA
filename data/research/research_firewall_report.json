@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-21T11:36:33Z",
-  "anchor_date": "2026-12-21",
+  "generated_at_utc": "2026-12-22T11:39:56Z",
+  "anchor_date": "2026-12-22",
   "modes": {
     "loto": {
       "mode": "loto",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
       "train_days": 2581,
-      "validation_days": 860,
+      "validation_days": 861,
       "holdout_days": 861,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
@@ -24,14 +24,14 @@
       },
       "gate_pass": false,
       "note": "No strategy is promoted automatically. gate_pass only means the searched family warrants further review; the production ensemble remains unchanged unless a separate validated promotion is implemented.",
-      "cut_rows": 190
+      "cut_rows": 189
     },
     "de": {
       "mode": "de",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
       "train_days": 2581,
-      "validation_days": 860,
+      "validation_days": 861,
       "holdout_days": 861,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
