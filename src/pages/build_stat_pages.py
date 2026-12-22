@@ -298,6 +298,14 @@ def _special_panel(ident: str, title: str, description: str, body: str) -> str:
             f'<header><h2 id="{ident}">{title}</h2><p>{description}</p></header>{body}</section>')
 
 
+FAMILY_COPY = (
+    "Bộ gồm một số, số lộn của nó và các số thay chữ số bằng bóng (cộng 5): 10 bộ có 8 số, 5 bộ có 4 số. "
+    "Cỡ bộ khác nhau nên hãy đọc lượt cạnh cột “Mức chọn bừa”. "
+    "Các cột 7–100 kỳ và số kỳ chưa về tính lùi từ kỳ cuối của dải, trên toàn bộ lịch sử trước đó."
+)
+FAMILY_LEGENDS = ("app-family-gap-legend", "app-family-oldest-legend")
+
+
 def _special_stat_layout(page: StatPage, note_html: str) -> str:
     nav = ''.join(
         f'<a href="{slug}.html"' + (' aria-current="page"' if slug == page.slug else '')
@@ -412,7 +420,7 @@ PAGES: tuple[StatPage, ...] = (
     StatPage(
         slug="cau-giai-dac-biet",
         title="Tần suất hai số cuối Đặc Biệt",
-        subtitle="Xem mỗi số 00–99 đã xuất hiện bao nhiêu lần trong dải kỳ đã chọn.",
+        subtitle="Mỗi số 00–99, mỗi cặp lộn và mỗi bộ số đã xuất hiện bao nhiêu lần trong dải kỳ đã chọn.",
         controls=_range_controls(),
         body=_special_panel("app-special-frequency-title", "100 số theo đầu và đuôi",
                             "Hàng là chữ số đầu, cột là chữ số đuôi. Mỗi ô ghi số và lượt xuất hiện; màu đỏ đậm hơn = nhiều lượt hơn.",
@@ -422,6 +430,9 @@ PAGES: tuple[StatPage, ...] = (
                               "Cộng lượt của hai số trong cặp, xếp từ nhiều đến ít. Số kép không thuộc danh sách này.",
                               '<div class="app-specialstats-legend" id="app-special-reverse-legend"></div>'
                               + _special_table("sp-lon", "Cặp lộn Đặc Biệt theo tổng lượt xuất hiện"))
+             + _special_panel("app-family-title", "15 bộ số", FAMILY_COPY,
+                              "".join(f'<div class="app-specialstats-legend" id="{ident}"></div>' for ident in FAMILY_LEGENDS)
+                              + _special_table("sp-bo", "Lượt xuất hiện và số kỳ chưa về của 15 bộ số Đặc Biệt"))
              + '<details class="app-specialstats-recent"><summary>Ba kỳ gần nhất · toàn bộ lịch sử</summary>'
              '<p>Phần đối chiếu này giữ ba kỳ mới nhất, không thay đổi theo bộ lọc ở trên.</p>'
              '<div id="sp-recent" class="sp-recent"></div></details>',
@@ -430,7 +441,7 @@ PAGES: tuple[StatPage, ...] = (
     StatPage(
         slug="cap-lon-loto",
         title="Cặp lộn LOTO",
-        subtitle="45 cặp lộn thật (đảo hai chữ số), kèm 10 số kép liệt kê riêng.",
+        subtitle="45 cặp lộn thật (đảo hai chữ số), 10 số kép liệt kê riêng và 15 bộ số.",
         controls=_range_controls(),
         body='<div class="app-lotostats-legend" id="app-loto-reverse-frequency-legend" '
              'aria-label="Thang màu số lượt của cặp lộn và số kép"></div>'
@@ -442,7 +453,10 @@ PAGES: tuple[StatPage, ...] = (
              + _loto_panel("app-double-title", "10 số kép",
                            "Trong dải đã chọn · Đảo hai chữ số vẫn giữ nguyên. Xếp theo số lần về.",
                            _loto_table("sp-kep", "10 số kép theo số lần về trong dải đã chọn"),
-                           extra_class="app-reverse-card") + '</div>',
+                           extra_class="app-reverse-card") + '</div>'
+             + _loto_panel("app-family-title", "15 bộ số", FAMILY_COPY,
+                           "".join(f'<div class="app-lotostats-legend" id="{ident}"></div>' for ident in FAMILY_LEGENDS)
+                           + _loto_table("sp-bo", "Lượt xuất hiện và số kỳ chưa về của 15 bộ số LOTO")),
         render="renderReversePairs",
     ),
     StatPage(

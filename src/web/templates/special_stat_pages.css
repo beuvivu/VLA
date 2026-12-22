@@ -49,18 +49,24 @@ body.app-specialstats-page .app-specialstats-shell[data-stat-view="chu-ky-dac-bi
 body.app-specialstats-page .app-specialstats-shell[data-stat-view="giai-dac-biet-theo-tong"] :is(#sp-grid,#sp-parity){min-width:480px}
 body.app-specialstats-page .app-specialstats-shell[data-stat-view="giai-dac-biet-theo-tong"] :is(#sp-grid,#sp-parity) td:first-child,body.app-specialstats-page .app-specialstats-shell #sp-trans td:nth-child(-n+2){text-align:center;font-size:22px;font-weight:700;color:var(--ui-special-ink)}
 body.app-specialstats-page .app-specialstats-shell #sp-trans{min-width:700px}
+body.app-specialstats-page .app-specialstats-shell .sp-scroll:has(>#sp-bo){max-height:none}
+body.app-specialstats-page .app-specialstats-shell #sp-bo{min-width:780px;table-layout:fixed}
+body.app-specialstats-page .app-specialstats-shell #sp-bo td:first-child{color:var(--ui-special-ink);font-size:22px;font-weight:700}
+body.app-specialstats-page .app-specialstats-shell #sp-bo td:nth-child(2){color:var(--ui-ink-2);font-size:13px}
+body.app-specialstats-page .app-specialstats-shell #sp-bo .app-family-part{display:block;white-space:nowrap}
+body.app-specialstats-page .app-specialstats-shell #sp-bo .sp-times{color:inherit;font-size:12px}
 body.app-specialstats-page .app-specialstats-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:0 24px 16px;color:var(--ui-ink-soft);font-size:12px}
 body.app-specialstats-page .app-specialstats-legend>span{display:inline-flex;align-items:center;gap:8px;line-height:1.5}
 body.app-specialstats-page .app-specialstats-legend i{display:inline-block;width:16px;height:16px;flex:none;border:1px solid var(--ui-border-strong);border-radius:4px}
-body.app-specialstats-page .app-specialstats-shell .app-stat-level-0:not(.marked){background:var(--ui-surface-2);color:var(--ui-ink-soft)}
-body.app-specialstats-page .app-specialstats-shell .app-stat-frequency.app-stat-level-1:not(.marked){background:color-mix(in srgb,var(--ui-special-bg) 35%,var(--ui-surface));color:var(--ui-special-ink)}
-body.app-specialstats-page .app-specialstats-shell .app-stat-frequency.app-stat-level-2:not(.marked){background:color-mix(in srgb,var(--ui-special-bg) 65%,var(--ui-surface));color:var(--ui-special-ink)}
-body.app-specialstats-page .app-specialstats-shell .app-stat-frequency.app-stat-level-3:not(.marked){background:var(--ui-special-bg);color:var(--ui-special-ink)}
-body.app-specialstats-page .app-specialstats-shell .app-stat-gap.app-stat-level-1:not(.marked){background:color-mix(in srgb,var(--ui-warn-soft) 35%,var(--ui-surface));color:var(--ui-warn)}
-body.app-specialstats-page .app-specialstats-shell .app-stat-gap.app-stat-level-2:not(.marked){background:color-mix(in srgb,var(--ui-warn-soft) 65%,var(--ui-surface));color:var(--ui-warn)}
-body.app-specialstats-page .app-specialstats-shell .app-stat-gap.app-stat-level-3:not(.marked){background:var(--ui-warn-soft);color:var(--ui-warn)}
-body.app-specialstats-page .app-specialstats-shell .app-stat-parity-even:not(.marked){background:var(--ui-ok-soft);color:var(--ui-ok);font-weight:650}
-body.app-specialstats-page .app-specialstats-shell .app-stat-parity-odd:not(.marked){background:var(--ui-warn-soft);color:var(--ui-warn);font-weight:650}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend i).app-stat-level-0:not(.marked){background:var(--ui-surface-2);color:var(--ui-ink-soft)}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend i).app-stat-frequency.app-stat-level-1:not(.marked){background:color-mix(in srgb,var(--ui-special-bg) 35%,var(--ui-surface));color:var(--ui-special-ink)}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend i).app-stat-frequency.app-stat-level-2:not(.marked){background:color-mix(in srgb,var(--ui-special-bg) 65%,var(--ui-surface));color:var(--ui-special-ink)}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend i).app-stat-frequency.app-stat-level-3:not(.marked){background:var(--ui-special-bg);color:var(--ui-special-ink)}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend i).app-stat-gap.app-stat-level-1:not(.marked){background:color-mix(in srgb,var(--ui-warn-soft) 35%,var(--ui-surface));color:var(--ui-warn)}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend i).app-stat-gap.app-stat-level-2:not(.marked){background:color-mix(in srgb,var(--ui-warn-soft) 65%,var(--ui-surface));color:var(--ui-warn)}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend i).app-stat-gap.app-stat-level-3:not(.marked){background:var(--ui-warn-soft);color:var(--ui-warn)}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend span).app-stat-parity-even:not(.marked){background:var(--ui-ok-soft);color:var(--ui-ok);font-weight:650}
+body.app-specialstats-page .app-specialstats-shell :is(table.sp-table.sp-grid-lines.sp-crosshair td,.app-specialstats-legend span).app-stat-parity-odd:not(.marked){background:var(--ui-warn-soft);color:var(--ui-warn);font-weight:650}
 body.app-specialstats-page .app-specialstats-legend :is(.app-stat-parity-even,.app-stat-parity-odd){padding:4px 8px;border-radius:4px}
 body.app-specialstats-page .app-specialstats-shell .sp-table td.marked,body.app-specialstats-page .app-specialstats-shell .sp-table td.marked *{color:var(--ui-mark-ink)}
 body.app-specialstats-page :is(.app-specialstats-method,.app-specialstats-recent){margin:16px 0 0;border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-surface);overflow:hidden}
