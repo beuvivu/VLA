@@ -2,7 +2,7 @@
   "schema_version": 1,
   "region": "mt",
   "region_name": "Miền Trung",
-  "data_through": "2026-12-21",
+  "data_through": "2026-12-22",
   "game": {
     "prizes_per_station_draw": 18,
     "digits_per_station_draw": 82,
@@ -10,16 +10,16 @@
     "special_baseline": 0.01,
     "pair_cooccurrence": 0.026107808,
     "expected_distinct_numbers": 16.548624,
-    "observed_distinct_numbers": 16.540616,
+    "observed_distinct_numbers": 16.543336,
     "distinct_numbers_sd_exact": 1.076555
   },
   "quality": {
-    "rows": 19278,
-    "station_draws": 1071,
+    "rows": 19314,
+    "station_draws": 1073,
     "stations": 14,
     "first_date": "2025-10-07",
-    "last_date": "2026-12-21",
-    "draw_dates": 441,
+    "last_date": "2026-12-22",
+    "draw_dates": 442,
     "origins": 1,
     "calendar_gaps": [],
     "off_schedule": [],
@@ -66,20 +66,20 @@
       "Ninh Thuận": 63,
       "Phú Yên": 63,
       "Quảng Bình": 63,
-      "Quảng Nam": 63,
+      "Quảng Nam": 64,
       "Quảng Ngãi": 63,
       "Quảng Trị": 63,
       "Thừa Thiên Huế": 126,
       "Đà Nẵng": 126,
-      "Đắk Lắk": 63,
+      "Đắk Lắk": 64,
       "Đắk Nông": 63
     },
-    "content_sha256": "a3a854a32bbecb97e65b0f6b94f7a08987bd20517cb09693a7680eedaababf2a"
+    "content_sha256": "4d49c671c02f0cf24431b6793faee70cc6dc6da3ac458375209b9417872aa6d5"
   },
   "numbers": {
     "tested": 1400,
     "significant": 0,
-    "min_q": 0.9503934125,
+    "min_q": 0.9917148652,
     "most_extreme": [
       {
         "province": "Đắk Nông",
@@ -88,7 +88,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0018706661,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Gia Lai",
@@ -97,7 +97,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0032098615,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Phú Yên",
@@ -106,7 +106,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0062795399,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Đà Nẵng",
@@ -115,7 +115,7 @@
         "draws": 126,
         "expected_present": 20.851266,
         "p_value": 0.0078625709,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Gia Lai",
@@ -124,7 +124,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Gia Lai",
@@ -133,7 +133,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Ninh Thuận",
@@ -142,7 +142,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Ninh Thuận",
@@ -151,7 +151,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Phú Yên",
@@ -160,7 +160,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       },
       {
         "province": "Phú Yên",
@@ -169,7 +169,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9503934125
+        "q_value": 0.9917148652
       }
     ]
   },
@@ -990,20 +990,20 @@
       },
       {
         "province": "Quảng Nam",
-        "draws": 63,
+        "draws": 64,
         "tests": [
           {
             "test": "cage_uniformity",
             "name": "Chữ số theo lồng",
             "question": "Mỗi lồng (hàng đơn vị … chục nghìn) có ra đều mười quả không?",
             "two_sided": false,
-            "statistic": 51.82882042,
-            "null_mean": 44.85809905,
-            "null_sd": 9.43345968,
-            "z": 0.738936,
-            "p_value": 0.22487596233594065,
-            "p_simulated": 0.21635672865426914,
-            "p_asymptotic": 0.22487596233594065,
+            "statistic": 52.12081291,
+            "null_mean": 45.09331232,
+            "null_sd": 9.54236993,
+            "z": 0.736452,
+            "p_value": 0.21658759761564655,
+            "p_simulated": 0.22395520895820836,
+            "p_asymptotic": 0.21658759761564655,
             "q_value": 0.9933072209
           },
           {
@@ -1011,13 +1011,13 @@
             "name": "Chữ số theo vị trí in",
             "question": "Mỗi vị trí chữ số của từng giải có ra đều không?",
             "two_sided": false,
-            "statistic": 760.66666667,
-            "null_mean": 737.73238095,
-            "null_sd": 38.25923905,
-            "z": 0.599444,
-            "p_value": 0.26914617076584685,
-            "p_simulated": 0.26914617076584685,
-            "p_asymptotic": 0.27379836194839713,
+            "statistic": 758.5625,
+            "null_mean": 737.7301875,
+            "null_sd": 38.28800248,
+            "z": 0.544095,
+            "p_value": 0.29094181163767247,
+            "p_simulated": 0.29094181163767247,
+            "p_asymptotic": 0.29196861872665575,
             "q_value": 0.9933072209
           },
           {
@@ -1025,13 +1025,13 @@
             "name": "Chữ số cuối Đặc Biệt",
             "question": "Hàng chục và hàng đơn vị Đặc Biệt có ra đều không?",
             "two_sided": false,
-            "statistic": 23.52380952,
-            "null_mean": 18.00279365,
-            "null_sd": 5.93975446,
-            "z": 0.929502,
-            "p_value": 0.17256548690261947,
-            "p_simulated": 0.17256548690261947,
-            "p_asymptotic": 0.1712555749543769,
+            "statistic": 22.625,
+            "null_mean": 17.92325,
+            "null_sd": 5.99186826,
+            "z": 0.784688,
+            "p_value": 0.20235952809438112,
+            "p_simulated": 0.20235952809438112,
+            "p_asymptotic": 0.20541428724818767,
             "q_value": 0.9933072209
           },
           {
@@ -1039,13 +1039,13 @@
             "name": "Tần suất con lô",
             "question": "Có con lô nào ra nhiều/ít hơn mức công bằng không?",
             "two_sided": false,
-            "statistic": 74.64197531,
-            "null_mean": 98.76984127,
-            "null_sd": 13.99829856,
-            "z": -1.723628,
-            "p_value": 0.9650069986002799,
-            "p_simulated": 0.9650069986002799,
-            "p_asymptotic": 0.9677884431142657,
+            "statistic": 77.6875,
+            "null_mean": 99.05444444,
+            "null_sd": 14.13409264,
+            "z": -1.511731,
+            "p_value": 0.9458108378324335,
+            "p_simulated": 0.9458108378324335,
+            "p_asymptotic": 0.9442048237034267,
             "q_value": 0.9980003999
           },
           {
@@ -1053,12 +1053,12 @@
             "name": "Độ phân tán",
             "question": "Số con khác nhau mỗi kỳ có dao động khác mức công bằng không?",
             "two_sided": true,
-            "statistic": 0.0648827,
-            "null_mean": 0.07015022,
-            "null_sd": 0.01326207,
-            "z": -0.397187,
-            "p_value": 0.6930613877224555,
-            "p_simulated": 0.6930613877224555,
+            "statistic": 0.06520647,
+            "null_mean": 0.07010939,
+            "null_sd": 0.01301206,
+            "z": -0.376798,
+            "p_value": 0.7050589882023596,
+            "p_simulated": 0.7050589882023596,
             "q_value": 0.9980003999
           },
           {
@@ -1066,12 +1066,12 @@
             "name": "Lô rơi / lô gan",
             "question": "Con vừa về ở kỳ trước của đài có về lại nhiều hay ít hơn không?",
             "two_sided": true,
-            "statistic": 0.00564667,
-            "null_mean": -1.517e-05,
-            "null_sd": 0.01291565,
-            "z": 0.43837,
-            "p_value": 0.6584683063387322,
-            "p_simulated": 0.6584683063387322,
+            "statistic": 0.00435346,
+            "null_mean": 0.00011776,
+            "null_sd": 0.01261131,
+            "z": 0.335865,
+            "p_value": 0.7290541891621676,
+            "p_simulated": 0.7290541891621676,
             "q_value": 0.9980003999
           },
           {
@@ -1079,12 +1079,12 @@
             "name": "Nhịp khoảng cách",
             "question": "Khoảng cách giữa hai lần về có lệch phân bố hình học không?",
             "two_sided": false,
-            "statistic": 0.05326754,
-            "null_mean": 0.04461308,
-            "null_sd": 0.00846924,
-            "z": 1.021869,
-            "p_value": 0.15216956608678264,
-            "p_simulated": 0.15216956608678264,
+            "statistic": 0.05052253,
+            "null_mean": 0.04409092,
+            "null_sd": 0.00856485,
+            "z": 0.750931,
+            "p_value": 0.21595680863827235,
+            "p_simulated": 0.21595680863827235,
             "q_value": 0.9933072209
           },
           {
@@ -1092,12 +1092,12 @@
             "name": "Độ bền số nóng",
             "question": "Con hay về nửa đầu có tiếp tục hay về nửa sau không?",
             "two_sided": true,
-            "statistic": -0.15419744,
-            "null_mean": -0.00026588,
-            "null_sd": 0.1000575,
-            "z": -1.538431,
-            "p_value": 0.1279744051189762,
-            "p_simulated": 0.1279744051189762,
+            "statistic": -0.14708825,
+            "null_mean": 0.00010809,
+            "null_sd": 0.1000436,
+            "z": -1.471322,
+            "p_value": 0.14177164567086584,
+            "p_simulated": 0.14177164567086584,
             "q_value": 0.9933072209
           }
         ]
@@ -1560,20 +1560,20 @@
       },
       {
         "province": "Đắk Lắk",
-        "draws": 63,
+        "draws": 64,
         "tests": [
           {
             "test": "cage_uniformity",
             "name": "Chữ số theo lồng",
             "question": "Mỗi lồng (hàng đơn vị … chục nghìn) có ra đều mười quả không?",
             "two_sided": false,
-            "statistic": 33.0873794,
-            "null_mean": 44.86051792,
-            "null_sd": 9.47973075,
-            "z": -1.241928,
-            "p_value": 0.9058356230938468,
-            "p_simulated": 0.9024195160967806,
-            "p_asymptotic": 0.9058356230938468,
+            "statistic": 31.8288654,
+            "null_mean": 45.14790722,
+            "null_sd": 9.5177424,
+            "z": -1.399391,
+            "p_value": 0.9306685013565597,
+            "p_simulated": 0.9368126374725055,
+            "p_asymptotic": 0.9306685013565597,
             "q_value": 0.9980003999
           },
           {
@@ -1581,13 +1581,13 @@
             "name": "Chữ số theo vị trí in",
             "question": "Mỗi vị trí chữ số của từng giải có ra đều không?",
             "two_sided": false,
-            "statistic": 695.9047619,
-            "null_mean": 737.80101587,
-            "null_sd": 37.89848079,
-            "z": -1.105486,
-            "p_value": 0.8664267146570686,
-            "p_simulated": 0.8664267146570686,
-            "p_asymptotic": 0.8642930083946975,
+            "statistic": 688.25,
+            "null_mean": 737.9620625,
+            "null_sd": 38.15588202,
+            "z": -1.302868,
+            "p_value": 0.9052189562087583,
+            "p_simulated": 0.9052189562087583,
+            "p_asymptotic": 0.9045271109318584,
             "q_value": 0.9980003999
           },
           {
@@ -1595,13 +1595,13 @@
             "name": "Chữ số cuối Đặc Biệt",
             "question": "Hàng chục và hàng đơn vị Đặc Biệt có ra đều không?",
             "two_sided": false,
-            "statistic": 7.65079365,
-            "null_mean": 17.88660317,
-            "null_sd": 5.96721801,
-            "z": -1.71534,
-            "p_value": 0.98000399920016,
-            "p_simulated": 0.98000399920016,
-            "p_asymptotic": 0.9833942186842212,
+            "statistic": 7.3125,
+            "null_mean": 18.1066875,
+            "null_sd": 5.94874231,
+            "z": -1.814533,
+            "p_value": 0.9878024395120976,
+            "p_simulated": 0.9878024395120976,
+            "p_asymptotic": 0.987215745520835,
             "q_value": 0.9980003999
           },
           {
@@ -1609,13 +1609,13 @@
             "name": "Tần suất con lô",
             "question": "Có con lô nào ra nhiều/ít hơn mức công bằng không?",
             "two_sided": false,
-            "statistic": 90.86772487,
-            "null_mean": 99.14074074,
-            "null_sd": 14.23624009,
-            "z": -0.581124,
-            "p_value": 0.7162567486502699,
-            "p_simulated": 0.7162567486502699,
-            "p_asymptotic": 0.7077528819569865,
+            "statistic": 87.23611111,
+            "null_mean": 99.15114583,
+            "null_sd": 14.15245959,
+            "z": -0.841906,
+            "p_value": 0.8036392721455708,
+            "p_simulated": 0.8036392721455708,
+            "p_asymptotic": 0.7949603448244724,
             "q_value": 0.9980003999
           },
           {
@@ -1623,12 +1623,12 @@
             "name": "Độ phân tán",
             "question": "Số con khác nhau mỗi kỳ có dao động khác mức công bằng không?",
             "two_sided": true,
-            "statistic": 0.08335137,
-            "null_mean": 0.07003583,
-            "null_sd": 0.0129193,
-            "z": 1.03067,
-            "p_value": 0.29734053189362125,
-            "p_simulated": 0.29734053189362125,
+            "statistic": 0.08388313,
+            "null_mean": 0.07024103,
+            "null_sd": 0.01303435,
+            "z": 1.046626,
+            "p_value": 0.2955408918216357,
+            "p_simulated": 0.2955408918216357,
             "q_value": 0.9933072209
           },
           {
@@ -1636,12 +1636,12 @@
             "name": "Lô rơi / lô gan",
             "question": "Con vừa về ở kỳ trước của đài có về lại nhiều hay ít hơn không?",
             "two_sided": true,
-            "statistic": 0.01680688,
-            "null_mean": 0.00015116,
-            "null_sd": 0.01275913,
-            "z": 1.305397,
-            "p_value": 0.1929614077184563,
-            "p_simulated": 0.1929614077184563,
+            "statistic": 0.01971676,
+            "null_mean": -7.34e-05,
+            "null_sd": 0.01271167,
+            "z": 1.55685,
+            "p_value": 0.11897620475904819,
+            "p_simulated": 0.11897620475904819,
             "q_value": 0.9933072209
           },
           {
@@ -1649,12 +1649,12 @@
             "name": "Nhịp khoảng cách",
             "question": "Khoảng cách giữa hai lần về có lệch phân bố hình học không?",
             "two_sided": false,
-            "statistic": 0.04433646,
-            "null_mean": 0.04463063,
-            "null_sd": 0.00864148,
-            "z": -0.034041,
-            "p_value": 0.4907018596280744,
-            "p_simulated": 0.4907018596280744,
+            "statistic": 0.04374941,
+            "null_mean": 0.04371253,
+            "null_sd": 0.00832232,
+            "z": 0.004431,
+            "p_value": 0.47110577884423116,
+            "p_simulated": 0.47110577884423116,
             "q_value": 0.9980003999
           },
           {
@@ -1662,12 +1662,12 @@
             "name": "Độ bền số nóng",
             "question": "Con hay về nửa đầu có tiếp tục hay về nửa sau không?",
             "two_sided": true,
-            "statistic": -0.06207951,
-            "null_mean": -0.00063592,
-            "null_sd": 0.10046282,
-            "z": -0.611605,
-            "p_value": 0.5498900219956009,
-            "p_simulated": 0.5498900219956009,
+            "statistic": -0.05056533,
+            "null_mean": 0.00175274,
+            "null_sd": 0.1018764,
+            "z": -0.513545,
+            "p_value": 0.6132773445310937,
+            "p_simulated": 0.6132773445310937,
             "q_value": 0.9980003999
           }
         ]
@@ -1792,73 +1792,73 @@
         "test": "cage_uniformity",
         "name": "Chữ số theo lồng",
         "stations": 14,
-        "z_sum": -1.864018,
-        "z_per_sqrt_station": -0.49818,
-        "p_value": 0.6882623475304939,
-        "q_value": 0.9882023595
+        "z_sum": -2.023965,
+        "z_per_sqrt_station": -0.540927,
+        "p_value": 0.7012597480503899,
+        "q_value": 0.9900019996
       },
       {
         "test": "digit_uniformity",
         "name": "Chữ số theo vị trí in",
         "stations": 14,
-        "z_sum": -2.606324,
-        "z_per_sqrt_station": -0.69657,
-        "p_value": 0.7568486302739452,
-        "q_value": 0.9882023595
+        "z_sum": -2.859055,
+        "z_per_sqrt_station": -0.764115,
+        "p_value": 0.7756448710257948,
+        "q_value": 0.9900019996
       },
       {
         "test": "special_digits",
         "name": "Chữ số cuối Đặc Biệt",
         "stations": 14,
-        "z_sum": -4.049699,
-        "z_per_sqrt_station": -1.082327,
-        "p_value": 0.8628274345130974,
-        "q_value": 0.9882023595
+        "z_sum": -4.293705,
+        "z_per_sqrt_station": -1.147541,
+        "p_value": 0.8760247950409918,
+        "q_value": 0.9900019996
       },
       {
         "test": "loto_uniformity",
         "name": "Tần suất con lô",
         "stations": 14,
-        "z_sum": -8.202414,
-        "z_per_sqrt_station": -2.192187,
-        "p_value": 0.9882023595280944,
-        "q_value": 0.9882023595
+        "z_sum": -8.251299,
+        "z_per_sqrt_station": -2.205252,
+        "p_value": 0.99000199960008,
+        "q_value": 0.9900019996
       },
       {
         "test": "dispersion",
         "name": "Độ phân tán",
         "stations": 14,
-        "z_sum": 0.130749,
-        "z_per_sqrt_station": 0.034944,
-        "p_value": 0.9744051189762047,
-        "q_value": 0.9882023595
+        "z_sum": 0.167093,
+        "z_per_sqrt_station": 0.044658,
+        "p_value": 0.9638072385522896,
+        "q_value": 0.9900019996
       },
       {
         "test": "repeat_lift",
         "name": "Lô rơi / lô gan",
         "stations": 14,
-        "z_sum": 1.879497,
-        "z_per_sqrt_station": 0.502317,
-        "p_value": 0.616876624675065,
-        "q_value": 0.9882023595
+        "z_sum": 2.028446,
+        "z_per_sqrt_station": 0.542125,
+        "p_value": 0.591881623675265,
+        "q_value": 0.9900019996
       },
       {
         "test": "gap_shape",
         "name": "Nhịp khoảng cách",
         "stations": 14,
-        "z_sum": -0.226013,
-        "z_per_sqrt_station": -0.060404,
-        "p_value": 0.5164967006598681,
-        "q_value": 0.9882023595
+        "z_sum": -0.458477,
+        "z_per_sqrt_station": -0.122533,
+        "p_value": 0.5412917416516697,
+        "q_value": 0.9900019996
       },
       {
         "test": "hot_persistence",
         "name": "Độ bền số nóng",
         "stations": 14,
-        "z_sum": -6.965858,
-        "z_per_sqrt_station": -1.861704,
-        "p_value": 0.055188962207558485,
-        "q_value": 0.4415116977
+        "z_sum": -6.800688,
+        "z_per_sqrt_station": -1.81756,
+        "p_value": 0.0631873625274945,
+        "q_value": 0.5054989002
       }
     ]
   },
@@ -1871,11 +1871,11 @@
       "relative_lift": 1.222892
     },
     "pooled_region": {
-      "draws": 1071,
+      "draws": 1073,
       "hypotheses": 100,
       "baseline": 0.1654862385,
-      "absolute_lift": 0.049082,
-      "relative_lift": 0.296595
+      "absolute_lift": 0.049037,
+      "relative_lift": 0.296318
     }
   },
   "reading": "Không phép kiểm nào trong 112 phép (đài × phép kiểm) lệch khỏi máy quay công bằng sau hiệu chỉnh đa kiểm, và không con lô nào có tần suất khác mức nền. Ở cỡ mẫu hiện có (khoảng 63 kỳ mỗi đài), phép kiểm chỉ phát hiện được một con lô lệch khỏi mức nền từ 20,2 điểm phần trăm trở lên."
