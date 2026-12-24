@@ -75,7 +75,8 @@ thế tính được chính xác, không xấp xỉ:
 - **Khoảng 95%** của θ là tập các θ mà hỗn hợp trên không vượt chúng quá 20 lần. Khoảng này cũng đúng ở mọi thời điểm, nên nhìn
   mỗi ngày không làm nó sai đi.
 - Trang đổi θ thành **tỉ lệ về của 10 số đứng đầu** theo căn cứ ấy, đặt cạnh tỉ lệ khi chọn bừa. Ở mỗi kỳ căn cứ có điểm,
-  lấy đúng xác suất mà mô hình `q` gán cho mười số điểm cao nhất, rồi lấy trung bình các kỳ (`draw_rates`, `mean_rates`).
+  lấy đúng xác suất mà mô hình `q` gán cho mười số điểm cao nhất, rồi lấy trung bình các kỳ (`draw_rates`, `mean_rates`;
+  phép nội suy theo θ tự tăng bậc tới khi sai số không đáng kể).
   Đừng rút gọn thành `0,01·exp(θ × điểm trung bình)`: bản đầu làm thế, bỏ mẫu số của `q`, và lệch tới 1,2% giá trị trên sổ thật.
 
 | Trạng thái của căn cứ | Điều kiện |

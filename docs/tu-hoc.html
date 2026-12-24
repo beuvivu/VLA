@@ -48,6 +48,10 @@
 .app-hub-chips li{display:inline-flex;align-items:baseline;gap:6px;min-height:34px;padding:6px 10px;border:1px solid var(--hub-border,var(--ui-border));border-radius:10px;background:var(--hub-soft,var(--ui-surface-2))}
 .app-hub-chips b{color:var(--hub-accent);font:700 15px/1.2 var(--ui-mono,monospace)}
 .app-hub-chips small{color:var(--ui-ink-2);font-size:11px}
+.app-hub-chips li:has(a){padding:0}
+.app-hub-chips a{display:inline-flex;align-items:baseline;gap:6px;min-height:34px;padding:6px 10px;border-radius:9px;box-sizing:border-box;color:inherit;text-decoration:none}
+.app-hub-chips a b{font:700 14px/1.3 var(--ui-font,inherit)}
+.app-hub-chips a:hover b,.app-hub-chips a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
 .app-hub-record{margin-top:auto;padding-top:12px;border-top:1px dashed var(--ui-border)}
 .app-hub-record p,.app-hub-record:is(p){margin:0;color:var(--ui-ink-soft);font-size:12px;line-height:1.55}
 .app-hub-record[data-record="signal"] p{color:var(--ui-ok)}

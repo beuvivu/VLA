@@ -71,7 +71,7 @@ Vậy bộ học tìm ra một lệch cỡ 1,5 điểm phần trăm trong khoả
 
 | Tệp | Số phép | Canh |
 | --- | --- | --- |
-| `tests/forecast/test_self_study.py` | 102 | 62 căn cứ so với cài đặt ngây thơ đọc từng kỳ; không nhìn trước (đổi một kỳ, mọi điểm trước nó giữ nguyên); tỉ số hợp lý là ván cược công bằng (kỳ vọng đúng bằng 1 khi liệt kê đủ kết cục); ngân sách sai cộng đúng 1%; hỗn hợp trùng tổng trên mọi đường đổi chuyên gia; cận thua dự báo đều; khoảng 95% trùng nghiệm chia đôi; tỉ lệ in ra trùng xác suất của mô hình tính từng kỳ; tín hiệu cài sẵn được tìm ra và xác nhận; giả thuyết chỉ chấm trên kỳ sau; chạy từng tối trùng chạy bù một lần; chạy lại không đổi tệp; đổi luật thì cất sổ cũ và nửa ngân sách; bỏ ngày nghỉ; câu chữ in từ số đo; sổ đã commit theo đúng luật đang đóng băng |
+| `tests/forecast/test_self_study.py` | 106 | 62 căn cứ so với cài đặt ngây thơ đọc từng kỳ; không nhìn trước (đổi một kỳ, mọi điểm trước nó giữ nguyên); tỉ số hợp lý là ván cược công bằng (kỳ vọng đúng bằng 1 khi liệt kê đủ kết cục); ngân sách sai cộng đúng 1%; hỗn hợp trùng tổng trên mọi đường đổi chuyên gia; cận thua dự báo đều; khoảng 95% trùng nghiệm chia đôi; tỉ lệ in ra trùng xác suất của mô hình tính từng kỳ, kể cả khi mô hình rất dốc; tín hiệu cài sẵn được tìm ra và xác nhận; giả thuyết chỉ chấm trên kỳ sau; chạy từng tối trùng chạy bù một lần; chạy lại không đổi tệp; đổi luật thì cất sổ cũ và nửa ngân sách; bỏ ngày nghỉ; câu chữ in từ số đo; sổ đã commit theo đúng luật đang đóng băng |
 | `tests/pages/test_self_study_page.py` | 21 | Đặc Biệt trước LOTO ở mọi phần; mọi căn cứ và giả thuyết có mặt với đúng số của nó; thứ tự; nhật ký; ô tóm tắt; bằng chứng từng hàng; biểu đồ đúng chiều, nhãn không đè đường; cảnh báo khi sổ không khớp; không có `title`, không có địa chỉ dữ liệu |
 | `tests/evaluation/test_model_registry.py` | +1 | mục `xsmb/self_study` luôn chạy bóng, kể cả khi đủ điều kiện; dấu vân tay đổi khi luật đổi |
 | `tests/evaluation/test_production_automation.py` | mở rộng | kiểm toán đỏ khi bộ học không theo kịp kỳ mới |
@@ -79,7 +79,7 @@ Vậy bộ học tìm ra một lệch cỡ 1,5 điểm phần trăm trong khoả
 | `tests/forecast/test_cage_bayes.py` | +1 | chạy lại trên cùng dữ liệu báo đúng tổng đã ghi trong sổ |
 | `tests/frontend/search.test.mjs` | mở rộng | tìm «tu hoc» ra trang mới |
 
-Đột biến: 120 bản sửa sai có chủ ý, mỗi bản đổi đúng một điều mà phép kiểm đặt tên. Bộ học 70/70 bị bắt (lượt đầu có ba bản sống
+Đột biến: 126 bản sửa sai có chủ ý, mỗi bản đổi đúng một điều mà phép kiểm đặt tên. Bộ học 76/76 bị bắt (lượt đầu có ba bản sống
 sót chỉ ra phép kiểm quá lỏng, đã siết), trang 42/42, chỗ nối với sổ đăng ký, kiểm toán và pipeline 8/8.
 
 ## 4. Lỗi tìm thấy khi làm
