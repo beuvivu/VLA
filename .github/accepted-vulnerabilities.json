@@ -1,0 +1,20 @@
+[
+  {
+    "package": "lightgbm",
+    "version": "4.7.0",
+    "id": "CVE-2026-92786",
+    "reason": "Chỉ hỏng khi tính SHAP trên mô hình dạng chữ do người khác viết. Kho chỉ đọc mô hình do chính nó huấn luyện và không tính SHAP trên mô hình đọc từ tệp.",
+    "absent": ["pred_contrib", "model_file="],
+    "checked": "2026-12-24",
+    "review_by": "2027-03-24"
+  },
+  {
+    "package": "pillow",
+    "version": "13.0.0",
+    "id": "CVE-2026-137940",
+    "reason": "Chỉ làm dừng chương trình khi chia ảnh lạ bằng ImageMath. Kho không gọi ImageMath; Pillow có mặt vì matplotlib dùng nó để ghi PNG.",
+    "absent": ["ImageMath"],
+    "checked": "2026-12-24",
+    "review_by": "2027-03-24"
+  }
+]
