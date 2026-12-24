@@ -177,6 +177,53 @@ def test_every_list_card_prints_its_rule_and_its_chance_by_luck() -> None:
     assert [li.b.get_text() for li in de.select(".app-hub-chips li")] == ["38", "22"]
 
 
+def _sets() -> dict:
+    def item(name: str, numbers: list[str], key: str) -> dict:
+        return {"label": f"{name} ({len(numbers)} số)", "rule": {"on": "special", "numbers": numbers}, "prob": None,
+                "base": len(numbers) / 100, "name": name, "query": {"pp": key, "muc": 36}}
+
+    return _entry("special-methods", [item("V1", [f"{n:02d}" for n in range(36)], "v1"),
+                                      item("Dàn động", [f"{n:02d}" for n in range(31)], "msme")])
+
+
+def test_a_set_is_named_by_its_method_and_opens_on_its_own_page() -> None:
+    board = _board()
+    board["lists"].append(_sets())
+    main = _main(page.render(board, _record(), ROOT / "data", "2026-12-13", "56008"))
+    card = main.select_one('article[data-list="special-methods"]')
+    assert card.find_parent("section")["id"] == "app-next-de"
+    links = card.select(".app-hub-chips a")
+    assert [a.get_text(" ") for a in links] == ["V1 36 số", "Dàn động 31 số"]
+    assert [a["href"] for a in links] == ["dan-dac-biet.html?pp=v1&muc=36", "dan-dac-biet.html?pp=msme&muc=36"]
+    rule = card.select_one(".app-hub-rule").get_text()
+    assert "nằm trong các số của mục" in rule
+    assert "31,00% – 36,00%" in rule
+    assert sorted(page.consensus(board["lists"], "de")) == ["22", "38"]
+
+
+def test_a_group_without_a_single_card_is_left_out() -> None:
+    board = _board()
+
+    def groups() -> list[str]:
+        main = _main(page.render(board, _record(), ROOT / "data", "2026-12-13", "56008"))
+        for block in main.select(".app-hub-group"):
+            assert block.select_one("article, table"), block.select_one("h3").get_text()
+        return [head.get_text() for head in main.select("#app-next-de .app-hub-group h3")]
+
+    assert "Dàn số" not in groups()
+    board["lists"].append(_sets())
+    assert "Dàn số" in groups()
+
+
+def test_the_rule_counts_the_numbers_only_when_every_item_has_as_many() -> None:
+    def items(*sizes: int) -> list[dict]:
+        return [{"rule": {"on": "special", "numbers": [f"{n:02d}" for n in range(size)]}} for size in sizes]
+
+    assert "nhóm 8 số" in page.list_rule(items(8, 8))
+    assert "nằm trong các số của mục" in page.list_rule(items(8, 4))
+    assert page.list_rule(items(2, 1)) == page.rule_text(items(2)[0]["rule"])
+
+
 def test_no_chart_carries_a_native_tooltip() -> None:
     html = page.render(_board(), _record(), ROOT / "data", "2026-12-13", "56008")
     soup = BeautifulSoup(html, "html.parser")
