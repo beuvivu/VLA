@@ -74,7 +74,12 @@ thế tính được chính xác, không xấp xỉ:
   từng vượt ngưỡng 1/a khi máy quay công bằng không quá a.
 - **Khoảng 95%** của θ là tập các θ mà hỗn hợp trên không vượt chúng quá 20 lần. Khoảng này cũng đúng ở mọi thời điểm, nên nhìn
   mỗi ngày không làm nó sai đi.
-- Trang đổi θ thành **tỉ lệ về của 10 số đứng đầu** theo căn cứ ấy, đặt cạnh tỉ lệ khi chọn bừa.
+- Trang đổi θ thành **tỉ lệ về của 10 số đứng đầu** theo căn cứ ấy, đặt cạnh tỉ lệ khi chọn bừa. Ở mỗi kỳ căn cứ có điểm,
+  lấy đúng xác suất mà mô hình `q` gán cho mười số điểm cao nhất, rồi lấy trung bình các kỳ (`draw_rates`, `mean_rates`;
+  phép nội suy theo θ tự tăng bậc tới khi sai số không đáng kể).
+  Đừng rút gọn thành `0,01·exp(θ × điểm trung bình)`: bản đầu làm thế, bỏ mẫu số của `q`, và lệch tới 1,2% giá trị trên sổ thật.
+  Khoảng 95% của tỉ lệ là giá trị thấp nhất và cao nhất trên CẢ khoảng θ (`rate_range`), không chỉ ở hai đầu mút: khi điểm dồn vào
+  một số, 27 lần quay LOTO cứ trúng lại số ấy, nên tỉ lệ về của mười số tăng rồi giảm theo θ.
 
 | Trạng thái của căn cứ | Điều kiện |
 | --- | --- |

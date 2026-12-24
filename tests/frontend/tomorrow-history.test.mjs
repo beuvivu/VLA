@@ -10,7 +10,9 @@ const fixtures={history:[
  {d:'2025-12-31',s:'00032'}, {d:'2026-01-01',s:'00003'},
  {d:'2026-01-02',s:'10032'}, {d:'2026-01-04',s:'45032'},
  {d:'2026-01-05',s:'12309'}, {d:'2026-01-06',s:'45932'},
-],empty:[],withoutLoto:[
+],empty:[],beforeBreak:[{d:'2026-02-14',s:'00032',n:[]},{d:'2026-02-15',s:'00032',n:[]}],acrossBreak:[
+ {d:'2026-02-15',s:'00032',n:[]}, {d:'2026-02-20',s:'00032',n:[]},
+],withoutLoto:[
  {d:'2026-04-01',s:'00032',n:[]}, {d:'2026-04-02',s:'00003',n:[]},
 ],invalidLoto:[{d:'2026-05-01',s:'00032',n:['',null,' ',0,'01',NaN,'100']}]};
 fixtures.history.forEach((row,index)=>{
@@ -56,6 +58,17 @@ test('same special suffix is one column, newest first; exact following calendar 
  assert.match(doc.querySelector('#sp-tomorrow-summary').textContent,/4 lần/);
  assert.match(doc.querySelector('#sp-tomorrow-summary').textContent,/2 lần có kết quả/);
  assert.doesNotMatch(doc.querySelector('#sp-grid').textContent,/Chưa về \/ chu kỳ|Điểm|Hạng/);
+});
+
+test('the day after a trigger that falls in the Tet break is a closed day, not a missing or pending draw',t=>{
+ for(const fixture of ['beforeBreak','acrossBreak']){
+  const dom=setup(t,fixture,'?number=32');
+  const row=rows(dom).find(r=>r.dataset.triggerDate==='2026-02-15');
+  assert.equal(row.querySelector('[data-next-date]').dataset.nextDate,'2026-02-16');
+  assert.match(row.textContent,/Ngày nghỉ, không quay/);
+  assert.doesNotMatch(row.textContent,/Chờ kết quả|Chưa có dữ liệu(?! LOTO)/);
+  if(fixture==='acrossBreak')assert.match(rows(dom)[0].textContent,/Chờ kết quả/);
+ }
 });
 
 test('leading zeros, query selection and changing number update actual historical results',t=>{

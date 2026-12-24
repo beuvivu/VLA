@@ -27,6 +27,7 @@ from ensemble.ensemble_components import COMPONENT_POLICY
 from ingest.lottery import Lottery
 from ml.ml_features import _pairs_indices, _path_support_matrix
 from ml.ml_train import model_trust
+from core.time_policy import next_draw_day
 from core.xsmb_domain import raw_digit_matrix
 from ml.ml_models import PlattCalibratedClassifier
 
@@ -411,7 +412,7 @@ def build_cau_keo_feature_frame(
             if include_target
             else pd.Timestamp(next_date).normalize()
             if next_date is not None
-            else dates[t] + pd.Timedelta(days=1)
+            else pd.Timestamp(next_draw_day(dates[t].date()))
         )
         target_weekday = int(target_date.weekday())
         month_to_date, year_to_date = _build_month_year_to_date(

@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from core.safe_io import read_csv_or_empty, read_json_or_empty
+from core.time_policy import closed_days
 
 from web.app_icons import icon_svg
 from web.calendar_widget import render_calendar
@@ -1973,6 +1974,8 @@ _LANDING_SCRIPT = """\
       const DRAW_START = 18 * 60 + 10;   // 18:10 — bắt đầu quay các giải phụ
       const DRAW_END = 18 * 60 + 40;     // 18:40 — thường đã xong giải Đặc Biệt
 
+      const CLOSED = new Set(APP_DATA.closed || []);
+
       function vietnamMinutes() {
         const parts = new Intl.DateTimeFormat('en-GB', {
           timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false
@@ -1981,9 +1984,25 @@ _LANDING_SCRIPT = """\
         return get('hour') * 60 + get('minute');
       }
 
+      function vietnamDay() {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date());
+      }
+
+      function nextOpenDay(iso) {
+        const day = new Date(iso + 'T00:00:00Z');
+        while (CLOSED.has(day.toISOString().slice(0, 10))) day.setUTCDate(day.getUTCDate() + 1);
+        return day.toISOString().slice(0, 10).split('-').reverse().join('/');
+      }
+
       function refresh() {
-        const m = vietnamMinutes();
-        if (m >= DRAW_START && m <= DRAW_END) {
+        const m = vietnamMinutes(), today = vietnamDay();
+        if (CLOSED.has(today)) {
+          box.setAttribute('data-state', 'done');
+          text.textContent = 'Hôm nay XSMB nghỉ, không quay thưởng. Bảng bên dưới là kỳ gần nhất.';
+          if (note) note.textContent = 'Kỳ tới quay lúc 18:30 ngày ' + nextOpenDay(today) + '.';
+        } else if (m >= DRAW_START && m <= DRAW_END) {
           box.setAttribute('data-state', 'live');
           text.textContent = 'Đang quay thưởng — mở trang trực tiếp để xem từng giải hiện dần.';
           if (note) note.textContent = 'Kết quả bên dưới là của kỳ trước cho tới khi kỳ hôm nay hoàn tất.';
@@ -2259,7 +2278,8 @@ def _render_html(
         or "<span class='muted'>Chưa có dữ liệu AI/ML.</span>"
     )
 
-    data_json = json_for_html_script({"explain": explain_map, "generated_at": generated_at})
+    data_json = json_for_html_script(
+        {"explain": explain_map, "generated_at": generated_at, "closed": sorted(closed_days())})
     hero_particles = "".join(f'<span class="app-particle" style="--app-i:{i}"></span>' for i in range(12))
 
     html_doc = f"""<!doctype html>
@@ -2349,7 +2369,7 @@ def _render_html(
 
       <!-- Ba bảng dự đoán trên MỘT hàng. Khối mô phỏng trước đây là một
            section rời phía trên, còn Đặc Biệt và LOTO nằm trong section khác, nên
-           ba thứ cùng nói về ngày mai bị tách làm hai vùng cuộn. -->
+           ba thứ cùng nói về kỳ tới bị tách làm hai vùng cuộn. -->
       <section id="ai-ml" class="section">
         <div class="section-title">
           <div>
@@ -2360,8 +2380,8 @@ def _render_html(
         </div>
         <div class="next-day">
           <section id="mo-phong" class="section"></section>
-          {_render_bar_card(title="Đặc Biệt ngày mai", subtitle="Tín hiệu Đặc Biệt theo AI/ML, dùng để tham khảo xác suất tương đối.", df=ai_de, label_col="number_str", value_col="cau_score", palette="orange", mode="de", number_col="number_str", limit=10, value_decimals=1)}
-          {_render_bar_card(title="LOTO ngày mai", subtitle="Các số có điểm cầu-kèo cao nhất từ mô hình và thống kê lịch sử.", df=ai_loto, label_col="number_str", value_col="cau_score", palette="sky", mode="loto", number_col="number_str", limit=10, value_decimals=1)}
+          {_render_bar_card(title="Đặc Biệt kỳ tới", subtitle="Tín hiệu Đặc Biệt theo AI/ML, dùng để tham khảo xác suất tương đối.", df=ai_de, label_col="number_str", value_col="cau_score", palette="orange", mode="de", number_col="number_str", limit=10, value_decimals=1)}
+          {_render_bar_card(title="LOTO kỳ tới", subtitle="Các số có điểm cầu-kèo cao nhất từ mô hình và thống kê lịch sử.", df=ai_loto, label_col="number_str", value_col="cau_score", palette="sky", mode="loto", number_col="number_str", limit=10, value_decimals=1)}
         </div>
       </section>
 

@@ -10,6 +10,8 @@ on:
       - "requirements*.txt"
       - "vietlott/pyproject.toml"
       - "scripts/ops/audit_install_set.py"
+      - "scripts/ops/audit_report.py"
+      - ".github/accepted-vulnerabilities.json"
       - ".github/workflows/*.yml"
 
 permissions:
@@ -43,16 +45,8 @@ jobs:
           python -m pip install --no-cache-dir -r audit-extra.txt
       - name: Đối chiếu với cơ sở lỗ hổng
         run: |
-          status=0
-          python -m pip_audit --strict --progress-spinner off --desc on --format markdown --output audit.md || status=$?
-          {
-            echo "## Gói của pipeline và bộ kiểm"
-            if [ -s audit.md ]; then cat audit.md
-            elif [ "$status" -eq 0 ]; then echo "Không có lỗ hổng đã biết."
-            else echo "pip-audit dừng với mã $status mà không ghi bảng: xem nhật ký của bước này."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit "$status"
+          python -m pip_audit --strict --progress-spinner off --desc on --format json --output audit.json || echo "pip-audit thoát với mã $?"
+          python scripts/ops/audit_report.py audit.json --title "Gói của pipeline và bộ kiểm"
 
   vietlott:
     name: Gói của engine Vietlott
@@ -79,13 +73,5 @@ jobs:
       - name: Đối chiếu với cơ sở lỗ hổng
         run: |
           python -m pip freeze --all --exclude-editable > installed.txt
-          status=0
-          python -m pip_audit --strict --no-deps -r installed.txt --progress-spinner off --desc on --format markdown --output audit.md || status=$?
-          {
-            echo "## Gói của engine Vietlott"
-            if [ -s audit.md ]; then cat audit.md
-            elif [ "$status" -eq 0 ]; then echo "Không có lỗ hổng đã biết."
-            else echo "pip-audit dừng với mã $status mà không ghi bảng: xem nhật ký của bước này."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-          exit "$status"
+          python -m pip_audit --strict --no-deps -r installed.txt --progress-spinner off --desc on --format json --output audit.json || echo "pip-audit thoát với mã $?"
+          python ../scripts/ops/audit_report.py audit.json --title "Gói của engine Vietlott"

@@ -93,8 +93,12 @@ def test_a_planted_monday_number_is_reported(tmp_path: Path) -> None:
     assert monday["top"][0]["posterior_rate"] > LOTO_BASELINE_RATE + 0.01
 
 
-def test_the_next_draw_skips_known_non_draw_days() -> None:
-    assert wl.next_draw(date(2026, 2, 15), frozenset({"2026-02-16", "2026-02-17"})) == date(2026, 2, 18)
+def test_the_summary_names_the_first_draw_after_the_tet_break(tmp_path: Path) -> None:
+    dates, values = _fair(60, seed=5, start=date(2025, 12, 18))
+    assert dates[-1] == date(2026, 2, 15)
+    _, summary_path = wl.write(_ledger(tmp_path, dates, values), simulations=5)
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    assert summary["next_draw"] == {"date": "2026-02-20", "weekday": 4}
 
 
 def test_the_committed_summary_matches_the_committed_table_and_ledger() -> None:

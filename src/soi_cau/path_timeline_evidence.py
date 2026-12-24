@@ -12,6 +12,7 @@ import pandas as pd
 from ingest.lottery import Lottery
 from core.path_models import build_daily_targets, build_rawdata_digits_from_row
 from core.table_cuts import cut_ranked
+from core.time_policy import next_draw_day
 
 Mode = Literal["loto", "de"]
 
@@ -83,7 +84,7 @@ def build_timeline_table(
         recent_rows = timeline[-max(1, int(recent)) :]
         hits_recent = int(sum(bool(x["hit"]) for x in recent_rows))
         hits_all = int(sum(bool(x["hit"]) for x in timeline))
-        predict_for = _as_date(rule.get("predict_for_date", dates[-1] + timedelta(days=1)))
+        predict_for = _as_date(rule.get("predict_for_date", next_draw_day(dates[-1])))
         next_base = predict_for - timedelta(days=lag)
         next_digits = raw_by_date.get(next_base)
         predicts_next = (

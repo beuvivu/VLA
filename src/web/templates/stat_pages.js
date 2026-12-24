@@ -1,5 +1,6 @@
 "use strict";
 const DRAWS = window.__D_DEMO_DRAWS__ || window.__D_DRAWS__ || [];
+const CLOSED = new Set(window.__D_CLOSED__ || []);
 const NHAY_PER_DRAW = 27 / 100;
 const PAIR_BASELINE = 1 - 2 * Math.pow(0.99, 27) + Math.pow(0.98, 27);
 
@@ -109,7 +110,7 @@ function todayInVietnam() {
 
 function pendingDay(rows) {
   const today = todayInVietnam();
-  if (!today) return "";
+  if (!today || CLOSED.has(today)) return "";
   const latest = DRAWS.length ? DRAWS[DRAWS.length - 1].d : "";
   if (!latest || today <= latest) return "";
   const from = $("sp-from"), to = $("sp-to");
@@ -1313,7 +1314,7 @@ function renderTomorrow() {
   $("sp-tomorrow-heading").textContent = `Những lần Đặc Biệt về ${number}`;
   $("sp-tomorrow-summary").textContent = `Đặc Biệt ${number}: ${matches.length} lần xuất hiện · ${known} lần có kết quả hôm sau.`;
   const body = entries.map(({row, nextDate, next}) => {
-    const missing = nextDate > latest ? "Chờ kết quả" : "Chưa có dữ liệu";
+    const missing = CLOSED.has(nextDate) ? "Ngày nghỉ, không quay" : nextDate > latest ? "Chờ kết quả" : "Chưa có dữ liệu";
     return [
       format(row.d),
       mk("span", {"data-trigger-special": "true"}, specialFull(row.s)),

@@ -94,6 +94,42 @@ test('lịch thật có giải đủ 5 số, số 0 đầu, chi tiết âm lịc
   assert.match(d.querySelector('.app-calendar-no-result').textContent, /Chưa đến ngày quay/);
 });
 
+test('ngày nghỉ quay không bị ghi là thiếu kết quả hay chưa tới ngày quay', t => {
+  const dom = setup(t, { latest: '2026-09-25', results: { '2026-09-25': '34465', '2026-09-04': '00700' },
+    closed: ['2026-09-03', '2026-09-04', '2026-09-26', '2026-09-28'] }), d = dom.window.document;
+  const read = iso => {
+    const cell = d.querySelector(`[data-calendar-date="${iso}"]`);
+    cell.click();
+    return { label: d.querySelector(`[data-calendar-date="${iso}"]`).getAttribute('aria-label'),
+      detail: d.getElementById('app-calendar-detail').textContent };
+  };
+  const past = read('2026-09-03');
+  assert.match(past.detail, /Không quay/);
+  assert.match(past.detail, /XSMB nghỉ ngày này/);
+  assert.doesNotMatch(past.detail, /Chưa có kết quả|chưa có kết quả/);
+  assert.match(read('2026-09-26').detail, /Không quay/);
+  const ahead = read('2026-09-28');
+  assert.match(ahead.detail, /Dự kiến nghỉ quay/);
+  assert.doesNotMatch(ahead.detail, /Chưa đến ngày quay|cập nhật sau kỳ quay/);
+  const drawn = read('2026-09-04');
+  assert.match(drawn.detail, /00700/);
+  assert.doesNotMatch(drawn.detail, /nghỉ/);
+  assert.match(drawn.label, /Đặc Biệt 00700/);
+  assert.match(past.label, /Không quay/);
+  assert.match(ahead.label, /Dự kiến nghỉ quay/);
+  assert.match(read('2026-09-02').detail, /Chưa có kết quả/);
+  assert.match(read('2026-09-27').detail, /Chưa đến ngày quay/);
+});
+
+test('trang mang đúng danh sách ngày nghỉ đã khai của kho', () => {
+  const registry = JSON.parse(readFileSync(new URL('../../data/non_draw_days.json', import.meta.url), 'utf8'));
+  const page = new JSDOM(fixture);
+  const payload = JSON.parse(page.window.document.getElementById('app-calendar-data').textContent);
+  page.window.close();
+  assert.deepEqual(payload.closed, [...registry.ngay_khong_quay].sort());
+  assert.ok(payload.closed.includes('2026-02-17'));
+});
+
 test('chọn tháng, năm nhuận, bàn phím qua năm và nút hôm nay', t => {
   const dom = setup(t, { latest: '2024-01-31', results: {} }), d = dom.window.document;
   d.getElementById('app-calendar-next').click();

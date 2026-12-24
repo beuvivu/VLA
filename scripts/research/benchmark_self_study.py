@@ -111,7 +111,8 @@ def planted_history(job: tuple[str, int, int]) -> dict:
     marks = np.array([draws])
     interval = ss.interval_path(mode, z, memory.outcome(mode), ratios, marks)
     return {"name": name, "days": int(crossed[0]) + 1 if len(crossed) else None,
-            "covered": bool(interval.low[-1] <= theta <= interval.high[-1]), "strength": float(interval.strength[-1])}
+            "covered": bool(interval.low[-1] <= theta <= interval.high[-1]),
+            "rate": float(ss.draw_rates(mode, np.sort(z[ss.CONFIG["learn_from"]:], axis=1, kind="stable"), theta).mean())}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -151,9 +152,8 @@ def main(argv: list[str] | None = None) -> int:
         rows = [row for row in planted if row["name"] == name]
         kind, theta, mode = PLANTED[name]
         days = sorted(row["days"] for row in rows if row["days"] is not None)
-        strength = float(np.mean([row["strength"] for row in rows]))
         report["planted"][name] = {
-            "idea": ss.subject_of(mode, kind), "theta": theta, "top10_rate": round(float(ss.pick_rate(mode, theta, strength)), 4),
+            "idea": ss.subject_of(mode, kind), "theta": theta, "top10_rate": round(float(np.mean([row["rate"] for row in rows])), 4),
             "base": round(ss.base_rate(mode), 4), "learned": len(days), "of": len(rows),
             "median_draws": days[len(rows) // 2] if len(days) > len(rows) // 2 else None,
             "coverage": round(sum(row["covered"] for row in rows) / len(rows), 3),

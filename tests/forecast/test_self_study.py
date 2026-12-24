@@ -336,9 +336,6 @@ def test_the_forecast_is_the_base_plus_the_reasons_it_prints(mode: str, balls: i
         plain += weight[1 + h * len(grid) + g] * (1 - (1 - q / q.sum()) ** balls)
     assert np.allclose(p, plain, rtol=1e-12)
     assert np.allclose(ss.base_rate(mode, 1) + ss.contributions(rows, weight, grid, balls).sum(axis=0), p, rtol=1e-12)
-    assert ss.pick_rate(mode, 0.0, 1.7) == pytest.approx(ss.base_rate(mode))
-    assert ss.pick_rate(mode, 0.05, 1.7) > ss.base_rate(mode) > ss.pick_rate(mode, -0.05, 1.7)
-    assert ss.pick_rate(mode, 9.0, 1.7) == pytest.approx(1.0 if mode == "de" else 1 - 0.9**27)
 
 
 @pytest.mark.parametrize(("mode", "key"), [("loto", "duoi30"), ("loto", "roi"), ("de", "cham_db"), ("de", "db_gan")])
@@ -360,10 +357,83 @@ def test_the_interval_solves_the_exact_likelihood(fair: ss.Memory, mode: str, ke
             middle = (inside + outside) / 2
             inside, outside = (middle, outside) if slack(middle) < 0 else (inside, middle)
         assert end == pytest.approx(inside, abs=0.01 * (path.high[-1] - path.low[-1]))
-    base, (_, low, high) = ss.base_rate(mode), path.rates()
+    base, low, high = ss.base_rate(mode), path.rate_low, path.rate_high
     assert path.margin()[-1] == pytest.approx((high[-1] - low[-1]) / (2 * base))
     assert path.reach()[-1] == pytest.approx(max(high[-1] / base - 1, 1 - low[-1] / base))
     assert path.high[1] - path.low[1] < path.high[0] - path.low[0]
+
+
+def _model_rate(mode: str, rows: np.ndarray, theta: float) -> float:
+    rates = []
+    for row in rows.tolist():
+        if not any(row):
+            continue
+        weight = [math.exp(theta * z) for z in row]
+        chosen = sorted(range(100), key=lambda n: (-row[n], n))[:10]
+        q = [weight[n] / sum(weight) for n in chosen]
+        rates.append(sum(q) if mode == "de" else sum(1 - (1 - x) ** 27 for x in q) / 10)
+    return sum(rates) / len(rates)
+
+
+@pytest.mark.parametrize(("mode", "key"), [("loto", "nhay2"), ("loto", "ngay_thang"), ("de", "bo_db"), ("de", "ngay_thang")])
+def test_the_printed_rate_is_the_models_own_chance_draw_by_draw(fair: ss.Memory, mode: str, key: str) -> None:
+    first, z = ss.CONFIG["learn_from"], fair.z(key).copy()
+    z[first + 5: first + 40] = 0.0
+    counts, marks = fair.outcome(mode), np.array([200, 260, SIZE])
+    path = ss.interval_path(mode, z, counts, ss.log_ratios(z[:SIZE], counts, ss.BALLS[mode], ss.signed_grid(mode)), marks)
+    for i, mark in enumerate(marks):
+        for theta, rate in ((path.effect, path.rate), (path.low, path.rate_low), (path.high, path.rate_high)):
+            assert rate[i] == pytest.approx(_model_rate(mode, z[first:mark], float(theta[i])), rel=1e-6)
+    assert path.rate_low[-1] < ss.base_rate(mode) < path.rate_high[-1]
+
+
+def _extreme(best, mode: str, row: np.ndarray, low: float, high: float) -> float:
+    for _ in range(3):
+        thetas = np.linspace(low, high, 401)
+        rates = [float(ss.draw_rates(mode, row, theta)[0]) for theta in thetas]
+        at = best(range(len(rates)), key=rates.__getitem__)
+        low, high = thetas[max(at - 1, 0)], thetas[min(at + 1, len(rates) - 1)]
+    return rates[at]
+
+
+@pytest.mark.parametrize("mode", MODES)
+@pytest.mark.parametrize("raised", [1, 20])
+def test_the_rate_and_its_range_stay_exact_however_steep_the_model_gets(mode: str, raised: int) -> None:
+    row = ss.zscore_rows((np.arange(100) >= 100 - raised).astype(float)[None])
+    ranked, live, pick = np.repeat(row, 4, axis=0), np.array([1.0, 1.0, 0.0, 1.0]), np.array([1, 3])
+    for span in (0.5, 3.0):
+        effect, low, high = span * np.array([[0.05, 0.3], [-1.0, 0.2], [0.7, 1.0]])
+        rates = ss.mean_rates(mode, ranked, live, pick, effect, low, high)
+        for i in range(len(pick)):
+            want = (ss.draw_rates(mode, row, effect[i])[0], *(_extreme(best, mode, row, low[i], high[i]) for best in (min, max)))
+            assert rates[:, i] == pytest.approx(want, abs=1e-6)
+        assert (rates >= 0).all()
+
+
+def test_the_range_covers_a_rate_that_rises_and_falls_inside_the_interval() -> None:
+    lone = ss.zscore_rows((np.arange(100) == 99).astype(float)[None])
+    start, stop = (float(ss.draw_rates("loto", lone, theta)[0]) for theta in (0.1, 0.5))
+    rate, low, high = ss.mean_rates("loto", lone, np.ones(1), np.array([0]), *(np.array([x]) for x in (0.2, 0.1, 0.5)))[:, 0]
+    assert low == pytest.approx(min(start, stop)) and high > max(start, stop) + 0.015 and low < rate < high
+    path = ss.Path95("loto", *(np.array([x]) for x in (0.2, 0.1, 0.5, rate, low, high)))
+    assert path.reach()[0] == pytest.approx(high / ss.base_rate("loto") - 1) and path.margin()[0] > 0
+
+
+@pytest.mark.parametrize(("low", "high", "want"), [(-1.0, 1.0, (-0.69, 1.0)), (0.5, 1.0, (0.51, 0.96)), (-0.5, 0.1, (0.36, 0.96))])
+@pytest.mark.parametrize("noise", [0.0, 1e-20])
+def test_a_turning_point_counts_only_inside_the_interval(low: float, high: float, want: tuple[float, float], noise: float) -> None:
+    parabola = np.array([0.41, 0.6, -0.5, *[noise] * 10])
+    assert ss.rate_range(parabola, low, high) == pytest.approx(want, abs=1e-12)
+
+
+@pytest.mark.parametrize("mode", MODES)
+def test_an_idea_that_never_spoke_is_left_wide_open(fair: ss.Memory, mode: str) -> None:
+    silent, counts = np.zeros((SIZE + 1, 100)), fair.outcome(mode)
+    path = ss.interval_path(mode, silent, counts, ss.log_ratios(silent[:SIZE], counts, ss.BALLS[mode], ss.signed_grid(mode)),
+                            np.array([SIZE]))
+    assert (path.effect[0], path.low[0], path.high[0]) == (0.0, -math.inf, math.inf)
+    assert (path.rate[0], path.rate_low[0], path.rate_high[0]) == (pytest.approx(ss.base_rate(mode)), 0.0, 1.0)
+    assert path.reach()[0] >= 1.0 and path.margin()[0] > 1.0
 
 
 def test_an_idea_is_settled_only_when_the_whole_interval_is_near_chance(planted: ss.Memory) -> None:

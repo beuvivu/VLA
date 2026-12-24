@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from core.time_policy import next_draw_day
 from soi_cau.position_bridges import (
     SHADOW, WIDTHS, WINDOW, bridge_numbers, load_draws, pair_index, run_lengths, streak_backtest,
 )
@@ -153,7 +154,7 @@ def build(data_dir: Path) -> dict:
     raw = pd.read_csv(data_dir / "xsmb.csv", dtype={"date": str})
     dates, digits, values = load_draws(raw)
     last = dates[-1]
-    target = date.fromisoformat(last) + timedelta(days=1)
+    target = next_draw_day(date.fromisoformat(last))
     report = {"source_date": last, "target_date": target.isoformat(), "window": WINDOW,
               "draws": ["".join([d, *(str(int(v)).zfill(w) for v, w in zip(row, WIDTHS, strict=True))])
                         for d, row in zip(dates[-EMBED:], values[-EMBED:], strict=True)],

@@ -365,6 +365,71 @@ test('Số Đặc Biệt tra trang Cầu Đặc Biệt (chạm), sổ cũ không
   assert.equal(item(plain.d, 'top', 0), null, 'sổ schema 2 không có bảng cầu đang chạy');
 });
 
+const dan = (name, short, numbers, pp) => ({ label: `${short} (${numbers.length} số)`, rule: { on: 'special', numbers },
+  prob: null, base: numbers.length / 100, name, query: { pp, muc: 36 } });
+const setBoard = (date = '2026-10-22') => {
+  const made = runningBoard(date);
+  const next = date === '2026-10-23';
+  made.lists.push({ id: 'special-methods', group: 'Dàn số', title: 'Dàn Đặc Biệt theo phương pháp', page: 'dan-dac-biet.html', kind: 'de',
+    items: [dan('V1 · gan và tần suất', 'V1', next ? ['07', '56', '80', '91'] : ['07', '56', '63', '65'], 'v1'),
+      dan('Dàn động 30–50 số', 'Dàn động', next ? ['01', '02', '03'] : ['01', '02'], 'msme')] });
+  return made;
+};
+
+test('Dàn theo phương pháp: bấm một dàn thì hiện đủ các số, không tra cầu đang chạy của từng số', async (t) => {
+  const { api, d } = setup(t, async () => ok(setBoard()));
+  await api.update({ draw_date: '2026-10-22', prizes: {} });
+  const chip = item(d, 'special-methods', 0);
+  assert.equal(chip.textContent, 'V1 (4 số)4,00% *');
+  assert.equal(chip.getAttribute('aria-label'), 'V1 (4 số): xem các số của dàn');
+  chip.click();
+  const panel = d.getElementById('live-bridge-special-methods');
+  assert.equal(panel.querySelector('h3').textContent, 'V1 · gan và tần suất: dàn 4 số');
+  assert.deepEqual([...panel.querySelectorAll('.live-set li')].map((li) => li.textContent), ['07', '56', '63', '65']);
+  assert.equal(panel.querySelector('.live-bridge-note').textContent, 'Chọn bừa 4 số thì trúng với xác suất 4%.');
+  assert.equal(panel.querySelector('.live-set [data-state]'), null, 'chưa quay thì không số nào được đánh dấu');
+  assert.equal(panel.querySelector('.live-bridge-picker'), null);
+  assert.doesNotMatch(panel.textContent, /cầu/);
+  assert.equal(panel.querySelector('.live-bridge-link').href, 'https://example.test/dan-dac-biet.html?pp=v1&muc=36');
+  panel.querySelector('.live-bridge-close').click();
+  assert.equal(d.getElementById('live-bridge-special-methods'), null);
+  assert.equal(d.activeElement, item(d, 'special-methods', 0));
+});
+
+test('Dàn theo phương pháp: có kết quả thì chấm cả dàn và đánh dấu đúng số về, chỉ ở kỳ đã quay', async (t) => {
+  const { api, d } = setup(t, forDate(setBoard));
+  await api.update({ draw_date: '2026-10-22', status: 'complete_verified', prizes: prizes(FULL) });
+  const after = [...d.querySelectorAll('tbody[data-list-id="special-methods"] .is-after .live-scorecard-chip')];
+  assert.deepEqual(after.map((chip) => [chip.dataset.state, chip.querySelector('small').textContent]), [['hit', 'trúng'], ['miss', 'trượt']]);
+  item(d, 'special-methods', 0).click();
+  let panel = d.getElementById('live-bridge-special-methods');
+  assert.match(panel.querySelector('.live-bridge-note').textContent, /^Đặc Biệt về 63: có trong dàn\. Chọn bừa 4 số/);
+  assert.deepEqual([...panel.querySelectorAll('.live-set [data-state="hit"]')].map((li) => li.textContent), ['63']);
+  item(d, 'special-methods', 1).click();
+  panel = d.getElementById('live-bridge-special-methods');
+  assert.match(panel.querySelector('.live-bridge-note').textContent, /^Đặc Biệt về 63: không có trong dàn\./);
+  assert.equal(panel.querySelector('.live-set [data-state]'), null);
+  nextItem(d, 'special-methods', 0).click();
+  panel = d.getElementById('live-bridge-special-methods');
+  assert.equal(panel.querySelector('.live-bridge-note').textContent, 'Chọn bừa 4 số thì trúng với xác suất 4%.', 'kỳ sắp quay chưa có kết quả');
+  assert.equal(d.querySelector('tbody[data-list-id="special-methods"] .is-next .live-scorecard-overlap').textContent,
+    'Trùng 4/7 số với các dàn kỳ 22/10 · hôm nay', 'tên dàn kỳ nào cũng như nhau nên phải đếm theo số');
+});
+
+test('Bấm một số Đặc Biệt ở khối Dự đoán trong ngày không mở dàn có chứa số ấy', async (t) => {
+  const { api, d } = setup(t, async () => {
+    const made = setBoard();
+    made.lists.unshift({ id: 'cau-keo-de-dan', group: 'Dàn số', title: 'Dàn một số', page: 'dan-dac-biet.html', kind: 'de',
+      items: [dan('V9 · thử', 'V9', ['65', '66', '67'], 'v9')] });
+    return ok(made);
+  });
+  await api.update({ draw_date: '2026-10-22', prizes: {} });
+  await api.reveal('2026-10-22', 'de', '65');
+  assert.ok(d.getElementById('live-bridge-cau-keo-de'));
+  assert.equal(d.getElementById('live-bridge-cau-keo-de-dan'), null);
+  assert.equal(d.getElementById('live-bridge-special-methods'), null);
+});
+
 test('Danh sách cầu bị bỏ vị trí (tính lại lệch) không rơi xuống bảng cầu đang chạy', async (t) => {
   const rejected = runningBoard();
   rejected.lists.push(

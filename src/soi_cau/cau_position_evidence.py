@@ -20,6 +20,7 @@ from core.safe_io import read_csv_or_empty
 
 from ingest.lottery import Lottery
 from core.path_models import PathParams, index_to_label
+from core.time_policy import next_draw_day
 from soi_cau.path_prob import fit_paths, paths_to_dataframe, rule_next_probability
 
 Mode = Literal["loto", "de"]
@@ -208,7 +209,7 @@ def _build_positions_for_mode(
         scope=config.scope,
     )
     anchor_date = dates[-1]
-    predict_for_date = anchor_date + timedelta(days=1)
+    predict_for_date = next_draw_day(anchor_date)
 
     all_paths = paths_to_dataframe(stats)
     if all_paths.empty:

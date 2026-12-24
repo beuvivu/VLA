@@ -10,6 +10,7 @@ from pathlib import Path
 import joblib
 
 from core.model_io import MODEL_LOAD_ERRORS
+from core.time_policy import next_draw_day
 import numpy as np
 import pandas as pd
 
@@ -174,7 +175,7 @@ def main() -> None:
         model = pack["model"]
 
         last_date, X_pred = build_features_for_prediction(mode=mode, params=FeatureParams())
-        next_date = (pd.to_datetime(last_date) + pd.Timedelta(days=1)).date()
+        next_date = next_draw_day(pd.to_datetime(last_date).date())
 
         raw_proba = predict_with_feature_allowlist(model, X_pred, feature_cols)
         trust = float(np.clip(pack.get("model_trust", 1.0), 0.0, 1.0))

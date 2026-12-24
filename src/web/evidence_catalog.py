@@ -371,7 +371,7 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
             "Đếm số ngày thuộc tháng đang xem có giải Đặc Biệt trong sổ kết quả.",
         ])),
         _sec("#ma-tran-ngay, #db-tuan-thang", "Bảng theo ngày", _thong_ke(f, "Xếp kết quả đã lưu theo ngày, tuần và tháng.")),
-        _sec("#ai-ml", "Điểm cầu-kèo ngày mai", _cau_keo_ev(f, "Số trên mỗi thanh là điểm của số ấy; thanh dài hơn chỉ nghĩa là xếp trên trong kỳ này.")),
+        _sec("#ai-ml", "Điểm cầu-kèo kỳ tới", _cau_keo_ev(f, "Số trên mỗi thanh là điểm của số ấy; thanh dài hơn chỉ nghĩa là xếp trên trong kỳ này.")),
         _sec(".bar-label", "Số được mô tả", _ev([_ket_qua(f)], [
             "Nhãn là số 00–99 (hoặc cặp số) mà thanh bên cạnh mô tả — một định danh, không phải giá trị đo.",
             "Giá trị của số ấy in ở cuối thanh và có cách tính của khối chứa biểu đồ.",
@@ -556,7 +556,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             _sec("#live-predictions", "Dự đoán trong ngày · Cầu Kèo", _cau_keo_ev(
                 {k: v for k, v in f.items() if k != "target"},
                 "Số hiển thị là 10 số có điểm cầu-kèo cao nhất trong bảng đã chụp cho đúng ngày quay "
-                "ghi ở đầu khối — cùng bộ số khối «ngày mai» của trang chủ hiện trước kỳ quay ấy, "
+                "ghi ở đầu khối — cùng bộ số khối «kỳ tới» của trang chủ hiện trước kỳ quay ấy, "
                 "không phải kết quả.",
                 _GHI_CHU_CAU_KEO,
             )),
@@ -566,14 +566,15 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                     "title": "Sổ phỏng đoán đóng băng của kỳ",
                     "snippet": (
                         "Mọi danh sách số các trang công bố cho kỳ này — tổ hợp xác suất, Cầu Kèo, ML, "
-                        "hệ ba tác tử, Lô VIP, xiên 2, cầu đẹp nhất, các trang soi cầu và bảng mô phỏng — "
+                        "hệ ba tác tử, Lô VIP, xiên 2, cầu đẹp nhất, các trang soi cầu, dàn theo phương pháp và bảng mô phỏng — "
                         "chụp và khoá lúc 18:10 giờ Việt Nam, trước khi kỳ quay bắt đầu."
                     ),
                 }],
                 [
                     "Mỗi mục mang luật trúng của chính trang đã liệt kê nó: LOTO về ít nhất một nháy, "
                     "Lô VIP về từ hai nháy, cầu lộn cộng gộp nháy hai chiều, xiên 2 cần cả hai số, "
-                    "Đặc Biệt so hai số cuối, cầu Đặc Biệt chạm so hàng chục hoặc hàng đơn vị.",
+                    "Đặc Biệt so hai số cuối, cầu Đặc Biệt chạm so hàng chục hoặc hàng đơn vị, dàn cần hai số cuối Đặc "
+                    "Biệt nằm trong dàn.",
                     "Hàng trước giờ quay in xác suất đã công bố; mục chỉ xếp hạng in xác suất chọn bừa "
                     "chính xác của đúng sự kiện ấy (27 giải đều trên 00–99).",
                     "Hàng sau giờ quay chấm dần theo giải đã về; một mục chỉ trượt khi phần kết quả "
@@ -582,7 +583,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                     "số cầu tính lại trùng số trang đã in. Danh sách cầu (cầu đẹp nhất, bảy trang soi cầu, soi "
                     "đường) mở chính các cầu của nó; danh sách khác (tổ hợp, Cầu Kèo, ML…) không chọn số theo "
                     "cầu, nên bảng tra các cầu đang chạy trên trang Cầu LOTO (từ 3 kỳ) hoặc Cầu Đặc Biệt (chạm, "
-                    "từ 2 kỳ) ghép ra đúng số ấy.",
+                    "từ 2 kỳ) ghép ra đúng số ấy. Dàn theo phương pháp mở đủ các số của dàn.",
                     "Khi kỳ trước đã quay xong, mỗi danh sách có ba hàng để tra trong một chỗ: trước giờ quay của "
                     "kỳ sắp quay, rồi trước và sau giờ quay của kỳ vừa quay (trùng bảng kết quả đầu trang), nên "
                     "dấu về/trượt giữ tới phiên kế tiếp. Mỗi hàng ghi rõ kỳ của nó.",
@@ -650,7 +651,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "soi-path-de-stable.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH),
         "du-doan-ky-toi.html": (_ev([_SO_PHONG_DOAN, _THANH_TICH, _du_bao(f), _cham(f)], [
             "Gom mọi danh sách của sổ phỏng đoán kỳ tới về một trang: Đặc Biệt trước, LOTO sau; trong mỗi "
-            "phần, mô hình xác suất trước, soi cầu sau.",
+            "phần, mô hình xác suất trước, soi cầu và dàn số sau.",
             "Mỗi mục in luật trúng và xác suất chọn bừa của chính nó; mô hình xác suất in thêm xác suất đã "
             "công bố.",
             "Dưới mỗi danh sách là số mục trúng trừ số mục chọn bừa kỳ vọng, cộng dồn qua các kỳ đã quay, cùng "
@@ -879,7 +880,8 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             "dàn đổi cỡ theo kỳ dùng phân phối Poisson-nhị thức).",
             "Chuỗi trượt dài nhất so với chọn bừa cùng cỡ; Holm hiệu chỉnh riêng số lần trúng và chuỗi trượt trên mọi cặp "
             "phương pháp × cỡ dàn.",
-            "Kết luận đầu trang in từ p sau Holm của phép đi tiến; dàn không vào tổ hợp xác suất và sổ phỏng đoán.",
+            "Kết luận đầu trang in từ p sau Holm của phép đi tiến. Dàn không vào tổ hợp xác suất; dàn 36 số của mỗi phương pháp "
+            "được khoá vào sổ phỏng đoán trước giờ quay và trang Live chấm từng kỳ.",
         ]), []),
         "tu-hoc.html": (_ev([_ket_qua(f), _LOTO, _DAC_BIET], [
             "Trước mỗi kỳ, mỗi căn cứ chấm điểm 100 số chỉ bằng các kỳ đã quay; điểm được chuẩn hoá trong từng kỳ.",

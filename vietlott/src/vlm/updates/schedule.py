@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta
 
 from vietlott_engine.core.products import ProductCode, get_product
-from vietlott_engine.forecast.schedule import VN, WEEKLY
+from vietlott_engine.forecast.schedule import VN, WEEKLY, draws_on
 
 LIVE_PRODUCTS = ('mega645', 'power655', 'lotto535', 'max3d', 'max3dpro', 'keno', 'bingo18')
 FAST = (ProductCode.KENO, ProductCode.BINGO18)
@@ -18,7 +18,7 @@ def latest_completed_slot(product: str, now: datetime) -> datetime | None:
         return None
     for back in range(8):
         day = now.date() - timedelta(days=back)
-        if code in WEEKLY and day.weekday() not in WEEKLY[code]:
+        if code in WEEKLY and not draws_on(code, day):
             continue
         times = (time(21, 10), time(13, 10)) if code == ProductCode.LOTTO_535 else (time(18, 30),)
         for clock in times:
@@ -36,7 +36,7 @@ def poll_interval(product: str, now: datetime) -> int:
     elif code == ProductCode.LOTTO_535:
         live = 780 <= minute < 840 or 1260 <= minute < 1320
     else:
-        live = code in WEEKLY and now.weekday() in WEEKLY[code] and 1080 <= minute < 1140
+        live = code in WEEKLY and draws_on(code, now.date()) and 1080 <= minute < 1140
     return 120 if live else 3600
 
 
@@ -54,6 +54,12 @@ def _expected(product: str, now: datetime) -> tuple[datetime | None, date]:
 def _behind(code: ProductCode, slot: datetime | None, expected: date, observed: date | None, draws: int) -> bool:
     required_count = 2 if code == ProductCode.LOTTO_535 and slot.hour == 21 else 1
     return observed is None or observed < expected or (observed == expected and draws < required_count)
+
+
+def overdue(product: str, now: datetime, last_date: str | None, draws_on_last_date: int = 0) -> tuple[bool, str]:
+    slot, expected = _expected(product, vietnam_time(now))
+    observed = date.fromisoformat(last_date[:10]) if last_date else None
+    return _behind(get_product(product), slot, expected, observed, draws_on_last_date), (slot or expected).isoformat()
 
 
 def freshness(product: str, now: datetime, last_date: str | None, draws_on_last_date: int = 0) -> dict:

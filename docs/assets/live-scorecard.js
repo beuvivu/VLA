@@ -137,7 +137,12 @@
 
   var POSITIONAL = /^(best|bridge|path)-/;
 
+  function isSet(item) {
+    return !!item.name && !!item.rule && item.rule.on === 'special' && Array.isArray(item.rule.numbers);
+  }
+
   function source(list, item, board) {
+    if (isSet(item)) return { cfg: { type: 'set' }, bridges: [], total: 0, page: list.page, title: list.title, running: false };
     if (list.bridge || POSITIONAL.test(list.id)) {
       if (!list.bridge) return null;
       if (!Array.isArray(item.bridges) || !item.bridges.length) return null;
@@ -188,8 +193,8 @@
         host.dataset.bridgeItem = String(index);
         host.setAttribute('aria-expanded', open ? 'true' : 'false');
         host.setAttribute('aria-controls', 'live-bridge-' + list.id);
-        host.setAttribute('aria-label', item.label + (src.running ? ': xem cầu đang chạy ghép ra số này'
-          : ': xem vị trí đường cầu'));
+        host.setAttribute('aria-label', item.label + (src.cfg.type === 'set' ? ': xem các số của dàn'
+          : src.running ? ': xem cầu đang chạy ghép ra số này' : ': xem vị trí đường cầu'));
         host.addEventListener('click', function () {
           state.open = open ? null : { date: date, list: list.id, item: index, label: item.label, bridge: 0, pick: '' };
           state.focus = chipSelector(date, list.id, index);
@@ -204,7 +209,7 @@
         var verdict = judge(item.rule, o);
         chip.dataset.state = verdict;
         var count = nhay(item.rule, o);
-        var text = verdict === 'hit' ? (count > 1 ? 'về ×' + count : 'về')
+        var text = verdict === 'hit' ? (count > 1 ? 'về ×' + count : isSet(item) ? 'trúng' : 'về')
           : verdict === 'miss' ? 'trượt' : 'chờ';
         host.appendChild(el('small', '', text));
       } else {
@@ -264,18 +269,30 @@
     return vn.slice(11, 16) + ' · ' + vn.slice(8, 10) + '/' + vn.slice(5, 7);
   }
 
+  function overlapText(list, previous) {
+    var day = drawLabel(previous.date);
+    if (list.items.every(isSet)) {
+      var old = {}, shared = 0, size = 0;
+      previous.items.forEach(function (x) { old[x.name] = x.rule.numbers || []; });
+      list.items.forEach(function (x) {
+        var before = old[x.name] || [];
+        size += x.rule.numbers.length;
+        shared += x.rule.numbers.filter(function (n) { return before.indexOf(n) >= 0; }).length;
+      });
+      return 'Trùng ' + shared + '/' + size + ' số với các dàn ' + day;
+    }
+    var labels = previous.items.map(function (x) { return x.label; });
+    var same = list.items.filter(function (x) { return labels.indexOf(x.label) >= 0; }).length;
+    return 'Trùng ' + same + '/' + list.items.length + ' mục với danh sách ' + day;
+  }
+
   function beforeRow(list, board, o, className, previous) {
     var row = el('tr', className);
     row.dataset.draw = board.target_date;
     var nums = el('td', '');
     nums.appendChild(chips(list, board, o, false));
     var stat = el('td', 'live-scorecard-stat', beforeText(tally(list, o)));
-    if (previous) {
-      var before = previous.items.map(function (x) { return x.label; });
-      var same = list.items.filter(function (x) { return before.indexOf(x.label) >= 0; }).length;
-      stat.appendChild(el('small', 'live-scorecard-overlap', 'Trùng ' + same + '/' + list.items.length +
-        ' mục với danh sách ' + drawLabel(previous.date)));
-    }
+    if (previous) stat.appendChild(el('small', 'live-scorecard-overlap', overlapText(list, previous)));
     row.append(whenCell('Trước giờ quay', board.target_date, board), nums, stat);
     return row;
   }
@@ -359,7 +376,9 @@
       var detail = el('tr', 'is-bridge');
       var cell = el('td', 'live-bridge-cell');
       cell.colSpan = 4;
-      cell.appendChild(bridgePanel(openList, openItem, openSource, openBoard));
+      cell.appendChild(openSource.cfg.type === 'set'
+        ? setPanel(openList, openItem, openSource, openBoard === drawn ? o.special : null)
+        : bridgePanel(openList, openItem, openSource, openBoard));
       detail.appendChild(cell);
       tbody.appendChild(detail);
     }
@@ -556,17 +575,8 @@
     return keys.map(function (key) { return key.split(',').join(' · '); }).join(', ');
   }
 
-  function bridgePanel(list, item, src, board) {
-    var cfg = src.cfg;
-    var panel = el('div', 'live-bridge');
-    panel.id = 'live-bridge-' + list.id;
+  function panelHead(list, text) {
     var head = el('div', 'live-bridge-head');
-    var shown = src.total > src.bridges.length ? ', hiện ' + src.bridges.length + ' cầu dài nhất' : '';
-    var text = !src.running
-      ? item.label + ': ' + src.total + (cfg.type === 'path' ? ' đường cầu' : ' cầu') + ' báo mục này' + shown
-      : src.total
-        ? item.label + ': ' + src.total + ' cầu đang chạy trên trang ' + src.title + ' ghép ra ' + keysText(src.keys) + shown
-        : item.label + ': chưa có cầu nào đang chạy trên trang ' + src.title + ' ghép ra ' + keysText(src.keys);
     var close = el('button', 'live-bridge-close', 'Đóng');
     close.type = 'button';
     var opened = state.open;
@@ -576,7 +586,45 @@
       render();
     });
     head.append(el('h3', '', text), close);
-    panel.appendChild(head);
+    return head;
+  }
+
+  function setPanel(list, item, src, special) {
+    var numbers = item.rule.numbers.map(Number);
+    var panel = el('div', 'live-bridge');
+    panel.id = 'live-bridge-' + list.id;
+    panel.appendChild(panelHead(list, item.name + ': dàn ' + numbers.length + ' số'));
+    var luck = 'Chọn bừa ' + numbers.length + ' số thì trúng với xác suất ' + pct(item.base, 0) + '.';
+    if (special !== null) {
+      luck = 'Đặc Biệt về ' + two(special) + ': ' + (numbers.indexOf(special) >= 0 ? 'có' : 'không có') + ' trong dàn. ' + luck;
+    }
+    panel.appendChild(el('p', 'live-bridge-note', luck));
+    var grid = el('ul', 'live-set');
+    grid.setAttribute('aria-label', 'Các số của dàn');
+    numbers.forEach(function (n) {
+      var cell = el('li', '', two(n));
+      if (n === special) cell.dataset.state = 'hit';
+      grid.appendChild(cell);
+    });
+    panel.appendChild(grid);
+    var link = el('a', 'live-bridge-link', 'Xem trên trang ' + src.title + ' →');
+    link.href = src.page + (item.query ? '?' + new URLSearchParams(item.query) : '');
+    panel.appendChild(link);
+    return panel;
+  }
+
+  function bridgePanel(list, item, src, board) {
+    var cfg = src.cfg;
+    var opened = state.open;
+    var panel = el('div', 'live-bridge');
+    panel.id = 'live-bridge-' + list.id;
+    var shown = src.total > src.bridges.length ? ', hiện ' + src.bridges.length + ' cầu dài nhất' : '';
+    var text = !src.running
+      ? item.label + ': ' + src.total + (cfg.type === 'path' ? ' đường cầu' : ' cầu') + ' báo mục này' + shown
+      : src.total
+        ? item.label + ': ' + src.total + ' cầu đang chạy trên trang ' + src.title + ' ghép ra ' + keysText(src.keys) + shown
+        : item.label + ': chưa có cầu nào đang chạy trên trang ' + src.title + ' ghép ra ' + keysText(src.keys);
+    panel.appendChild(panelHead(list, text));
     if (src.running) {
       panel.appendChild(el('p', 'live-bridge-note', 'Danh sách ' + list.title + ' không chọn số theo cầu. Đây là các cầu ' +
         'đang chạy từ ' + src.count + ' kỳ trở lên trên trang ' + src.title + ' mà kỳ cuối ghép ra đúng số này.'));
