@@ -10,6 +10,7 @@ from scipy.signal import lfilter
 
 from core.calendar_alignment import normalize_dates
 from ingest.lottery import Lottery
+from core.time_policy import next_draw_day
 from core.xsmb_domain import (
     position_pairs as _pairs_indices,
     raw_digit_matrix,
@@ -140,7 +141,7 @@ def _target_weekday_rate(
         global_success += hit[t]
         global_trials += 1.0
 
-        target_wd = int((dates[t] + pd.Timedelta(days=1)).weekday())
+        target_wd = int(next_draw_day(dates[t].date()).weekday())
         baseline = global_success / max(global_trials, 1.0)
         denom = trials[target_wd] + prior_strength
         out[t] = ((successes[target_wd] + prior_strength * baseline) / denom).astype(np.float32)
@@ -151,7 +152,7 @@ def _target_weekday_components(
     dates: pd.DatetimeIndex,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     target = np.array(
-        [(d + pd.Timedelta(days=1)).weekday() for d in dates], dtype=np.int16
+        [next_draw_day(d.date()).weekday() for d in dates], dtype=np.int16
     )
     angle = 2.0 * np.pi * target.astype(np.float64) / 7.0
     return target, np.sin(angle).astype(np.float32), np.cos(angle).astype(np.float32)

@@ -19,6 +19,7 @@ from core.path_models import (
     enumerate_position_pairs,
     get_scope_indices,
 )
+from core.time_policy import next_draw_day
 from core.xsmb_domain import TOTAL_DIGITS, baseline_rate, raw_digit_matrix
 
 Mode = Literal["loto", "de"]
@@ -498,7 +499,7 @@ def predict_from_fitted_paths_full(
     if paths.empty:
         return _empty_prediction(mode)
 
-    next_date = anchor_date + timedelta(days=1)
+    next_date = next_draw_day(anchor_date)
     lags = paths["lag"].astype(int).to_numpy()
     i_arr = paths["i"].astype(int).to_numpy()
     j_arr = paths["j"].astype(int).to_numpy()

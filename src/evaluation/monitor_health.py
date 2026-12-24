@@ -7,7 +7,7 @@ from datetime import date, datetime, time as dtime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from core.time_policy import DEFAULT_DRAW_CUTOFF, VIETNAM_TIMEZONE, latest_complete_draw_date
+from core.time_policy import DEFAULT_DRAW_CUTOFF, VIETNAM_TIMEZONE, latest_complete_draw_date, missed_draws
 
 
 def _load_health(path: Path) -> dict:
@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> None:
         try:
             y, m, d = map(int, str(latest).split("-"))
             latest_d = date(y, m, d)
-            staleness = (expected - latest_d).days
+            staleness = missed_draws(latest_d, expected) if expected >= latest_d else (expected - latest_d).days
         except (TypeError, ValueError, OverflowError):
             staleness = None
 

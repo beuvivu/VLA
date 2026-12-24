@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +24,7 @@ from forecast.modeling import (
     utc_stamp,
 )
 from core.number_reference import digit_sum_mod10, head, tail
-from core.time_policy import DEFAULT_DRAW_CUTOFF, now_vietnam, vietnam_date
+from core.time_policy import DEFAULT_DRAW_CUTOFF, missed_draws, next_draw_day, now_vietnam, vietnam_date
 from core.resilience import RetryPolicy, with_retry
 
 logger = logging.getLogger(__name__)
@@ -87,7 +86,7 @@ def build_bundle(tensor: DigitTensor, *, warmup_days: int, research_dir: Path) -
     anchor = tensor.n_days - 1
     ctx = FeatureContext(tensor=tensor, anchor_index=anchor)
     matrix = registry.build_matrix(ctx)
-    target_date = (tensor.dates[anchor] + timedelta(days=1)).date().isoformat()
+    target_date = next_draw_day(tensor.dates[anchor].date()).isoformat()
 
     picks: list = []
     special: dict[str, object] = {}
@@ -152,7 +151,7 @@ def main() -> int:
     tensor = DigitTensor.from_raw(raw)
 
     latest = tensor.dates[-1].date()
-    staleness = (vietnam_date() - latest).days
+    staleness = missed_draws(latest, vietnam_date())
     if staleness > args.max_staleness_days:
         logger.error(
             "kỳ mới nhất là %s, cũ hơn %d ngày so với hôm nay theo giờ Việt Nam; "
@@ -162,7 +161,7 @@ def main() -> int:
         )
         return PREDICTION_UNAVAILABLE
 
-    target = latest + timedelta(days=1)
+    target = next_draw_day(latest)
     now = now_vietnam()
     already_drawn = target < now.date() or (
         target == now.date() and now.time() >= DEFAULT_DRAW_CUTOFF

@@ -104,20 +104,21 @@ python src/stats/statistics_ai_overlay.py
 printf '%s\n' "== Calendar-safe conditional and AI-overlay integrity =="
 python - <<'PYCANON'
 import json
-from datetime import timedelta
 from pathlib import Path
 
 import pandas as pd
+
+from core.time_policy import closed_days, next_draw_day
 
 def _starts_a_gap(day: str, have: set[str]) -> bool:
     prev = (pd.Timestamp(day) - pd.Timedelta(days=1)).date().isoformat()
     return prev in have
 
 latest = pd.to_datetime(pd.read_csv("data/xsmb.csv", usecols=["date"])["date"]).max().date()
-expected_target = (latest + timedelta(days=1)).isoformat()
+expected_target = next_draw_day(latest).isoformat()
 rows = len(pd.read_csv("data/xsmb.csv", usecols=["date"]))
 
-skip = sorted(json.loads(Path("data/non_draw_days.json").read_text(encoding="utf-8"))["ngay_khong_quay"])
+skip = sorted(day for day in closed_days() if day < latest.isoformat())
 have = set(pd.read_csv("data/xsmb.csv", usecols=["date"])["date"].astype(str))
 boundaries = sum(1 for d in skip if d not in have and _starts_a_gap(d, have))
 
@@ -269,10 +270,9 @@ PYMETA
 
 printf '%s\n' "== Production model artifact compatibility =="
 python - <<'PYMODEL'
-from datetime import timedelta
-
 import joblib
 import pandas as pd
+from core.time_policy import next_draw_day
 from ml.cau_keo_ml import FEATURE_COLS as CAU_FEATURE_COLS
 from ml.ml_train import FEATURE_SCHEMA_VERSION
 
@@ -284,7 +284,7 @@ assert len(calendar) >= 2, len(calendar)
 latest_date = calendar[-1]
 latest = latest_date.isoformat()
 last_supervised_anchor = calendar[-2].isoformat()
-assert calendar[-2] + timedelta(days=1) == latest_date, calendar[-2:]
+assert next_draw_day(calendar[-2]) == latest_date, calendar[-2:]
 
 for path in ["models/ml_loto.joblib", "models/ml_de.joblib"]:
     obj = joblib.load(path)

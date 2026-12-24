@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import ast
+import json
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
 import yaml
+
+from core.time_policy import closed_days
 
 ROOT = Path(__file__).resolve().parents[2]
 ENGINE = ROOT / "vietlott"
@@ -108,3 +113,19 @@ def test_installing_the_engine_never_swaps_a_package_vla_pinned() -> None:
     excluded = {name: f"VLA ghim {pin}, engine khai {spec}" for name, (pin, spec) in shared.items()
                 if not spec.contains(pin, prereleases=True)}
     assert not excluded, excluded
+
+
+def _engine_new_years(source: str) -> list[str]:
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign) and [getattr(t, "id", "") for t in node.targets] == ["TET_NEW_YEAR"]:
+            return [n.value for n in ast.walk(node.value) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    return []
+
+
+def test_the_engine_closes_for_the_same_tet_as_the_xsmb_calendar() -> None:
+    stated = _engine_new_years((ENGINE / "src/vietlott_engine/forecast/schedule.py").read_text(encoding="utf-8"))
+    calendar = json.loads((ROOT / "tests/fixtures/tet_calendar.json").read_text(encoding="utf-8"))["mung_1_tet"]
+    assert stated == [day for year, day in sorted(calendar.items()) if int(year) >= 2017]
+    for day in stated:
+        eve = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+        assert {eve, day} <= closed_days(), day
