@@ -323,6 +323,35 @@ def cage_bayes(root: Path) -> dict:
     return _guarded(model_id, role, path, root, build)
 
 
+def self_study(root: Path) -> dict:
+    model_id, role = "xsmb/self_study", "Bộ tự học hằng ngày"
+    path = root / "data" / "forecast" / "self_study" / "summary.json"
+
+    def build() -> dict:
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        modes = summary["modes"]
+        ready = {mode: bool(modes[mode]["prospective"]["ready"]) for mode in MODES}
+        proven = sum(row["status"] == "co-bang-chung" for mode in MODES
+                     for row in [*modes[mode]["ideas"], *modes[mode]["found"]])
+        reason = ("chạy bóng: đủ điều kiện xét đưa vào tổ hợp, chờ quyết định riêng" if any(ready.values()) else
+                  "chạy bóng: chưa đủ điều kiện vào tổ hợp (cần z đi tiến ≥ 2,326 và bằng chứng trên kỳ mới)")
+        return _entry(
+            model_id, role, artifact=path, root=root,
+            definition={"version": summary.get("version"), "config": _json(summary.get("config"))},
+            training={"data_through": summary.get("as_of"), "draws": modes["loto"]["draws"],
+                      "registered_on": summary.get("launched_on"),
+                      "hypotheses": {mode: len(modes[mode]["found"]) for mode in MODES}},
+            validation={**{f"{mode}_{name}": _json(modes[mode]["walk"][field]) for mode in MODES
+                           for name, field in (("gain_nats", "total"), ("z", "z"))},
+                        "prospective_draws": modes["loto"]["prospective"]["draws"],
+                        **{f"{mode}_prospective_log10_e": _json(modes[mode]["prospective"]["log10_e"]) for mode in MODES},
+                        "proven": proven, "eligible": ready},
+            deployment="shadow", reason=reason,
+        )
+
+    return _guarded(model_id, role, path, root, build)
+
+
 def _count(values) -> dict[str, int]:
     out: dict[str, int] = {}
     for value in values:
@@ -386,6 +415,7 @@ def collect(root: Path) -> list[dict]:
                     online_hedge(root, mode), agents(root, mode)]
     entries.append(knowledge_base(root))
     entries.append(cage_bayes(root))
+    entries.append(self_study(root))
     entries += [regional_forecast(root, region) for region in ("mt", "mn")]
     return sorted(entries, key=lambda entry: entry["model_id"])
 

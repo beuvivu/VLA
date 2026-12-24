@@ -760,6 +760,7 @@ SITE_NAV_SECTIONS: tuple[
             ("Mô hình AI/ML", (
                 ("dashboard.html", "Bảng điều khiển AI/ML", "ai-ml"),
                 ("dashboard.html#app-dash-ml-loto", "Thành phần ML", "top-loto"),
+                ("tu-hoc.html", "Tự học hằng ngày", "tu-hoc"),
             )),
             ("Tham khảo theo lịch sử", (
                 ("giai-db-ngay-mai.html", "Đặc Biệt ngày mai", "ngay-mai"),

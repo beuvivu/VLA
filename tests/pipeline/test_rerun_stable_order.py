@@ -45,10 +45,11 @@ def test_the_model_registry_runs_after_every_writer_of_a_model_record_and_before
     calls = _calls(monkeypatch)
     (registry,) = _positions(calls, "model_registry.py")
     for writer in ("ml_train.py", "cau_keo_ml.py", "cau_keo_domain_challenger.py", "learn_ensemble_weights.py",
-                   "meta_predictor.py", "online_learning.py", "knowledge_base.py", "run_xsmb_agents.py",
+                   "meta_predictor.py", "online_learning.py", "knowledge_base.py", "self_study.py", "run_xsmb_agents.py",
                    "model_quality.py", "cleanup_artifacts.py"):
         assert max(_positions(calls, writer)) < registry, writer
     assert registry < min(_positions(calls, "build_model_quality.py"))
+    assert registry < min(_positions(calls, "build_self_study.py"))
     assert "--strict" in calls[registry]
 
 

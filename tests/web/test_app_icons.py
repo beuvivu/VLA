@@ -33,7 +33,7 @@ REFERENCE_MAP = {
     "cau-loto-thu": "calendar-range", "phoi-tuan": "calendar-check", "cau-chay": "trending-up", "cau-on-dinh": "activity",
     "cau-de-chay": "route", "cau-de-on-dinh": "chart-no-axes-combined",
     "vi-tri-cau": "locate-fixed", "ai-ml": "cpu", "top-loto": "list-ordered",
-    "top-de": "award", "chat-luong": "shield-check", "tin-cay": "sigma",
+    "top-de": "award", "tu-hoc": "book-open-text", "chat-luong": "shield-check", "tin-cay": "sigma",
     "theo-ngay": "calendar-days",
     "theo-thang": "calendar-range", "theo-nam": "calendar", "chu-ky": "repeat-2",
     "bo-so": "layers-2", "ngay-mai": "calendar-arrow-up", "cap-loto": "link",

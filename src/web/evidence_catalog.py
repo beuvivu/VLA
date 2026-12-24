@@ -881,6 +881,34 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             "phương pháp × cỡ dàn.",
             "Kết luận đầu trang in từ p sau Holm của phép đi tiến; dàn không vào tổ hợp xác suất và sổ phỏng đoán.",
         ]), []),
+        "tu-hoc.html": (_ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+            "Trước mỗi kỳ, mỗi căn cứ chấm điểm 100 số chỉ bằng các kỳ đã quay; điểm được chuẩn hoá trong từng kỳ.",
+            "Hiệu ứng của một căn cứ là mức nó đẩy xác suất của số điểm cao lên; ước lượng từ mọi số của mọi kỳ, khoảng 95% dùng "
+            "được ở mọi thời điểm.",
+            "Bằng chứng chỉ tính trên kỳ quay sau ngày bộ học bắt đầu, với ngưỡng e đặt trước cho từng căn cứ và giả thuyết.",
+        ]), [
+            _sec_heading("Kiến thức tích luỹ", "Kiến thức tích luỹ · từng căn cứ chọn số", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Tỉ lệ về của mười số đứng đầu suy ra từ hiệu ứng đo trên cả 100 số, không đếm riêng mười số ấy.",
+                "«Đã rõ» khi cả khoảng 95% nằm trong ±5% quanh mức chọn bừa; biểu đồ là nửa bề rộng trung vị của các khoảng ấy qua "
+                "từng năm.",
+                "«Đáng theo dõi» khi z trên toàn lịch sử vượt ngưỡng Holm của mọi căn cứ cùng loại.",
+            ])),
+            _sec_heading("Giả thuyết tự tìm", "Giả thuyết tự tìm · ghi nhận rồi mới chấm", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Ứng viên là tích của hai căn cứ khác nhóm, hoặc một căn cứ chỉ tính riêng một thứ trong tuần.",
+                "Mỗi kỳ ghi nhận nhiều nhất một ứng viên có |z| từ 2,5 trên quá khứ; định nghĩa, chiều và ngày ghi nhận được đóng băng.",
+                "«Không giữ được» khi hiệu ứng trên các kỳ sau khác hẳn lúc ghi nhận và không còn đáng kể.",
+            ])),
+            _sec_heading("Kinh nghiệm", "Kinh nghiệm · kết quả đẹp giữ được bao lâu", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Mỗi năm chọn hai mươi ứng viên có |z| lớn nhất tính tới hôm ấy, rồi đo lại chính chúng trên năm sau.",
+                "Phần còn giữ là hệ số hồi quy của hiệu ứng năm sau theo hiệu ứng lúc chọn; quay công bằng thì quanh 0.",
+            ])),
+            _sec_heading("Dự báo của bộ học", "Dự báo của bộ học · trộn theo thành tích", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Mỗi căn cứ và giả thuyết là một chuyên gia; trọng số nhân theo xác suất nó gán cho kết quả đã về, và luôn giữ phần "
+                "cho dự báo đều.",
+                "Chấm đi tiến: dự báo cho mỗi kỳ chỉ dùng trọng số có trước kỳ ấy. Mức thua dự báo đều bị chặn trên bởi một cận tính trước.",
+                "Bộ học chạy bóng: không đổi xác suất công bố của tổ hợp.",
+            ])),
+        ]),
     }
 
 

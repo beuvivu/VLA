@@ -4,7 +4,7 @@
   "summary": {
     "gated": 6,
     "production": 8,
-    "shadow": 6
+    "shadow": 7
   },
   "models": [
     {
@@ -738,6 +738,140 @@
       },
       "deployment": "production",
       "deployment_reason": "vector ghi trước kỳ quay và in trên trang; chấm bằng chính tệp đã công bố",
+      "continuous_trust": false
+    },
+    {
+      "model_id": "xsmb/self_study",
+      "product": "xsmb",
+      "mode": null,
+      "role": "Bộ tự học hằng ngày",
+      "artifact": "data/forecast/self_study/summary.json",
+      "artifact_sha256": "83cbcce24f006c9bf0b8b07e204e0aac03179db79395d46faab5e4e90cb899eb",
+      "definition": {
+        "version": 1,
+        "config": {
+          "alpha": 0.01,
+          "discover_from": 730,
+          "grid": {
+            "de": [
+              0.025,
+              0.05,
+              0.1,
+              0.2,
+              0.4
+            ],
+            "loto": [
+              0.005,
+              0.01,
+              0.02,
+              0.04,
+              0.08
+            ]
+          },
+          "ideas": {
+            "de": [
+              "db_gan",
+              "db_gan_dau",
+              "db_gan_duoi",
+              "db_gan_tong",
+              "db_ts30",
+              "db_ts100",
+              "db_ts365",
+              "db_all",
+              "db_dau30",
+              "db_duoi30",
+              "db_tong30",
+              "cham_db",
+              "cham_bong_db",
+              "cham_tong_db",
+              "bo_db",
+              "cung_dau_db",
+              "cung_duoi_db",
+              "cung_tong_db",
+              "roi",
+              "gan",
+              "ts30",
+              "dau30",
+              "duoi30",
+              "duoi90",
+              "db_cung_thu",
+              "ngay_thang",
+              "cau_db"
+            ],
+            "loto": [
+              "gan",
+              "gan_nhip",
+              "gan_dinh",
+              "ts7",
+              "ts30",
+              "ts90",
+              "ts365",
+              "ts_all",
+              "roi",
+              "nhay2",
+              "lag2",
+              "lag3",
+              "lag7",
+              "lon",
+              "bong",
+              "ke_can",
+              "bo",
+              "dau_truoc",
+              "duoi_truoc",
+              "tong_truoc",
+              "cham_truoc",
+              "dau30",
+              "duoi30",
+              "tong30",
+              "dau90",
+              "duoi90",
+              "dau365",
+              "duoi365",
+              "cham_db",
+              "cham_bong_db",
+              "cham_tong_db",
+              "bo_db",
+              "cung_thu",
+              "ngay_thang",
+              "cau"
+            ]
+          },
+          "interval": 0.05,
+          "large": 0.05,
+          "learn_from": 365,
+          "min_live": 100,
+          "min_z": 2.5,
+          "prior_ideas": 0.25,
+          "prior_uniform": 0.5,
+          "share": 0.0005
+        }
+      },
+      "fingerprint": "4c20f17f6e7060d20d3c531c31f28630e541b39b776a870166bc344ebfcf7052",
+      "training": {
+        "data_through": "2026-12-23",
+        "draws": 4305,
+        "registered_on": "2026-12-22",
+        "hypotheses": {
+          "loto": 78,
+          "de": 42
+        }
+      },
+      "validation": {
+        "loto_gain_nats": 10.5533,
+        "loto_z": 2.06883,
+        "de_gain_nats": -0.635128,
+        "de_z": -1.02383,
+        "prospective_draws": 1,
+        "loto_prospective_log10_e": 0.00437186,
+        "de_prospective_log10_e": -0.00104724,
+        "proven": 0,
+        "eligible": {
+          "loto": false,
+          "de": false
+        }
+      },
+      "deployment": "shadow",
+      "deployment_reason": "chạy bóng: chưa đủ điều kiện vào tổ hợp (cần z đi tiến ≥ 2,326 và bằng chứng trên kỳ mới)",
       "continuous_trust": false
     },
     {
