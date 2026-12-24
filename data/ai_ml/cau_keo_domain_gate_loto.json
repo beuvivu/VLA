@@ -1,31 +1,31 @@
 {
   "schema_version": 3,
   "mode": "loto",
-  "generated_at": "2026-12-23T11:40:41Z",
+  "generated_at": "2026-12-24T11:39:36Z",
   "positive_skill_threshold": 0.0001,
   "folds": [
     {
       "fold": 1,
-      "calib_start": "2026-07-26",
-      "val_start": "2026-08-25",
-      "val_end_exclusive": "2026-09-24"
+      "calib_start": "2026-07-27",
+      "val_start": "2026-08-26",
+      "val_end_exclusive": "2026-09-25"
     },
     {
       "fold": 2,
-      "calib_start": "2026-08-25",
-      "val_start": "2026-09-24",
-      "val_end_exclusive": "2026-10-24"
+      "calib_start": "2026-08-26",
+      "val_start": "2026-09-25",
+      "val_end_exclusive": "2026-10-25"
     },
     {
       "fold": 3,
-      "calib_start": "2026-09-24",
-      "val_start": "2026-10-24",
-      "val_end_exclusive": "2026-11-23"
+      "calib_start": "2026-09-25",
+      "val_start": "2026-10-25",
+      "val_end_exclusive": "2026-11-24"
     },
     {
       "fold": 4,
-      "calib_start": "2026-10-24",
-      "val_start": "2026-11-23",
+      "calib_start": "2026-10-25",
+      "val_start": "2026-11-24",
       "val_end_exclusive": null
     }
   ],
@@ -86,40 +86,32 @@
   },
   "screen_summary": {
     "partner": {
-      "mean_brier_skill": 0.00012972567800784423,
-      "mean_logloss_skill": 0.00012025894129133386
+      "mean_brier_skill": 1.7178880120245398e-05,
+      "mean_logloss_skill": 1.4152371754011234e-05
     },
     "cap_50": {
-      "mean_brier_skill": 2.0432581012852434e-05,
-      "mean_logloss_skill": 1.8345611168117893e-05
+      "mean_brier_skill": -9.593248683983136e-05,
+      "mean_logloss_skill": -8.82307876972465e-05
     },
     "bo": {
-      "mean_brier_skill": -3.237604109734941e-05,
-      "mean_logloss_skill": -2.961603330580421e-05
+      "mean_brier_skill": 4.1697941481387836e-05,
+      "mean_logloss_skill": 3.596682301495123e-05
     },
     "bong": {
-      "mean_brier_skill": 6.574813853556653e-05,
-      "mean_logloss_skill": 6.219759346315191e-05
+      "mean_brier_skill": -3.880222867243062e-05,
+      "mean_logloss_skill": -3.663494003271608e-05
     },
     "cham": {
-      "mean_brier_skill": 5.514596022976478e-05,
-      "mean_logloss_skill": 5.1998004582896954e-05
+      "mean_brier_skill": 1.680584013334179e-05,
+      "mean_logloss_skill": 1.3909903406559796e-05
     },
     "tong": {
-      "mean_brier_skill": -4.3091114814670085e-05,
-      "mean_logloss_skill": -3.994692807462034e-05
+      "mean_brier_skill": 8.039953695996227e-05,
+      "mean_logloss_skill": 7.047357181473987e-05
     }
   },
-  "screened_groups": [
-    "partner"
-  ],
-  "confirmation": {
-    "partner": {
-      "brier_skill": 3.0668929027350626e-05,
-      "logloss_skill": 2.808184443169694e-05,
-      "confirmed": false
-    }
-  },
+  "screened_groups": [],
+  "confirmation": {},
   "confirmed_groups": [],
   "selected_features": [
     "number_value",
@@ -329,15 +321,15 @@
   },
   "final_brier_skill": 0.0,
   "final_logloss_skill": 0.0,
-  "all_groups_confirmation_brier_skill": 4.231283195127784e-05,
-  "all_groups_confirmation_logloss_skill": 3.875965260825545e-05,
+  "all_groups_confirmation_brier_skill": -0.0003250739708635842,
+  "all_groups_confirmation_logloss_skill": -0.00028910965486451674,
   "domain_active": false,
   "domain_trust": 0.0,
   "pattern_selection_bias_risk": "screening folds select feature groups; only the untouched fourth fold is used for the paired promotion decision",
   "policy": "A domain feature group can affect production only after positive OOS Brier and LogLoss skill in screening and confirmation, then positive clustered-bootstrap lower confidence bounds for both losses on the untouched combined final fold.",
   "reason": "no individual domain feature group survived confirmation",
-  "anchor_date": "2026-12-23",
-  "predict_for_date": "2026-12-24",
+  "anchor_date": "2026-12-24",
+  "predict_for_date": "2026-12-25",
   "production_selected_groups": [],
   "production_feature_count": 39,
   "baseline_feature_count": 39
