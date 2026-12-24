@@ -2,7 +2,7 @@
   "schema_version": 1,
   "region": "mt",
   "region_name": "Miền Trung",
-  "data_through": "2026-12-22",
+  "data_through": "2026-12-23",
   "game": {
     "prizes_per_station_draw": 18,
     "digits_per_station_draw": 82,
@@ -10,16 +10,16 @@
     "special_baseline": 0.01,
     "pair_cooccurrence": 0.026107808,
     "expected_distinct_numbers": 16.548624,
-    "observed_distinct_numbers": 16.543336,
+    "observed_distinct_numbers": 16.542326,
     "distinct_numbers_sd_exact": 1.076555
   },
   "quality": {
-    "rows": 19314,
-    "station_draws": 1073,
+    "rows": 19350,
+    "station_draws": 1075,
     "stations": 14,
     "first_date": "2025-10-07",
-    "last_date": "2026-12-22",
-    "draw_dates": 442,
+    "last_date": "2026-12-23",
+    "draw_dates": 443,
     "origins": 1,
     "calendar_gaps": [],
     "off_schedule": [],
@@ -61,7 +61,7 @@
     "draws_per_station": {
       "Bình Định": 63,
       "Gia Lai": 63,
-      "Khánh Hòa": 126,
+      "Khánh Hòa": 127,
       "Kon Tum": 63,
       "Ninh Thuận": 63,
       "Phú Yên": 63,
@@ -70,16 +70,16 @@
       "Quảng Ngãi": 63,
       "Quảng Trị": 63,
       "Thừa Thiên Huế": 126,
-      "Đà Nẵng": 126,
+      "Đà Nẵng": 127,
       "Đắk Lắk": 64,
       "Đắk Nông": 63
     },
-    "content_sha256": "4d49c671c02f0cf24431b6793faee70cc6dc6da3ac458375209b9417872aa6d5"
+    "content_sha256": "f91e9f9de518ed064ebdc2ddca49d61766130b7d7b36ebc4d547f8e7a4dd50f2"
   },
   "numbers": {
     "tested": 1400,
     "significant": 0,
-    "min_q": 0.9917148652,
+    "min_q": 0.9503934125,
     "most_extreme": [
       {
         "province": "Đắk Nông",
@@ -88,7 +88,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0018706661,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       },
       {
         "province": "Gia Lai",
@@ -97,7 +97,16 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0032098615,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
+      },
+      {
+        "province": "Đà Nẵng",
+        "number": "34",
+        "present": 10,
+        "draws": 127,
+        "expected_present": 21.016752,
+        "p_value": 0.0058735728,
+        "q_value": 0.9503934125
       },
       {
         "province": "Phú Yên",
@@ -106,16 +115,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0062795399,
-        "q_value": 0.9917148652
-      },
-      {
-        "province": "Đà Nẵng",
-        "number": "34",
-        "present": 10,
-        "draws": 126,
-        "expected_present": 20.851266,
-        "p_value": 0.0078625709,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       },
       {
         "province": "Gia Lai",
@@ -124,7 +124,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       },
       {
         "province": "Gia Lai",
@@ -133,7 +133,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       },
       {
         "province": "Ninh Thuận",
@@ -142,7 +142,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       },
       {
         "province": "Ninh Thuận",
@@ -151,7 +151,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       },
       {
         "province": "Phú Yên",
@@ -160,7 +160,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       },
       {
         "province": "Phú Yên",
@@ -169,7 +169,7 @@
         "draws": 63,
         "expected_present": 10.425633,
         "p_value": 0.0097565556,
-        "q_value": 0.9917148652
+        "q_value": 0.9503934125
       }
     ]
   },
@@ -206,7 +206,7 @@
             "p_value": 0.39694862264182224,
             "p_simulated": 0.40471905618876225,
             "p_asymptotic": 0.39694862264182224,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -220,7 +220,7 @@
             "p_value": 0.7192561487702459,
             "p_simulated": 0.7192561487702459,
             "p_asymptotic": 0.7105970834317445,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -234,7 +234,7 @@
             "p_value": 0.996000799840032,
             "p_simulated": 0.996000799840032,
             "p_asymptotic": 0.9943909719570531,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -248,7 +248,7 @@
             "p_value": 0.8214357128574286,
             "p_simulated": 0.8214357128574286,
             "p_asymptotic": 0.8189901147537947,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -261,7 +261,7 @@
             "z": -0.662447,
             "p_value": 0.5008998200359928,
             "p_simulated": 0.5008998200359928,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
@@ -274,7 +274,7 @@
             "z": -0.401243,
             "p_value": 0.6838632273545291,
             "p_simulated": 0.6838632273545291,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -300,7 +300,7 @@
             "z": -0.904168,
             "p_value": 0.3715256948610278,
             "p_simulated": 0.3715256948610278,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
@@ -320,7 +320,7 @@
             "p_value": 0.6178174283841763,
             "p_simulated": 0.6192761447710458,
             "p_asymptotic": 0.6178174283841763,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -334,7 +334,7 @@
             "p_value": 0.760247950409918,
             "p_simulated": 0.760247950409918,
             "p_asymptotic": 0.7550039164648682,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -348,7 +348,7 @@
             "p_value": 0.5430913817236552,
             "p_simulated": 0.5430913817236552,
             "p_asymptotic": 0.5329467728001821,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -388,7 +388,7 @@
             "z": -0.01827,
             "p_value": 0.9860027994401119,
             "p_simulated": 0.9860027994401119,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -401,7 +401,7 @@
             "z": -0.508005,
             "p_value": 0.6704659068186363,
             "p_simulated": 0.6704659068186363,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -414,40 +414,40 @@
             "z": -0.038896,
             "p_value": 0.9666066786642672,
             "p_simulated": 0.9666066786642672,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
       {
         "province": "Khánh Hòa",
-        "draws": 126,
+        "draws": 127,
         "tests": [
           {
             "test": "cage_uniformity",
             "name": "Chữ số theo lồng",
             "question": "Mỗi lồng (hàng đơn vị … chục nghìn) có ra đều mười quả không?",
             "two_sided": false,
-            "statistic": 34.92527752,
-            "null_mean": 45.17468139,
-            "null_sd": 9.45317574,
-            "z": -1.084229,
-            "p_value": 0.860321637529968,
-            "p_simulated": 0.865626874625075,
-            "p_asymptotic": 0.860321637529968,
-            "q_value": 0.9980003999
+            "statistic": 36.75295919,
+            "null_mean": 45.07896387,
+            "null_sd": 9.57971731,
+            "z": -0.869128,
+            "p_value": 0.8044043219488548,
+            "p_simulated": 0.8006398720255948,
+            "p_asymptotic": 0.8044043219488548,
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
             "name": "Chữ số theo vị trí in",
             "question": "Mỗi vị trí chữ số của từng giải có ra đều không?",
             "two_sided": false,
-            "statistic": 790.53968254,
-            "null_mean": 738.30263492,
-            "null_sd": 38.36936985,
-            "z": 1.361426,
-            "p_value": 0.08658268346330734,
-            "p_simulated": 0.08658268346330734,
-            "p_asymptotic": 0.08792597027198498,
+            "statistic": 796.86614173,
+            "null_mean": 739.10475591,
+            "null_sd": 38.26628357,
+            "z": 1.509459,
+            "p_value": 0.06798640271945611,
+            "p_simulated": 0.06798640271945611,
+            "p_asymptotic": 0.06545499781181438,
             "q_value": 0.9933072209
           },
           {
@@ -455,13 +455,13 @@
             "name": "Chữ số cuối Đặc Biệt",
             "question": "Hàng chục và hàng đơn vị Đặc Biệt có ra đều không?",
             "two_sided": false,
-            "statistic": 24.98412698,
-            "null_mean": 18.10888889,
-            "null_sd": 5.98317447,
-            "z": 1.149095,
-            "p_value": 0.13017396520695862,
-            "p_simulated": 0.13017396520695862,
-            "p_asymptotic": 0.12535404996158853,
+            "statistic": 24.74015748,
+            "null_mean": 17.86538583,
+            "null_sd": 5.94489806,
+            "z": 1.156415,
+            "p_value": 0.12377524495100979,
+            "p_simulated": 0.12377524495100979,
+            "p_asymptotic": 0.1322426046809315,
             "q_value": 0.9933072209
           },
           {
@@ -469,26 +469,26 @@
             "name": "Tần suất con lô",
             "question": "Có con lô nào ra nhiều/ít hơn mức công bằng không?",
             "two_sided": false,
-            "statistic": 79.70723104,
-            "null_mean": 99.1491358,
-            "null_sd": 14.37974467,
-            "z": -1.352034,
-            "p_value": 0.9256148770245951,
-            "p_simulated": 0.9256148770245951,
-            "p_asymptotic": 0.9227273777377634,
-            "q_value": 0.9980003999
+            "statistic": 81.89151356,
+            "null_mean": 98.66733158,
+            "null_sd": 13.88426505,
+            "z": -1.208261,
+            "p_value": 0.8948210357928414,
+            "p_simulated": 0.8948210357928414,
+            "p_asymptotic": 0.8935814851429745,
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
             "name": "Độ phân tán",
             "question": "Số con khác nhau mỗi kỳ có dao động khác mức công bằng không?",
             "two_sided": true,
-            "statistic": 0.05878963,
-            "null_mean": 0.0700385,
-            "null_sd": 0.00933924,
-            "z": -1.204475,
-            "p_value": 0.21935612877424515,
-            "p_simulated": 0.21935612877424515,
+            "statistic": 0.05846838,
+            "null_mean": 0.06999139,
+            "null_sd": 0.009356,
+            "z": -1.231617,
+            "p_value": 0.21155768846230755,
+            "p_simulated": 0.21155768846230755,
             "q_value": 0.9933072209
           },
           {
@@ -496,38 +496,38 @@
             "name": "Lô rơi / lô gan",
             "question": "Con vừa về ở kỳ trước của đài có về lại nhiều hay ít hơn không?",
             "two_sided": true,
-            "statistic": -0.00896967,
-            "null_mean": 1.466e-05,
-            "null_sd": 0.00899654,
-            "z": -0.998643,
-            "p_value": 0.3161367726454709,
-            "p_simulated": 0.3161367726454709,
-            "q_value": 0.9980003999
+            "statistic": -0.00807015,
+            "null_mean": -1.855e-05,
+            "null_sd": 0.00885513,
+            "z": -0.909259,
+            "p_value": 0.35912817436512695,
+            "p_simulated": 0.35912817436512695,
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
             "name": "Nhịp khoảng cách",
             "question": "Khoảng cách giữa hai lần về có lệch phân bố hình học không?",
             "two_sided": false,
-            "statistic": 0.02431855,
-            "null_mean": 0.02395487,
-            "null_sd": 0.00548995,
-            "z": 0.066244,
-            "p_value": 0.4435112977404519,
-            "p_simulated": 0.4435112977404519,
-            "q_value": 0.9980003999
+            "statistic": 0.02400542,
+            "null_mean": 0.02371733,
+            "null_sd": 0.00557676,
+            "z": 0.051659,
+            "p_value": 0.4405118976204759,
+            "p_simulated": 0.4405118976204759,
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
             "name": "Độ bền số nóng",
             "question": "Con hay về nửa đầu có tiếp tục hay về nửa sau không?",
             "two_sided": true,
-            "statistic": -0.13674,
-            "null_mean": 0.0012126,
-            "null_sd": 0.10030418,
-            "z": -1.375342,
-            "p_value": 0.16696660667866425,
-            "p_simulated": 0.16696660667866425,
+            "statistic": -0.12764233,
+            "null_mean": -0.00052885,
+            "null_sd": 0.0987462,
+            "z": -1.287275,
+            "p_value": 0.19976004799040192,
+            "p_simulated": 0.19976004799040192,
             "q_value": 0.9933072209
           }
         ]
@@ -548,7 +548,7 @@
             "p_value": 0.5653666928061417,
             "p_simulated": 0.5632873425314937,
             "p_asymptotic": 0.5653666928061417,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -562,7 +562,7 @@
             "p_value": 0.7498500299940012,
             "p_simulated": 0.7498500299940012,
             "p_asymptotic": 0.7442368866925115,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -576,7 +576,7 @@
             "p_value": 0.9882023595280944,
             "p_simulated": 0.9882023595280944,
             "p_asymptotic": 0.9870013126058944,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -590,7 +590,7 @@
             "p_value": 0.9756048790241951,
             "p_simulated": 0.9756048790241951,
             "p_asymptotic": 0.9677884431142657,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -603,7 +603,7 @@
             "z": 0.52228,
             "p_value": 0.6006798640271945,
             "p_simulated": 0.6006798640271945,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
@@ -616,7 +616,7 @@
             "z": 0.19802,
             "p_value": 0.8350329934013198,
             "p_simulated": 0.8350329934013198,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -629,7 +629,7 @@
             "z": -0.640436,
             "p_value": 0.7200559888022395,
             "p_simulated": 0.7200559888022395,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -662,7 +662,7 @@
             "p_value": 0.4609608787353282,
             "p_simulated": 0.4563087382523495,
             "p_asymptotic": 0.4609608787353282,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -676,7 +676,7 @@
             "p_value": 0.4427114577084583,
             "p_simulated": 0.4427114577084583,
             "p_asymptotic": 0.44262507969941656,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -690,7 +690,7 @@
             "p_value": 0.4175164967006599,
             "p_simulated": 0.4175164967006599,
             "p_asymptotic": 0.40662095820156025,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -704,7 +704,7 @@
             "p_value": 0.3687262547490502,
             "p_simulated": 0.3687262547490502,
             "p_asymptotic": 0.3705744406336706,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -717,7 +717,7 @@
             "z": -0.22121,
             "p_value": 0.8162367526494702,
             "p_simulated": 0.8162367526494702,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
@@ -743,7 +743,7 @@
             "z": -0.464486,
             "p_value": 0.6582683463307338,
             "p_simulated": 0.6582683463307338,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -756,7 +756,7 @@
             "z": 0.05409,
             "p_value": 0.9598080383923215,
             "p_simulated": 0.9598080383923215,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
@@ -776,7 +776,7 @@
             "p_value": 0.5145878757979071,
             "p_simulated": 0.5066986602679464,
             "p_asymptotic": 0.5145878757979071,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -790,7 +790,7 @@
             "p_value": 0.5930813837232554,
             "p_simulated": 0.5930813837232554,
             "p_asymptotic": 0.5967466253078446,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -870,7 +870,7 @@
             "z": 0.934005,
             "p_value": 0.353129374125175,
             "p_simulated": 0.353129374125175,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
@@ -904,7 +904,7 @@
             "p_value": 0.5834833033393322,
             "p_simulated": 0.5834833033393322,
             "p_asymptotic": 0.5837908888316051,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -918,7 +918,7 @@
             "p_value": 0.366126774645071,
             "p_simulated": 0.366126774645071,
             "p_asymptotic": 0.3677794597674728,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -932,7 +932,7 @@
             "p_value": 0.7546490701859628,
             "p_simulated": 0.7546490701859628,
             "p_asymptotic": 0.7518645131001833,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -945,7 +945,7 @@
             "z": 0.180586,
             "p_value": 0.8488302339532093,
             "p_simulated": 0.8488302339532093,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
@@ -958,7 +958,7 @@
             "z": 0.513649,
             "p_value": 0.5992801439712058,
             "p_simulated": 0.5992801439712058,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -984,7 +984,7 @@
             "z": -0.674187,
             "p_value": 0.5028994201159768,
             "p_simulated": 0.5028994201159768,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
@@ -1046,7 +1046,7 @@
             "p_value": 0.9458108378324335,
             "p_simulated": 0.9458108378324335,
             "p_asymptotic": 0.9442048237034267,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -1059,7 +1059,7 @@
             "z": -0.376798,
             "p_value": 0.7050589882023596,
             "p_simulated": 0.7050589882023596,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
@@ -1072,7 +1072,7 @@
             "z": 0.335865,
             "p_value": 0.7290541891621676,
             "p_simulated": 0.7290541891621676,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -1118,7 +1118,7 @@
             "p_value": 0.49150091971021376,
             "p_simulated": 0.4771045790841832,
             "p_asymptotic": 0.49150091971021376,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -1132,7 +1132,7 @@
             "p_value": 0.9658068386322736,
             "p_simulated": 0.9658068386322736,
             "p_asymptotic": 0.963035674216804,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -1146,7 +1146,7 @@
             "p_value": 0.715256948610278,
             "p_simulated": 0.715256948610278,
             "p_asymptotic": 0.7081742796138757,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -1160,7 +1160,7 @@
             "p_value": 0.9220155968806238,
             "p_simulated": 0.9220155968806238,
             "p_asymptotic": 0.9178372674975791,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -1186,7 +1186,7 @@
             "z": 0.299191,
             "p_value": 0.7644471105778844,
             "p_simulated": 0.7644471105778844,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -1199,7 +1199,7 @@
             "z": -1.432017,
             "p_value": 0.9328134373125375,
             "p_simulated": 0.9328134373125375,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -1260,7 +1260,7 @@
             "p_value": 0.674865026994601,
             "p_simulated": 0.674865026994601,
             "p_asymptotic": 0.66523420993408,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -1274,7 +1274,7 @@
             "p_value": 0.5212957408518296,
             "p_simulated": 0.5212957408518296,
             "p_asymptotic": 0.521805396126551,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -1287,7 +1287,7 @@
             "z": -0.740031,
             "p_value": 0.4563087382523495,
             "p_simulated": 0.4563087382523495,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
@@ -1300,7 +1300,7 @@
             "z": 0.91645,
             "p_value": 0.3607278544291142,
             "p_simulated": 0.3607278544291142,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -1313,7 +1313,7 @@
             "z": -0.827408,
             "p_value": 0.7888422315536893,
             "p_simulated": 0.7888422315536893,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -1326,7 +1326,7 @@
             "z": 0.435879,
             "p_value": 0.6716656668666267,
             "p_simulated": 0.6716656668666267,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
@@ -1346,7 +1346,7 @@
             "p_value": 0.8030955227480838,
             "p_simulated": 0.7994401119776045,
             "p_asymptotic": 0.8030955227480838,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -1360,7 +1360,7 @@
             "p_value": 0.6306738652269546,
             "p_simulated": 0.6306738652269546,
             "p_asymptotic": 0.6204660941068467,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -1388,7 +1388,7 @@
             "p_value": 0.4477104579084183,
             "p_simulated": 0.4477104579084183,
             "p_asymptotic": 0.43852491152500955,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -1414,7 +1414,7 @@
             "z": 0.135303,
             "p_value": 0.8872225554889022,
             "p_simulated": 0.8872225554889022,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "gap_shape",
@@ -1427,7 +1427,7 @@
             "z": -0.124263,
             "p_value": 0.5248950209958009,
             "p_simulated": 0.5248950209958009,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -1440,26 +1440,26 @@
             "z": 0.629769,
             "p_value": 0.5358928214357128,
             "p_simulated": 0.5358928214357128,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
       {
         "province": "Đà Nẵng",
-        "draws": 126,
+        "draws": 127,
         "tests": [
           {
             "test": "cage_uniformity",
             "name": "Chữ số theo lồng",
             "question": "Mỗi lồng (hàng đơn vị … chục nghìn) có ra đều mười quả không?",
             "two_sided": false,
-            "statistic": 58.6147811,
-            "null_mean": 45.28151203,
-            "null_sd": 9.51617091,
-            "z": 1.401117,
-            "p_value": 0.08374927915801617,
-            "p_simulated": 0.08938212357528494,
-            "p_asymptotic": 0.08374927915801617,
+            "statistic": 57.35032937,
+            "null_mean": 44.99754521,
+            "null_sd": 9.31123905,
+            "z": 1.326653,
+            "p_value": 0.10245947002073581,
+            "p_simulated": 0.09998000399920016,
+            "p_asymptotic": 0.10245947002073581,
             "q_value": 0.9933072209
           },
           {
@@ -1467,13 +1467,13 @@
             "name": "Chữ số theo vị trí in",
             "question": "Mỗi vị trí chữ số của từng giải có ra đều không?",
             "two_sided": false,
-            "statistic": 768.31746032,
-            "null_mean": 738.63085714,
-            "null_sd": 38.55980896,
-            "z": 0.769885,
-            "p_value": 0.22615476904619075,
-            "p_simulated": 0.22615476904619075,
-            "p_asymptotic": 0.21305296225733714,
+            "statistic": 758.28346457,
+            "null_mean": 738.2079685,
+            "null_sd": 38.11564851,
+            "z": 0.5267,
+            "p_value": 0.28954209158168365,
+            "p_simulated": 0.28954209158168365,
+            "p_asymptotic": 0.2944223024589949,
             "q_value": 0.9933072209
           },
           {
@@ -1481,53 +1481,53 @@
             "name": "Chữ số cuối Đặc Biệt",
             "question": "Hàng chục và hàng đơn vị Đặc Biệt có ra đều không?",
             "two_sided": false,
-            "statistic": 5.3015873,
-            "null_mean": 17.99063492,
-            "null_sd": 6.15016785,
-            "z": -2.063203,
-            "p_value": 0.998000399920016,
-            "p_simulated": 0.998000399920016,
-            "p_asymptotic": 0.9983070818659966,
-            "q_value": 0.9980003999
+            "statistic": 5.21259843,
+            "null_mean": 18.0504252,
+            "null_sd": 6.07597529,
+            "z": -2.112883,
+            "p_value": 0.9992001599680064,
+            "p_simulated": 0.9992001599680064,
+            "p_asymptotic": 0.9984886565612516,
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
             "name": "Tần suất con lô",
             "question": "Có con lô nào ra nhiều/ít hơn mức công bằng không?",
             "two_sided": false,
-            "statistic": 104.1340388,
-            "null_mean": 99.30753086,
-            "null_sd": 14.2971758,
-            "z": 0.337585,
-            "p_value": 0.352129574085183,
-            "p_simulated": 0.352129574085183,
-            "p_asymptotic": 0.3423944402446062,
-            "q_value": 0.9980003999
+            "statistic": 102.36395451,
+            "null_mean": 98.99984252,
+            "null_sd": 13.9619038,
+            "z": 0.240949,
+            "p_value": 0.38812237552489504,
+            "p_simulated": 0.38812237552489504,
+            "p_asymptotic": 0.3883282720585176,
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
             "name": "Độ phân tán",
             "question": "Số con khác nhau mỗi kỳ có dao động khác mức công bằng không?",
             "two_sided": true,
-            "statistic": 0.06862385,
-            "null_mean": 0.07023979,
-            "null_sd": 0.00918422,
-            "z": -0.175947,
-            "p_value": 0.8562287542491501,
-            "p_simulated": 0.8562287542491501,
-            "q_value": 0.9980003999
+            "statistic": 0.06818476,
+            "null_mean": 0.07021532,
+            "null_sd": 0.00927393,
+            "z": -0.218953,
+            "p_value": 0.8270345930813837,
+            "p_simulated": 0.8270345930813837,
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
             "name": "Lô rơi / lô gan",
             "question": "Con vừa về ở kỳ trước của đài có về lại nhiều hay ít hơn không?",
             "two_sided": true,
-            "statistic": -0.01146388,
-            "null_mean": 0.00018044,
-            "null_sd": 0.00898378,
-            "z": -1.29615,
-            "p_value": 0.1921615676864627,
-            "p_simulated": 0.1921615676864627,
+            "statistic": -0.01121003,
+            "null_mean": -3.246e-05,
+            "null_sd": 0.00895022,
+            "z": -1.24886,
+            "p_value": 0.21515696860627875,
+            "p_simulated": 0.21515696860627875,
             "q_value": 0.9933072209
           },
           {
@@ -1535,26 +1535,26 @@
             "name": "Nhịp khoảng cách",
             "question": "Khoảng cách giữa hai lần về có lệch phân bố hình học không?",
             "two_sided": false,
-            "statistic": 0.02522918,
-            "null_mean": 0.02398047,
-            "null_sd": 0.00560067,
-            "z": 0.222957,
-            "p_value": 0.3753249350129974,
-            "p_simulated": 0.3753249350129974,
-            "q_value": 0.9980003999
+            "statistic": 0.02526544,
+            "null_mean": 0.02361623,
+            "null_sd": 0.00547503,
+            "z": 0.301223,
+            "p_value": 0.35232953409318135,
+            "p_simulated": 0.35232953409318135,
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
             "name": "Độ bền số nóng",
             "question": "Con hay về nửa đầu có tiếp tục hay về nửa sau không?",
             "two_sided": true,
-            "statistic": 0.03189726,
-            "null_mean": 0.00131681,
-            "null_sd": 0.1025673,
-            "z": 0.29815,
-            "p_value": 0.7596480703859229,
-            "p_simulated": 0.7596480703859229,
-            "q_value": 0.9980003999
+            "statistic": 0.02215876,
+            "null_mean": -0.00048545,
+            "null_sd": 0.1006592,
+            "z": 0.224959,
+            "p_value": 0.8176364727054589,
+            "p_simulated": 0.8176364727054589,
+            "q_value": 0.99920016
           }
         ]
       },
@@ -1574,7 +1574,7 @@
             "p_value": 0.9306685013565597,
             "p_simulated": 0.9368126374725055,
             "p_asymptotic": 0.9306685013565597,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -1588,7 +1588,7 @@
             "p_value": 0.9052189562087583,
             "p_simulated": 0.9052189562087583,
             "p_asymptotic": 0.9045271109318584,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -1602,7 +1602,7 @@
             "p_value": 0.9878024395120976,
             "p_simulated": 0.9878024395120976,
             "p_asymptotic": 0.987215745520835,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -1616,7 +1616,7 @@
             "p_value": 0.8036392721455708,
             "p_simulated": 0.8036392721455708,
             "p_asymptotic": 0.7949603448244724,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -1655,7 +1655,7 @@
             "z": 0.004431,
             "p_value": 0.47110577884423116,
             "p_simulated": 0.47110577884423116,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -1668,7 +1668,7 @@
             "z": -0.513545,
             "p_value": 0.6132773445310937,
             "p_simulated": 0.6132773445310937,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           }
         ]
       },
@@ -1688,7 +1688,7 @@
             "p_value": 0.9665112707607261,
             "p_simulated": 0.9650069986002799,
             "p_asymptotic": 0.9665112707607261,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "digit_uniformity",
@@ -1702,7 +1702,7 @@
             "p_value": 0.8062387522495501,
             "p_simulated": 0.8062387522495501,
             "p_asymptotic": 0.7956433272419949,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "special_digits",
@@ -1716,7 +1716,7 @@
             "p_value": 0.7708458308338332,
             "p_simulated": 0.7708458308338332,
             "p_asymptotic": 0.7495391261826756,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "loto_uniformity",
@@ -1730,7 +1730,7 @@
             "p_value": 0.9312137572485503,
             "p_simulated": 0.9312137572485503,
             "p_asymptotic": 0.9395346720543652,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "dispersion",
@@ -1743,7 +1743,7 @@
             "z": -0.176177,
             "p_value": 0.8584283143371326,
             "p_simulated": 0.8584283143371326,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "repeat_lift",
@@ -1769,7 +1769,7 @@
             "z": 0.035828,
             "p_value": 0.4575084983003399,
             "p_simulated": 0.4575084983003399,
-            "q_value": 0.9980003999
+            "q_value": 0.99920016
           },
           {
             "test": "hot_persistence",
@@ -1792,73 +1792,73 @@
         "test": "cage_uniformity",
         "name": "Chữ số theo lồng",
         "stations": 14,
-        "z_sum": -2.023965,
-        "z_per_sqrt_station": -0.540927,
-        "p_value": 0.7012597480503899,
-        "q_value": 0.9900019996
+        "z_sum": -1.883329,
+        "z_per_sqrt_station": -0.503341,
+        "p_value": 0.6856628674265147,
+        "q_value": 0.9892021596
       },
       {
         "test": "digit_uniformity",
         "name": "Chữ số theo vị trí in",
         "stations": 14,
-        "z_sum": -2.859055,
-        "z_per_sqrt_station": -0.764115,
-        "p_value": 0.7756448710257948,
-        "q_value": 0.9900019996
+        "z_sum": -2.954207,
+        "z_per_sqrt_station": -0.789545,
+        "p_value": 0.7856428714257149,
+        "q_value": 0.9892021596
       },
       {
         "test": "special_digits",
         "name": "Chữ số cuối Đặc Biệt",
         "stations": 14,
-        "z_sum": -4.293705,
-        "z_per_sqrt_station": -1.147541,
-        "p_value": 0.8760247950409918,
-        "q_value": 0.9900019996
+        "z_sum": -4.336065,
+        "z_per_sqrt_station": -1.158862,
+        "p_value": 0.8850229954009198,
+        "q_value": 0.9892021596
       },
       {
         "test": "loto_uniformity",
         "name": "Tần suất con lô",
         "stations": 14,
-        "z_sum": -8.251299,
-        "z_per_sqrt_station": -2.205252,
-        "p_value": 0.99000199960008,
-        "q_value": 0.9900019996
+        "z_sum": -8.204161,
+        "z_per_sqrt_station": -2.192654,
+        "p_value": 0.9892021595680864,
+        "q_value": 0.9892021596
       },
       {
         "test": "dispersion",
         "name": "Độ phân tán",
         "stations": 14,
-        "z_sum": 0.167093,
-        "z_per_sqrt_station": 0.044658,
-        "p_value": 0.9638072385522896,
-        "q_value": 0.9900019996
+        "z_sum": 0.096945,
+        "z_per_sqrt_station": 0.02591,
+        "p_value": 0.978004399120176,
+        "q_value": 0.9892021596
       },
       {
         "test": "repeat_lift",
         "name": "Lô rơi / lô gan",
         "stations": 14,
-        "z_sum": 2.028446,
-        "z_per_sqrt_station": 0.542125,
-        "p_value": 0.591881623675265,
-        "q_value": 0.9900019996
+        "z_sum": 2.16512,
+        "z_per_sqrt_station": 0.578653,
+        "p_value": 0.5652869426114777,
+        "q_value": 0.9892021596
       },
       {
         "test": "gap_shape",
         "name": "Nhịp khoảng cách",
         "stations": 14,
-        "z_sum": -0.458477,
-        "z_per_sqrt_station": -0.122533,
-        "p_value": 0.5412917416516697,
-        "q_value": 0.9900019996
+        "z_sum": -0.394797,
+        "z_per_sqrt_station": -0.105514,
+        "p_value": 0.5340931813637273,
+        "q_value": 0.9892021596
       },
       {
         "test": "hot_persistence",
         "name": "Độ bền số nóng",
         "stations": 14,
-        "z_sum": -6.800688,
-        "z_per_sqrt_station": -1.81756,
-        "p_value": 0.0631873625274945,
-        "q_value": 0.5054989002
+        "z_sum": -6.785811,
+        "z_per_sqrt_station": -1.813584,
+        "p_value": 0.0651869626074785,
+        "q_value": 0.5214957009
       }
     ]
   },
@@ -1871,11 +1871,11 @@
       "relative_lift": 1.222892
     },
     "pooled_region": {
-      "draws": 1073,
+      "draws": 1075,
       "hypotheses": 100,
       "baseline": 0.1654862385,
-      "absolute_lift": 0.049037,
-      "relative_lift": 0.296318
+      "absolute_lift": 0.048991,
+      "relative_lift": 0.296043
     }
   },
   "reading": "Không phép kiểm nào trong 112 phép (đài × phép kiểm) lệch khỏi máy quay công bằng sau hiệu chỉnh đa kiểm, và không con lô nào có tần suất khác mức nền. Ở cỡ mẫu hiện có (khoảng 63 kỳ mỗi đài), phép kiểm chỉ phát hiện được một con lô lệch khỏi mức nền từ 20,2 điểm phần trăm trở lên."
