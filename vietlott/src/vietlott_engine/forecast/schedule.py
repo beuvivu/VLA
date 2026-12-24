@@ -16,6 +16,16 @@ WEEKLY = {
 }
 FAST = (ProductCode.KENO, ProductCode.BINGO18)
 MARGIN = timedelta(minutes=5)
+TET_NEW_YEAR = tuple(date.fromisoformat(day) for day in (
+    "2017-01-28", "2018-02-16", "2019-02-05", "2020-01-25", "2021-02-12", "2022-02-01", "2023-01-22",
+    "2024-02-10", "2025-01-29", "2026-02-17", "2027-02-06", "2028-01-26", "2029-02-13", "2030-02-02",
+    "2031-01-23", "2032-02-11", "2033-01-31", "2034-02-19", "2035-02-08",
+))
+CLOSED_DAYS = frozenset(day - timedelta(days=back) for day in TET_NEW_YEAR for back in (0, 1))
+
+
+def draws_on(code: ProductCode, day: date) -> bool:
+    return day.weekday() in WEEKLY[code] and day not in CLOSED_DAYS
 
 
 def now_vn() -> datetime:
@@ -29,7 +39,7 @@ def now_vn() -> datetime:
 def target_draw_time(code: ProductCode, last_date: date, draws_on_last_date: int) -> datetime | None:
     if code in WEEKLY:
         d = last_date + timedelta(days=1)
-        while d.weekday() not in WEEKLY[code]:
+        while not draws_on(code, d):
             d += timedelta(days=1)
         return datetime.combine(d, time(18, 0), VN)
     if code == ProductCode.LOTTO_535:
