@@ -4,12 +4,12 @@ Thiết kế: [`architecture/2026-12-22-tu-hoc-hang-ngay.md`](../architecture/20
 
 ## 1. Kết quả trên sổ thật
 
-Sổ tới kỳ 22-12-2026: 4 304 kỳ, 116 208 con LOTO. Bộ học chạy 12 giây.
+Sổ tới kỳ 22-12-2026: 4 304 kỳ, 116 208 con LOTO. Bộ học chạy khoảng 15 giây.
 
 | | Đặc Biệt | LOTO |
 | --- | --- | --- |
 | Căn cứ đã rõ là hơn kém chọn bừa dưới 5% | 0/27 | 35/35 |
-| Sai số trung vị của một căn cứ, 01-2017 → 12-2026 | ±27,0% → ±9,7% | ±4,5% → ±1,6% |
+| Sai số trung vị của một căn cứ, 01-2017 → 12-2026 | ±26,8% → ±9,7% | ±4,5% → ±1,6% |
 | Giả thuyết ghép tự ghi nhận | 42 | 78 |
 | … không giữ được hiệu ứng ở kỳ sau | 30 | 64 |
 | … đang kiểm | 6 | 10 |
@@ -23,7 +23,7 @@ Sổ tới kỳ 22-12-2026: 4 304 kỳ, 116 208 con LOTO. Bộ học chạy 12 g
 
 - **Không căn cứ quen thuộc nào giúp chọn LOTO tốt hơn chọn bừa quá 5%.** Vắng lâu, về nhiều, lô rơi, số lộn, bóng, chạm Đặc
   Biệt, cầu vị trí đều vậy. Với Đặc Biệt, mỗi kỳ chỉ có một con nên cần thêm khoảng 30 năm mới nói được như thế.
-- **Một căn cứ đáng theo dõi**: «đuôi về nhiều trong 30 kỳ» (24,21% so với 23,77%, z +3,99). Nó trùng với đợt lệch lồng đơn vị
+- **Một căn cứ đáng theo dõi**: «đuôi về nhiều trong 30 kỳ» (24,20% so với 23,77%, z +3,99). Nó trùng với đợt lệch lồng đơn vị
   20-04 → 24-11-2024 đã xác nhận từ trước ([`research/2026-11-23-dai-quay-mien-bac.md`](../research/2026-11-23-dai-quay-mien-bac.md)).
   Phần lời của dự báo LOTO cũng nằm ở đó: riêng năm 2024 góp +11,08 trong +10,54 nat.
 - **Kết quả đẹp trên quá khứ gần như không mang theo gì sang kỳ sau.** Đây là bài học đo được, không phải lời khuyên.
@@ -61,9 +61,9 @@ số e của đúng căn cứ ấy vượt ngưỡng của nó.
 
 | Tín hiệu cài vào | Tỉ lệ về của 10 số đứng đầu | Tìm ra | Trung vị số kỳ | Khoảng 95% chứa giá trị thật |
 | --- | --- | --- | --- | --- |
-| LOTO: số vừa về kỳ trước dễ về lại | 25,30% (chọn bừa 23,77%) | 100/100 | 512 | 100% |
-| LOTO: số vắng lâu dễ về hơn | 25,21% (chọn bừa 23,77%) | 100/100 | 560 | 100% |
-| Đặc Biệt: số chạm Đặc Biệt kỳ trước dễ về | 14,19% (chọn bừa 10,00%) | 100/100 | 359 | 100% |
+| LOTO: số vừa về kỳ trước dễ về lại | 25,28% (chọn bừa 23,77%) | 100/100 | 512 | 100% |
+| LOTO: số vắng lâu dễ về hơn | 25,19% (chọn bừa 23,77%) | 100/100 | 560 | 100% |
+| Đặc Biệt: số chạm Đặc Biệt kỳ trước dễ về | 13,75% (chọn bừa 10,00%) | 100/100 | 359 | 100% |
 
 Vậy bộ học tìm ra một lệch cỡ 1,5 điểm phần trăm trong khoảng một năm rưỡi. Lệch nhỏ hơn cần lâu hơn, theo bình phương cỡ lệch.
 
@@ -71,7 +71,7 @@ Vậy bộ học tìm ra một lệch cỡ 1,5 điểm phần trăm trong khoả
 
 | Tệp | Số phép | Canh |
 | --- | --- | --- |
-| `tests/forecast/test_self_study.py` | 96 | 62 căn cứ so với cài đặt ngây thơ đọc từng kỳ; không nhìn trước (đổi một kỳ, mọi điểm trước nó giữ nguyên); tỉ số hợp lý là ván cược công bằng (kỳ vọng đúng bằng 1 khi liệt kê đủ kết cục); ngân sách sai cộng đúng 1%; hỗn hợp trùng tổng trên mọi đường đổi chuyên gia; cận thua dự báo đều; khoảng 95% trùng nghiệm chia đôi; tín hiệu cài sẵn được tìm ra và xác nhận; giả thuyết chỉ chấm trên kỳ sau; chạy từng tối trùng chạy bù một lần; chạy lại không đổi tệp; đổi luật thì cất sổ cũ và nửa ngân sách; bỏ ngày nghỉ; câu chữ in từ số đo; sổ đã commit theo đúng luật đang đóng băng |
+| `tests/forecast/test_self_study.py` | 113 | 62 căn cứ so với cài đặt ngây thơ đọc từng kỳ; không nhìn trước (đổi một kỳ, mọi điểm trước nó giữ nguyên); tỉ số hợp lý là ván cược công bằng (kỳ vọng đúng bằng 1 khi liệt kê đủ kết cục); ngân sách sai cộng đúng 1%; hỗn hợp trùng tổng trên mọi đường đổi chuyên gia; cận thua dự báo đều; khoảng 95% trùng nghiệm chia đôi; tỉ lệ in ra trùng xác suất của mô hình tính từng kỳ, kể cả khi mô hình rất dốc; khoảng của tỉ lệ phủ cả chỗ đường cong đổi chiều; tín hiệu cài sẵn được tìm ra và xác nhận; giả thuyết chỉ chấm trên kỳ sau; chạy từng tối trùng chạy bù một lần; chạy lại không đổi tệp; đổi luật thì cất sổ cũ và nửa ngân sách; bỏ ngày nghỉ; câu chữ in từ số đo; sổ đã commit theo đúng luật đang đóng băng |
 | `tests/pages/test_self_study_page.py` | 21 | Đặc Biệt trước LOTO ở mọi phần; mọi căn cứ và giả thuyết có mặt với đúng số của nó; thứ tự; nhật ký; ô tóm tắt; bằng chứng từng hàng; biểu đồ đúng chiều, nhãn không đè đường; cảnh báo khi sổ không khớp; không có `title`, không có địa chỉ dữ liệu |
 | `tests/evaluation/test_model_registry.py` | +1 | mục `xsmb/self_study` luôn chạy bóng, kể cả khi đủ điều kiện; dấu vân tay đổi khi luật đổi |
 | `tests/evaluation/test_production_automation.py` | mở rộng | kiểm toán đỏ khi bộ học không theo kịp kỳ mới |
@@ -79,7 +79,7 @@ Vậy bộ học tìm ra một lệch cỡ 1,5 điểm phần trăm trong khoả
 | `tests/forecast/test_cage_bayes.py` | +1 | chạy lại trên cùng dữ liệu báo đúng tổng đã ghi trong sổ |
 | `tests/frontend/search.test.mjs` | mở rộng | tìm «tu hoc» ra trang mới |
 
-Đột biến: 104 bản sửa sai có chủ ý, mỗi bản đổi đúng một điều mà phép kiểm đặt tên. Bộ học 54/54 bị bắt (lượt đầu 51; ba bản sống
+Đột biến: 134 bản sửa sai có chủ ý, mỗi bản đổi đúng một điều mà phép kiểm đặt tên. Bộ học 84/84 bị bắt (lượt đầu có ba bản sống
 sót chỉ ra phép kiểm quá lỏng, đã siết), trang 42/42, chỗ nối với sổ đăng ký, kiểm toán và pipeline 8/8.
 
 ## 4. Lỗi tìm thấy khi làm
@@ -88,6 +88,14 @@ sót chỉ ra phép kiểm quá lỏng, đã siết), trang 42/42, chỗ nối v
   chữ số, nên lượt chạy lại (chỉ đọc sổ) ra 0,0320145745 thay vì 0,0320145743. Nay cả hai đọc tổng từ dòng cuối của sổ.
 - **Nhãn cuối đường đè lên đỉnh 2024** của biểu đồ điểm cộng dồn trên điện thoại. `label_side` đếm số điểm nằm dưới từng vị trí
   nhãn rồi chọn phía thoáng hơn.
+- **Tỉ lệ về của 10 số đứng đầu tính gần đúng** (24-12-2026, bot đọc PR phát hiện sau khi gộp). Bản đầu đổi θ bằng
+  `0,01·exp(θ × điểm trung bình của mười số)`: nó bỏ mẫu số của mô hình `q ∝ exp(θ·z)` và lấy trung bình trước khi mũ hoá. Nay
+  mỗi kỳ lấy đúng xác suất mô hình gán cho mười số ấy rồi mới lấy trung bình. So trên 62 căn cứ, LOTO lệch tối đa 0,05% giá trị,
+  Đặc Biệt tối đa 1,2%: đầu trên của khoảng 95% của «số trùng ngày, tháng của kỳ tới» từ 11,17% thành 11,29%. Không căn cứ nào
+  đổi trạng thái; số e và sổ đăng ký giữ nguyên từng byte. Cột sai số của các dòng nhật ký tới 23-12-2026 giữ số đã ghi.
+- **Khoảng 95% của tỉ lệ chỉ lấy ở hai đầu mút của θ** (24-12-2026, cùng lượt đọc PR). Với LOTO, tỉ lệ có thể tăng rồi giảm bên
+  trong khoảng: khi chỉ một số có điểm cao, θ = 0,1 và 0,5 cho 26,3% và 19,2%, còn θ = 0,3 cho 28,2%. Nay khoảng lấy cả các điểm
+  đổi chiều. Trên sổ thật không số nào đổi (0/19 344 cặp căn cứ và mốc), vì θ thật chưa vượt 0,25.
 
 ## 5. Trình duyệt
 
