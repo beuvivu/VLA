@@ -7,9 +7,9 @@ Bộ bóc gán NGÀY ĐƯỢC HỎI cho bảng giải nó tìm thấy, dù trang
 - **Ngày nghỉ.** Hỏi một ngày Tết, nguồn trả kỳ gần nhất đã quay, và kho nhận kỳ ấy dưới ngày nghỉ. Năm kỳ cuối trước Tết
   2015–2019 đã nằm sai ngày vì thế (`documentation/qa/2026-12-20-ngay-tet-2015-2019.md`). Chốt có sẵn chỉ là phép so «trùng
   khít kỳ đã lưu»: nó cần kỳ trước đã có trong sổ, nên hỏng khi bổ sung lịch sử đi lùi.
-- **Đầu giờ quay.** Trang live của nguồn chính đặt bảng TRỐNG của hôm nay ở trên, bảng ĐỦ của hôm qua ở dưới. Bộ bóc chọn
-  bảng nhiều số nhất nên lấy bảng của hôm qua, rồi chốt «trùng khít» bỏ cả nguồn. Các số đầu tiên của hôm nay chỉ hiện khi
-  nguồn khác được hỏi.
+- **Trang có hai bảng.** Buổi sáng, trang live của nguồn chính đặt bảng TRỐNG của hôm nay ở trên, bảng ĐỦ của hôm qua ở dưới
+  (đo lúc 09:00 ngày 24-12). Bộ bóc chọn bảng nhiều số nhất nên lấy bảng của hôm qua. Chỉ chốt «trùng khít» ngăn nó thành kết
+  quả hôm nay.
 
 ## Đo trên runner trước khi sửa
 
@@ -44,7 +44,24 @@ kỳ mới» và bỏ ngày ấy, ở mọi mức đồng thuận. Vì thế b�
 
 ## Đo giữa giờ quay
 
-Chưa đo. Dự kiến tối 24-12-2026, sáu lượt từ 18:12 tới 18:32 giờ Việt Nam, trước khi gộp.
+`diagnose-live-sources.yml` chạy sáu lượt tối 24-12-2026 trên nhánh này, trước khi gộp, và hỏi đúng ngày 24-12. Mỗi ô là số giá
+trị bóc được trên 27, trang live / trang theo ngày:
+
+| Giờ Việt Nam | Lượt | `xoso.com.vn` | `mketqua.net` | `minhngoc.net.vn` |
+|---|---|---|---|---|
+| 18:12 | 51572822303 | 0 / 0 | 0 / 0 | 0 / kỳ 23-12 |
+| 18:16 | 51573477465 | 1 / 2 | 2 / 2 | 2 / kỳ 23-12 |
+| 18:20 | 51574118520 | 9 / 9 | 12 / 12 | 12 / kỳ 23-12 |
+| 18:24 | 51574769882 | 19 / 19 | 21 / 21 | 21 / kỳ 23-12 |
+| 18:28 | 51575397212 | 26 / 26 | 26 / 26 | 26 / kỳ 23-12 |
+| 18:32 | 51576124046 | 26 / 27 | 27 / 27 | 27 / kỳ 23-12 |
+
+- **Không đổi gì trong giờ quay.** Ở 30/36 trang, luật cũ và luật mới ra cùng kết quả từng ô. Từ 18:12, trang live của nguồn
+  chính chỉ còn bảng của hôm nay; bảng hôm qua thấy buổi sáng đã bỏ.
+- **Sáu trang còn lại là lỗi mà bản này chặn.** Trang theo ngày của `minhngoc.net.vn` trả trọn 27 số của kỳ 23-12 cho ngày 24-12
+  suốt giờ quay, kể cả khi Đặc Biệt đã về. Luật cũ nhận đủ 27 ô ấy, chỉ còn chốt «trùng khít» chặn lại. Luật mới từ chối và nêu
+  ngày của trang.
+- Số của các trang trong cùng một lượt trùng nhau ở cả 837 lần so ô.
 
 ## Phép kiểm
 
