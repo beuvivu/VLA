@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from numpy.polynomial.chebyshev import chebinterpolate, chebval
 
 from core.atomic_io import atomic_write_text
 from core.calendar_alignment import next_draw_date
@@ -54,6 +55,7 @@ PROMOTE_Z = 2.326
 WATCH = 0.05
 SPENDING = 2.109742801
 TESTED_PARTS = 3
+RATE_DEGREE = 12
 WEEKDAYS = ("Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật")
 
 IDEAS = {
@@ -531,9 +533,22 @@ def contributions(rows: np.ndarray, weight: np.ndarray, grid: np.ndarray, balls:
     return np.einsum("hg,hgn->hn", weight[1:].reshape(len(rows), len(grid)), hit)
 
 
-def pick_rate(mode: str, theta: np.ndarray | float, strength: np.ndarray | float, top: int = TOP) -> np.ndarray:
-    q = np.minimum(0.01 * np.exp(np.asarray(theta) * strength), 1.0 / top)
-    return top * q if mode == "de" else -np.expm1(LOTO_DRAWS_PER_DAY * np.log1p(-q))
+def draw_rates(mode: str, ranked: np.ndarray, theta: float) -> np.ndarray:
+    tilt = np.exp(theta * ranked)
+    q = tilt[:, -TOP:] / tilt.sum(axis=1, keepdims=True)
+    return q.sum(axis=1) if mode == "de" else -np.expm1(LOTO_DRAWS_PER_DAY * np.log1p(-q)).mean(axis=1)
+
+
+def mean_rates(mode: str, ranked: np.ndarray, live: np.ndarray, pick: np.ndarray, theta: np.ndarray) -> np.ndarray:
+    known = np.isfinite(theta)
+    span = float(np.abs(theta[known]).max(initial=0.0)) or 1.0
+    curves = chebinterpolate(
+        lambda nodes: np.stack([np.cumsum(live * draw_rates(mode, ranked, span * node))[pick] for node in nodes]),
+        RATE_DEGREE)
+    seen = np.cumsum(live)[pick]
+    total = chebval(np.where(known, theta, 0.0) / span, curves[:, None], tensor=False)
+    rates = np.where(seen > 0, total / np.maximum(seen, 1.0), base_rate(mode))
+    return np.where(known, rates, theta > 0)
 
 
 def base_rate(mode: str, top: int = TOP) -> float:
@@ -546,18 +561,15 @@ class Path95:
     effect: np.ndarray
     low: np.ndarray
     high: np.ndarray
-    strength: np.ndarray
-
-    def rates(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        return tuple(pick_rate(self.mode, theta, self.strength) for theta in (self.effect, self.low, self.high))
+    rate: np.ndarray
+    rate_low: np.ndarray
+    rate_high: np.ndarray
 
     def margin(self) -> np.ndarray:
-        _, low, high = self.rates()
-        return (high - low) / (2 * base_rate(self.mode))
+        return (self.rate_high - self.rate_low) / (2 * base_rate(self.mode))
 
     def reach(self) -> np.ndarray:
-        _, low, high = self.rates()
-        return np.maximum(high, 2 * base_rate(self.mode) - low) / base_rate(self.mode) - 1.0
+        return np.maximum(self.rate_high, 2 * base_rate(self.mode) - self.rate_low) / base_rate(self.mode) - 1.0
 
 
 def interval_path(mode: str, z: np.ndarray, counts: np.ndarray, ratios: np.ndarray, marks: np.ndarray,
@@ -567,11 +579,10 @@ def interval_path(mode: str, z: np.ndarray, counts: np.ndarray, ratios: np.ndarr
     live = rows.any(axis=1).astype(float)
     square = rows * rows
     cube = square * rows
-    top = np.sort(rows, axis=1, kind="stable")[:, -TOP:].mean(axis=1)
     parts = np.stack([(rows * counts[first:]).sum(axis=1), balls * live, balls * cube.mean(axis=1),
-                      balls * ((square * square).mean(axis=1) - 3.0 * live), live, top])
+                      balls * ((square * square).mean(axis=1) - 3.0 * live)])
     pick = np.asarray(marks, dtype=np.int64) - 1 - first
-    score, info, third, fourth, seen, strong = np.cumsum(parts, axis=1)[:, pick]
+    score, info, third, fourth = np.cumsum(parts, axis=1)[:, pick]
     mix = evidence_path(ratios[first: len(counts)])[pick]
     room = math.log(1.0 / config["interval"])
     size = np.maximum(info, 1.0)
@@ -584,7 +595,8 @@ def interval_path(mode: str, z: np.ndarray, counts: np.ndarray, ratios: np.ndarr
             slope = size * theta + third * theta ** 2 / 2 + fourth * theta ** 3 / 6 - score
             theta = theta - np.where(slope != 0, value / np.where(slope != 0, slope, 1.0), 0.0)
         ends.append(np.where(info > 0, theta, side * math.inf))
-    return Path95(mode, score / size, ends[0], ends[1], strong / np.maximum(seen, 1.0))
+    thetas = np.stack([score / size, *ends])
+    return Path95(mode, *thetas, *mean_rates(mode, np.sort(rows, axis=1, kind="stable"), live, pick, thetas))
 
 
 def _paired(values: np.ndarray) -> dict:
@@ -609,13 +621,13 @@ def study_ideas(memory: Memory, mode: str, ratios: list[np.ndarray], paths: list
     for h, (key, group, subject) in enumerate(IDEAS[mode]):
         z = memory.z(key)[first: memory.size]
         info = balls * int(z.any(axis=1).sum())
-        effect, low, high, strength = (float(x[-1]) for x in (paths[h].effect, paths[h].low, paths[h].high,
-                                                              paths[h].strength))
-        rate, rate_low, rate_high = (float(x[-1]) for x in paths[h].rates())
-        reach = float(paths[h].reach()[-1])
+        path = paths[h]
+        effect, low, high, rate, rate_low, rate_high = (
+            float(x[-1]) for x in (path.effect, path.low, path.high, path.rate, path.rate_low, path.rate_high))
+        reach = float(path.reach()[-1])
         out.append({
             "key": key, "group": group, "subject": subject, "effect": effect, "low": low, "high": high,
-            "z": float((z * counts[first:]).sum()) / math.sqrt(info) if info else 0.0, "strength": strength,
+            "z": float((z * counts[first:]).sum()) / math.sqrt(info) if info else 0.0,
             "rate": rate, "rate_low": rate_low, "rate_high": rate_high, "reach": reach,
             "log10_e": float(evidence_path(ratios[h][first:])[-1]) / math.log(10),
             "settled": reach < config["large"],
