@@ -23,12 +23,34 @@ from ingest.sources import (
 from core.time_policy import VIETNAM_TZ
 
 AFTER_G7_LINES = 30
+MAX_DATE_LINES = 40
+_PRINTED_DATE = re.compile(
+    r"(?<![0-9])[0-9]{1,2}\s*(?:[-/.]|tháng)\s*[0-9]{1,2}\s*(?:[-/.]|năm)\s*[0-9]{4}(?![0-9])", re.IGNORECASE)
+_DATE_ATTRIBUTES = ("content", "href", "value", "datetime", "data-date", "id")
 
 
 def text_lines(html: str) -> list[str]:
     soup = BeautifulSoup(html or "", "lxml")
     lines = [re.sub(r"\s+", " ", line).strip() for line in soup.get_text("\n", strip=True).splitlines()]
     return [line for line in lines if line]
+
+
+def dated_lines(html: str) -> list[str]:
+    soup = BeautifulSoup(html or "", "lxml")
+    out = []
+    for selector in ("title", "h1", "h2", "h3"):
+        for tag in soup.select(selector)[:6]:
+            out.append(f"      <{selector}> {' '.join(tag.get_text(' ', strip=True).split())[:140]!r}")
+    for tag in soup.select("link[rel=canonical], meta[property='og:title'], meta[property='og:url'], time, input[value]"):
+        seen = {name: str(tag.get(name))[:120] for name in _DATE_ATTRIBUTES if tag.get(name)}
+        if any(_PRINTED_DATE.search(value) for value in seen.values()) or tag.name == "time":
+            out.append(f"      <{tag.name}> {seen} {tag.get_text(' ', strip=True)[:60]!r}")
+    lines = text_lines(html)
+    dated = [(i, line) for i, line in enumerate(lines) if _PRINTED_DATE.search(line)]
+    first_board = next((i for i, line in enumerate(lines) if _label_key(line) == "special"), None)
+    out.append(f"      {len(dated)} dòng mang ngày đủ năm; nhãn giải Đặc Biệt đầu tiên ở dòng {first_board}")
+    out += [f"      dòng {i:5d} {line[:110]!r}" for i, line in dated[:MAX_DATE_LINES]]
+    return out
 
 
 def describe(html: str) -> list[str]:
@@ -39,6 +61,8 @@ def describe(html: str) -> list[str]:
         out.append(f"      dòng {i:5d} {key:<8} {line[:70]!r}")
     prize_map = extract_partial_prize_map(html)
     out.append("    bóc được: " + ", ".join(f"{k}={prize_map[k]}" for k in PRIZE_ORDER))
+    out.append("    --- ngày in trên trang ---")
+    out += dated_lines(html)
     g7 = [i for i, key, _ in labels if key == "prize7"]
     for start in g7[:3]:
         out.append(f"    --- {AFTER_G7_LINES} dòng từ nhãn giải 7 ở dòng {start} ---")
