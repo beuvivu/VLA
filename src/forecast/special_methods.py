@@ -17,6 +17,7 @@ from stats.statistical_corrections import holm
 VERSION = 1
 OUT = Path("forecast") / "special_methods" / "latest.json"
 LEVELS = (10, 20, 36, 40, 50, 64)
+DEFAULT_LEVEL = 36
 START = 365
 TRACK_DAYS = 60
 WINDOWS = (30, 60, 90, 180, 365)
@@ -67,6 +68,11 @@ METHODS = (
      "Đếm số kỳ liền gần nhất mà dàn 40 số đơn giản bị trượt (0, 1, từ 2 kỳ), nhân điểm tần suất với nhân tố gan, chu kỳ, "
      "cùng thứ, đầu đuôi và trạng thái trượt; cỡ dàn đổi theo trạng thái và độ tách điểm, từ 30 tới 50 số."),
 )
+
+SHORT = {
+    "v1": "V1", "v2": "V2", "v3": "V3", "v4_1": "V4 cơ bản", "v4_2": "V4 khuyến cáo", "v4_3": "V4 an toàn", "v5": "V5",
+    "v7": "V7", "v8": "V8", "consensus": "Đồng thuận", "union": "Dàn hợp", "msme": "Dàn động",
+}
 
 
 @dataclass(frozen=True)
@@ -535,6 +541,17 @@ def run(history: History, closed: frozenset[str] | None = None) -> dict:
         "summary": summary,
         "verdict": verdict(summary, history.dates[START], history.dates[-1], evaluated),
     }
+
+
+def next_numbers(report: dict, key: str, level: int) -> list[str]:
+    upcoming = report["next"]
+    if key == "msme":
+        text = upcoming["msme"]["numbers"]
+    elif key in upcoming["sets"]:
+        text = upcoming["sets"][key][str(level)]
+    else:
+        text = upcoming["rank"][key][:2 * level]
+    return sorted(text[i:i + 2] for i in range(0, len(text), 2))
 
 
 def label_of(key: str) -> str:

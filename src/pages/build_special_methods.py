@@ -15,7 +15,7 @@ from web.web_security import json_for_html_script, security_meta_tags
 
 PAGE = "dan-dac-biet.html"
 DEFAULT_METHOD = "consensus"
-DEFAULT_LEVEL = 36
+DEFAULT_LEVEL = sm.DEFAULT_LEVEL
 WINDOWS = ("30", "60", "90", "180", "365")
 STATES = ("dàn 40 số đơn giản trúng ở kỳ gần nhất", "dàn 40 số đơn giản trượt ở kỳ gần nhất",
           "dàn 40 số đơn giản trượt hai kỳ liền")
@@ -74,21 +74,8 @@ def summary_of(data: dict, key: str, level: int) -> dict:
     return next(row for row in data["summary"] if row["method"] == key and row["level"] == level)
 
 
-def _pairs(codes: str) -> list[str]:
-    return [codes[i:i + 2] for i in range(0, len(codes), 2)]
-
-
-def dan_numbers(data: dict, key: str, level: int) -> list[str]:
-    nxt = data["next"]
-    if key == "msme":
-        return _pairs(nxt["msme"]["numbers"])
-    if key in ("consensus", "union"):
-        return _pairs(nxt["sets"][key][str(level)])
-    return sorted(_pairs(nxt["rank"][key])[:level])
-
-
 def dan_note(data: dict, key: str, level: int) -> str:
-    numbers = dan_numbers(data, key, level)
+    numbers = sm.next_numbers(data, key, level)
     count = len(numbers)
     chance = f"Chọn bừa {count} số thì mỗi kỳ trúng với xác suất {count}%."
     if key == "msme":
@@ -203,7 +190,7 @@ def controls(data: dict) -> str:
 
 
 def dan_block(data: dict) -> str:
-    numbers = dan_numbers(data, DEFAULT_METHOD, DEFAULT_LEVEL)
+    numbers = sm.next_numbers(data, DEFAULT_METHOD, DEFAULT_LEVEL)
     items = "".join(f"<li>{n}</li>" for n in numbers)
     return (
         f'<ul class="app-dd-dan" id="app-dd-dan" aria-label="Dàn cho kỳ {_date(data["target_date"])}">{items}</ul>'
