@@ -298,14 +298,17 @@ def _follows(anchor: str, target: date) -> bool:
     return last <= eve and missed_draws(last, eve, known_non_draw_days()) == 0
 
 
-def _overtaken(record: dict, anchor: str, target_date: str) -> bool:
-    return (record["settlement"] is None and record["target_date"] >= target_date
-            and record["anchor_fingerprint"]["last_date"] < anchor)
-
-
 def issued_forecast(state: dict, anchor: str, target_date: str) -> dict | None:
     return next((r for r in state["records"] if r["target_date"] == target_date
-                 and not _overtaken(r, anchor, target_date)), None)
+                 and (r["settlement"] is not None or r["anchor_fingerprint"]["last_date"] >= anchor)), None)
+
+
+def _overtaken(record: dict, anchor: str, target_date: str, now: datetime) -> bool:
+    if record["settlement"] is not None:
+        return False
+    if record["target_date"] < target_date:
+        return now < datetime.combine(_date(record["target_date"]), DEFAULT_DRAW_CUTOFF, VIETNAM_TZ)
+    return record["target_date"] > target_date or record["anchor_fingerprint"]["last_date"] < anchor
 
 
 def _validate_state(state: dict, mode: str) -> None:
@@ -524,7 +527,7 @@ def advance(
     if old_prefix is not None and not _prefix_holds(old_prefix, frame):
         raise ValueError("Tiền tố lịch sử đã bị đổi hoặc bị cắt (history prefix)")
     anchor = str(frame.iloc[-1]["date"])
-    if state["records"] and _overtaken(state["records"][-1], anchor, target_date):
+    if state["records"] and _overtaken(state["records"][-1], anchor, target_date, local):
         state = {**state, "records": state["records"][:-1]}
     existing = issued_forecast(state, anchor, target_date)
     if existing is not None:
