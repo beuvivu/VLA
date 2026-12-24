@@ -89,6 +89,11 @@ jobs:
           fi
 
           window_start_min=$((18 * 60 + 8))
+          closed="$(python -c 'import sys; from core.time_policy import closed_days; print(sys.argv[1] in closed_days())' "$today")"
+          if [[ "$closed" == "True" ]]; then
+            window_start_min=$((18 * 60 + 45))
+          fi
+          window_start="$(printf '%d:%02d' $((window_start_min / 60)) $((window_start_min % 60)))"
           max_wait_seconds=$((240 * 60))
           waited=0
           while true; do
@@ -101,7 +106,7 @@ jobs:
               echo "verified=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "Chờ $((gap / 60)) phút tới khung quay 18:08 giờ Việt Nam…"
+            echo "Chờ $((gap / 60)) phút tới ${window_start} giờ Việt Nam…"
             sleep "$gap"
             waited=$((waited + gap))
           done
@@ -123,6 +128,19 @@ jobs:
           live_path="$(mktemp "${RUNNER_TEMP}/live-result.XXXXXX.json")"
           export LIVE_PATH="$live_path"
           trap 'rm -f "$live_path"' EXIT
+
+          if [[ "$closed" == "True" ]]; then
+            python src/ingest/live_sync.py --out "$live_path" --min-agreement 1
+            status="$(python -c "import json, os; print(json.load(open(os.environ['LIVE_PATH']))['status'])")"
+            if [[ "$status" == complete_* ]]; then
+              echo "::error::$today khai nghỉ trong data/non_draw_days.json nhưng nguồn đã có đủ một kỳ mới. Gỡ ngày ấy khỏi danh sách rồi chạy lại."
+              exit 1
+            fi
+            echo "::notice::$today là ngày nghỉ đã khai (nguồn: $status). Bảng trực tiếp giữ kết quả kỳ trước."
+            echo "verified=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           while true; do
             python src/ingest/live_sync.py --out "$live_path" --min-agreement 1
 

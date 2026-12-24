@@ -69,8 +69,10 @@ jobs:
           import sys
           import tempfile
           import urllib.request
-          from datetime import datetime, time, timedelta
+          from datetime import datetime, time
           from zoneinfo import ZoneInfo
+
+          from core.time_policy import closed_days, latest_complete_draw_date
 
           repo = os.environ["REPOSITORY"]
           branch = os.environ.get("DEFAULT_BRANCH") or "main"
@@ -133,7 +135,7 @@ jobs:
                   return None
 
           local_hm = now.hour * 60 + now.minute
-          live_window = 17 * 60 + 55 <= local_hm <= 19 * 60 + 10
+          live_window = 17 * 60 + 55 <= local_hm <= 19 * 60 + 10 and now.date().isoformat() not in closed_days()
           pages_window = 20 * 60 + 10 <= local_hm <= 20 * 60 + 35
 
           if live_window:
@@ -153,7 +155,7 @@ jobs:
                   print("[OK] live heartbeat is current")
               raise SystemExit(0)
 
-          expected = now.date() if now.time().replace(tzinfo=None) >= time(18, 35) else now.date() - timedelta(days=1)
+          expected = latest_complete_draw_date(now=now, cutoff=time(18, 35))
           latest = None
           try:
               with open("data/xsmb.csv", newline="", encoding="utf-8") as fh:

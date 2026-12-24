@@ -7,7 +7,7 @@ from typing import Any, Final
 import numpy as np
 import pandas as pd
 
-from core.calendar_alignment import unexpected_gap_dates
+from core.calendar_alignment import next_draw_date, unexpected_gap_dates
 from core.xsmb_domain import (
     FIELD_WIDTH_MAP,
     LOTO_BASELINE_RATE,
@@ -112,6 +112,10 @@ class ObservationMatrix:
         return cls(dates=pd.DatetimeIndex(working["date"]), counts=counts)
 
 
+def _next_draw(anchor: pd.Timestamp) -> pd.Timestamp:
+    return pd.Timestamp(next_draw_date(anchor.date().isoformat()))
+
+
 @dataclass(frozen=True)
 class DailyRequest:
 
@@ -126,9 +130,9 @@ class DailyRequest:
             raise SchemaError(f"top_k phải nằm trong [1, {NUMBER_SPACE}]")
         if pd.isna(self.anchor_date) or pd.isna(self.target_date):
             raise SchemaError("anchor_date và target_date phải là ngày hợp lệ")
-        if self.target_date.normalize() != self.anchor_date.normalize() + pd.Timedelta(days=1):
+        if self.target_date.normalize() != _next_draw(self.anchor_date):
             raise SchemaError(
-                "target_date phải là ngày ngay sau anchor_date "
+                "target_date phải là kỳ quay ngay sau anchor_date "
                 f"(nhận {self.anchor_date.date()} → {self.target_date.date()})"
             )
 
@@ -142,6 +146,6 @@ class DailyRequest:
         target = (
             pd.to_datetime(payload["target_date"])
             if payload.get("target_date")
-            else anchor + pd.Timedelta(days=1)
+            else _next_draw(anchor)
         )
         return cls(anchor_date=anchor, target_date=target, top_k=payload.get("top_k", 10))

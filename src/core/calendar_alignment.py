@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterable, Mapping, Sequence
+from datetime import date
 from functools import lru_cache
 from types import MappingProxyType
 
@@ -10,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from core.paths import REPO_ROOT
+from core.time_policy import closed_days, next_draw_day
 
 
 def normalize_dates(dates: Sequence[object] | pd.Series | pd.Index) -> pd.DatetimeIndex:
@@ -62,13 +64,8 @@ def missing_calendar_dates(
     return missing.strftime("%Y-%m-%d").tolist()
 
 
-@lru_cache(maxsize=1)
 def known_non_draw_days() -> frozenset[str]:
-    path = REPO_ROOT / "data" / "non_draw_days.json"
-    if not path.exists():
-        return frozenset()
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    return frozenset(payload.get("ngay_khong_quay", ()))
+    return closed_days()
 
 
 @lru_cache(maxsize=1)
@@ -81,13 +78,7 @@ def registered_date_moves() -> Mapping[str, str]:
 
 
 def next_draw_date(last: str, closed: frozenset[str] | None = None) -> str:
-    closed = known_non_draw_days() if closed is None else closed
-    day = pd.Timestamp(last) + pd.Timedelta(days=1)
-    for _ in range(366):
-        if day.strftime("%Y-%m-%d") not in closed:
-            return day.strftime("%Y-%m-%d")
-        day += pd.Timedelta(days=1)
-    raise ValueError(f"không có kỳ quay nào trong một năm sau {last}")
+    return next_draw_day(date.fromisoformat(str(last)[:10]), closed).isoformat()
 
 
 def unexpected_gap_dates(

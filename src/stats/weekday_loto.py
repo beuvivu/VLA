@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +12,7 @@ from scipy.stats import binom
 from core.atomic_io import atomic_to_csv, atomic_write_text
 from core.calendar_alignment import known_non_draw_days
 from core.paths import REPO_ROOT
+from core.time_policy import next_draw_day
 from core.xsmb_domain import LOTO_BASELINE_RATE
 from core.xsmb_schedule import WEEKDAY_NAMES
 from ensemble.hierarchical_pooling import fit_shrinkage_to_prior
@@ -115,15 +116,6 @@ def fair_top_rates(draws: np.ndarray, *, simulations: int = SIMULATIONS, seed: i
     return top, family
 
 
-def next_draw(last: date, closed: frozenset[str]) -> date:
-    day = last + timedelta(days=1)
-    for _ in range(366):
-        if day.isoformat() not in closed:
-            return day
-        day += timedelta(days=1)
-    raise ValueError(f"không có kỳ quay nào trong một năm sau {last}")
-
-
 def _empirical_p(null: np.ndarray, observed: float) -> float:
     return float((1 + np.count_nonzero(null >= observed - 1e-12)) / (null.size + 1))
 
@@ -197,7 +189,7 @@ def summarize(dates: list[date], table: pd.DataFrame, top_null: np.ndarray, fami
     for entry, adjusted in zip(weekdays, holm([entry["top_p"] for entry in weekdays]), strict=True):
         entry["top_p_holm"] = float(adjusted)
     min_q = float(table["q_value"].min())
-    upcoming = next_draw(dates[-1], closed)
+    upcoming = next_draw_day(dates[-1], closed)
     return {
         "schema_version": SCHEMA_VERSION,
         "stat_version": STAT_VERSION,

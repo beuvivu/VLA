@@ -287,6 +287,71 @@ def test_declared_holiday_is_archived_without_becoming_an_observation(
     assert "scores" not in skipped["settlement"]
 
 
+def issue_next(online, state, frame):
+    from core.calendar_alignment import next_draw_date
+
+    target = next_draw_date(frame.iloc[-1]["date"], online.known_non_draw_days())
+    return online.advance(state, frame, uniform(state["mode"]), target, now=before(target))
+
+
+def drawn(frame, last):
+    return frame.loc[frame["date"] <= last].reset_index(drop=True)
+
+
+def test_a_forecast_made_before_the_break_is_scored_by_the_first_draw_after_it(online, tmp_path):
+    frame = history(45)
+    frame = frame.loc[~frame["date"].isin(online.known_non_draw_days())].reset_index(drop=True)
+    state, forecast = issue_next(online, online.new_state("de"), drawn(frame, "2025-01-27"))
+    assert forecast["target_date"] == "2025-02-01"
+    assert forecast["anchor_fingerprint"]["last_date"] == "2025-01-27"
+    online.save_state(tmp_path / "s.json", state)
+    state = online.load_state(tmp_path / "s.json", "de")
+    state, following = issue_next(online, state, drawn(frame, "2025-02-01"))
+    assert following["target_date"] == "2025-02-02"
+    assert state["learning"]["n_settled"] == 1
+    assert state["records"][0]["experts"] == forecast["experts"]
+    assert state["records"][0]["settlement"]["status"] == "scored"
+    online.save_state(tmp_path / "s.json", state)
+    assert online.load_state(tmp_path / "s.json", "de") == state
+
+
+@pytest.mark.parametrize(("still_closed", "target"), [
+    ({"2025-01-29", "2025-01-30", "2025-01-31"}, "2025-02-01"),
+    ({"2025-01-30", "2025-01-31"}, "2025-01-29"),
+])
+def test_a_draw_on_a_registered_closed_day_replaces_the_forecast_made_across_it(
+    online, tmp_path, monkeypatch, still_closed, target
+):
+    everything = history(45)
+    before_break = drawn(everything, "2025-01-27")
+    state, stale = issue_next(online, online.new_state("de"), before_break)
+    online.save_state(tmp_path / "s.json", state)
+
+    monkeypatch.setattr(online, "known_non_draw_days", lambda: frozenset(still_closed))
+    state = online.load_state(tmp_path / "s.json", "de")
+    with_surprise = drawn(everything, "2025-01-28")
+    assert online.issued_forecast(state, "2025-01-27", stale["target_date"]) == stale
+    assert online.issued_forecast(state, "2025-01-28", target) is None
+    state, fresh = issue_next(online, state, with_surprise)
+    assert fresh["target_date"] == target
+    assert fresh["anchor_fingerprint"]["last_date"] == "2025-01-28"
+    assert [r["target_date"] for r in state["records"]] == [target]
+    again, same = issue_next(online, state, with_surprise)
+    assert (again, same) == (state, fresh)
+    online.save_state(tmp_path / "s.json", state)
+    state = online.load_state(tmp_path / "s.json", "de")
+    resumed = everything.loc[~everything["date"].isin(still_closed)].reset_index(drop=True)
+    state, _ = issue_next(online, state, drawn(resumed, target))
+    online.save_state(tmp_path / "s.json", state)
+    assert state["learning"]["n_settled"] == 1
+
+
+def test_a_target_that_skips_an_undeclared_day_is_refused(online):
+    frame = history(20)
+    with pytest.raises(ValueError, match="ngày nghỉ đã khai"):
+        online.advance(online.new_state("de"), frame, uniform("de"), "2025-01-22", now=before("2025-01-22"))
+
+
 def test_undeclared_missing_result_blocks_without_erasing_forecast(online):
     frame = history(25)
     state, forecast = issue(online, online.new_state("de"), frame.iloc[:20])

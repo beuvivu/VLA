@@ -94,6 +94,51 @@ def test_the_tet_rule_itself_catches_a_misplaced_closure(closed: set[str], holds
     assert (not problems) is holds, problems
 
 
+def announced_violations(new_year: dict[str, str], closed: frozenset[str], last_draw: str) -> list[str]:
+    closures = {year: {(date.fromisoformat(day) + timedelta(days=offset)).isoformat() for offset in range(-1, 3)}
+                for year, day in new_year.items()}
+    ahead = {year: days for year, days in closures.items() if max(days) > last_draw}
+    problems = []
+    stray = sorted({d for d in closed if d > last_draw} - set().union(*ahead.values(), set()))
+    if stray:
+        problems.append(f"ngày khai nghỉ sau kỳ {last_draw} không thuộc kỳ nghỉ Tết nào: {stray}")
+    if not ahead:
+        problems.append(f"tests/fixtures/tet_calendar.json chưa có mùng 1 Tết nào sau kỳ {last_draw}")
+        return problems
+    for year, days in sorted(ahead.items()):
+        missing = sorted(days - closed)
+        if missing and (year == min(ahead) or len(missing) < len(days)):
+            problems.append(f"Tết {year} chưa khai nghỉ {missing} trong data/non_draw_days.json")
+    return problems
+
+
+def test_the_next_tet_is_declared_before_it_comes() -> None:
+    problems = announced_violations(TET["mung_1_tet"], known_non_draw_days(), max(_shipped_dates()))
+    assert not problems, (
+        "\n".join(problems) + "\nLịch chính thức khác luật bốn ngày thì sửa danh sách và cả luật ở phép kiểm này."
+    )
+
+
+@pytest.mark.parametrize(
+    ("closed", "last_draw", "holds"),
+    [
+        ({"2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08"}, "2026-12-22", True),
+        ({"2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08"}, "2027-02-04", True),
+        ({"2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08"}, "2027-02-09", False),
+        ({"2027-02-05", "2027-02-06", "2027-02-07"}, "2026-12-22", False),
+        ({"2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09"}, "2026-12-22", False),
+        ({"2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08", "2028-01-25"}, "2026-12-22", False),
+        (set(), "2026-12-22", False),
+    ],
+    ids=["đủ bốn ngày", "ngay trước Tết", "Tết sau chưa khai", "thiếu một ngày", "thừa một ngày",
+         "Tết 2028 khai dở", "chưa khai gì"],
+)
+def test_the_announcement_rule_itself_catches_a_wrong_list(closed: set[str], last_draw: str, holds: bool) -> None:
+    calendar = {"2026": "2026-02-17", "2027": "2027-02-06", "2028": "2028-01-26"}
+    problems = announced_violations(calendar, frozenset(closed | {"2026-02-16"}), last_draw)
+    assert (not problems) is holds, problems
+
+
 def test_the_last_draw_before_each_tet_2015_2019_keeps_the_date_two_records_give_it() -> None:
     with CANONICAL.open(encoding="utf-8") as handle:
         rows = {row["date"]: row for row in csv.DictReader(handle)}

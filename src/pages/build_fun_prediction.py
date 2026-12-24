@@ -417,11 +417,11 @@ def _render_board(
     </div>
     <div class="fun-prob-panels">
       <article class="fun-prob-card de">
-        <div class="fun-prob-title"><span>Đặc Biệt ngày mai</span><small>{html.escape(de_state)}</small></div>
+        <div class="fun-prob-title"><span>Đặc Biệt kỳ tới</span><small>{html.escape(de_state)}</small></div>
         <div class="fun-prob-list">{_prob_badges(payload["top_de"], "de", "Đặc Biệt")}</div>
       </article>
       <article class="fun-prob-card">
-        <div class="fun-prob-title"><span>LOTO ngày mai</span><small>{html.escape(loto_state)}</small></div>
+        <div class="fun-prob-title"><span>LOTO kỳ tới</span><small>{html.escape(loto_state)}</small></div>
         <div class="fun-prob-list">{_prob_badges(payload["top_loto"], "loto", "LOTO")}</div>
       </article>
     </div>
