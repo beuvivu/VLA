@@ -224,6 +224,12 @@ Hệ quả cần biết:
   - với độ trễ 0–23 giờ, sau 18:00 giờ VN luôn có lượt trong vòng một giờ;
   - cổng `due` chỉ trả `run=false` cho lượt hẹn giờ khi cả hai tệp có ngày đích. Phép kiểm chạy bước ấy bằng bash.
 
+### Từ 24-12-2026 — báo động khi một sổ quá hạn
+
+`overdue-alarm.yml` có hai mốc mỗi ngày và đỏ khi một sổ kết quả thiếu kỳ đã quay quá 12 giờ, hoặc khi một workflow theo lịch
+đỏ từ ba lượt liền và 12 giờ chưa có lượt xanh. Cách đọc khi nó đỏ:
+[`../qa/2026-12-24-bao-dong-qua-han.md`](../qa/2026-12-24-bao-dong-qua-han.md).
+
 ### Từ 24-12-2026 — ngày nghỉ Tết đã khai
 
 `data/non_draw_days.json` khai trước các ngày XSMB nghỉ. Trong những ngày ấy:

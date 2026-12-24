@@ -83,7 +83,7 @@ ngay khi sổ miền có chúng. Lượt chạy do gộp kích hoạt lùi 30 ng
 
 ## 6. Còn lại
 
-- Báo động khi một workflow hỏng nhiều lượt liên tiếp hoặc khi một sổ quá hạn tươi (mục 2 của bản rà 08-12) chưa làm. Lỗi kiểu
-  này hiện vẫn có thể im lặng.
+- Báo động khi một workflow hỏng nhiều lượt liên tiếp hoặc khi một sổ quá hạn: đã làm ngày 24-12-2026
+  ([`2026-12-24-bao-dong-qua-han.md`](2026-12-24-bao-dong-qua-han.md)).
 - `pages.yml` vẫn triển khai `docs/` của commit được đẩy, không qua cửa sổ. Nó chỉ chạy khi người gộp PR có đổi `docs/`, nên
   tránh gộp như thế trong khung 18:08–18:50 giờ VN.

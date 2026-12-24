@@ -56,6 +56,12 @@ def _behind(code: ProductCode, slot: datetime | None, expected: date, observed: 
     return observed is None or observed < expected or (observed == expected and draws < required_count)
 
 
+def overdue(product: str, now: datetime, last_date: str | None, draws_on_last_date: int = 0) -> tuple[bool, str]:
+    slot, expected = _expected(product, vietnam_time(now))
+    observed = date.fromisoformat(last_date[:10]) if last_date else None
+    return _behind(get_product(product), slot, expected, observed, draws_on_last_date), (slot or expected).isoformat()
+
+
 def freshness(product: str, now: datetime, last_date: str | None, draws_on_last_date: int = 0) -> dict:
     now = vietnam_time(now)
     code = get_product(product)
