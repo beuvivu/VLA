@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from ingest.sources import (
     EXPECTED_COUNTS,
     PRIZE_ORDER,
+    StalePage,
     _label_key,
     _request_page,
     default_sources,
@@ -54,14 +55,23 @@ def dated_lines(html: str) -> list[str]:
     return out
 
 
-def describe(html: str) -> list[str]:
+def dated_parse(html: str, draw: date) -> str:
+    try:
+        prize_map = extract_partial_prize_map(html, draw)
+    except StalePage as exc:
+        return f"trang hiện kỳ {exc.shown.isoformat()}"
+    return ", ".join(f"{k}={prize_map[k]}" for k in PRIZE_ORDER)
+
+
+def describe(html: str, draw: date) -> list[str]:
     lines = text_lines(html)
     labels = [(i, _label_key(line), line) for i, line in enumerate(lines) if _label_key(line)]
     out = [f"    {len(lines)} dòng văn bản, {len(labels)} dòng mang nhãn giải"]
     for i, key, line in labels[:40]:
         out.append(f"      dòng {i:5d} {key:<8} {line[:70]!r}")
     prize_map = extract_partial_prize_map(html)
-    out.append("    bóc được: " + ", ".join(f"{k}={prize_map[k]}" for k in PRIZE_ORDER))
+    out.append("    bảng nhiều số nhất: " + ", ".join(f"{k}={prize_map[k]}" for k in PRIZE_ORDER))
+    out.append(f"    bảng của ngày {draw.isoformat()}: {dated_parse(html, draw)}")
     out.append("    --- ngày in trên trang ---")
     out += dated_lines(html)
     g7 = [i for i, key, _ in labels if key == "prize7"]
@@ -102,11 +112,14 @@ def main(argv: list[str] | None = None) -> int:
                     if args.out_dir:
                         safe = re.sub(r"[^A-Za-z0-9]+", "_", f"{draw}_{source.name}_{kind}_{n}")
                         (args.out_dir / f"{safe}.html").write_text(html, encoding="utf-8")
-                    print("\n".join(describe(html)))
+                    print("\n".join(describe(html, draw)))
         print(f"\n----- {draw.isoformat()}: fetch_partial(live=True) như live_sync -----")
         for source in default_sources():
             try:
                 parsed = source.fetch_partial(draw, http, live=True)
+            except StalePage as exc:
+                print(f"  {source.name}: trang hiện kỳ {exc.shown.isoformat()}")
+                continue
             except Exception as exc:
                 print(f"  {source.name}: lỗi {type(exc).__name__}")
                 continue

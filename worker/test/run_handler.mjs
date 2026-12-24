@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
 import worker from "../src/index.js";
+
+const PAGES = JSON.parse(readFileSync(new URL("../../tests/fixtures/prize_pages.json", import.meta.url), "utf-8"));
 
 let fixedNow = Date.parse("2026-10-13T11:20:00Z");
 Date.now = () => fixedNow;
@@ -216,6 +219,33 @@ const SCENARIOS = {
       failed_rows: parsed.source_status.filter((r) => r.failed).length,
       later_statuses: later,
     };
+  },
+
+  async printed_date_tells_today_from_yesterday() {
+    fixedNow = Date.parse("2026-12-24T11:17:00Z");
+    history = null;
+    const live = PAGES.thuc_xoso_live_hom_nay_trong_hom_qua_du;
+    const drawing = live.replace("<div>1</div><div>...</div>", "<div>1</div><div>40417</div>");
+    const out = {};
+    for (const [name, page] of [["before", live], ["drawing", drawing]]) {
+      installFetch(async (url) => {
+        const primary = new URL(String(url)).hostname.endsWith("xoso.com.vn");
+        return new Response(primary ? page : PAGES.thuc_minhngoc_live_du_giai, { status: 200 });
+      });
+      const kv = new FakeKV();
+      const ctx = newCtx();
+      await worker.scheduled({}, { LIVE: kv, MIN_AGREEMENT: "1" }, ctx);
+      await Promise.all(ctx.pending);
+      const parsed = JSON.parse(await kv.get("live.json"));
+      out[name] = {
+        status: parsed.status,
+        received_values: parsed.received_values,
+        prize1: parsed.prizes.prize1,
+        fallback_activated: parsed.failover.fallback_activated,
+        failed: parsed.source_status.map((r) => r.failed),
+      };
+    }
+    return out;
   },
 
   async cold_start_seeds_from_canonical_history() {

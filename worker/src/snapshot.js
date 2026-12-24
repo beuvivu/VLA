@@ -1,8 +1,10 @@
 import {
   EXPECTED_COUNTS,
   PRIZE_ORDER,
+  STALE_PAGE_REASON,
   emptyPrizeMap,
   extractPartialPrizeMap,
+  receivedValues,
 } from "./prize_map.js";
 import { sourceConsensusPartial, sourceIndependenceKey } from "./consensus.js";
 import {
@@ -146,21 +148,15 @@ function totalExpected() {
   return expected;
 }
 
-function receivedCount(prizeMap) {
-  let received = 0;
-  for (const key of PRIZE_ORDER) received += (prizeMap[key] || []).length;
-  return received;
-}
-
 export function independentGroupCount(results) {
   const groups = new Set();
   for (const r of results) {
-    if (receivedCount(r.prizeMap) > 0) groups.add(sourceIndependenceKey(r.name));
+    if (receivedValues(r.prizeMap) > 0) groups.add(sourceIndependenceKey(r.name));
   }
   return groups.size;
 }
 
-export const STALE_PAGE_ERROR = "StalePage: nguồn còn hiện kỳ trước";
+export const STALE_PAGE_ERROR = `StalePage: ${STALE_PAGE_REASON}`;
 
 export function showsPreviousDraw(prizeMap, previous) {
   if (!previous) return false;
@@ -179,7 +175,7 @@ export function showsPreviousDraw(prizeMap, previous) {
 export const PRIMARY_COMPLETE_BY = { hour: 18, minute: 40 };
 
 export function primaryHasFailed(prizeMap, nowUtcMs) {
-  const received = receivedCount(prizeMap);
+  const received = receivedValues(prizeMap);
   if (received === 0) return { failed: true, reason: "nguồn chính không trả giá trị nào" };
   const t = vietnamParts(nowUtcMs);
   const pastDeadline = t.hour > PRIMARY_COMPLETE_BY.hour
@@ -205,8 +201,8 @@ async function fetchOne(source, tier, priority, date, fetchImpl) {
     try {
       const html = await fetchWithRetry(url, { fetchImpl });
       const section = source.selectSection ? source.selectSection(html, date) : html;
-      const candidate = extractPartialPrizeMap(section);
-      const score = receivedCount(candidate);
+      const candidate = extractPartialPrizeMap(section, date);
+      const score = receivedValues(candidate);
       if (score > best) {
         prizeMap = candidate;
         best = score;
@@ -225,7 +221,7 @@ async function fetchOne(source, tier, priority, date, fetchImpl) {
 }
 
 export function observation({ priority, tier, name, prizeMap, error = null, latencyMs = 0 }) {
-  const received = receivedCount(prizeMap);
+  const received = receivedValues(prizeMap);
   return {
     priority,
     name,

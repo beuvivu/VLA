@@ -180,7 +180,7 @@ class _ManyCandidates:
 def test_a_source_tries_every_candidate_url_until_one_parses() -> None:
     from datetime import date
 
-    ngay = date(2026, 9, 5)
+    ngay = date(2026, 8, 30)
     source = _ManyCandidates()
     urls = source.date_urls(ngay)
     assert len(urls) > 1
@@ -214,7 +214,7 @@ def test_a_complete_first_candidate_stops_the_remaining_requests() -> None:
                 text = COMPLETE
             return R()
 
-    _ManyCandidates().fetch_partial(date(2026, 9, 5), Http())
+    _ManyCandidates().fetch_partial(date(2026, 8, 30), Http())
     assert len(seen) == 1
 
 

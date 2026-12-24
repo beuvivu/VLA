@@ -131,7 +131,48 @@ export function htmlToLines(html) {
     .filter((line) => line.length > 0);
 }
 
-export function extractPartialPrizeMap(html) {
+export const BOARD_DATE_LINES = 20;
+export const STALE_PAGE_REASON = "nguồn còn hiện kỳ trước";
+
+export class StalePage extends Error {
+  constructor(shown) {
+    super(STALE_PAGE_REASON);
+    this.name = "StalePage";
+    this.shown = shown;
+  }
+}
+
+const PRINTED_DATE = /(?<![0-9])([0-9]{1,2})[-/]([0-9]{1,2})[-/](20[0-9]{2})(?![0-9])/g;
+
+export function dayKey(year, month, day) {
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+export function printedDate(line) {
+  const found = new Set();
+  for (const match of String(line).matchAll(PRINTED_DATE)) {
+    const [day, month, year] = match.slice(1).map(Number);
+    const when = new Date(Date.UTC(year, month - 1, day));
+    if (when.getUTCMonth() === month - 1 && when.getUTCDate() === day) found.add(dayKey(year, month, day));
+  }
+  return found.size === 1 ? [...found][0] : null;
+}
+
+function boardDate(lines, boardIdx, floorIdx) {
+  for (let idx = boardIdx - 1; idx >= Math.max(floorIdx, boardIdx - BOARD_DATE_LINES); idx -= 1) {
+    const shown = printedDate(lines[idx]);
+    if (shown !== null) return shown;
+  }
+  return null;
+}
+
+export function receivedValues(prizeMap) {
+  let received = 0;
+  for (const key of PRIZE_ORDER) received += (prizeMap[key] || []).length;
+  return received;
+}
+
+export function extractPartialPrizeMap(html, selectedDate = null) {
   const lines = htmlToLines(html);
   if (lines.length === 0) return emptyPrizeMap();
 
@@ -147,9 +188,15 @@ export function extractPartialPrizeMap(html) {
   if (specialPositions.length === 0) specialPositions = [0];
 
   const candidates = [];
+  let floorIdx = 0;
+  let shown = null;
   for (const labelPos of specialPositions) {
     const prizeMap = emptyPrizeMap();
     let seenOrder = -1;
+    const boardIdx = labels[labelPos][0];
+    const sameBoard = labelPos > 0 && labels[labelPos - 1][1] === "special";
+    shown = boardDate(lines, boardIdx, floorIdx) ?? (sameBoard ? shown : null);
+    floorIdx = boardIdx + 1;
     for (let pos = labelPos; pos < labels.length; pos += 1) {
       const [lineIdx, key] = labels[pos];
       const keyOrder = PRIZE_ORDER.indexOf(key);
@@ -162,26 +209,37 @@ export function extractPartialPrizeMap(html) {
       const nextKey = pos + 1 < labels.length ? labels[pos + 1][1] : null;
       if (key === "prize7" && (prizeMap.prize7.length > 0 || nextKey !== "prize7")) break;
     }
-    candidates.push(prizeMap);
+    candidates.push({ day: shown, prizeMap });
   }
 
   const score = (candidate) => {
-    let received = 0;
     let complete = 0;
     for (const key of PRIZE_ORDER) {
-      received += candidate[key].length;
       if (candidate[key].length === EXPECTED_COUNTS[key]) complete += 1;
     }
-    return [received, complete];
+    return [receivedValues(candidate), complete];
   };
 
-  let best = candidates[0];
+  let boards = candidates;
+  if (selectedDate !== null) {
+    const wanted = dayKey(selectedDate.year, selectedDate.month, selectedDate.day);
+    const asked = candidates.filter(({ day }) => day === wanted);
+    const others = candidates
+      .filter(({ day, prizeMap }) => day !== null && day !== wanted && receivedValues(prizeMap) > 0)
+      .map(({ day }) => day);
+    if (others.length > 0 && asked.length === 0) {
+      throw new StalePage(others.reduce((latest, day) => (day > latest ? day : latest)));
+    }
+    if (asked.length > 0) boards = asked;
+  }
+
+  let best = boards[0].prizeMap;
   let bestScore = score(best);
-  for (let i = 1; i < candidates.length; i += 1) {
-    const current = score(candidates[i]);
+  for (let i = 1; i < boards.length; i += 1) {
+    const current = score(boards[i].prizeMap);
     if (current[0] > bestScore[0]
       || (current[0] === bestScore[0] && current[1] > bestScore[1])) {
-      best = candidates[i];
+      best = boards[i].prizeMap;
       bestScore = current;
     }
   }
