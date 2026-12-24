@@ -23,6 +23,7 @@ from ingest.sources import (
 from core.time_policy import VIETNAM_TZ
 
 AFTER_G7_LINES = 30
+ABOVE_BOARD_LINES = 16
 MAX_DATE_LINES = 40
 _PRINTED_DATE = re.compile(
     r"(?<![0-9])[0-9]{1,2}\s*(?:[-/.]|tháng)\s*[0-9]{1,2}\s*(?:[-/.]|năm)\s*[0-9]{4}(?![0-9])", re.IGNORECASE)
@@ -69,8 +70,8 @@ def describe(html: str) -> list[str]:
         for j in range(start, min(len(lines), start + AFTER_G7_LINES)):
             out.append(f"      {j:5d} {lines[j][:90]!r}")
     for start in [i for i, key, line in labels if key == "special"][:3]:
-        out.append(f"    --- vùng bảng giải từ dòng {start} ---")
-        for j in range(start, min(len(lines), start + 45)):
+        out.append(f"    --- vùng bảng giải từ dòng {start}, kèm {ABOVE_BOARD_LINES} dòng phía trên ---")
+        for j in range(max(0, start - ABOVE_BOARD_LINES), min(len(lines), start + 45)):
             out.append(f"      {j:5d} {lines[j][:90]!r}")
     return out
 
