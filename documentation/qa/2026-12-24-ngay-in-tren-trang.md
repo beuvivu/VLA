@@ -73,5 +73,17 @@ trị bóc được trên 27, trang live / trang theo ngày:
 
 ## Triển khai
 
-Phần Python có hiệu lực ngay khi gộp. Worker do chủ dự án triển khai từ máy của mình như mọi lần
-(`documentation/operations/live-worker.md`); chưa triển khai thì Worker vẫn chạy luật cũ, an toàn nhờ chốt «trùng khít kỳ đã lưu».
+Phần Python có hiệu lực ngay khi gộp. Bản Worker chưa ảnh hưởng gì: `docs/live.html` để trống `LIVE_WORKER_URL`, và
+`worker/wrangler.toml` còn mã KV giữ chỗ, nên trang Live hiện không đọc Worker nào. Khi chủ dự án dựng Worker theo
+`documentation/operations/live-worker.md` thì nó chạy luật mới ngay từ đầu.
+
+## Giới hạn đã biết
+
+`fetch_partial` và `fetchOne` của Worker chọn giữa các địa chỉ của một nguồn chỉ theo số giá trị bóc được. Nếu một địa chỉ hiện
+kỳ cũ còn địa chỉ kia có bảng của hôm nay nhưng còn trống, nguồn ấy báo `StalePage` thay vì «chưa có số».
+
+- Hiện không xảy ra được: cả ba nguồn chỉ có một địa chỉ cho mỗi loại trang.
+- Nếu xảy ra thì chỉ nhãn lỗi khác đi. Cả hai trường hợp đều không có giá trị nào, nên nguồn dự phòng vẫn được hỏi.
+- Thêm địa chỉ thứ hai cho một nguồn thì cho hàm bóc báo thêm «có bảng của ngày được hỏi hay không», ở cả hai bản. Đừng xoá tín
+  hiệu `StalePage` mỗi khi địa chỉ sau đọc được trang: trang «không mở thưởng» cũng cho kết quả rỗng, và khi ấy trang cũ là bằng
+  chứng duy nhất rằng ngày đó không quay.
