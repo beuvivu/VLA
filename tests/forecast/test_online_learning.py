@@ -352,6 +352,24 @@ def test_a_target_that_skips_an_undeclared_day_is_refused(online):
         online.advance(online.new_state("de"), frame, uniform("de"), "2025-01-22", now=before("2025-01-22"))
 
 
+@pytest.mark.parametrize(("entry", "neo", "holds"), [
+    (0, "2025-01-19", True), (0, "2025-01-18", False), (0, "2025-01-20", False),
+    (1, "2025-01-20", True), (1, "2025-01-19", True), (1, "2025-01-21", False), (1, "2025-01-22", False),
+])
+def test_a_stored_forecast_must_come_from_the_draw_before_its_target(online, tmp_path, entry, neo, holds):
+    frame = history(20)
+    state, _ = issue(online, online.new_state("de"), frame.iloc[:19])
+    state, _ = issue(online, state, frame)
+    assert [r["target_date"] for r in state["records"]] == ["2025-01-20", "2025-01-21"]
+    assert [r["settlement"] is None for r in state["records"]] == [False, True]
+    state["records"][entry]["anchor_fingerprint"]["last_date"] = neo
+    if holds:
+        online.save_state(tmp_path / "s.json", state)
+        return
+    with pytest.raises(ValueError, match="neo"):
+        online.save_state(tmp_path / "s.json", state)
+
+
 def test_undeclared_missing_result_blocks_without_erasing_forecast(online):
     frame = history(25)
     state, forecast = issue(online, online.new_state("de"), frame.iloc[:20])

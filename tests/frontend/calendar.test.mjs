@@ -114,6 +114,9 @@ test('ngày nghỉ quay không bị ghi là thiếu kết quả hay chưa tới 
   const drawn = read('2026-09-04');
   assert.match(drawn.detail, /00700/);
   assert.doesNotMatch(drawn.detail, /nghỉ/);
+  assert.match(drawn.label, /Đặc Biệt 00700/);
+  assert.match(past.label, /Không quay/);
+  assert.match(ahead.label, /Dự kiến nghỉ quay/);
   assert.match(read('2026-09-02').detail, /Chưa có kết quả/);
   assert.match(read('2026-09-27').detail, /Chưa đến ngày quay/);
 });
