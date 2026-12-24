@@ -10,6 +10,7 @@ from evaluation import prediction_board as pb
 from evaluation.fun_draw_ledger import cutoff_utc
 from core.paths import DATA_MOVES
 from core.xsmb_domain import LOTO_BASELINE_RATE
+from forecast import special_methods
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = "2026-10-22"
@@ -24,6 +25,20 @@ def _write(path: Path, text: str) -> None:
 def _ranked_csv(rows: list[tuple[str, float]], date: str | None = None) -> str:
     head = ("predict_for_date," if date else "") + "number,prob\n"
     return head + "".join((f"{date}," if date else "") + f"{n},{p}\n" for n, p in rows)
+
+
+def _method_report(target: str) -> dict:
+    codes = "".join(f"{n:02d}" for n in reversed(range(100)))
+    level = str(special_methods.DEFAULT_LEVEL)
+    return {
+        "target_date": target,
+        "methods": [{"key": key, "label": label} for key, label, _, _ in special_methods.METHODS],
+        "next": {
+            "rank": {key: codes[2 * i:2 * i + 128] for i, key in enumerate(special_methods.RANKED)},
+            "sets": {"consensus": {level: codes[-72:]}, "union": {level: codes[-96:]}},
+            "msme": {"numbers": "010203", "size": 3},
+        },
+    }
 
 
 def _data(tmp_path: Path, target: str = TARGET) -> Path:
@@ -66,6 +81,7 @@ def _data(tmp_path: Path, target: str = TARGET) -> Path:
         {"suffix": "34", "mode": "de", "model_prob": 0.0099},
         {"suffix": "6", "mode": "loto", "model_prob": 0.237},
     ]}))
+    _write(data / special_methods.OUT, json.dumps(_method_report(target)))
     return data
 
 
@@ -96,6 +112,27 @@ def test_every_published_source_of_the_day_is_on_the_board(tmp_path: Path) -> No
     assert len(board["vectors"]["loto"]) == len(board["vectors"]["de"]) == 100
 
 
+def test_each_method_puts_the_set_its_page_opens_with_on_the_board(tmp_path: Path) -> None:
+    data = _data(tmp_path)
+    report = json.loads((data / special_methods.OUT).read_text(encoding="utf-8"))
+    items = _lists(pb.build_board(data, TARGET, now=BEFORE))["special-methods"]["items"]
+    assert [item["query"]["pp"] for item in items] == [key for key, _, _, _ in special_methods.METHODS]
+    assert len({item["label"] for item in items}) == len(items)
+    for item in items:
+        key = item["query"]["pp"]
+        numbers = special_methods.next_numbers(report, key, special_methods.DEFAULT_LEVEL)
+        assert item["query"]["muc"] == special_methods.DEFAULT_LEVEL
+        assert item["rule"] == {"on": "special", "numbers": numbers}
+        assert item["prob"] is None and item["base"] == pytest.approx(len(numbers) / 100)
+        assert item["label"] == f"{special_methods.SHORT[key]} ({len(numbers)} số)"
+        assert item["name"] == special_methods.label_of(key)
+    assert {len(item["rule"]["numbers"]) for item in items} == {3, special_methods.DEFAULT_LEVEL, 48}
+
+
+def test_the_backfill_fetches_the_sets_of_the_draw() -> None:
+    assert special_methods.OUT.as_posix() in pb.source_files(TARGET)
+
+
 def test_fair_draw_baselines_match_the_repository_constants() -> None:
     vip = json.loads((ROOT / "data" / "forecast" / "multi_hit" / "vip.json").read_text(encoding="utf-8"))
     assert pb.base_probability({"on": "loto", "numbers": ["18"], "need": 1}) == pytest.approx(LOTO_BASELINE_RATE)
@@ -112,6 +149,8 @@ def test_fair_draw_baselines_match_the_repository_constants() -> None:
         _ranked_csv([("07", 0.01)], "2026-10-21"), encoding="utf-8")),
     (("vip", "xien"), lambda d: (d / "forecast" / "multi_hit" / "vip.json").write_text(
         json.dumps({"target_date": "2026-10-21", "picks": [{"number": "18"}]}), encoding="utf-8")),
+    (("special-methods",), lambda d: (d / special_methods.OUT).write_text(
+        json.dumps(_method_report("2026-10-21")), encoding="utf-8")),
     (("path-loto-active",), lambda d: (d / "soi_cau" / "path_ui" / "predict_next_loto_active_2026-10-21.csv").unlink()),
     (("path-de-active", "path-de-stable"), lambda d: (
         (d / "soi_cau" / "path_ui" / "path_manifest_de.json").write_text(json.dumps({"anchor_date": TARGET}), encoding="utf-8"),

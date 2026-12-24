@@ -10,7 +10,7 @@ from forecast import special_methods as sm
 from pages import build_special_methods as page
 data = sm.run(sm.load(Path("data")))
 picks = [("consensus", 36), ("v3", 10), ("v5", 64), ("union", 64), ("msme", 20), ("consensus", 20), ("v4_2", 50), ("v8", 40)]
-extra = {f"{k}/{l}": {"dan": page.dan_numbers(data, k, l), "note": page.dan_note(data, k, l), "stats": page.stats_inner(data, k, l),
+extra = {f"{k}/{l}": {"dan": sm.next_numbers(data, k, l), "note": page.dan_note(data, k, l), "stats": page.stats_inner(data, k, l),
          "stats_note": page.stats_note(data, k, l), "track": page.track_inner(data, k, l), "matrix": page.matrix_inner(data, (k, 0 if k == "msme" else l))}
          for k, l in picks}
 values = [0, 0.0004, 0.0005, 0.0125, 0.05, 0.5, 0.5554, 0.9994, 0.9995, 1, 0.123456, 0.987654]

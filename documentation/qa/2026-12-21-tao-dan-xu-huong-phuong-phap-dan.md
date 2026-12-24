@@ -89,7 +89,29 @@ Không lỗi console ở cả ba trang.
 - `stats.special_trend` tự đọc cột Đặc Biệt của `xsmb.csv`. Bản đầu mượn `load_draws` của `soi_cau`, mà `soi_cau` đã dùng hiệu
   chỉnh đa kiểm của `stats`, nên hai gói phụ thuộc vòng (`tests/repo/test_src_layout.py` bắt được). Đừng gộp lại hai hàm đọc.
 
-## Chưa làm
+## Dàn vào sổ phỏng đoán — 24-12-2026
 
-Dàn chưa vào sổ phỏng đoán kỳ tới nên trang Live chưa chấm chúng từng tối. Muốn làm thì thêm nguồn vào
-`prediction_board.SOURCES` với luật trúng «Đặc Biệt thuộc dàn» và xếp chỗ trong `build_next_draw_page.SECTIONS`.
+Mười hai dàn của kỳ tới nay là một danh sách của sổ phỏng đoán (`special-methods`, nhóm «Dàn số»). Sổ khoá lúc 18:10 giờ
+Việt Nam như mọi danh sách khác, và trang Live chấm chúng ngay khi Đặc Biệt về.
+
+- Mỗi mục là một dàn ở cỡ 36, đúng cỡ trang mở sẵn (`special_methods.DEFAULT_LEVEL`). Dàn hợp có số con riêng của nó (64 ở kỳ
+  24-12) và dàn động tự chọn cỡ (35). Trang và sổ đọc cùng một hàm `special_methods.next_numbers`.
+- Mục trúng khi hai số cuối Đặc Biệt nằm trong dàn. Xác suất chọn bừa bằng số con của dàn chia 100.
+- Trang Live: bấm tên một dàn thì hiện đủ các số, kèm câu «Đặc Biệt về … có / không có trong dàn» khi đã quay, và liên kết mở
+  đúng dàn ấy trên `dan-dac-biet.html`. Mục là dàn thì không tra cầu đang chạy: tra cầu cho cả 36 số sẽ ra hầu hết mọi cầu.
+  Hàng kỳ sắp quay đếm số trùng theo con số, vì tên dàn kỳ nào cũng như nhau.
+- Trang «Dự đoán kỳ tới»: nhóm «Dàn số» trong phần Đặc Biệt, sau soi cầu; mỗi dàn là một liên kết. Bản đồ đồng thuận vẫn chỉ
+  đếm danh sách nêu tối đa hai số. Nhóm không có thẻ nào thì không in tiêu đề.
+- Nguồn không khai đúng kỳ đích thì bị bỏ và ghi lý do vào `missing`, như mọi nguồn khác.
+
+Ảnh hưởng tới phép kiểm chung của khối «Thành tích qua các kỳ đã quay»: mỗi kỳ danh sách này kỳ vọng trúng 4,6/12 mục, độ
+lệch chuẩn 2,8 vì các dàn chồng nhau nhiều. Độ lệch chuẩn của tổng mọi danh sách trong một kỳ tăng từ 7,3 lên 7,7 mục (sổ
+23-12) và từ 7,5 lên 7,9 (sổ 24-12), nên dàn không lấn át phép kiểm. Danh sách mới đứng cuối trong bảng tính, p của các danh
+sách cũ giữ nguyên; Holm có thêm một danh sách.
+
+Kiểm chứng: 35 đột biến (19 Python, 16 JavaScript) đều bị phép kiểm bắt, thêm một đột biến cho nhóm trống. Chromium ở hai cỡ
+màn (1 280 nền sáng, 390 nền tối): không lỗi, không tràn ngang; liên kết của dàn V4 khuyến cáo, dàn hợp và dàn động mở đúng
+36, 64 và 35 số.
+
+Sổ đã khoá trước đợt này không có danh sách ấy. Đừng dựng bù bằng `--backfill-from-git`: lệnh ấy không đè sổ đã có, và thành
+tích của dàn chỉ tính từ kỳ đầu tiên nó được khoá trước giờ quay.
