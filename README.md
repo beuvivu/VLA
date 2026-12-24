@@ -30,7 +30,7 @@ Bộ mã nguồn vận hành hoàn toàn trên GitHub để tự động thu th�
 | Giải sáu | `332` · `376` · `983` |
 | Giải bảy | `25` · `31` · `45` · `15` |
 
-### LOTO đứng đầu cho ngày mai
+### LOTO đứng đầu cho kỳ tới
 
 | # | Số | Xác suất mô hình |
 |---:|:---:|---:|
@@ -45,7 +45,7 @@ Bộ mã nguồn vận hành hoàn toàn trên GitHub để tự động thu th�
 | 9 | **33** | **23.81%** |
 | 10 | **06** | **23.80%** |
 
-### Đặc Biệt đứng đầu cho ngày mai
+### Đặc Biệt đứng đầu cho kỳ tới
 
 | # | Số | Xác suất mô hình |
 |---:|:---:|---:|
