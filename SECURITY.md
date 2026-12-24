@@ -56,6 +56,9 @@ kiểm soát của họ.
   cơ chế này cho `main`.
 - Dependabot theo dõi cả pip và GitHub Actions. Mọi nâng cấp phụ thuộc vẫn phải
   qua CI và review.
+- `dependency-audit.yml` đối chiếu mọi gói đang cài với cơ sở lỗ hổng mỗi thứ Hai và
+  khi danh sách gói đổi. Lỗ hổng chưa có bản vá chỉ được bỏ qua khi đã khai lý do và
+  hạn xem lại trong `.github/accepted-vulnerabilities.json`.
 
 ## Kiểm tra trước phát hành
 
