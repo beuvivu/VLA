@@ -652,6 +652,8 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "du-doan-ky-toi.html": (_ev([_SO_PHONG_DOAN, _THANH_TICH, _du_bao(f), _cham(f)], [
             "Gom mọi danh sách của sổ phỏng đoán kỳ tới về một trang: Đặc Biệt trước, LOTO sau; trong mỗi "
             "phần, mô hình xác suất trước, soi cầu và dàn số sau.",
+            "Khối «Có quy luật nào không?» đứng đầu phần Đặc Biệt: máy dò xét lại hàng chục triệu cách lấy số trên cả "
+            "sổ sau mỗi kỳ và in bằng chứng của chúng; đó là mô hình chạy bóng, không vào tổ hợp.",
             "Mỗi mục in luật trúng và xác suất chọn bừa của chính nó; mô hình xác suất in thêm xác suất đã "
             "công bố.",
             "Dưới mỗi danh sách là số mục trúng trừ số mục chọn bừa kỳ vọng, cộng dồn qua các kỳ đã quay, cùng "

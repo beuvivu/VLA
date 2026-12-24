@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 
 import pandas as pd
 
+from core.paths import TEMPLATES
 from web import hub_ui as ui
 from web.evidence_catalog import values_block
 from web.page_output import write_page
@@ -18,6 +19,7 @@ BOARD_DIR = Path("evaluation") / "prediction_board"
 RECORD = Path("evaluation") / "board_record" / "record.json"
 WEEKDAY = Path("stats") / "weekday" / "weekday_loto_summary.json"
 CONDITIONAL = Path("stats") / "conditional"
+RULES = Path("forecast") / "special_rules" / "latest.json"
 CONSENSUS_MAX_NUMBERS = 2
 VN = "Asia/Ho_Chi_Minh"
 h = ui.h
@@ -299,6 +301,133 @@ def family_verdict(record: dict | None) -> tuple[str, str]:
             tone)
 
 
+def evidence_text(log10: float) -> str:
+    if log10 >= 6:
+        return f"10^{ui.decimal(log10, 0)}"
+    value = 10.0**log10
+    return ui.decimal(value, 2 if value < 10 else 1 if value < 100 else 0)
+
+
+def _raised(text: str) -> str:
+    base, _, power = text.partition("^")
+    return f"{h(base)}<sup>{h(power)}</sup>" if power else h(base)
+
+
+def share_text(share: float) -> str:
+    if share < 0.0001:
+        return "< 0,01%"
+    return "> 99,9%" if share > 0.999 else ui.pct(share, 2 if share < 0.01 else 1)
+
+
+def rules_verdict(found: dict) -> str:
+    evidence, fresh, lead = found["evidence"], found["prospective"], found["leaders"][0]
+    limit, since = evidence_text(evidence["log10_threshold"]), ui.day(found["launched_on"])
+    named = lead["share"] >= 0.5
+    told = f": {h(lead['text'])}. Kỳ tới: {h(rule_call(lead))}." if named else ", nhưng lúc này không cách nào trội hẳn."
+    if found["state"] == "co-quy-luat":
+        return (f"<b>Có quy luật{told}</b> Riêng {ui.count(fresh['draws'])} kỳ sau {since} đã cho bằng chứng "
+                f"{_raised(evidence_text(fresh['log10_peak']))}, vượt mức {limit}.")
+    if found["state"] == "dau-hieu":
+        return (f"<b>Có dấu hiệu của một quy luật{told}</b> Bằng chứng trên cả sổ là "
+                f"{_raised(evidence_text(evidence['log10_e']))}, vượt mức {limit}. Quy luật chỉ được xác nhận khi riêng "
+                f"các kỳ sau {since} cũng cho bằng chứng từ {limit}; qua {ui.count(fresh['draws'])} kỳ mới, bằng chứng là "
+                f"{_raised(evidence_text(fresh['log10_e']))}.")
+    return (f"<b>Chưa thấy quy luật nào giúp chọn trúng Đặc Biệt.</b> Máy dò thử {ui.decimal(found['rules'] / 1e6, 1)} "
+            f"triệu cách lấy số trên {ui.count(found['draws'])} kỳ. Bằng chứng đang là "
+            f"{evidence_text(evidence['log10_e'])}, phải từ {limit} mới coi là có quy luật.")
+
+
+def rules_evidence(found: dict) -> list[tuple[str, dict]]:
+    source = [{"title": "Sổ kết quả chuẩn", "snippet": f"{ui.count(found['draws'])} kỳ, đến {ui.day(found['as_of'])}."}]
+    limit, config = evidence_text(found["evidence"]["log10_threshold"]), found["config"]
+    tried = f"{ui.decimal(found['rules'] / 1e6, 1)} triệu"
+    entries = [
+        ("rules-tried", "Quy luật đã xét", [
+            *(f"{row['name']}: {ui.count(row['rules'])}." for row in found["families"]),
+            f"Vị trí lấy từ 1 đến {config['lags']} kỳ trước; mỗi chữ số có thể cộng thêm 0–9 hoặc đổi sang bóng.",
+        ]),
+        ("rules-evidence", "Bằng chứng", [
+            "Trước mỗi kỳ, máy dò cho xác suất từng số 00–99. Có kết quả thì bằng chứng được nhân với 100 lần xác suất "
+            "nó đã cho con số vừa về.",
+            "Cho mọi số cùng 1% thì bằng chứng đứng yên ở 1. Có quy luật thật thì bằng chứng lớn dần qua các kỳ.",
+            f"Khi kỳ quay công bằng, khả năng bằng chứng có lúc vượt {limit} không quá "
+            f"{ui.pct(10 ** -found['evidence']['log10_threshold'], 1)}, dù thử bao nhiêu quy luật.",
+            f"Từ kỳ đầu sổ đến nay, mức cao nhất từng đạt là {evidence_text(found['evidence']['log10_peak'])}.",
+        ]),
+        ("rules-any", "Khả năng đang có quy luật", [
+            f"Trước khi xem số liệu, máy dò giả định mỗi {config['block']} kỳ có {ui.pct(config['birth'], 1)} khả năng "
+            "xuất hiện một quy luật mới, chia cho mọi quy luật; quy luật đơn giản được phần lớn hơn.",
+            f"Riêng giả định ấy đã cho {ui.pct(found['evidence']['any_rule_before'], 1)} tới hôm nay. Kết quả "
+            f"{ui.count(found['draws'])} kỳ đưa nó thành {share_text(found['evidence']['any_rule'])}.",
+        ]),
+    ]
+    entries += [(f"rules-{k}", row["text"], [
+        f"Tính từ {ui.day(row['since'])}, quy luật này trúng {ui.count(row['hits'])}/{ui.count(row['draws'])} kỳ; chọn bừa "
+        f"kỳ vọng {ui.decimal(row['expected'], 1)}.",
+        f"Khả năng nó là quy luật thật: {share_text(row['share'])}, đã tính việc nó được chọn ra từ {tried} quy luật.",
+        f"Kỳ tới: {rule_call(row)}.",
+    ]) for k, row in enumerate(found["leaders"], 1)]
+    return [(ident, {"title": title, "sources": source, "reasoningTrace": {"steps": steps}})
+            for ident, title, steps in entries]
+
+
+def rule_call(row: dict) -> str:
+    return row["says"] if row["rate"] > row["base"] or row["says"].startswith("không") else f"ít về {row['says']}"
+
+
+def rule_detector(data_dir: Path, target: str) -> tuple[str, list[tuple[str, dict]]]:
+    found = _json(data_dir / RULES)
+    if not found or found["target_date"] != target:
+        return "", []
+    evidence, limit = found["evidence"], evidence_text(found["evidence"]["log10_threshold"])
+    kpis = [
+        ("rules-tried", "Quy luật đã xét", h(f"{ui.decimal(found['rules'] / 1e6, 1)} triệu"),
+         f"trên {ui.count(found['draws'])} kỳ, xét lại sau mỗi kỳ quay"),
+        ("rules-evidence", "Bằng chứng", _raised(evidence_text(evidence["log10_e"])),
+         f"1 là không nghiêng về bên nào, từ {limit} là có quy luật"),
+        ("rules-any", "Khả năng đang có quy luật", h(share_text(evidence["any_rule"])), "cộng mọi quy luật đã xét"),
+    ]
+    tiles = "".join(ui.kpi(label, f'<span data-evidence="{ident}">{value}</span>', sub)
+                    for ident, label, value, sub in kpis)
+    rows = "".join(
+        f'<tr data-evidence-row="rules-{k}"><th scope="row">{h(row["text"])}</th><td>{h(share_text(row["share"]))}</td>'
+        f'<td>{h(rule_call(row))}</td><td>{ui.count(row["hits"])}/{ui.count(row["draws"])}</td>'
+        f'<td>{ui.decimal(row["expected"], 1)}</td><td>{ui.day(row["since"])}</td></tr>'
+        for k, row in enumerate(found["leaders"], 1))
+    columns = "".join(f'<th scope="col">{h(name)}</th>' for name in
+                      ("Quy luật", "Khả năng là thật", "Kỳ tới", "Trúng / số kỳ", "Chọn bừa", "Tính từ"))
+    ahead = [item for item in found["next"] if item["p"] > 0.01] or found["next"]
+    chips = "".join(
+        f'<li><b>{h(item["number"])}</b><small>{ui.pct(item["p"], 3 if item["p"] < 0.02 else 1)}</small></li>'
+        for item in ahead)
+    total = (f"Cộng lại {ui.pct(sum(item['p'] for item in ahead), 2)} khả năng trúng; chọn bừa {len(ahead)} số là "
+             f"{len(ahead)}%.")
+    if len(ahead) < len(found["next"]):
+        total += " Mọi số khác dưới 1%."
+    whole, *recent = [row for row in found["reach"] if row["rate"]] or [None]
+    power = "" if whole is None else (
+        f"Một cầu ghép hai vị trí trúng đều từ {ui.pct(whole['rate'], 1)} trên cả sổ"
+        + "".join(f", {'hoặc ' if row is recent[-1] else ''}{ui.pct(row['rate'], 1)} trong {row['draws']} kỳ gần nhất"
+                  for row in recent)
+        + ", sẽ bị phát hiện với xác suất 90% (chọn bừa là 1%). Cầu yếu hơn thế chưa phân biệt được với may rủi.")
+    body = (
+        f'<div class="app-hub-verdict app-next-rules" data-state="{h(found["state"])}" '
+        f'data-tone="{"flat" if found["state"] == "chua-co" else "signal"}">'
+        f"<p data-evidence-split>{rules_verdict(found)}</p></div>"
+        f'<div class="app-hub-kpis">{tiles}</div><div class="app-hub-cards">'
+        + ui.card(f"{len(found['leaders'])} quy luật mạnh nhất lúc này",
+                  '<div class="app-hub-table-wrap" tabindex="0" role="region" aria-label="Quy luật mạnh nhất">'
+                  f'<table class="app-hub-table app-next-rules-table"><thead><tr>{columns}</tr></thead>'
+                  f"<tbody>{rows}</tbody></table></div>"
+                  + (f'<p class="app-hub-note" data-evidence-split>{h(power)}</p>' if power else ""), wide=True)
+        + ui.card("Số máy dò nghiêng về",
+                  f'<ol class="app-hub-chips" aria-label="Số máy dò nghiêng về">{chips}</ol>'
+                  f'<p class="app-hub-note" data-evidence-split>{h(total)}</p>', wide=True)
+        + "</div>")
+    return (ui.group("Có quy luật nào không?", "Máy dò xét lại từ đầu sau mỗi kỳ quay.", body,
+                     ident="app-next-rules"), rules_evidence(found))
+
+
 def special_reference(data_dir: Path, special: str) -> str:
     if not special:
         return ""
@@ -413,8 +542,9 @@ def render(board: dict, record: dict | None, data_dir: Path, last: str, special:
     parts = []
     for number, (mode, title, lead, groups) in enumerate(SECTIONS, 1):
         grid, entries = consensus_grid(board, mode, title)
-        evidence += entries
-        body = [ui.group("Bản đồ đồng thuận", "", grid, ident=f"app-next-{mode}-map")]
+        detector, found = rule_detector(data_dir, target) if mode == "de" else ("", [])
+        evidence += [*found, *entries]
+        body = [detector, ui.group("Bản đồ đồng thuận", "", grid, ident=f"app-next-{mode}-map")]
         for g_title, g_lead, ids in groups:
             cards = "".join(list_card(by_id.get(i), i, rows, record, missing) for i in ids)
             if cards:
@@ -459,9 +589,13 @@ def guide(record: dict | None) -> str:
             f"<dl>{terms}</dl></details>")
 
 
+def styles() -> str:
+    return '\n<style id="app-next-style">' + (TEMPLATES / "next_draw.css").read_text(encoding="utf-8") + "</style>"
+
+
 def _page(main: str, last: str) -> str:
     return (
-        ui.head("Dự đoán kỳ tới — Phân tích XSMB")
+        ui.head("Dự đoán kỳ tới — Phân tích XSMB", styles())
         + '<body class="app-hub-page">\n'
         + app_shell_open(PAGE, wide=True)
         + f'<div class="app-hub" data-hub="next">{main}'

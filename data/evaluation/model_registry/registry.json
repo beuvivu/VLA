@@ -4,7 +4,7 @@
   "summary": {
     "gated": 5,
     "production": 9,
-    "shadow": 7
+    "shadow": 8
   },
   "models": [
     {
@@ -872,6 +872,71 @@
       },
       "deployment": "shadow",
       "deployment_reason": "chạy bóng: chưa đủ điều kiện vào tổ hợp (cần z đi tiến ≥ 2,326 và bằng chứng trên kỳ mới)",
+      "continuous_trust": false
+    },
+    {
+      "model_id": "xsmb/special_rules",
+      "product": "xsmb",
+      "mode": null,
+      "role": "Máy dò quy luật Đặc Biệt",
+      "artifact": "data/forecast/special_rules/latest.json",
+      "artifact_sha256": "989d438cd996ef03a256cbf629da91c4ae8149beca32fb450caa6d4bdcc6e44b",
+      "definition": {
+        "version": 1,
+        "config": {
+          "alpha": 0.01,
+          "birth": 0.002,
+          "block": 100,
+          "lags": 30,
+          "rates": {
+            "cham": [
+              0.12,
+              0.26,
+              0.4
+            ],
+            "dau": [
+              0.06,
+              0.14,
+              0.22,
+              0.4
+            ],
+            "duoi": [
+              0.06,
+              0.14,
+              0.22,
+              0.4
+            ],
+            "so": [
+              0.025,
+              0.05,
+              0.1,
+              0.25
+            ],
+            "tong": [
+              0.06,
+              0.14,
+              0.22,
+              0.4
+            ]
+          }
+        },
+        "rules": 48797830
+      },
+      "fingerprint": "dddbccfb099ed6ad2dcb1e7952297cb05d8431c7c20a75992d8e6b75875e2343",
+      "training": {
+        "data_through": "2026-12-24",
+        "draws": 4306,
+        "registered_on": "2026-12-25"
+      },
+      "validation": {
+        "log10_e": -0.026822,
+        "any_rule": 0.0259846,
+        "prospective_draws": 0,
+        "prospective_log10_e": 0.0,
+        "eligible": false
+      },
+      "deployment": "shadow",
+      "deployment_reason": "chạy bóng: chưa có quy luật nào được các kỳ mới xác nhận",
       "continuous_trust": false
     },
     {

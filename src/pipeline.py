@@ -163,6 +163,7 @@ def main() -> None:
         "src/forecast/cage_bayes.py",
         "src/forecast/special_methods.py",
         "src/forecast/self_study.py",
+        "src/forecast/special_rules.py",
     ]:
         _run(_py(script), allow_fail=soft_fail)
 

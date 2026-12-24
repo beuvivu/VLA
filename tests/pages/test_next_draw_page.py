@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+import pytest
 from bs4 import BeautifulSoup
 
 from evaluation.prediction_board import SOURCES
@@ -222,6 +223,90 @@ def test_the_rule_counts_the_numbers_only_when_every_item_has_as_many() -> None:
     assert "nhóm 8 số" in page.list_rule(items(8, 8))
     assert "nằm trong các số của mục" in page.list_rule(items(8, 4))
     assert page.list_rule(items(2, 1)) == page.rule_text(items(2)[0]["rule"])
+
+
+def _rules(state: str, target: str = "2026-12-14", **changes: object) -> dict:
+    def leader(text: str, share: float, rate: float, base: float, says: str) -> dict:
+        return {"code": text, "family": "pair", "text": text, "share": share, "since": "2026-05-20", "draws": 206,
+                "hits": 32, "expected": 206 * base, "base": base, "rate": rate, "says": says}
+
+    found = {
+        "state": state, "as_of": "2026-12-13", "target_date": target, "launched_on": "2026-11-01", "draws": 4306,
+        "rules": 48_797_830, "families": [{"key": "pair", "name": "Cầu hai vị trí", "rules": 41_559_870, "share": 0.5}],
+        "config": {"lags": 30, "block": 100, "birth": 0.002, "alpha": 0.01},
+        "evidence": {"log10_e": -0.0268, "log10_peak": 0.0029, "log10_threshold": 2.0, "any_rule": 0.0261,
+                     "any_rule_before": 0.0843},
+        "prospective": {"draws": 42, "log10_e": 0.0, "log10_peak": 0.0, "consistent": True},
+        "leaders": [leader("CÁCH-MỘT", 0.0074, 0.06, 0.1, "đuôi 5"), leader("CÁCH-HAI", 0.0015, 0.025, 0.01, "79"),
+                    leader("CÁCH-BA", 0.00001, 0.22, 0.1, "không báo")],
+        "next": [{"number": "79", "p": 0.01003}, {"number": "66", "p": 0.01001}, {"number": "12", "p": 0.00999}],
+        "reach": [{"draws": 4306, "rate": 0.026}, {"draws": 365, "rate": 0.087}, {"draws": 100, "rate": 0.2}],
+    }
+    return {**found, **changes}
+
+
+def _with_rules(tmp: Path, found: dict | None) -> BeautifulSoup:
+    if found:
+        (tmp / page.RULES).parent.mkdir(parents=True, exist_ok=True)
+        (tmp / page.RULES).write_text(json.dumps(found), encoding="utf-8")
+    return BeautifulSoup(page.render(_board(), _record(), tmp, "2026-12-13", "56008"), "html.parser")
+
+
+def test_the_rule_detector_opens_the_special_section_and_says_when_it_found_nothing(tmp_path: Path) -> None:
+    soup = _with_rules(tmp_path, _rules("chua-co"))
+    block = soup.select_one("#app-next-de .app-hub-group")
+    assert block["id"] == "app-next-rules" and len(soup.select("#app-next-rules")) == 1
+    verdict = block.select_one(".app-next-rules")
+    assert verdict["data-state"] == "chua-co" and verdict["data-tone"] == "flat"
+    assert verdict.get_text() == (
+        "Chưa thấy quy luật nào giúp chọn trúng Đặc Biệt. Máy dò thử 48,8 triệu cách lấy số trên 4\u202f306 kỳ. "
+        "Bằng chứng đang là 0,94, phải từ 100 mới coi là có quy luật.")
+    assert [k.get_text() for k in block.select(".app-hub-kpi-value")] == ["48,8 triệu", "0,94", "2,6%"]
+    note = block.select(".app-hub-card .app-hub-note")[0].get_text()
+    assert "đều từ 2,6% trên cả sổ, 8,7% trong 365 kỳ gần nhất, hoặc 20,0% trong 100 kỳ gần nhất, sẽ" in note
+
+
+def test_each_rule_says_what_it_calls_for_the_next_draw(tmp_path: Path) -> None:
+    soup = _with_rules(tmp_path, _rules("chua-co"))
+    rows = [[cell.get_text() for cell in row.select("th, td")] for row in soup.select(".app-next-rules-table tbody tr")]
+    assert rows == [["CÁCH-MỘT", "0,74%", "ít về đuôi 5", "32/206", "20,6", "20/05/2026"],
+                    ["CÁCH-HAI", "0,15%", "79", "32/206", "2,1", "20/05/2026"],
+                    ["CÁCH-BA", "< 0,01%", "không báo", "32/206", "20,6", "20/05/2026"]]
+    chips = [item.get_text(" ") for item in soup.select("#app-next-rules .app-hub-chips li")]
+    assert chips == ["79 1,003%", "66 1,001%"]
+    total = soup.select("#app-next-rules .app-hub-note")[-1].get_text()
+    assert total == "Cộng lại 2,00% khả năng trúng; chọn bừa 2 số là 2%. Mọi số khác dưới 1%."
+    values = json.loads(soup.select_one("script[data-app-evidence-values]").string)
+    asked = {tag[key] for key in ("data-evidence", "data-evidence-row") for tag in soup.select(f"#app-next-rules [{key}]")}
+    assert asked == {"rules-tried", "rules-evidence", "rules-any", "rules-1", "rules-2", "rules-3"} <= set(values)
+    assert "trúng 32/206 kỳ; chọn bừa kỳ vọng 2,1" in values["rules-2"]["reasoningTrace"]["steps"][0]
+
+
+@pytest.mark.parametrize("state", ["dau-hieu", "co-quy-luat"])
+def test_a_rule_the_detector_found_is_named_with_the_number_it_calls(tmp_path: Path, state: str) -> None:
+    lead = {**_rules(state)["leaders"][1], "share": 0.98}
+    found = _rules(state, leaders=[lead], evidence={"log10_e": 15.54, "log10_peak": 15.54, "log10_threshold": 2.0,
+                                                    "any_rule": 1.0, "any_rule_before": 0.0843},
+                   prospective={"draws": 42, "log10_e": 1.2, "log10_peak": 2.5, "consistent": True})
+    verdict = _with_rules(tmp_path, found).select_one("#app-next-rules .app-next-rules")
+    text = verdict.get_text()
+    assert verdict["data-state"] == state and verdict["data-tone"] == "signal"
+    assert "CÁCH-HAI. Kỳ tới: 79." in text and "Chưa thấy" not in text
+    if state == "dau-hieu":
+        assert text.startswith("Có dấu hiệu của một quy luật: ") and "qua 42 kỳ mới, bằng chứng là 15,8" in text
+        assert verdict.select_one("sup").get_text() == "16" and "các kỳ sau 01/11/2026 cũng cho bằng chứng từ 100" in text
+    else:
+        assert text.startswith("Có quy luật: ")
+        assert text.endswith("Riêng 42 kỳ sau 01/11/2026 đã cho bằng chứng 316, vượt mức 100.")
+    mixed = _with_rules(tmp_path, {**found, "leaders": [{**lead, "share": 0.3}]})
+    assert "không cách nào trội hẳn" in mixed.select_one("#app-next-rules .app-next-rules").get_text()
+    assert "CÁCH-HAI" not in mixed.select_one("#app-next-rules .app-next-rules").get_text()
+
+
+def test_the_rule_detector_is_left_out_when_it_speaks_of_another_draw(tmp_path: Path) -> None:
+    assert _with_rules(tmp_path, None).select_one("#app-next-rules") is None
+    assert _with_rules(tmp_path, _rules("chua-co", target="2026-12-13")).select_one("#app-next-rules") is None
+    assert _with_rules(tmp_path, _rules("chua-co")).select_one("#app-next-rules") is not None
 
 
 def test_no_chart_carries_a_native_tooltip() -> None:
