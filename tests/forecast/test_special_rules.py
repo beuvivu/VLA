@@ -199,10 +199,10 @@ def test_overwhelming_evidence_stays_finite_and_keeps_the_forecast() -> None:
 
 def test_reading_the_evidence_at_a_past_draw_does_not_change_it() -> None:
     draws = _draws(230, 21)
-    plain, marked = sr.scan(draws, config=SMALL, workers=1), sr.scan(draws, (73, 180), SMALL, 1)
+    plain, marked = sr.scan(draws, config=SMALL, workers=1), sr.scan(draws, (73, 100, 180, 200), SMALL, 1)
     assert marked.evidence[-1] == pytest.approx(plain.evidence[-1], rel=1e-12)
     assert marked.forecast == pytest.approx(plain.forecast, rel=1e-12)
-    for size in (73, 180):
+    for size in (73, 100, 180, 200):
         early = sr.scan(draws.until(size), config=SMALL, workers=1)
         assert marked.evidence[marked.line.at(size)] == pytest.approx(early.evidence[-1], rel=1e-12)
 

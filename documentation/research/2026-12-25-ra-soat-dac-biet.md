@@ -147,5 +147,6 @@ Tái lập: `scripts/research/benchmark_special_rules.py`, khoảng 13 giây cho
 - **Quy luật ngoài năm nhóm** (ví dụ ghép ba vị trí) không được xét. Thêm nhóm thì phải mở bản mới.
 - **Máy dò chạy bóng.** Nó không vào tổ hợp và không vào sổ phỏng đoán. Khi trạng thái là «Có quy luật», việc đưa vào là quyết
   định riêng của chủ dự án.
-- **Hai tác tử in xác suất cao.** Tác tử thống kê và tác tử xác suất cho số đứng đầu 1,3–1,6% mà không có kiểm định nào chống
-  lưng. Trên 66 kỳ đã chấm, log-loss của chúng là 4,612 và 4,638; mức nền là 4,605. Phần này sửa ở một thay đổi riêng.
+- **Hai tác tử in xác suất cao, đã sửa cùng ngày.** Tác tử tần suất và tác tử Markov cho số đứng đầu trung bình 1,32% và 1,84%
+  mà không có kiểm định nào chống lưng. Trên 66 kỳ đã chấm, log-loss của chúng là 4,612 và 4,638; mức nền là 4,605. Cách sửa:
+  [độ tin ba tác tử](../qa/2026-12-25-do-tin-ba-tac-tu.md).

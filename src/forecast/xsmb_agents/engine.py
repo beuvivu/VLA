@@ -19,7 +19,7 @@ from forecast import online_learning as online
 from forecast.knowledge_base import ContextMemory
 from forecast.online_learning import _history, _outcomes
 
-from .algorithms import AGENT_POLICY, LABELS, AlgorithmEnsemble, EnsembleResult
+from .algorithms import AGENT_POLICY, LABELS, LAYERS, AlgorithmEnsemble
 
 
 class KnowledgeBaseManager:
@@ -84,6 +84,25 @@ def retire_superseded_ledgers(online_dir: Path) -> list[Path]:
     for path, target in plan:
         os.replace(path, target)
     return [target for _, target in plan]
+
+
+def retired_definitions(online_dir: Path, mode: str) -> list[dict]:
+    rows = []
+    for family in online.RETIRED_AGENT_FAMILIES:
+        path = Path(online_dir) / f"agents_{mode}.{family}.json"
+        if not path.exists():
+            continue
+        settled = [r for r in online._all_records(online.read_sealed(path)) if online._is_scored(r)]
+        if settled:
+            loss = {name: float(np.mean([r["settlement"]["scores"][name]["logloss"] for r in settled]))
+                    for name in online.AGENT_EXPERTS}
+            rows.append({"family": family, "draws": len(settled), "first": settled[0]["target_date"],
+                         "last": settled[-1]["target_date"], "logloss": loss})
+    return rows
+
+
+def _percent(value: float, digits: int = 1) -> str:
+    return f"{100 * value:.{digits}f}%".replace(".", ",")
 
 
 class MetaLearner:
@@ -169,9 +188,9 @@ class PredictiveEngine:
         document = json.loads(kb_path.read_text(encoding="utf-8")) if kb_path.exists() else {}
         matches = knowledge.matching_rules(document)
         modes = {}
-        retire_superseded_ledgers(data_dir / "forecast" / "online")
-        learners = {mode: MetaLearner(mode, data_dir / "forecast" / "online" / f"agents_{mode}.json")
-                    for mode in ("de", "loto")}
+        online_dir = data_dir / "forecast" / "online"
+        retire_superseded_ledgers(online_dir)
+        learners = {mode: MetaLearner(mode, online_dir / f"agents_{mode}.json") for mode in ("de", "loto")}
         for mode in ("de", "loto"):
             path = data_dir / "forecast" / "predict" / f"predict_next_{mode}_all_{target}.csv"
             prediction_frame, incumbent = online._prediction_frame(path, mode)
@@ -181,17 +200,17 @@ class PredictiveEngine:
             learner = learners[mode]
             existing = online.issued_forecast(learner.state, anchor, target)
             if existing is not None:
-                result = EnsembleResult({name: np.asarray(existing["experts"][name])
-                                         for name in ("statistical", "probabilistic", "pattern")},
-                                        existing["agent_diagnostics"])
+                predictions = {name: np.asarray(existing["experts"][name]) for name in LAYERS}
             else:
                 if now >= datetime.combine(online._date(target), online.FORECAST_CUTOFF,
                                            online.VIETNAM_TZ):
                     raise ValueError("Đã quá cutoff 18:00 ICT, không tạo dự báo hồi cứu")
                 result = AlgorithmEnsemble(knowledge).predict(mode, incumbent)
-            record = learner.advance(frame, incumbent, target, result.probabilities, now=clock())
+                predictions = result.probabilities
+            record = learner.advance(frame, incumbent, target, predictions, now=clock())
             if existing is None:
                 record["agent_policy"] = AGENT_POLICY
+                record["agent_picks"] = result.picks(mode, record["weights"])
                 record["agent_diagnostics"] = result.diagnostics
                 record["knowledge_snapshot"] = {
                     "short_term": knowledge.short_memory(mode),
@@ -204,7 +223,9 @@ class PredictiveEngine:
                     online._date(target), online.FORECAST_CUTOFF, online.VIETNAM_TZ):
                 raise ValueError("Đã quá cutoff 18:00 ICT trước khi ghi sổ")
             learner.save(forecast_target=target if existing is None else None, clock=clock)
-            modes[mode] = self.explain(learner, record)
+            modes[mode] = {**self.explain(learner, record),
+                           "first_target": online._all_records(learner.state)[0]["target_date"],
+                           "retired_definitions": retired_definitions(online_dir, mode)}
         report = {"schema_version": 1, "anchor_date": anchor, "target_date": target,
                   "generated_at": min(item["generated_at"] for item in modes.values()),
                   "status": "shadow", "modes": modes}
@@ -225,12 +246,17 @@ class PredictiveEngine:
                  "Các xác suất ứng viên đang được kiểm song song, chưa thay xác suất công bố."]
         if n < 60:
             risks.append(f"Chỉ có {n}/60 kỳ tiến cứu tối thiểu để ước lượng sai số hiệu chuẩn.")
-        pattern = record["agent_diagnostics"]["pattern"]
-        if pattern.get("status") == "fitted" and not pattern["converged"]:
+        diagnostics = record["agent_diagnostics"]
+        if diagnostics["pattern"]["status"] == "fitted" and not diagnostics["pattern"]["converged"]:
             risks.append("Mạng mẫu hình chưa hội tụ trong giới hạn huấn luyện; cần đọc cùng loss tiến cứu.")
-        if pattern.get("status") == "fitted" and pattern.get("trust") == 0:
-            risks.append("Mạng mẫu hình chưa hơn mức nền trên 30 kỳ thẩm định nên độ tin bằng 0: "
-                         "tác tử này phát đúng mức nền.")
+        for name in LAYERS:
+            if diagnostics[name]["trust"] == 0:
+                why = (f"chưa hơn mức nền trên {diagnostics[name]['validation_draws']} kỳ thẩm định"
+                       if diagnostics[name]["status"] == "fitted" else "chưa đủ kỳ để thẩm định")
+                risks.append(f"{LABELS[name]}: {why} nên độ tin bằng 0, tác tử này phát đúng mức nền.")
+        trusts = "; ".join(f"{LABELS[name]} {_percent(diagnostics[name]['trust'])}" for name in LAYERS)
+        raw = {pick["number"]: "; ".join(f"{LABELS[name]} {_percent(pick['raw'][name], 2)}" for name in LAYERS)
+               for pick in record["agent_picks"]}
         calibration_bands = learner.calibration_bands(incumbent)
         items = []
         for number in range(100):
@@ -248,20 +274,20 @@ class PredictiveEngine:
                           "reasoning_path": [
                               f"Chỉ dùng lịch sử đến {record['anchor_fingerprint']['last_date']}.",
                               "Tần suất làm tiên nghiệm cho Markov/đồ thị; mạng đọc đặc trưng chuỗi và ngữ cảnh tương tự.",
+                              *([f"Điểm thô trước khi xét độ tin: {raw[number]}."] if number in raw else []),
+                              f"Độ tin theo kỹ năng thẩm định so với mức nền: {trusts}.",
                               f"Đóng góp ứng viên mạnh nhất: {lead['label']}, trọng số {lead['weight']:.4f}.",
                               "Nền + tổng đóng góp = xác suất ứng viên; xác suất công bố lấy từ vector đã đóng băng.",
                           ], "risk_factors": risks})
         top = (diversified_order(incumbent, 5) if mode == "loto"
                else np.lexsort((np.arange(100), -incumbent))[:5].tolist())
-        candidate_top = (diversified_order(candidate, 5) if mode == "loto"
-                         else np.lexsort((np.arange(100), -candidate))[:5].tolist())
         return {"generated_at": record["generated_at"], "n_settled": n,
                 "agent_policy": record["agent_policy"],
                 "weights": record["weights"], "tuning": record["tuning"],
-                "gate": record["gate"], "diagnostics": record["agent_diagnostics"],
+                "gate": record["gate"], "diagnostics": diagnostics,
                 "knowledge": record["knowledge_snapshot"], "confidence_matrix": matrix,
                 "top5": [items[i] for i in top],
-                "candidate_top5": [items[i] for i in candidate_top], "items": items}
+                "candidate_top5": [items[pick["number"]] for pick in record["agent_picks"]], "items": items}
 
 
 def walk_forward(frame: pd.DataFrame, *, last: int = 60,

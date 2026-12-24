@@ -13,7 +13,7 @@
       "mode": "de",
       "role": "Hệ ba tác tử",
       "artifact": "data/forecast/online/agents_de.json",
-      "artifact_sha256": "8074157156961d1b908337bbf63a8885cf089a3b02c05f0ffe1e9f37f6f7b717",
+      "artifact_sha256": "b180eadcec3f5e1bfeaffad86e520ba725ed5b9add8cbcc8a3732482dfe564cd",
       "definition": {
         "schema_version": 1,
         "recipe": {
@@ -21,7 +21,7 @@
           "block_days": 7,
           "discount": 0.97,
           "eta": 4.0,
-          "family": "xsmb_three_agents_v2",
+          "family": "xsmb_three_agents_v3",
           "fixed_share": 0.03,
           "gate_window": 180,
           "min_days": 60,
@@ -29,26 +29,26 @@
           "uncertainty_multiplier": 4.0
         }
       },
-      "fingerprint": "c96173dcb00934fc451bcbe07786e31be852c489a4ab5d228576cf9e59db0ff0",
+      "fingerprint": "a7de877cbd94bdf9c3a6c2ffc5fe290753f50e893eecb9e064043ce7f2b03085",
       "training": {
-        "settled_draws": 66,
+        "settled_draws": 0,
         "history_through": "2026-12-24",
-        "records": 67
+        "records": 1
       },
       "validation": {
         "fast_loss": [
-          14.290006898439,
-          14.289867017236,
-          14.291796334086,
-          14.303863418154,
-          14.289872812256
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "slow_loss": [
-          32.670340295383,
-          32.67,
-          32.675706079656,
-          32.694350747544,
-          32.670027914436
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "gate_active": false
       },
@@ -62,7 +62,7 @@
       "mode": "loto",
       "role": "Hệ ba tác tử",
       "artifact": "data/forecast/online/agents_loto.json",
-      "artifact_sha256": "76f208bfcafadc6e5a739e2fecddb7b79c10231b3ee8b7b1be5e4c7189803431",
+      "artifact_sha256": "790c4a1424cc132de1c8598b6aabeed805950a50166af6a34aac69bc3de75b0f",
       "definition": {
         "schema_version": 1,
         "recipe": {
@@ -70,7 +70,7 @@
           "block_days": 7,
           "discount": 0.97,
           "eta": 4.0,
-          "family": "xsmb_three_agents_v2",
+          "family": "xsmb_three_agents_v3",
           "fixed_share": 0.03,
           "gate_window": 180,
           "min_days": 60,
@@ -78,26 +78,26 @@
           "uncertainty_multiplier": 4.0
         }
       },
-      "fingerprint": "c96173dcb00934fc451bcbe07786e31be852c489a4ab5d228576cf9e59db0ff0",
+      "fingerprint": "a7de877cbd94bdf9c3a6c2ffc5fe290753f50e893eecb9e064043ce7f2b03085",
       "training": {
-        "settled_draws": 66,
+        "settled_draws": 0,
         "history_through": "2026-12-24",
-        "records": 67
+        "records": 1
       },
       "validation": {
         "fast_loss": [
-          5.271317090437,
-          5.271293500727,
-          5.273573501509,
-          5.271049392383,
-          5.27130669151
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "slow_loss": [
-          12.043897611928,
-          12.044009082781,
-          12.047620634382,
-          12.043787802179,
-          12.044076391953
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "gate_active": false
       },

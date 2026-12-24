@@ -384,9 +384,12 @@ xác suất công bố = `trust·thô + (1 − trust)·nền`. Đừng khôi ph�
   là xác suất THÔ: nơi HỌC từ sổ (trọng số, hiệu chỉnh, xếp chồng) và bảng đóng góp gọi
   `availability_from_history_day(..., current_policy=True)`. Đổi định nghĩa một thành phần thì tăng
   `ensemble_components.COMPONENT_POLICY`, đừng viết lại sổ.
-- Tác tử mẫu hình (`forecast.xsmb_agents.algorithms.pattern`): cùng luật. Mỗi định nghĩa một SỔ (họ
-  `online.AGENT_RECIPE` = `xsmb_three_agents_v<AGENT_POLICY>`); đổi định nghĩa thì tăng `AGENT_POLICY`, đổi họ và thêm họ cũ
-  vào `RETIRED_AGENT_FAMILIES` — `retire_superseded_ledgers` cất nguyên sổ cũ, không chấm lại.
+- Ba tác tử (`forecast.xsmb_agents.algorithms`): cùng luật cho CẢ BA. Đến 25-12-2026 tần suất và Markov phát thẳng số thô nên
+  số Đặc Biệt đứng đầu in trung bình 1,3% và 1,8%. Hai tác tử ấy thẩm định trên 365 kỳ bằng `walk`, bản DUY NHẤT của cách tính
+  thô; mạng trên 30 kỳ. Mỗi định nghĩa một SỔ (họ `online.AGENT_RECIPE` = `xsmb_three_agents_v<AGENT_POLICY>`); đổi định nghĩa
+  thì tăng `AGENT_POLICY`, đổi họ và thêm họ cũ vào `RETIRED_AGENT_FAMILIES` — `retire_superseded_ledgers` cất nguyên sổ cũ,
+  không chấm lại. Năm số của hệ (`EnsembleResult.picks`) xếp theo phần của ba tác tử, hoà thì theo điểm thô; đừng xếp theo hỗn
+  hợp ứng viên: mọi độ tin bằng 0 thì đó là bản sao của tổ hợp đang công bố.
 - `ml_engine`: trọng số mũ trên log-loss (`aggregation.ExponentialWeights`) rồi cổng `fallback.SafeModeController`; đo
   kỹ năng trên phép trộn TRƯỚC cổng (đo trên dự báo đã qua cổng thì trust = 0 và cổng không bao giờ mở lại).
 
