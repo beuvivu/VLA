@@ -266,6 +266,15 @@ chưa kịp chốt kỳ hôm qua. Không có nơi nào trả lời thì kỳ đ�
 chốt số của hôm qua thành kết quả hôm nay và `alreadySettled` chặn cả ngày. Kỳ mới về dần từ giải nhất (năm chữ số), nên một trang
 đang quay trùng kỳ trước ở mọi ô đã về gần như không thể.
 
+### Ngày in trên trang
+
+Từ 24-12-2026, mỗi bảng giải mang ngày của dòng ngày gần nhất phía trên nó (trong 20 dòng, không vượt qua bảng trước). Bộ
+bóc nhận ngày được hỏi và chỉ đọc bảng của đúng ngày ấy, kể cả khi bảng còn trống mà bảng hôm qua ngay dưới đã đủ. Trang chỉ có
+bảng của ngày khác là `StalePage`, không cần sổ hay ảnh chụp để so. Bảng không in ngày thì đọc như trước, và chốt «trùng khít kỳ
+đã lưu» ở trên vẫn canh. Tiêu đề trang không được dùng: nó thường chép lại ngày được hỏi. Mã: `extract_partial_prize_map`
+(`src/ingest/sources.py`) và `extractPartialPrizeMap` (`worker/src/prize_map.js`), buộc khớp bởi
+`test_worker_parser_parity.py`. Số đo: `documentation/qa/2026-12-24-ngay-in-tren-trang.md`.
+
 ### Hàng giải chỉ đọc số của chính nó
 
 Lỗi "trùng lặp giải 7" của trang live: giải 7 là nhãn CUỐI của bảng, và khối

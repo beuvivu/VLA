@@ -558,6 +558,11 @@ Nguồn mà mọi giá trị trùng đúng ô của kỳ đã lưu gần nhất 
 lấy kỳ MỚI NHẤT trong ảnh chụp KV, khoá `previous-draw.json` và sổ chuẩn `data/xsmb.json` (khởi
 động lạnh); không có gì để so thì không chốt kỳ đủ ô. Sổ chuẩn
 (`Lottery.fetch`) bỏ nguồn trùng khít rồi hỏi nguồn kế tiếp, không dừng ở nguồn đầu.
+Từ 24-12-2026 bộ bóc đọc NGÀY IN trên trang (`extract_partial_prize_map(text, selected_date)`, bản JS cùng luật): ngày của một
+bảng là dòng ngày gần nhất phía trên nó (≤ `BOARD_DATE_LINES` dòng, không vượt bảng trước). Chỉ nhận bảng của ngày được hỏi, kể
+cả khi nó còn trống và bảng hôm qua ngay dưới đã đủ; trang chỉ có bảng ngày khác ném `StalePage`; bảng không in ngày thì đọc như
+trước và chốt trùng khít vẫn canh. Đừng lấy ngày từ tiêu đề: nó chép lại ngày được hỏi
+(`documentation/qa/2026-12-24-ngay-in-tren-trang.md`).
 
 Một hàng giải = dòng nhãn + các dòng NGAY SAU mà mọi mẩu là số ASCII đúng độ rộng của giải;
 gặp dòng khác là hết hàng. Trước đó giải 7 (nhãn cuối bảng) vớ số của bảng lô tô, ô chọn tháng
@@ -887,9 +892,9 @@ XSMB nghỉ bốn ngày mỗi Tết, từ ngày cuối năm âm lịch tới h�
 kỳ gần nhất ĐÃ quay, nên trong một chuỗi ngày nguồn trả bộ số trùng khít, ngày ĐẦU là kỳ thật. Đến 20-12-2026, năm kỳ cuối
 trước Tết 2015–2019 nằm ở mùng 3 và lịch nghỉ các năm ấy lệch sớm một ngày. Ba điều gây ra lỗi: lần bổ sung lịch sử
 16-09-2026 hỏi từ ngày mới về ngày cũ; bộ bóc gán ngày được hỏi cho kết quả (`sources._parse_result_from_prize_map`); và
-`Lottery.fetch` một nguồn loại kỳ trùng khít mọi kỳ đã lưu, nên giữ ngày CUỐI của chuỗi. Khi bộ bóc chưa đọc ngày in trên
-trang, đừng bổ sung lịch sử lùi qua dải có ngày nghỉ. `tests/ingest/test_shipped_history_calendar.py` buộc mọi Tết trong
-sổ theo đúng luật ấy, dùng mùng 1 Tết ghim trong `tests/fixtures/tet_calendar.json` (tới 2035).
+`Lottery.fetch` một nguồn loại kỳ trùng khít mọi kỳ đã lưu, nên giữ ngày CUỐI của chuỗi. Từ 24-12-2026 bộ bóc đọc ngày in
+trên trang nên lỗi ấy không lặp lại, trừ với nguồn không in ngày. `tests/ingest/test_shipped_history_calendar.py` buộc mọi Tết
+trong sổ theo đúng luật ấy, dùng mùng 1 Tết ghim trong `tests/fixtures/tet_calendar.json` (tới 2035).
 
 Kỳ kế tiếp, kỳ gần nhất và số kỳ còn thiếu CHỈ qua `core.time_policy` (`next_draw_day`, `latest_draw_day`, `missed_draws`,
 `latest_complete_draw_date`; bản dùng chuỗi là `calendar_alignment.next_draw_date`), kể cả trong khối `run:` của workflow
