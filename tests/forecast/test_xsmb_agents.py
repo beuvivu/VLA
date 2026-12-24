@@ -1,4 +1,5 @@
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -647,6 +648,24 @@ def test_a_ledger_of_the_running_family_must_hold_only_running_definition_record
     online.save_state(tmp_path / 'agents_de.json', state)
     with pytest.raises(ValueError, match='không khớp họ sổ'):
         MetaLearner('de', tmp_path / 'agents_de.json')
+
+
+@pytest.mark.parametrize('mode', ['de', 'loto'])
+@pytest.mark.parametrize('family', ['xsmb_three_agents_v1', 'xsmb_three_agents_v2'])
+def test_an_archived_ledger_counts_only_while_its_seal_holds(tmp_path, family, mode):
+    import json
+    from forecast.xsmb_agents.engine import retired_definitions
+    name = f'agents_{mode}.{family}.json'
+    shipped = (Path(__file__).resolve().parents[2] / 'data' / 'forecast' / 'online' / name).read_bytes()
+    (tmp_path / name).write_bytes(shipped)
+    row, = retired_definitions(tmp_path, mode)
+    document = json.loads(shipped)
+    scored = [record for record in document['records'] if online._is_scored(record)]
+    assert row['family'] == family and row['draws'] >= len(scored) > 0
+    scored[0]['settlement']['scores']['statistical']['logloss'] -= 1
+    (tmp_path / name).write_text(json.dumps(document), encoding='utf-8')
+    with pytest.raises(ValueError, match='toàn vẹn'):
+        retired_definitions(tmp_path, mode)
 
 
 def test_the_report_keeps_the_record_of_retired_definitions(tmp_path):

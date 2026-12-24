@@ -92,7 +92,7 @@ def retired_definitions(online_dir: Path, mode: str) -> list[dict]:
         path = Path(online_dir) / f"agents_{mode}.{family}.json"
         if not path.exists():
             continue
-        settled = [r for r in online._all_records(json.loads(path.read_text(encoding="utf-8"))) if online._is_scored(r)]
+        settled = [r for r in online._all_records(online.read_sealed(path)) if online._is_scored(r)]
         if settled:
             loss = {name: float(np.mean([r["settlement"]["scores"][name]["logloss"] for r in settled]))
                     for name in online.AGENT_EXPERTS}

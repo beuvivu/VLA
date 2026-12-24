@@ -656,15 +656,20 @@ def save_state(
     atomic_write_bytes(Path(path), payload, before_replace=before_replace)
 
 
+def read_sealed(path: Path) -> dict:
+    state = json.loads(Path(path).read_text(encoding="utf-8"))
+    checksum = state.pop("_checksum")
+    if checksum != _digest(state):
+        raise ValueError("Checksum sổ không khớp; mất toàn vẹn")
+    return state
+
+
 def load_state(path: Path, mode: str, *, profile: str = "legacy") -> dict:
     path = Path(path)
     if not path.exists():
         return new_state(mode, profile=profile)
     try:
-        state = json.loads(path.read_text(encoding="utf-8"))
-        checksum = state.pop("_checksum")
-        if checksum != _digest(state):
-            raise ValueError("Checksum sổ không khớp; mất toàn vẹn")
+        state = read_sealed(path)
         _validate_state(state, mode)
         expected = AGENT_RECIPE if profile == "agents" else RECIPE
         if profile not in {"legacy", "agents"} or state["recipe"] != expected:

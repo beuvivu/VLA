@@ -40,7 +40,7 @@ Không. Đi tiến 3 000 kỳ, cả hai tác tử kém mức nền ở cả hai 
   Xếp theo hỗn hợp ứng viên thì khi mọi độ tin bằng 0, năm số ấy là bản sao của tổ hợp đang công bố, và trang Live hiện một
   nguồn thành hai. Lời giải thích của mỗi số in cả điểm thô lẫn độ tin.
 - **Bản mới, sổ mới.** `AGENT_POLICY` = 3, họ sổ `xsmb_three_agents_v3`. Sổ bản 2 được cất nguyên thành
-  `agents_<chế độ>.xsmb_three_agents_v2.json`, không chấm lại.
+  `agents_<chế độ>.xsmb_three_agents_v2.json`, không chấm lại. Trang chỉ tóm tắt sổ cũ khi mã kiểm của tệp còn khớp.
 - **Trang Độ tin cậy** in độ tin của từng tác tử, kỳ bắt đầu của bản hiện tại và kết quả các bản cũ.
 
 Kỳ 25-12-2026: cả hai tác tử có độ tin 0 ở cả hai chế độ. Xác suất ứng viên cao nhất của Đặc Biệt là 1,003%, trước khi sửa là
