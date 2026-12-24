@@ -21,6 +21,7 @@ from core.excel_export import export_excel_outputs
 from ingest.sources import (
     HttpClient,
     Source,
+    StalePage,
     default_sources,
     public_group_code,
     public_source_code,
@@ -142,6 +143,13 @@ class Lottery:
             name = getattr(source, "name", "?")
             try:
                 result = source.fetch(selected_date, self._http)
+            except StalePage as exc:
+                logger.warning(
+                    "Bỏ %s từ %s: trang hiện kỳ %s thay cho kỳ được hỏi; hỏi nguồn kế tiếp",
+                    selected_date, name, exc.shown,
+                )
+                twins.append(exc.shown)
+                continue
             except Exception as exc:
                 logger.debug("Source %s failed for %s: %s", name, selected_date, exc)
                 continue
@@ -179,9 +187,9 @@ class Lottery:
                 return True
             candidates.append((name, result))
 
-        if min_agreement == 1 and twins:
+        if twins and not candidates:
             logger.warning(
-                "Bỏ %s: mọi nguồn có kết quả đều trùng khít kỳ %s — ngày không quay, "
+                "Bỏ %s: mọi nguồn có kết quả đều hiện kỳ %s — ngày không quay, "
                 "hoặc nguồn chưa đăng kỳ mới",
                 selected_date, twins[0],
             )

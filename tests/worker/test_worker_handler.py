@@ -114,6 +114,18 @@ def test_a_page_still_showing_yesterday_is_not_todays_result() -> None:
     )
 
 
+def test_the_printed_date_separates_today_from_yesterday_without_any_history() -> None:
+    out = _scenario("printed_date_tells_today_from_yesterday")
+    assert out["before"] == {
+        "status": "waiting", "received_values": 0, "prize1": [],
+        "fallback_activated": True, "failed": [False, True, True],
+    }
+    assert out["drawing"] == {
+        "status": "live", "received_values": 1, "prize1": ["40417"],
+        "fallback_activated": False, "failed": [False],
+    }
+
+
 def test_a_cold_start_takes_the_previous_draw_from_canonical_history() -> None:
     out = _scenario("cold_start_seeds_from_canonical_history")
     assert out["statuses"] == ["waiting"] * 3

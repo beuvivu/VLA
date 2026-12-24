@@ -3,15 +3,18 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+from datetime import date
 from pathlib import Path
 
 import pytest
 
-from ingest.sources import extract_partial_prize_map
+from ingest.sources import StalePage, extract_partial_prize_map, received_values
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = ROOT / "tests" / "fixtures" / "prize_pages.json"
 RUNNER = ROOT / "worker" / "test" / "run_parser.mjs"
+DAYS = [date(2026, 2, 14), date(2026, 2, 15), date(2026, 2, 17), date(2026, 8, 30), date(2026, 9, 2),
+        *(date(2026, 12, day) for day in (1, 20, 21, 22, 23, 24)), date(2030, 1, 1)]
 
 
 def _require_node() -> str:
@@ -32,10 +35,20 @@ def _load_corpus() -> dict[str, str]:
     return json.loads(CORPUS.read_text(encoding="utf-8"))
 
 
-def _javascript_results() -> dict[str, dict[str, list[str]]]:
+def _python_results(html: str) -> dict[str, dict]:
+    out: dict[str, dict] = {"any": extract_partial_prize_map(html)}
+    for day in DAYS:
+        try:
+            out[day.isoformat()] = extract_partial_prize_map(html, day)
+        except StalePage as exc:
+            out[day.isoformat()] = {"stale": exc.shown.isoformat()}
+    return out
+
+
+def _javascript_results() -> dict[str, dict[str, dict]]:
     node = _require_node()
     proc = subprocess.run(
-        [node, str(RUNNER), str(CORPUS)],
+        [node, str(RUNNER), str(CORPUS), *(day.isoformat() for day in DAYS)],
         capture_output=True,
         text=True,
         timeout=120,
@@ -68,13 +81,52 @@ def test_python_and_javascript_parsers_agree_on_every_page() -> None:
 
     lech: list[str] = []
     for name, html in corpus.items():
-        python_map = extract_partial_prize_map(html)
-        left = json.dumps(python_map, sort_keys=True, ensure_ascii=False)
-        right = json.dumps(javascript[name], sort_keys=True, ensure_ascii=False)
-        if left != right:
-            lech.append(f"  {name}\n    python: {left}\n    js    : {right}")
+        python = _python_results(html)
+        assert set(python) == set(javascript[name])
+        for asked, parsed in python.items():
+            left = json.dumps(parsed, sort_keys=True, ensure_ascii=False)
+            right = json.dumps(javascript[name][asked], sort_keys=True, ensure_ascii=False)
+            if left != right:
+                lech.append(f"  {name} [{asked}]\n    python: {left}\n    js    : {right}")
 
     assert not lech, "hai bản phân tích đã trôi lệch nhau:\n" + "\n".join(lech)
+
+
+def test_the_corpus_reaches_every_answer_a_dated_page_can_give() -> None:
+    seen = {"đúng ngày": 0, "ngày khác": 0, "trống": 0, "không ngày": 0}
+    for html in _load_corpus().values():
+        answers = [value for asked, value in _python_results(html).items() if asked != "any"]
+        stale = [value for value in answers if "stale" in value]
+        read = [value for value in answers if "stale" not in value and received_values(value)]
+        seen["ngày khác"] += len(stale)
+        seen["đúng ngày"] += len(read) if stale else 0
+        seen["không ngày"] += len(read) == len(answers)
+        seen["trống"] += len(read) == 0
+    assert min(seen.values()) >= 5, seen
+
+
+@pytest.mark.parametrize(
+    ("page", "asked", "special"),
+    [
+        ("ngay_hai_ngay_mot_dong", "2026-12-22", "83772"),
+        ("ngay_khong_ton_tai", "2026-12-22", "83772"),
+        ("ngay_dinh_so", "2026-12-24", "83772"),
+        ("ngay_khong_so_0", "2026-09-02", "83772"),
+        ("ngay_khong_so_0", "2026-12-22", None),
+        ("ngay_chu_so_toan_phan", "2026-12-24", "83772"),
+        ("ngay_sat_bang", "2026-12-24", None),
+        ("ngay_xa_bang", "2026-12-24", "83772"),
+        ("ngay_hai_nhan_dac_biet", "2026-12-22", "83772"),
+        ("ngay_hai_nhan_dac_biet", "2026-12-24", None),
+        ("ngay_hai_bang_cu", "2026-12-24", None),
+    ],
+)
+def test_the_worker_reads_the_printed_date_the_same_way(page: str, asked: str, special: str | None) -> None:
+    answer = _javascript_results()[page][asked]
+    if special is None:
+        assert set(answer) == {"stale"}
+    else:
+        assert answer["special"] == [special]
 
 
 def test_the_shared_corpus_is_not_silently_all_empty() -> None:
