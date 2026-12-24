@@ -56,6 +56,8 @@ WATCH = 0.05
 SPENDING = 2.109742801
 TESTED_PARTS = 3
 RATE_DEGREE = 12
+RATE_DEGREE_LIMIT = 768
+RATE_ERROR = 1e-8
 WEEKDAYS = ("Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật")
 
 IDEAS = {
@@ -542,13 +544,19 @@ def draw_rates(mode: str, ranked: np.ndarray, theta: float) -> np.ndarray:
 def mean_rates(mode: str, ranked: np.ndarray, live: np.ndarray, pick: np.ndarray, theta: np.ndarray) -> np.ndarray:
     known = np.isfinite(theta)
     span = float(np.abs(theta[known]).max(initial=0.0)) or 1.0
-    curves = chebinterpolate(
-        lambda nodes: np.stack([np.cumsum(live * draw_rates(mode, ranked, span * node))[pick] for node in nodes]),
-        RATE_DEGREE)
     seen = np.cumsum(live)[pick]
-    total = chebval(np.where(known, theta, 0.0) / span, curves[:, None], tensor=False)
-    rates = np.where(seen > 0, total / np.maximum(seen, 1.0), base_rate(mode))
-    return np.where(known, rates, theta > 0)
+    drawn = np.maximum(seen, 1.0)
+
+    def at(nodes: np.ndarray) -> np.ndarray:
+        return np.stack([np.cumsum(live * draw_rates(mode, ranked, span * node))[pick] for node in nodes]) / drawn
+
+    degree = RATE_DEGREE
+    curves = chebinterpolate(at, degree)
+    while np.abs(curves[-3:]).max() > RATE_ERROR and degree < RATE_DEGREE_LIMIT:
+        degree *= 2
+        curves = chebinterpolate(at, degree)
+    rates = chebval(np.where(known, theta, 0.0) / span, curves[:, None], tensor=False)
+    return np.where(known, np.where(seen > 0, rates, base_rate(mode)), theta > 0)
 
 
 def base_rate(mode: str, top: int = TOP) -> float:

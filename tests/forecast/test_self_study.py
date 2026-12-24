@@ -388,6 +388,18 @@ def test_the_printed_rate_is_the_models_own_chance_draw_by_draw(fair: ss.Memory,
 
 
 @pytest.mark.parametrize("mode", MODES)
+@pytest.mark.parametrize("raised", [1, 20])
+def test_the_rate_stays_exact_however_steep_the_model_gets(mode: str, raised: int) -> None:
+    row = ss.zscore_rows((np.arange(100) >= 100 - raised).astype(float)[None])
+    ranked, live, pick = np.repeat(row, 4, axis=0), np.array([1.0, 1.0, 0.0, 1.0]), np.array([1, 3])
+    for span in (0.5, 3.0):
+        theta = span * np.array([[-1.0, -0.4], [0.05, 0.3], [0.7, 1.0]])
+        rates = ss.mean_rates(mode, ranked, live, pick, theta)
+        want = np.vectorize(lambda x: ss.draw_rates(mode, row, float(x))[0])(theta)
+        assert rates == pytest.approx(want, abs=1e-6) and (rates >= 0).all()
+
+
+@pytest.mark.parametrize("mode", MODES)
 def test_an_idea_that_never_spoke_is_left_wide_open(fair: ss.Memory, mode: str) -> None:
     silent, counts = np.zeros((SIZE + 1, 100)), fair.outcome(mode)
     path = ss.interval_path(mode, silent, counts, ss.log_ratios(silent[:SIZE], counts, ss.BALLS[mode], ss.signed_grid(mode)),
