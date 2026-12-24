@@ -211,7 +211,7 @@ các phép kiểm bất biến trang trên mỗi commit của pipeline.
 
 Giao diện đang phát triển theo yêu cầu ngày 26-09-2026 kết hợp Crafto Application
 với khung Nexlink. Dark/Light phải đồng bộ trên mọi trang; KHÔNG khôi phục
-khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười tám
+khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười chín
 trình dựng rời (`build_docs`, `build_dashboard`,
 `build_model_quality`, `build_confidence_page`, `build_position_bridges`,
 `build_bridge_pages`,
@@ -219,7 +219,7 @@ trình dựng rời (`build_docs`, `build_dashboard`,
 `build_landing_page`, `build_fun_prediction`,
 `build_research_lab`, `build_stat_pages`, `build_traditional_results`,
 `build_multi_hit_page`, `build_next_draw_page`, `build_stats_overview`, `build_special_trend`, `build_special_methods`,
-`build_number_tools`) sinh ra 35 trang trong `docs/`, gọi từ khối
+`build_number_tools`, `build_self_study`) sinh ra 36 trang trong `docs/`, gọi từ khối
 `if not args.skip_docs` của `src/pipeline.py`; `build_not_found_page` dựng `docs/404.html`.
 
 Hai trang tổng hợp (13-12-2026, `documentation/qa/2026-12-13-trang-thong-ke-va-du-doan.md`): `thong-ke.html` «Tổng quan
@@ -902,6 +902,26 @@ trọng số riêng từng chuyên gia thì mất tính chung ấy. Số đo: wa
 z ≥ 2,326 VÀ phép kiểm tiến cứu (`data/research/hypotheses/cage_bayes.*`, đăng ký trên dữ liệu tới 23-11-2026, e vượt
 1/α = 100) qua — việc đưa vào vẫn là quyết định riêng. Đổi `CONFIG` thì tăng `VERSION`: đăng ký cũ vào `retired`, không
 chấm lại kỳ cũ; sổ tiến cứu chỉ nối thêm. Chi tiết: `documentation/research/2026-11-24-bo-may-bayes-theo-doan.md`.
+
+## Tự học hằng ngày — 22-12-2026
+
+`forecast.self_study` (bước pipeline sau `special_methods`; trang `docs/tu-hoc.html` từ `pages.build_self_study`) mỗi tối đọc
+lại toàn sổ, chấm 62 căn cứ chọn số (`IDEAS`), thử 1 265 giả thuyết ghép và đóng băng nhiều nhất một giả thuyết mỗi chế độ, đo
+kết quả đẹp trên quá khứ còn giữ bao nhiêu ở năm sau, rồi trộn tất cả thành một dự báo CHẠY BÓNG. Nó không thay
+`online_learning` (bầu chọn giữa các thành phần đang dùng) hay `knowledge_base` (luật số → số, vẫn chấm theo luật lúc đăng ký).
+Thiết kế: `documentation/architecture/2026-12-22-tu-hoc-hang-ngay.md`; số đo: `documentation/qa/2026-12-22-tu-hoc-hang-ngay.md`.
+
+- «Có bằng chứng» chỉ đến từ kỳ SAU `launched_on` (22-12-2026), bằng e-process trên tỉ số hợp lý CHÍNH XÁC của 27 (hoặc 1) lần
+  rút đều. Mọi phép kiểm chia chung ngân sách α = 1% mỗi lần khởi động (`blend_threshold`, `idea_threshold`,
+  `found_threshold`). z, khoảng 95% và trạng thái «còn dấu hiệu» đo trên quá khứ là mô tả; đừng để chúng thành bằng chứng.
+- Đổi `CONFIG`, `GRID` hay danh sách `IDEAS` là đổi luật: tăng `VERSION`. `open_registry` cất sổ cũ vào `retired`, chấm lại từ
+  đầu trên kỳ mới với NỬA ngân sách. Đừng sửa tay `data/research/hypotheses/self_study.{json,csv}`; giả thuyết đã ghi nhận
+  không sửa, không xoá.
+- Đừng bỏ chuyên gia «đều» hay phần chia sẻ của hỗn hợp: cận tất định `fixed_share_bound` dựa vào chúng.
+- `xsmb/self_study` luôn `shadow` trong sổ đăng ký mô hình; `ready` (z đi tiến ≥ 2,326 và e vượt 600 trên kỳ mới) chỉ là điều
+  kiện cần, việc đưa vào tổ hợp hay `prediction_board.SOURCES` là quyết định riêng.
+- Mọi câu trên trang in từ `summary["reading"]`; đừng viết cứng kết luận. Thêm một căn cứ thì thêm cả cài đặt ngây thơ của nó
+  trong `tests/forecast/test_self_study.py` (lớp `Plain`).
 
 ## Kỷ luật kiểm thử
 

@@ -40,6 +40,7 @@ BIEU_TUONG: Final[dict[str, str]] = {
     "ai-ml": "cpu",
     "top-loto": "list-ordered",
     "top-de": "award",
+    "tu-hoc": "book-open-text",
     "chat-luong": "shield-check",
     "tin-cay": "sigma",
     "theo-ngay": "calendar-days",

@@ -1,0 +1,949 @@
+{
+ "alpha": 0.01,
+ "config": {
+  "alpha": 0.01,
+  "discover_from": 730,
+  "grid": {
+   "de": [
+    0.025,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "loto": [
+    0.005,
+    0.01,
+    0.02,
+    0.04,
+    0.08
+   ]
+  },
+  "ideas": {
+   "de": [
+    "db_gan",
+    "db_gan_dau",
+    "db_gan_duoi",
+    "db_gan_tong",
+    "db_ts30",
+    "db_ts100",
+    "db_ts365",
+    "db_all",
+    "db_dau30",
+    "db_duoi30",
+    "db_tong30",
+    "cham_db",
+    "cham_bong_db",
+    "cham_tong_db",
+    "bo_db",
+    "cung_dau_db",
+    "cung_duoi_db",
+    "cung_tong_db",
+    "roi",
+    "gan",
+    "ts30",
+    "dau30",
+    "duoi30",
+    "duoi90",
+    "db_cung_thu",
+    "ngay_thang",
+    "cau_db"
+   ],
+   "loto": [
+    "gan",
+    "gan_nhip",
+    "gan_dinh",
+    "ts7",
+    "ts30",
+    "ts90",
+    "ts365",
+    "ts_all",
+    "roi",
+    "nhay2",
+    "lag2",
+    "lag3",
+    "lag7",
+    "lon",
+    "bong",
+    "ke_can",
+    "bo",
+    "dau_truoc",
+    "duoi_truoc",
+    "tong_truoc",
+    "cham_truoc",
+    "dau30",
+    "duoi30",
+    "tong30",
+    "dau90",
+    "duoi90",
+    "dau365",
+    "duoi365",
+    "cham_db",
+    "cham_bong_db",
+    "cham_tong_db",
+    "bo_db",
+    "cung_thu",
+    "ngay_thang",
+    "cau"
+   ]
+  },
+  "interval": 0.05,
+  "large": 0.05,
+  "learn_from": 365,
+  "min_live": 100,
+  "min_z": 2.5,
+  "prior_ideas": 0.25,
+  "prior_uniform": 0.5,
+  "share": 0.0005
+ },
+ "found": {
+  "de": [
+   {
+    "effect": 0.141807213,
+    "id": "ts30*ngay_thang",
+    "order": 1,
+    "registered_at": "2017-01-07",
+    "z": 2.709223
+   },
+   {
+    "effect": -0.133160138,
+    "id": "db_gan*cham_tong_db",
+    "order": 2,
+    "registered_at": "2017-01-08",
+    "z": -2.547503
+   },
+   {
+    "effect": 0.13620742,
+    "id": "db_dau30*ts30",
+    "order": 3,
+    "registered_at": "2017-01-11",
+    "z": 2.616459
+   },
+   {
+    "effect": -0.132957382,
+    "id": "db_tong30*ts30",
+    "order": 4,
+    "registered_at": "2017-01-12",
+    "z": -2.557486
+   },
+   {
+    "effect": 0.126457091,
+    "id": "db_dau30*cham_bong_db",
+    "order": 5,
+    "registered_at": "2017-02-17",
+    "z": 2.535457
+   },
+   {
+    "effect": 0.124426568,
+    "id": "db_ts30*roi",
+    "order": 6,
+    "registered_at": "2017-02-24",
+    "z": 2.516372
+   },
+   {
+    "effect": -0.125912265,
+    "id": "db_gan_dau*ngay_thang",
+    "order": 7,
+    "registered_at": "2017-03-10",
+    "z": -2.589633
+   },
+   {
+    "effect": 0.121815406,
+    "id": "cung_dau_db*ts30",
+    "order": 8,
+    "registered_at": "2017-03-11",
+    "z": 2.508333
+   },
+   {
+    "effect": -0.121968488,
+    "id": "db_gan_dau*ts30",
+    "order": 9,
+    "registered_at": "2017-03-13",
+    "z": -2.517401
+   },
+   {
+    "effect": 0.108401076,
+    "id": "db_ts100*ngay_thang",
+    "order": 10,
+    "registered_at": "2017-08-02",
+    "z": 2.583496
+   },
+   {
+    "effect": -0.102476536,
+    "id": "db_gan*ngay_thang",
+    "order": 11,
+    "registered_at": "2017-08-30",
+    "z": -2.501771
+   },
+   {
+    "effect": -0.099493067,
+    "id": "cham_bong_db*db_cung_thu",
+    "order": 12,
+    "registered_at": "2017-10-14",
+    "z": -2.518963
+   },
+   {
+    "effect": 0.098939129,
+    "id": "db_gan*db_ts30",
+    "order": 13,
+    "registered_at": "2017-10-15",
+    "z": 2.506892
+   },
+   {
+    "effect": 0.09801146,
+    "id": "db_gan_duoi*db_ts30",
+    "order": 14,
+    "registered_at": "2017-11-22",
+    "z": 2.555826
+   },
+   {
+    "effect": 0.270047688,
+    "id": "ngay_thang@3",
+    "order": 15,
+    "registered_at": "2017-11-30",
+    "z": 2.700477
+   },
+   {
+    "effect": 0.260995142,
+    "id": "roi@1",
+    "order": 16,
+    "registered_at": "2017-12-05",
+    "z": 2.609951
+   },
+   {
+    "effect": -0.271133832,
+    "id": "db_all@2",
+    "order": 17,
+    "registered_at": "2017-12-06",
+    "z": -2.711338
+   },
+   {
+    "effect": 0.253387448,
+    "id": "cau_db@4",
+    "order": 18,
+    "registered_at": "2017-12-15",
+    "z": 2.546512
+   },
+   {
+    "effect": 0.260888361,
+    "id": "ngay_thang@4",
+    "order": 19,
+    "registered_at": "2017-12-22",
+    "z": 2.634843
+   },
+   {
+    "effect": 0.249190939,
+    "id": "cung_duoi_db@5",
+    "order": 20,
+    "registered_at": "2017-12-30",
+    "z": 2.529012
+   },
+   {
+    "effect": -0.240740741,
+    "id": "cung_dau_db@6",
+    "order": 21,
+    "registered_at": "2018-02-11",
+    "z": -2.501851
+   },
+   {
+    "effect": -0.241123586,
+    "id": "db_gan_duoi@5",
+    "order": 22,
+    "registered_at": "2018-03-17",
+    "z": -2.563179
+   },
+   {
+    "effect": 0.086934027,
+    "id": "db_ts30*cham_tong_db",
+    "order": 23,
+    "registered_at": "2018-06-29",
+    "z": 2.600766
+   },
+   {
+    "effect": -0.21281591,
+    "id": "gan@1",
+    "order": 24,
+    "registered_at": "2018-10-02",
+    "z": -2.544908
+   },
+   {
+    "effect": 0.079615398,
+    "id": "db_ts365*gan",
+    "order": 25,
+    "registered_at": "2018-10-25",
+    "z": 2.533972
+   },
+   {
+    "effect": 0.212421976,
+    "id": "cham_tong_db@4",
+    "order": 26,
+    "registered_at": "2018-11-30",
+    "z": 2.601627
+   },
+   {
+    "effect": -0.200328697,
+    "id": "cau_db@0",
+    "order": 27,
+    "registered_at": "2019-02-11",
+    "z": -2.526049
+   },
+   {
+    "effect": -0.1886043,
+    "id": "cham_db@6",
+    "order": 28,
+    "registered_at": "2019-07-14",
+    "z": -2.537411
+   },
+   {
+    "effect": 0.181481308,
+    "id": "db_cung_thu@2",
+    "order": 29,
+    "registered_at": "2019-09-11",
+    "z": 2.508122
+   },
+   {
+    "effect": 0.183720337,
+    "id": "db_ts30@4",
+    "order": 30,
+    "registered_at": "2019-10-04",
+    "z": 2.558928
+   },
+   {
+    "effect": 0.180914146,
+    "id": "db_ts100@4",
+    "order": 31,
+    "registered_at": "2019-11-01",
+    "z": 2.545688
+   },
+   {
+    "effect": -0.165400926,
+    "id": "db_gan@4",
+    "order": 32,
+    "registered_at": "2020-07-10",
+    "z": -2.508429
+   },
+   {
+    "effect": -0.061979847,
+    "id": "db_ts365*roi",
+    "order": 33,
+    "registered_at": "2020-08-26",
+    "z": -2.520683
+   },
+   {
+    "effect": 0.164653209,
+    "id": "cham_db@4",
+    "order": 34,
+    "registered_at": "2020-09-25",
+    "z": 2.556105
+   },
+   {
+    "effect": 0.153284672,
+    "id": "cung_dau_db@5",
+    "order": 35,
+    "registered_at": "2021-05-22",
+    "z": 2.537313
+   },
+   {
+    "effect": -0.055855369,
+    "id": "cung_duoi_db*gan",
+    "order": 36,
+    "registered_at": "2021-08-28",
+    "z": -2.508522
+   },
+   {
+    "effect": 0.051903894,
+    "id": "db_gan_duoi*db_tong30",
+    "order": 37,
+    "registered_at": "2022-07-13",
+    "z": 2.50648
+   },
+   {
+    "effect": -0.138421575,
+    "id": "duoi30@2",
+    "order": 38,
+    "registered_at": "2022-09-14",
+    "z": -2.563603
+   },
+   {
+    "effect": -0.048423087,
+    "id": "db_gan_duoi*db_cung_thu",
+    "order": 39,
+    "registered_at": "2023-06-22",
+    "z": -2.503057
+   },
+   {
+    "effect": -0.047187494,
+    "id": "db_dau30*gan",
+    "order": 40,
+    "registered_at": "2023-11-14",
+    "z": -2.504496
+   },
+   {
+    "effect": -0.1226334,
+    "id": "cau_db@3",
+    "order": 41,
+    "registered_at": "2024-02-08",
+    "z": -2.50124
+   },
+   {
+    "effect": 0.109493873,
+    "id": "cham_tong_db@3",
+    "order": 42,
+    "registered_at": "2026-04-16",
+    "z": 2.515978
+   }
+  ],
+  "loto": [
+   {
+    "effect": -0.038257173,
+    "id": "dau365*cham_tong_db",
+    "order": 1,
+    "registered_at": "2017-01-07",
+    "z": -3.79788
+   },
+   {
+    "effect": -0.034744911,
+    "id": "gan_nhip*dau90",
+    "order": 2,
+    "registered_at": "2017-01-08",
+    "z": -3.453931
+   },
+   {
+    "effect": -0.034642278,
+    "id": "gan_dinh*dau90",
+    "order": 3,
+    "registered_at": "2017-01-09",
+    "z": -3.44843
+   },
+   {
+    "effect": 0.030209364,
+    "id": "tong30*bo_db",
+    "order": 4,
+    "registered_at": "2017-01-10",
+    "z": 3.011254
+   },
+   {
+    "effect": 0.030866173,
+    "id": "ts30*bo_db",
+    "order": 5,
+    "registered_at": "2017-01-11",
+    "z": 3.080902
+   },
+   {
+    "effect": -0.028089795,
+    "id": "dau90*cham_tong_db",
+    "order": 6,
+    "registered_at": "2017-01-12",
+    "z": -2.807575
+   },
+   {
+    "effect": 0.027167048,
+    "id": "cham_bong_db*ngay_thang",
+    "order": 7,
+    "registered_at": "2017-01-13",
+    "z": 2.719013
+   },
+   {
+    "effect": 0.025734086,
+    "id": "ts365*bong",
+    "order": 8,
+    "registered_at": "2017-01-14",
+    "z": 2.579064
+   },
+   {
+    "effect": -0.025680538,
+    "id": "gan_nhip*bo_db",
+    "order": 9,
+    "registered_at": "2017-01-15",
+    "z": -2.577154
+   },
+   {
+    "effect": -0.025064464,
+    "id": "gan*dau90",
+    "order": 10,
+    "registered_at": "2017-01-21",
+    "z": -2.535478
+   },
+   {
+    "effect": 0.024708142,
+    "id": "duoi_truoc*cung_thu",
+    "order": 11,
+    "registered_at": "2017-01-23",
+    "z": 2.50602
+   },
+   {
+    "effect": -0.024958252,
+    "id": "lon*cham_tong_db",
+    "order": 12,
+    "registered_at": "2017-02-02",
+    "z": -2.551241
+   },
+   {
+    "effect": -0.023943391,
+    "id": "gan_dinh*bo_db",
+    "order": 13,
+    "registered_at": "2017-02-23",
+    "z": -2.51303
+   },
+   {
+    "effect": 0.023807945,
+    "id": "gan_nhip*tong30",
+    "order": 14,
+    "registered_at": "2017-02-25",
+    "z": 2.504931
+   },
+   {
+    "effect": -0.023727879,
+    "id": "gan*bo_db",
+    "order": 15,
+    "registered_at": "2017-02-28",
+    "z": -2.505624
+   },
+   {
+    "effect": 0.023429495,
+    "id": "ts7*bo_db",
+    "order": 16,
+    "registered_at": "2017-03-12",
+    "z": 2.509801
+   },
+   {
+    "effect": 0.023173053,
+    "id": "bo_db*cau",
+    "order": 17,
+    "registered_at": "2017-03-19",
+    "z": 2.50269
+   },
+   {
+    "effect": -0.023144857,
+    "id": "gan_dinh*dau30",
+    "order": 18,
+    "registered_at": "2017-03-30",
+    "z": -2.531269
+   },
+   {
+    "effect": -0.022021468,
+    "id": "lag2*duoi90",
+    "order": 19,
+    "registered_at": "2017-05-13",
+    "z": -2.525182
+   },
+   {
+    "effect": 0.021795694,
+    "id": "bong*cham_tong_db",
+    "order": 20,
+    "registered_at": "2017-05-31",
+    "z": 2.545061
+   },
+   {
+    "effect": 0.020725987,
+    "id": "ts30*ngay_thang",
+    "order": 21,
+    "registered_at": "2017-07-08",
+    "z": 2.509557
+   },
+   {
+    "effect": 0.020879005,
+    "id": "ts30*lag7",
+    "order": 22,
+    "registered_at": "2017-07-12",
+    "z": 2.537379
+   },
+   {
+    "effect": 0.019702873,
+    "id": "lag7*dau30",
+    "order": 23,
+    "registered_at": "2017-09-06",
+    "z": 2.514028
+   },
+   {
+    "effect": -0.01960228,
+    "id": "ts7*tong30",
+    "order": 24,
+    "registered_at": "2017-09-10",
+    "z": -2.509475
+   },
+   {
+    "effect": -0.018923725,
+    "id": "lon*cung_thu",
+    "order": 25,
+    "registered_at": "2017-11-07",
+    "z": -2.535709
+   },
+   {
+    "effect": 0.064422361,
+    "id": "dau30@2",
+    "order": 26,
+    "registered_at": "2017-12-06",
+    "z": 3.347484
+   },
+   {
+    "effect": 0.050884581,
+    "id": "bo@6",
+    "order": 27,
+    "registered_at": "2017-12-17",
+    "z": 2.64404
+   },
+   {
+    "effect": 0.047810706,
+    "id": "lon@2",
+    "order": 28,
+    "registered_at": "2018-01-03",
+    "z": 2.533516
+   },
+   {
+    "effect": 0.047506298,
+    "id": "dau90@2",
+    "order": 29,
+    "registered_at": "2018-01-04",
+    "z": 2.517386
+   },
+   {
+    "effect": 0.047470359,
+    "id": "ts30@0",
+    "order": 30,
+    "registered_at": "2018-01-22",
+    "z": 2.527546
+   },
+   {
+    "effect": -0.017188243,
+    "id": "ts365*dau30",
+    "order": 31,
+    "registered_at": "2018-03-12",
+    "z": -2.503944
+   },
+   {
+    "effect": 0.016909018,
+    "id": "nhay2*dau365",
+    "order": 32,
+    "registered_at": "2018-05-19",
+    "z": 2.534323
+   },
+   {
+    "effect": 0.016559769,
+    "id": "cham_db*cung_thu",
+    "order": 33,
+    "registered_at": "2018-05-20",
+    "z": 2.51605
+   },
+   {
+    "effect": -0.016539523,
+    "id": "tong_truoc*cung_thu",
+    "order": 34,
+    "registered_at": "2018-05-21",
+    "z": -2.514443
+   },
+   {
+    "effect": 0.016266846,
+    "id": "lag2*cham_truoc",
+    "order": 35,
+    "registered_at": "2018-07-01",
+    "z": 2.531521
+   },
+   {
+    "effect": 0.042043819,
+    "id": "cung_thu@4",
+    "order": 36,
+    "registered_at": "2018-07-27",
+    "z": 2.509984
+   },
+   {
+    "effect": -0.016089985,
+    "id": "nhay2*lon",
+    "order": 37,
+    "registered_at": "2018-08-13",
+    "z": -2.524846
+   },
+   {
+    "effect": -0.01512165,
+    "id": "lag3*tong30",
+    "order": 38,
+    "registered_at": "2018-10-29",
+    "z": -2.505772
+   },
+   {
+    "effect": 0.039351648,
+    "id": "dau90@5",
+    "order": 39,
+    "registered_at": "2018-12-01",
+    "z": 2.504324
+   },
+   {
+    "effect": 0.039133441,
+    "id": "bo_db@1",
+    "order": 40,
+    "registered_at": "2018-12-18",
+    "z": 2.523424
+   },
+   {
+    "effect": 0.01453114,
+    "id": "ts7*duoi_truoc",
+    "order": 41,
+    "registered_at": "2019-01-30",
+    "z": 2.515609
+   },
+   {
+    "effect": 0.014412303,
+    "id": "dau_truoc*tong30",
+    "order": 42,
+    "registered_at": "2019-02-15",
+    "z": 2.508486
+   },
+   {
+    "effect": 0.037584587,
+    "id": "bong@6",
+    "order": 43,
+    "registered_at": "2019-03-24",
+    "z": 2.508613
+   },
+   {
+    "effect": -0.014222898,
+    "id": "ts90*dau30",
+    "order": 44,
+    "registered_at": "2019-03-31",
+    "z": -2.523593
+   },
+   {
+    "effect": 0.014399188,
+    "id": "nhay2*duoi_truoc",
+    "order": 45,
+    "registered_at": "2019-04-22",
+    "z": 2.541691
+   },
+   {
+    "effect": -0.014107592,
+    "id": "nhay2*ngay_thang",
+    "order": 46,
+    "registered_at": "2019-05-28",
+    "z": -2.527701
+   },
+   {
+    "effect": -0.013030125,
+    "id": "ts365*lag3",
+    "order": 47,
+    "registered_at": "2019-10-27",
+    "z": -2.511538
+   },
+   {
+    "effect": -0.013047905,
+    "id": "tong30*ngay_thang",
+    "order": 48,
+    "registered_at": "2019-11-17",
+    "z": -2.534083
+   },
+   {
+    "effect": 0.012827338,
+    "id": "nhay2*dau_truoc",
+    "order": 49,
+    "registered_at": "2020-01-18",
+    "z": 2.509901
+   },
+   {
+    "effect": -0.01324177,
+    "id": "gan*nhay2",
+    "order": 50,
+    "registered_at": "2020-01-21",
+    "z": -2.593731
+   },
+   {
+    "effect": 0.012521996,
+    "id": "lag3*ngay_thang",
+    "order": 51,
+    "registered_at": "2020-02-10",
+    "z": 2.501455
+   },
+   {
+    "effect": -0.012810828,
+    "id": "gan_nhip*nhay2",
+    "order": 52,
+    "registered_at": "2020-02-17",
+    "z": -2.529547
+   },
+   {
+    "effect": 0.012440419,
+    "id": "lag7*tong30",
+    "order": 53,
+    "registered_at": "2020-03-06",
+    "z": 2.506088
+   },
+   {
+    "effect": -0.012606985,
+    "id": "gan_dinh*nhay2",
+    "order": 54,
+    "registered_at": "2020-03-10",
+    "z": -2.508188
+   },
+   {
+    "effect": 0.012427978,
+    "id": "lon*cau",
+    "order": 55,
+    "registered_at": "2020-03-14",
+    "z": 2.510236
+   },
+   {
+    "effect": 0.012487619,
+    "id": "ts7*roi",
+    "order": 56,
+    "registered_at": "2020-03-15",
+    "z": 2.523117
+   },
+   {
+    "effect": 0.033589905,
+    "id": "lag7@5",
+    "order": 57,
+    "registered_at": "2020-03-28",
+    "z": 2.577027
+   },
+   {
+    "effect": 0.0314739,
+    "id": "cau@6",
+    "order": 58,
+    "registered_at": "2020-10-04",
+    "z": 2.538873
+   },
+   {
+    "effect": -0.01154125,
+    "id": "bong*dau30",
+    "order": 59,
+    "registered_at": "2020-12-12",
+    "z": -2.517316
+   },
+   {
+    "effect": 0.011539969,
+    "id": "nhay2*cham_truoc",
+    "order": 60,
+    "registered_at": "2021-01-03",
+    "z": 2.500554
+   },
+   {
+    "effect": 0.011228068,
+    "id": "ts365*duoi30",
+    "order": 61,
+    "registered_at": "2021-03-19",
+    "z": 2.512805
+   },
+   {
+    "effect": -0.027623647,
+    "id": "tong_truoc@0",
+    "order": 62,
+    "registered_at": "2022-01-24",
+    "z": -2.523145
+   },
+   {
+    "effect": -0.010202817,
+    "id": "dau30*bo_db",
+    "order": 63,
+    "registered_at": "2022-04-18",
+    "z": -2.512505
+   },
+   {
+    "effect": 0.010272966,
+    "id": "ts365*nhay2",
+    "order": 64,
+    "registered_at": "2022-05-12",
+    "z": 2.508287
+   },
+   {
+    "effect": -0.010076597,
+    "id": "roi*cham_tong_db",
+    "order": 65,
+    "registered_at": "2022-07-07",
+    "z": -2.525228
+   },
+   {
+    "effect": 0.00961027,
+    "id": "bong*tong30",
+    "order": 66,
+    "registered_at": "2023-01-07",
+    "z": 2.50181
+   },
+   {
+    "effect": -0.009248177,
+    "id": "lag2*duoi30",
+    "order": 67,
+    "registered_at": "2023-08-24",
+    "z": -2.51314
+   },
+   {
+    "effect": 0.009188496,
+    "id": "ts7*dau90",
+    "order": 68,
+    "registered_at": "2023-09-19",
+    "z": 2.508762
+   },
+   {
+    "effect": -0.009151557,
+    "id": "ke_can*cau",
+    "order": 69,
+    "registered_at": "2023-09-22",
+    "z": -2.500034
+   },
+   {
+    "effect": 0.00919126,
+    "id": "ts7*dau365",
+    "order": 70,
+    "registered_at": "2023-10-09",
+    "z": 2.51859
+   },
+   {
+    "effect": -0.008945637,
+    "id": "lag3*tong_truoc",
+    "order": 71,
+    "registered_at": "2024-02-15",
+    "z": -2.505769
+   },
+   {
+    "effect": 0.008911575,
+    "id": "lag2*dau365",
+    "order": 72,
+    "registered_at": "2024-03-25",
+    "z": 2.512922
+   },
+   {
+    "effect": 0.008698423,
+    "id": "cham_db*ngay_thang",
+    "order": 73,
+    "registered_at": "2024-09-27",
+    "z": 2.529088
+   },
+   {
+    "effect": 0.022157946,
+    "id": "roi@6",
+    "order": 74,
+    "registered_at": "2025-03-30",
+    "z": 2.501396
+   },
+   {
+    "effect": 0.021518221,
+    "id": "lag3@2",
+    "order": 75,
+    "registered_at": "2025-10-22",
+    "z": 2.510172
+   },
+   {
+    "effect": -0.008035498,
+    "id": "ts90*dau90",
+    "order": 76,
+    "registered_at": "2026-01-12",
+    "z": -2.504873
+   },
+   {
+    "effect": 0.007959684,
+    "id": "lag7*dau90",
+    "order": 77,
+    "registered_at": "2026-03-24",
+    "z": 2.504229
+   },
+   {
+    "effect": 0.020544522,
+    "id": "dau365@5",
+    "order": 78,
+    "registered_at": "2026-10-17",
+    "z": 2.512655
+   }
+  ]
+ },
+ "launched_on": "2026-12-22",
+ "retired": [],
+ "through": "2026-12-23",
+ "version": 1
+}

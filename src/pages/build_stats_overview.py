@@ -12,6 +12,7 @@ from core.xsmb_domain import LOTO_BASELINE_RATE
 from stats.special_trend import POSITIONS
 from pages.build_stat_pages import load_draws
 from web import hub_ui as ui
+from web.hub_ui import card, kpi
 from web.evidence_catalog import values_block
 from web.page_output import write_page
 from web.ui_theme import app_shell_close, app_shell_open, write_stylesheet
@@ -165,19 +166,6 @@ def bars(counts: list[int], expected: float, *, label: str, width: int = 300, he
     parts.append(f'<line class="app-hub-bar-expected" x1="0" y1="{y_exp}" x2="{width}" y2="{y_exp}"/>')
     return (f'<svg class="app-hub-bars" viewBox="0 0 {width} {height}" role="img" aria-label="{h(label)}">'
             + "".join(parts) + "</svg>")
-
-
-def kpi(label: str, value: str, sub: str, *, tone: str = "") -> str:
-    return (f'<div class="app-hub-kpi" data-tone="{h(tone)}"><p class="app-hub-kicker">{h(label)}</p>'
-            f'<p class="app-hub-kpi-value">{value}</p><p class="app-hub-note" data-evidence-split>{h(sub)}</p></div>')
-
-
-def card(title: str, body: str, *, href: str = "", link_label: str = "Xem bảng đầy đủ", ident: str = "",
-         wide: bool = False) -> str:
-    attr = f' id="{h(ident)}"' if ident else ""
-    span = ' data-wide="true"' if wide else ""
-    link = ui.link(href, link_label) if href else ""
-    return f'<article class="app-hub-card"{attr}{span}><header><h4>{h(title)}</h4>{link}</header>{body}</article>'
 
 
 def family_link(page: str, kind: str) -> str:

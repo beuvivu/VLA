@@ -256,7 +256,7 @@ def prospective(dates: tuple[date, ...], log_lr: np.ndarray, registry_path: Path
         rows.append({"date": key, "version": version, "log_e": f"{float(value):.9f}", "log_e_total": f"{total:.9f}"})
     atomic_write_text(registry_path, json.dumps(registry, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
     atomic_write_text(ledger_path, _ledger_text(others + rows))
-    log10_e = total / math.log(10)
+    log10_e = (float(rows[-1]["log_e_total"]) if rows else 0.0) / math.log(10)
     return {
         "version": version,
         "registered_on": current["registered_on"],
