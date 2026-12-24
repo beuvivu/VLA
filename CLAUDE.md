@@ -163,7 +163,11 @@ Bộ đọc CSV mặc định của pandas ≥ 3.1 đúng từng bit nên không
 (`tests/core/test_csv_float_round_trip.py`).
 Mắt xích giữa workflow (tên `workflow_run`, tệp gọi qua API, không vòng) và bản đồ
 `documentation/operations/workflow-map.md` dựng bằng `scripts/ops/workflow_map.py --write`;
-`tests/repo/test_workflow_map.py` canh. Dựng lại trang Vietlott mà chỉ đổi giờ dựng thì KHÔNG commit
+`tests/repo/test_workflow_map.py` canh. `overdue-alarm.yml` (24-12-2026) chạy hai lượt mỗi ngày và đỏ khi một trong mười sổ
+kết quả thiếu kỳ đã quay quá 12 giờ, hoặc khi một workflow có `cron` đỏ từ ba lượt liền và 12 giờ chưa có lượt xanh
+(`scripts/ops/check_overdue.py`). Sổ kết quả mới thì thêm vào `ledger_findings`; workflow mới có `cron` được canh sẵn. Đừng nới
+ngưỡng cho hết đỏ: phát lại sáu tuần lịch sử thật không có lần báo nhầm nào
+(`documentation/qa/2026-12-24-bao-dong-qua-han.md`). Dựng lại trang Vietlott mà chỉ đổi giờ dựng thì KHÔNG commit
 (`scripts/web/stamp_only_change.py`).
 
 ## Khung ứng dụng

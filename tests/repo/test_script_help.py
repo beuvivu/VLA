@@ -57,6 +57,7 @@ def pristine_copy(tmp_path_factory: pytest.TempPathFactory) -> Path:
     skip = shutil.ignore_patterns("__pycache__")
     shutil.copytree(ROOT / "scripts", root / "scripts", ignore=skip)
     shutil.copytree(ROOT / "src", root / "src", ignore=skip)
+    shutil.copytree(ROOT / "vietlott" / "src", root / "vietlott" / "src", ignore=skip)
     return root
 
 
