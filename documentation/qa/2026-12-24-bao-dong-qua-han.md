@@ -21,6 +21,7 @@ của lượt.
 | Sổ XSMB | thiếu kỳ đã quay quá 12 giờ | `core.time_policy.latest_complete_draw_date` (bỏ ngày nghỉ) |
 | Sổ Miền Trung, Miền Nam | thiếu ngày đã quay quá 12 giờ | `core.regional_domain.required_date` |
 | Bảy sản phẩm Vietlott | thiếu kỳ đã quay quá 12 giờ, Lotto 5/35 đếm đủ hai kỳ mỗi ngày | `vlm.updates.schedule.overdue` (bỏ hai ngày Tết) |
+| Cả mười sổ trên | ngày cuối ở sau hôm nay, tức sổ ghi sai ngày (một ngày sai như thế làm sổ thiếu kỳ trông như đủ) | giờ Việt Nam |
 | Mọi workflow có `cron` | từ ba lượt đỏ liền trên `main` và ít nhất 12 giờ chưa có lượt xanh | API lượt chạy của GitHub |
 
 - Lượt bị huỷ hoặc đang chạy không tính, cũng không ngắt chuỗi đỏ.
@@ -59,9 +60,15 @@ quả sạch một cách sai. Số ở trên lấy từ bản clone đủ sáu t
 
 ## 5. Phép kiểm
 
-`tests/repo/test_overdue_alarm.py`: 27 phép, gồm biên hạn của từng sổ tới từng phút, kỳ nghỉ Tết 2027, chuỗi đỏ, GitHub im
-lặng và GitHub từ chối, quyền của workflow, và đúng bộ thư viện mà workflow cài. 37 đột biến đều đỏ. Hai lỗi tìm được khi
-viết: `TimeoutError` có thông điệp rỗng nên mất mạng mà không có cảnh báo; dòng nạp bù ngày cũ chưa có phép kiểm.
+`tests/repo/test_overdue_alarm.py`: 32 phép, gồm biên hạn của từng sổ tới từng phút, sổ mất tệp, sổ ghi sai ngày, kỳ nghỉ Tết
+2027, chuỗi đỏ, GitHub im lặng và GitHub từ chối, quyền của workflow, và đúng bộ thư viện mà workflow cài. 47 đột biến đều đỏ.
+
+Lỗi tìm được khi viết và khi rà soát PR:
+
+- `TimeoutError` có thông điệp rỗng nên mất mạng mà không có cảnh báo; dòng nạp bù ngày cũ chưa có phép kiểm.
+- Mất tệp kết quả Vietlott thì lượt chạy dừng giữa chừng thay vì nêu tên bảy sản phẩm.
+- Phép kiểm bộ thư viện đếm cả thứ Python nạp sẵn lúc khởi động, nên xanh ở máy viết mà đỏ trên runner có `setuptools`. Nay nó
+  chỉ đếm thứ kịch bản nạp thêm.
 
 ## 6. Giới hạn
 

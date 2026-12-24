@@ -85,13 +85,34 @@ def test_a_missing_ledger_is_overdue_instead_of_unknown(tmp_path: Path) -> None:
     assert late(root, "2026-12-24T08:00") == ["Sổ XSMB", "Sổ Vietlott max3d"]
 
 
+def test_a_lost_vietlott_file_names_every_product_it_held(tmp_path: Path) -> None:
+    root = ledgers(tmp_path)
+    (root / "vietlott/data/results/results.jsonl").unlink()
+    assert late(root, "2026-12-24T08:00") == [f"Sổ Vietlott {game}" for game in PRODUCTS]
+
+
+@pytest.mark.parametrize("ledger, subject", [
+    ({"xsmb": "2027-01-03"}, "Sổ XSMB"), ({"mn": "2026-12-25"}, "Sổ Miền Nam"), ({"mega645": ("2026-12-25", 1)}, "Sổ Vietlott mega645"),
+])
+def test_a_ledger_dated_after_today_is_not_taken_for_a_complete_one(tmp_path: Path, ledger: dict, subject: str) -> None:
+    root = ledgers(tmp_path, **ledger)
+    (finding,) = [item for item in alarm.ledger_findings(root, at("2026-12-24T08:00")) if item.alarm]
+    assert finding.subject == subject and "ở sau hôm nay (2026-12-24)" in finding.detail
+
+
+def test_a_draw_of_today_is_never_called_a_future_one(tmp_path: Path) -> None:
+    root = ledgers(tmp_path, xsmb="2026-12-24", mt="2026-12-24", mn="2026-12-24", keno=("2026-12-24", 9), bingo18=("2026-12-24", 9))
+    assert [late(root, f"2026-12-24T{clock}") for clock in ("06:10", "07:23", "19:23")] == [[], [], []]
+
+
 def test_the_tet_break_is_not_an_overdue_draw(tmp_path: Path) -> None:
-    root = ledgers(tmp_path, xsmb="2027-02-04", mt="2027-02-09", mn="2027-02-09",
-                   mega645=("2027-02-03", 1), power655=("2027-02-04", 1), lotto535=("2027-02-09", 2),
-                   max3d=("2027-02-03", 1), max3dpro=("2027-02-04", 1), keno=("2027-02-09", 9), bingo18=("2027-02-09", 9))
-    assert late(root, "2027-02-07T20:00") == []
-    assert late(root, "2027-02-09T20:00") == ["Sổ Vietlott mega645", "Sổ Vietlott max3d"]
-    assert late(root, "2027-02-10T06:40") == [
+    def on(day: str) -> Path:
+        return ledgers(tmp_path, xsmb="2027-02-04", mt=day, mn=day, mega645=("2027-02-03", 1), power655=("2027-02-04", 1),
+                       lotto535=(day, 2), max3d=("2027-02-03", 1), max3dpro=("2027-02-04", 1), keno=(day, 9), bingo18=(day, 9))
+
+    assert late(on("2027-02-07"), "2027-02-07T20:00") == []
+    assert late(on("2027-02-09"), "2027-02-09T20:00") == ["Sổ Vietlott mega645", "Sổ Vietlott max3d"]
+    assert late(on("2027-02-09"), "2027-02-10T06:40") == [
         "Sổ XSMB", "Sổ Vietlott mega645", "Sổ Vietlott power655", "Sổ Vietlott max3d", "Sổ Vietlott max3dpro"]
 
 
@@ -239,10 +260,12 @@ def test_the_workflow_installs_every_package_the_script_loads() -> None:
     assert installed == {"numpy", "pyyaml"}
     probe = (
         "import runpy, sys\n"
+        "before = set(sys.modules)\n"
         "runpy.run_path('scripts/ops/check_overdue.py', run_name='kiem')\n"
+        "names = {k.split('.')[0] for k in set(sys.modules) - before}\n"
         "import importlib.metadata as m\n"
         "owners = m.packages_distributions()\n"
-        "print(sorted({d.lower() for name in {k.split('.')[0] for k in sys.modules} for d in owners.get(name, ())}))\n"
+        "print(sorted({d.lower() for name in names for d in owners.get(name, ())}))\n"
     )
     loaded = subprocess.run([sys.executable, "-c", probe], cwd=ROOT, capture_output=True, text=True, check=True,
                             env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(ROOT / "scripts" / "ops"), "PYTHONDONTWRITEBYTECODE": "1"})

@@ -46,6 +46,8 @@ def last_csv_date(path: Path) -> date | None:
 
 
 def last_vietlott_draws(path: Path) -> dict[str, tuple[str, int]]:
+    if not path.exists():
+        return {}
     seen: dict[str, tuple[str, set[int]]] = {}
     with path.open(encoding="utf-8") as handle:
         for line in handle:
@@ -59,20 +61,27 @@ def last_vietlott_draws(path: Path) -> dict[str, tuple[str, int]]:
     return {game: (day, len(draws)) for game, (day, draws) in seen.items()}
 
 
+def ledger_finding(subject: str, last: date | None, late: bool, today: date, have: str, due: str) -> Finding:
+    if last is not None and last > today:
+        return Finding(subject, True, f"{have}, ở sau hôm nay ({today}): sổ ghi sai ngày")
+    return Finding(subject, late, f"{have}, phải có {due}")
+
+
 def ledger_findings(root: Path, now: datetime, grace: timedelta = GRACE) -> list[Finding]:
-    then = (now - grace).astimezone(VIETNAM_TZ)
+    today, then = now.astimezone(VIETNAM_TZ).date(), (now - grace).astimezone(VIETNAM_TZ)
     daily = [("Sổ XSMB", root / "data" / "xsmb.csv", latest_complete_draw_date(now=then))]
     daily += [(f"Sổ {name}", root / "data" / "regions" / f"xs{code}.csv", required_date(then)) for code, name in REGIONS.items()]
     out = []
     for subject, path, due in daily:
         last = last_csv_date(path)
-        out.append(Finding(subject, last is None or last < due,
-                           f"kỳ cuối {last or 'không có'}, phải có kỳ {due}"))
+        out.append(ledger_finding(subject, last, last is None or last < due, today,
+                                  f"kỳ cuối {last or 'không có'}", f"kỳ {due}"))
     draws = last_vietlott_draws(root / "vietlott" / "data" / "results" / "results.jsonl")
     for product in LIVE_PRODUCTS:
         last_day, count = draws.get(product, (None, 0))
         late, due_slot = overdue(product, then, last_day, count)
-        out.append(Finding(f"Sổ Vietlott {product}", late, f"ngày cuối {last_day or 'không có'} ({count} kỳ), phải có {due_slot}"))
+        out.append(ledger_finding(f"Sổ Vietlott {product}", date.fromisoformat(last_day) if last_day else None, late, today,
+                                  f"ngày cuối {last_day or 'không có'} ({count} kỳ)", due_slot))
     return out
 
 
