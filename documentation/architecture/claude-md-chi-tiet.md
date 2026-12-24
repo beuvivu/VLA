@@ -21,9 +21,10 @@ z = −2,18); `validate_cau_keo_domain` canh `prob` đúng bằng bản đã co.
 (trọng số, hiệu chỉnh, xếp chồng) và bảng đóng góp thành phần gọi
 `availability_from_history_day(..., current_policy=True)`.
 Đổi định nghĩa một thành phần thì tăng `ensemble_components.COMPONENT_POLICY`, đừng viết lại sổ.
-Tác tử mẫu hình của hệ ba tác tử XSMB (`forecast.xsmb_agents.algorithms.pattern`) dùng CÙNG luật từ 20-10-2026:
-`trust = model_trust(s)`, s là kỹ năng so với nền trên 30 kỳ thẩm định cuối; định nghĩa 1 trộn cố định
-20% mạng dù logloss thẩm định Đặc Biệt kém nền. Mỗi định nghĩa một SỔ: họ `online.AGENT_RECIPE` =
+Hệ ba tác tử XSMB (`forecast.xsmb_agents.algorithms`) dùng CÙNG luật: mạng từ 20-10-2026 (30 kỳ thẩm định cuối; định nghĩa 1
+trộn cố định 20% mạng dù logloss thẩm định Đặc Biệt kém nền), tần suất và Markov từ 25-12-2026 (365 kỳ, mỗi kỳ chỉ đọc kỳ trước
+nó). Trước đó hai tác tử ấy phát thẳng số thô: đi tiến 3 000 kỳ kém nền ở cả hai chế độ (Đặc Biệt z = −3,46 và −5,22), mà số
+Đặc Biệt đứng đầu vẫn in trung bình 1,32% và 1,84%. Mỗi định nghĩa một SỔ: họ `online.AGENT_RECIPE` =
 `xsmb_three_agents_v<AGENT_POLICY>`; sổ họ cũ được `retire_superseded_ledgers` CẤT NGUYÊN thành
 `data/forecast/online/agents_<mode>.<họ>.json` (không chấm lại) và sổ mới bắt đầu rỗng, để Hedge, bước chọn
 η/độ quên và cổng đề bạt không thừa hưởng điểm của bộ dự báo khác. Đổi định nghĩa tác tử thì tăng

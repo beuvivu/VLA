@@ -737,8 +737,10 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         ]), [
             _sec_heading("Hệ tự học", "Hệ tự học ba tác tử XSMB", _ev([_ket_qua(f), _cham(f)], [
                 "Chỉ dùng kết quả trước ngày đích: tần suất cấp tiên nghiệm cho Bayes/Markov/đồ thị trễ; mạng hai tầng đọc đặc trưng chuỗi và ngữ cảnh quá khứ.",
+                "Mỗi tác tử phát độ tin × điểm thô + (1 − độ tin) × mức nền; độ tin = clip(20·s, 0, 1), s là kỹ năng thẩm định so với mức nền.",
                 "Trọng số Hedge học từ Brier của dự báo thật đã đóng băng; η và độ quên chọn bằng replay chỉ các kỳ đã có kết quả.",
                 "Xác suất công bố giữ nguyên; xác suất ứng viên = tổng xác suất các tác tử theo trọng số. Hai cột có vai trò riêng.",
+                "Năm số xếp theo phần của ba tác tử, không tính xác suất đang công bố; phần ấy bằng nhau thì xếp theo điểm thô.",
                 "Khoảng hiệu chuẩn là xấp xỉ theo nhóm xác suất và SE khối 7 kỳ sau ít nhất 60 kỳ; không phải bảo đảm riêng từng con.",
             ])),
             _sec_heading("Kết luận cho kỳ kế tiếp", "Kết luận cho kỳ kế tiếp", _ev([_NULL, _ket_qua(f)], [

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+from datetime import date
 from pathlib import Path
 
 from core.atomic_io import atomic_write_text
@@ -355,28 +356,53 @@ def digit_sum_card(report: dict) -> str:
     )
 
 
-def _pattern_trust_note(item: dict) -> str:
-    pattern = item.get("diagnostics", {}).get("pattern", {})
-    if item.get("agent_policy", 1) < 2 or pattern.get("status") != "fitted":
+def _version(family: str) -> str:
+    return html.escape(family.rsplit("_v", 1)[-1])
+
+
+def _ledger_note(item: dict) -> str:
+    past = item["retired_definitions"]
+    since = date.fromisoformat(item["first_target"]).strftime("%d/%m/%Y")
+    before = (f" Bản {_version(past[-1]['family'])} đã chấm {_count(past[-1]['draws'])} kỳ; kết quả nằm trong phần chi tiết."
+              if past else "")
+    return f'<p class="ui-muted" data-agent-ledger>Bản {item["agent_policy"]}, chấm từ kỳ {since}.{before}</p>'
+
+
+def _trust_table(item: dict, labels: dict[str, str], layers: tuple[str, ...]) -> str:
+    rows = []
+    for name in layers:
+        info = item["diagnostics"][name]
+        skill = info.get("validation_skill", {})
+        rows.append([html.escape(labels[name]), _pct(info["trust"], 1), _count(info.get("validation_draws", 0)),
+                     _pct(skill.get("logloss"), 3), _pct(skill.get("brier"), 3)])
+    return (_table(["Tác tử", "Độ tin", "Kỳ thẩm định", "Kỹ năng logloss", "Kỹ năng Brier"], rows,
+                   numeric="app-agent-trust ui-r2 ui-r3 ui-r4 ui-r5")
+            + '<p class="ui-muted">Mỗi tác tử chỉ được tin theo kỹ năng thẩm định so với mức nền: '
+              'độ tin = clip(20·s, 0, 1). Kỹ năng không dương thì tác tử phát đúng mức nền.</p>')
+
+
+def _retired_table(item: dict, labels: dict[str, str]) -> str:
+    past = item["retired_definitions"]
+    if not past:
         return ""
-    skill = pattern["validation_skill"]
-    measured = item["confidence_matrix"].get("pattern", {})
-    return ('<p class="ui-muted">Mạng mẫu hình chỉ được tin theo kỹ năng thẩm định so với mức nền '
-            f'(độ tin = clip(20·s, 0, 1)): kỹ năng logloss {_pct(skill["logloss"], 3)}, '
-            f'Brier {_pct(skill["brier"], 3)} trên {pattern["validation_draws"]} kỳ, độ tin '
-            f'{_pct(pattern["trust"], 1)}. Kỹ năng không dương thì tác tử phát đúng mức nền. '
-            f'{measured.get("draws") or 0} kỳ đã chấm theo định nghĩa này '
-            '(sổ riêng từ 20-10-2026).</p>')
+    names = ("statistical", "probabilistic", "pattern", "constant")
+    rows = [[f"Bản {_version(row['family'])}", _count(row["draws"]),
+             *(_num(row["logloss"][name], 5) for name in names)] for row in past]
+    return (_table(["Bản cũ", "Số kỳ", *(labels[name] for name in names)], rows,
+                   numeric="app-agent-retired ui-r2 ui-r3 ui-r4 ui-r5 ui-r6")
+            + '<p class="ui-muted">Logloss của các bản cũ; thấp hơn mức nền mới là có kỹ năng. '
+              'Mỗi bản mới mở một sổ mới; sổ cũ được cất nguyên và không chấm lại.</p>')
 
 
 def agents_card(report: dict | None, *, target_date: str) -> str:
     if report is None or report.get("target_date") != target_date:
         return '<p class="ui-muted">Đang chờ báo cáo ba tác tử đúng kỳ dự báo.</p>'
-    from forecast.xsmb_agents.algorithms import LABELS
+    from forecast.xsmb_agents.algorithms import LABELS, LAYERS
 
     parts = ['<p class="ui-muted">Ba tác tử đang chạy và tự học song song. '
              'Cột <b>công bố</b> là xác suất đang dùng; cột <b>ứng viên</b> là tổ hợp mới '
-             'đang được kiểm. Xác suất trúng không phải xác suất mô hình đúng.</p>']
+             'đang được kiểm. Năm số của mỗi phần do ba tác tử tự xếp, không tính xác suất đang công bố. '
+             'Khi chưa tác tử nào được tin, chúng xếp theo điểm thô; điểm thô không làm xác suất tăng.</p>']
     for mode in ("de", "loto"):
         item = report["modes"][mode]
         rows, explanations = [], []
@@ -395,6 +421,7 @@ def agents_card(report: dict | None, *, target_date: str) -> str:
             explanations.append(detail)
         tuning = item["tuning"]
         parts.append(f'<h3>Hệ tự học · {html.escape(mode_label(mode))} · {item["n_settled"]} kỳ đã chấm</h3>')
+        parts.append(_ledger_note(item))
         parts.append(_table(["Số", "Xác suất công bố", "Xác suất ứng viên"], rows,
                             numeric="app-agent-picks ui-r2 ui-r3"))
         parts.extend(explanations)
@@ -409,7 +436,7 @@ def agents_card(report: dict | None, *, target_date: str) -> str:
                      f'độ quên = {_num(tuning["discount"], 2)}. '
                      f'{len(item["knowledge"]["similar_contexts"])} ngữ cảnh tương tự đã truy xuất. '
                      'Brier/logloss càng thấp càng tốt. Dấu — là chưa có kết quả tiến cứu.</p>'
-                     + _pattern_trust_note(item) + '</details>')
+                     + _trust_table(item, LABELS, LAYERS) + _retired_table(item, LABELS) + '</details>')
     parts.append('<p><a class="ui-link" href="assets/xsmb-agents.json" download>'
                  'Tải xác suất và căn cứ của cả 100 số</a></p>')
     return "".join(parts)
