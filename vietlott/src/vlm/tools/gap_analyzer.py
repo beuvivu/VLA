@@ -13,12 +13,14 @@ from pathlib import Path
 from typing import Any, Iterable
 from vlm.database.schema import DrawRecord, VN, game_code, SQLRepository, DuckRepository, _merge, _merge_metadata
 from vietlott_engine.core.exceptions import SourceError
+from vietlott_engine.core.products import ProductCode
+from vietlott_engine.forecast.schedule import WEEKLY, draws_on
 from vietlott_engine.paths import enter_project
 
 SEED_FILES={"mega645":"power645.jsonl","power655":"power655.jsonl","lotto535":"power535.jsonl",
             "max3d":"max3d.jsonl","max3dplus":"max3d.jsonl","max3dpro":"max3d_pro.jsonl",
             "keno":"keno.jsonl.gz","bingo18":"bingo18.jsonl.gz","max4d":"max4d.jsonl"}
-WEEKLY={"mega645":(2,4,6),"power655":(1,3,5),"max3d":(0,2,4),"max3dplus":(0,2,4),"max3dpro":(1,3,5)}
+SCHEDULED={**{code.value:code for code in WEEKLY},"max3dplus":ProductCode.MAX3D}
 
 
 @dataclass
@@ -134,14 +136,14 @@ def analyze_game(game: str, rows: Iterable[dict[str,Any] | DrawRecord], *,
         if 0<index<len(ids): hints.append(seen[ids[index]][0].date().isoformat())
         if hints:
             report.date_hints[str(missing)]=list(dict.fromkeys(hints))
-    if as_of and report.last_date and g in (*WEEKLY,"lotto535"):
+    if as_of and report.last_date and g in (*SCHEDULED,"lotto535"):
         now=(as_of if as_of.tzinfo else as_of.replace(tzinfo=VN)).astimezone(VN)
         last_day=date.fromisoformat(report.last_date)
         day=last_day if g=="lotto535" else last_day+timedelta(days=1)
         last_time=max(dates)
         last_day_records=[seen[i] for i in ids if seen[i][0].date()==last_day]
         while day<=now.date():
-            times=[time(13),time(21)] if g=="lotto535" else [time(18)] if day.weekday() in WEEKLY[g] else []
+            times=[time(13),time(21)] if g=="lotto535" else [time(18)] if draws_on(SCHEDULED[g],day) else []
             for t in times:
                 planned=datetime.combine(day,t,VN)
                 if day==last_day:

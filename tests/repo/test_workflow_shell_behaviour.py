@@ -16,6 +16,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
 REAL_DATE = shutil.which("date")
+LAST_BEFORE_TET = "2026-02-15"
+TET = ("2026-02-16", "2026-02-17", "2026-02-18", "2026-02-19")
+FIRST_AFTER_TET = "2026-02-20"
 
 pytestmark = pytest.mark.skipif(
     shutil.which("bash") is None or shutil.which("git") is None or REAL_DATE is None,
@@ -111,6 +114,7 @@ class LiveHarness:
             "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
             "TZ": "Asia/Ho_Chi_Minh",
             "FAKE_DIR": str(self.tmp),
+            "PYTHONPATH": str(ROOT / "src"),
             "GITHUB_OUTPUT": str(self.tmp / "output"),
             "RUNNER_TEMP": str(self.tmp),
             "POLL_SECONDS": "15",
@@ -140,9 +144,8 @@ class LiveHarness:
         ]
 
 
-def _vn(hhmmss: str) -> datetime:
-    h, m, s = (int(x) for x in (hhmmss + ":00")[:8].split(":"))
-    return datetime(2026, 9, 25, h, m, s, tzinfo=VN)
+def _vn(hhmmss: str, day: str = "2026-09-25") -> datetime:
+    return datetime.fromisoformat(f"{day}T{(hhmmss + ':00')[:8]}").replace(tzinfo=VN)
 
 
 @pytest.fixture
@@ -204,6 +207,161 @@ def test_live_poll_still_polls_while_the_canonical_ledger_ends_yesterday(live: L
     assert result.returncode == 0, result.stderr[-600:]
     assert live.polls(), "sổ chuẩn chưa có kỳ hôm nay mà bước không thăm dò"
     assert "verified=true" in live.output()
+
+
+@pytest.mark.parametrize("day", [TET[0], TET[-1]])
+@pytest.mark.parametrize("start", ["15:00:00", "18:20:00", "18:44:59", "19:30:00", "23:50:00"])
+@pytest.mark.parametrize("status", ["waiting", "partial"])
+def test_a_registered_holiday_is_probed_once_and_never_published(
+    live: LiveHarness, day: str, start: str, status: str
+) -> None:
+    result = live.run(_vn(start, day), statuses=[status], canonical_latest=LAST_BEFORE_TET)
+
+    assert result.returncode == 0, result.stderr[-600:]
+    polls = live.polls()
+    assert len(polls) == 1, "ngày nghỉ chỉ cần một lượt thăm dò, không giữ runner cả giờ"
+    assert (polls[0][0].hour, polls[0][0].minute) >= (18, 45), "thăm dò trước giờ quay xong thì không biết gì"
+    assert live.lines("pushes") == [], "không đè bảng kết quả kỳ trước bằng ảnh chụp rỗng"
+    assert "verified=false" in live.output()
+    assert "::notice::" in result.stdout
+
+
+@pytest.mark.parametrize("status", ["complete_verified", "complete_provisional", "complete_conflict"])
+def test_a_new_draw_on_a_registered_holiday_turns_the_run_red(live: LiveHarness, status: str) -> None:
+    result = live.run(_vn("18:20", TET[1]), statuses=[status], canonical_latest=LAST_BEFORE_TET)
+
+    assert result.returncode == 1
+    assert "::error::" in result.stdout
+    assert TET[1] in result.stdout
+    assert live.lines("pushes") == []
+    assert "verified=true" not in live.output()
+
+
+@pytest.mark.parametrize("day", [LAST_BEFORE_TET, FIRST_AFTER_TET])
+def test_the_days_around_the_break_are_polled_from_the_usual_minute(live: LiveHarness, day: str) -> None:
+    result = live.run(_vn("18:00", day), statuses=["live", "complete_verified"], canonical_latest="2026-02-14")
+
+    assert result.returncode == 0, result.stderr[-600:]
+    first = live.polls()[0][0]
+    assert (first.hour, first.minute) == (18, 8)
+    assert "verified=true" in live.output()
+
+
+def _run_gate(tmp: Path, now: datetime, *, latest: str) -> tuple[subprocess.CompletedProcess[str], str]:
+    harness = LiveHarness(tmp)
+    (tmp / "clock").write_text(str(int(now.timestamp())), encoding="utf-8")
+    (tmp / "data").mkdir()
+    (tmp / "data/xsmb.csv").write_text(f"date,special\n{latest},12345\n", encoding="utf-8")
+    (tmp / "output").write_text("", encoding="utf-8")
+    step = _step("daily_update.yml", "collect", "gate")
+    script = tmp / "gate.sh"
+    script.write_text(step["run"], encoding="utf-8")
+    result = subprocess.run(
+        _shell_command(step, script), cwd=tmp,
+        env={**os.environ, "PATH": f"{harness.bin}{os.pathsep}{os.environ['PATH']}",
+             "TZ": "Asia/Ho_Chi_Minh", "FAKE_DIR": str(tmp), "PYTHONPATH": str(ROOT / "src"),
+             "GITHUB_OUTPUT": str(tmp / "output"), "WINDOW_START": "18:15",
+             "MAX_WAIT_MINUTES": str(step["env"]["MAX_WAIT_MINUTES"])},
+        capture_output=True, text=True, timeout=60, check=False,
+    )
+    return result, (tmp / "output").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(("day", "latest", "run"), [
+    (LAST_BEFORE_TET, "2026-02-14", "true"),
+    *((day, LAST_BEFORE_TET, "false") for day in TET),
+    (FIRST_AFTER_TET, LAST_BEFORE_TET, "true"),
+    (FIRST_AFTER_TET, FIRST_AFTER_TET, "false"),
+])
+def test_the_daily_probe_only_starts_on_days_that_can_have_a_draw(
+    tmp_path: Path, day: str, latest: str, run: str
+) -> None:
+    result, output = _run_gate(tmp_path, _vn("18:00", day), latest=latest)
+
+    assert result.returncode == 0, result.stderr[-600:]
+    assert output == f"run={run}\n"
+
+
+WATCHDOG_SITE = """
+import base64, datetime, json, os, urllib.request
+
+_real = datetime.datetime
+_now = _real.fromisoformat(os.environ["FAKE_NOW"])
+class _Clock(_real):
+    @classmethod
+    def now(cls, tz=None):
+        return cls.fromtimestamp(_now.timestamp(), tz)
+datetime.datetime = _Clock
+
+class _Reply:
+    def __init__(self, status, body):
+        self.status, self.body = status, body
+    def read(self):
+        return self.body
+    def __enter__(self):
+        return self
+    def __exit__(self, *exc):
+        return False
+
+def _urlopen(request, timeout=None):
+    url = request.full_url
+    if request.get_method() == "POST":
+        with open(os.environ["FAKE_DIR"] + "/dispatched", "a", encoding="utf-8") as handle:
+            handle.write(url.split("/workflows/")[1].split("/")[0] + "\\n")
+        return _Reply(204, b"")
+    if "live.json" in url:
+        content = base64.b64encode(os.environ["FAKE_LIVE"].encode()).decode()
+        return _Reply(200, json.dumps({"content": content}).encode())
+    return _Reply(200, b'{"workflow_runs": []}')
+
+urllib.request.urlopen = _urlopen
+"""
+
+
+def _run_watchdog(tmp: Path, now: datetime, *, latest: str) -> tuple[subprocess.CompletedProcess[str], list[str]]:
+    for folder in ("site", "bin", "data", "src/evaluation"):
+        (tmp / folder).mkdir(parents=True)
+    (tmp / "site/sitecustomize.py").write_text(WATCHDOG_SITE, encoding="utf-8")
+    (tmp / "src/evaluation/production_audit.py").write_text("print('[OK] kiểm toán giả')\n", encoding="utf-8")
+    (tmp / "data/xsmb.csv").write_text(f"date,special\n{latest},12345\n", encoding="utf-8")
+    (tmp / "dispatched").write_text("", encoding="utf-8")
+    _write_exe(tmp / "bin/python", f'exec {sys.executable} "$@"\n')
+    live = {"draw_date": latest, "status": "complete_verified", "verified_complete": True,
+            "canonical_reconciled": True, "checked_at_local": f"{latest}T18:40:00+07:00"}
+    step = _step("watchdog.yml", "audit-and-recover", "Kiểm toán production và kích hoạt phục hồi khi cần")
+    script = tmp / "watchdog.sh"
+    script.write_text(step["run"], encoding="utf-8")
+    result = subprocess.run(
+        _shell_command(step, script), cwd=tmp,
+        env={**os.environ, "PATH": f"{tmp / 'bin'}{os.pathsep}{os.environ['PATH']}",
+             "PYTHONPATH": f"{tmp / 'site'}{os.pathsep}{ROOT / 'src'}", "TZ": "Asia/Ho_Chi_Minh",
+             "FAKE_DIR": str(tmp), "FAKE_NOW": now.isoformat(), "FAKE_LIVE": json.dumps(live),
+             "GH_TOKEN": "khong-phai-token-that", "REPOSITORY": "chu/kho", "DEFAULT_BRANCH": "main"},
+        capture_output=True, text=True, timeout=60, check=False,
+    )
+    return result, (tmp / "dispatched").read_text(encoding="utf-8").split()
+
+
+@pytest.mark.parametrize("day", TET)
+@pytest.mark.parametrize("hhmm", ["07:15", "17:55", "18:25", "19:05", "19:45"])
+def test_the_watchdog_recovers_nothing_during_the_break(tmp_path: Path, day: str, hhmm: str) -> None:
+    result, dispatched = _run_watchdog(tmp_path, _vn(hhmm, day), latest=LAST_BEFORE_TET)
+
+    assert result.returncode == 0, result.stderr[-600:]
+    assert dispatched == [], result.stdout
+
+
+@pytest.mark.parametrize(("hhmm", "expected"), [
+    ("17:50", []), ("18:25", ["live-results.yml"]), ("19:05", ["live-results.yml"]),
+    ("19:45", ["update-data.yml"]),
+])
+def test_the_watchdog_still_recovers_a_missing_draw_after_the_break(
+    tmp_path: Path, hhmm: str, expected: list[str]
+) -> None:
+    result, dispatched = _run_watchdog(tmp_path, _vn(hhmm, FIRST_AFTER_TET), latest=LAST_BEFORE_TET)
+
+    assert result.returncode == 0, result.stderr[-600:]
+    assert dispatched == expected, result.stdout
 
 
 def test_a_transient_push_error_does_not_end_the_live_window(live: LiveHarness) -> None:

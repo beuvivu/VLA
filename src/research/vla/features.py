@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.signal import lfilter
 
+from core.time_policy import next_draw_day
 from core.xsmb_domain import FIELD_WIDTHS, PRIZE_FIELDS
 from soi_cau.bridge_rules import BO_ID, step_matrix
 from soi_cau.position_bridges import load_draws, pair_index, run_lengths
@@ -278,7 +279,7 @@ def markov_features(special: np.ndarray) -> dict[str, np.ndarray]:
 def weekday_features(dates: tuple[str, ...]) -> tuple[np.ndarray, np.ndarray]:
     day = pd.to_datetime(pd.Series(dates))
     nxt = day.shift(-1)
-    nxt.iloc[-1] = day.iloc[-1] + pd.Timedelta(days=1)
+    nxt.iloc[-1] = pd.Timestamp(next_draw_day(day.iloc[-1].date()))
     target = nxt.dt.day_of_week.to_numpy(dtype=np.float64)
     angle = 2.0 * np.pi * target / 7.0
     return np.sin(angle), np.cos(angle)

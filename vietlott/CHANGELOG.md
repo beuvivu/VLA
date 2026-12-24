@@ -1,5 +1,14 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — lịch nghỉ Tết (24-12-2026)
+
+- **`draws_on`.** Mega, Power, Max 3D và Max 3D Pro nghỉ ngày cuối năm âm lịch và mùng 1 Tết, đúng như thế ở mọi Tết 2017–2026
+  của kỳ đã lưu; Lotto 5/35, Keno, Bingo18 vẫn quay. Trước đó engine coi hai ngày ấy là ngày quay: dự báo ghi trước Tết nhắm
+  vào một kỳ không tồn tại nên không bao giờ được chấm và để lại cảnh báo vĩnh viễn trong checkpoint, kỳ đầu năm không có
+  dự báo, và `vlm-update --once` thoát mã lỗi mỗi 30 phút cho tới kỳ đầu năm.
+- `target_draw_time`, `latest_completed_slot`, `poll_interval` và báo cáo khoảng hở cùng hỏi `draws_on`
+  (`tests/test_tet_closure.py`; `documentation/qa/2026-12-23-san-sang-tet-2027.md` ở gốc kho).
+
 ## Chưa phát hành — giấy phép SPDX, phép kiểm Parquet chạy trên CI (16-12-2026)
 
 - **Đóng gói.** `license = "MIT"` (biểu thức SPDX) kèm `license-files = ["LICENSE"]`, bỏ phân loại

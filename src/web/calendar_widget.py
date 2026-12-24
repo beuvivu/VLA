@@ -5,6 +5,7 @@ from pathlib import Path
 
 from web.web_security import json_for_html_script
 from core.paths import TEMPLATES
+from core.time_policy import closed_days
 
 
 def load_special_results(repo_root: Path) -> dict[str, str]:
@@ -27,7 +28,7 @@ def load_special_results(repo_root: Path) -> dict[str, str]:
 
 def render_calendar(repo_root: Path) -> str:
     results = load_special_results(repo_root)
-    payload = json_for_html_script({"results": results, "latest": max(results, default="")})
+    payload = json_for_html_script({"results": results, "latest": max(results, default=""), "closed": sorted(closed_days())})
     css = (TEMPLATES / "calendar_widget.css").read_text(encoding="utf-8")
     scripts = "\n".join((TEMPLATES / name).read_text(encoding="utf-8")
                         for name in ("vietnamese_calendar.js", "calendar_widget.js"))

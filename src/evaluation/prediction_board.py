@@ -380,7 +380,7 @@ def _path_bridges(data: Path, entry: dict, mode: str, kind: str, target: str,
                     .get("draws", []))
     support = {_number(row["number"]): int(float(row.get("support_paths_count") or -1)) for row in _csv(
         data / "soi_cau" / "path_ui" / f"predict_next_{mode}_{kind}_{anchor}.csv").to_dict("records")}
-    following = date.fromisoformat(anchor) + timedelta(days=1)
+    following = date.fromisoformat(next_draw_date(anchor, known_non_draw_days()))
     by_number: dict[str, list[dict]] = {}
     for row in _csv(paths_file).to_dict("records"):
         lag, i, j = int(row["lag"]), int(row["i"]), int(row["j"])

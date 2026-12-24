@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import os
 from collections.abc import Callable
-from datetime import datetime, time, timedelta
+from datetime import datetime, time
 from functools import cached_property
 from pathlib import Path
 
@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from core.atomic_io import atomic_write_text
-from core.calendar_alignment import known_non_draw_days, missing_calendar_dates
+from core.calendar_alignment import known_non_draw_days, missing_calendar_dates, next_draw_date
 from core.time_policy import VIETNAM_TZ, now_vietnam
 from core.xsmb_domain import baseline_rate
 from ensemble.pick_diversity import diversified_order
@@ -164,7 +164,7 @@ class PredictiveEngine:
         knowledge = KnowledgeBaseManager(raw)
         frame = knowledge.frame
         anchor = str(frame.iloc[-1]["date"])
-        target = (online._date(anchor) + timedelta(days=1)).isoformat()
+        target = next_draw_date(anchor)
         kb_path = data_dir / "forecast" / "knowledge" / "kb.json"
         document = json.loads(kb_path.read_text(encoding="utf-8")) if kb_path.exists() else {}
         matches = knowledge.matching_rules(document)
@@ -179,7 +179,7 @@ class PredictiveEngine:
                 if column in prediction_frame and set(prediction_frame[column].astype(str)) != {expected}:
                     raise ValueError("Dự báo sản xuất không khớp ngày neo/ngày đích")
             learner = learners[mode]
-            existing = next((r for r in learner.state["records"] if r["target_date"] == target), None)
+            existing = online.issued_forecast(learner.state, anchor, target)
             if existing is not None:
                 result = EnsembleResult({name: np.asarray(existing["experts"][name])
                                          for name in ("statistical", "probabilistic", "pattern")},
@@ -278,7 +278,7 @@ def walk_forward(frame: pd.DataFrame, *, last: int = 60,
         for t in range(len(clean) - last, len(clean)):
             past = clean.iloc[:t]
             target = str(clean.iloc[t]["date"])
-            if online._date(target) != online._date(str(past.iloc[-1]["date"])) + timedelta(days=1):
+            if target != next_draw_date(str(past.iloc[-1]["date"])):
                 continue
             incumbent = np.full(100, baseline_rate(mode))
             path = (prediction_dir / f"predict_next_{mode}_all_{target}.csv"

@@ -2,11 +2,13 @@ from __future__ import annotations
 
 
 import ast
+import json
 import re
 from pathlib import Path
 
 import pytest
 
+from core.time_policy import closed_days
 from pages import build_landing_page as blp
 
 SOURCE = Path(blp.__file__).read_text(encoding="utf-8")
@@ -81,3 +83,12 @@ def test_the_page_still_carries_both_blocks() -> None:
             if len(line.strip()) > 30 and not line.strip().startswith("/*")
         )
         assert sample in page, f"trang dựng ra không chứa nội dung của {name}"
+
+
+def test_the_page_carries_the_registered_closed_days() -> None:
+    page = blp._render_html(Path(blp.__file__).resolve().parents[2], generated_at="TS")
+    block = re.search(r'<script[^>]*id="landing-data"[^>]*>(.*?)</script>', page, re.S)
+    assert block, "thiếu khối dữ liệu landing-data"
+    closed = json.loads(block.group(1))["closed"]
+    assert closed == sorted(closed_days())
+    assert "2026-02-17" in closed

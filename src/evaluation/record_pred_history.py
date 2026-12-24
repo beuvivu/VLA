@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from core.atomic_io import atomic_write_text
 from core.lottery_codes import write_code_csv
+from core.time_policy import next_draw_day
 
 import argparse
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -133,7 +134,7 @@ def main() -> None:
 
     data_dir = Path(args.data_dir)
     anchor = _latest_anchor_date(data_dir / "xsmb.csv")
-    target = anchor + timedelta(days=1)
+    target = next_draw_day(anchor)
 
     path_ui_dir = Path(args.path_ui_dir)
     ml_dir = Path(args.ml_dir)

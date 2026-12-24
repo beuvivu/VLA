@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import date, timedelta
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -10,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from core.atomic_io import atomic_write_text
+from core.calendar_alignment import next_draw_date
 from core.xsmb_domain import LOTO_BASELINE_RATE, PRIZE_FIELDS, PRIZE_GROUP_WIDTHS
 
 BASE = LOTO_BASELINE_RATE
@@ -429,7 +429,7 @@ def _top10(data_dir: Path, mode: str, day: str) -> list[str]:
 
 
 def _target_date(data_dir: Path, last: str) -> tuple[str, list[str], list[str], str | None]:
-    nxt = (date.fromisoformat(last) + timedelta(days=1)).isoformat()
+    nxt = next_draw_date(last)
     pattern = "predict_next_loto_top10_*.csv"
     ahead = sorted(
         day for day in (p.stem.rsplit("_", 1)[-1] for p in (data_dir / "forecast" / "predict").glob(pattern))

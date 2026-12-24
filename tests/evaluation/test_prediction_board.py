@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import csv
 import json
+from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -359,17 +361,38 @@ def test_a_list_whose_bridges_do_not_recompute_carries_no_positions(tmp_path: Pa
 
 def test_a_path_bridge_after_a_closed_day_names_the_real_target_draw(tmp_path: Path, monkeypatch) -> None:
     data, _ = _real_bridge_data(tmp_path)
-    anchor = json.loads((data / "soi_cau" / "path_ui" / "path_manifest_loto.json").read_text(encoding="utf-8"))
-    following = date.fromisoformat(str(anchor["anchor_date"])[:10]) + timedelta(days=1)
-    target = (following + timedelta(days=1)).isoformat()
-    monkeypatch.setattr(pb, "known_non_draw_days", lambda: frozenset({following.isoformat()}))
-    board = pb.build_board(data, target, now=datetime.fromisoformat(target + "T08:00:00+00:00"))
-    lists = {e["id"]: e for e in board["lists"]}
-    entry = lists["path-loto-stable"]
-    assert entry["bridge"]["next"] == target
-    for bridge in entry["items"][0]["bridges"]:
-        assert bridge["base"] == (following - timedelta(days=bridge["lag"])).isoformat()
-        assert f"{_formed(board, bridge['base'], bridge['a'], bridge['b']):02d}" == entry["items"][0]["rule"]["numbers"][0]
+    ui = data / "soi_cau" / "path_ui"
+    anchor = str(json.loads((ui / "path_manifest_loto.json").read_text(encoding="utf-8"))["anchor_date"])[:10]
+    closed = date.fromisoformat(anchor) + timedelta(days=1)
+    target = closed + timedelta(days=1)
+    monkeypatch.setattr(pb, "known_non_draw_days", lambda: frozenset({closed.isoformat()}))
+    pages = json.loads((data / "soi_cau" / "bridge_pages" / "latest.json").read_text(encoding="utf-8"))
+    digits_of = {text[:10]: text[10:] for text in pages["draws"]}
+    support: Counter[str] = Counter()
+    with (ui / "paths_loto_stable.csv").open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            digits = digits_of.get((target - timedelta(days=int(row["lag"]))).isoformat())
+            if digits:
+                support[digits[int(row["i"])] + digits[int(row["j"])]] += 1
+    printed = ui / f"predict_next_loto_stable_{anchor}.csv"
+    with printed.open(encoding="utf-8", newline="") as handle:
+        rows = [{**row, "support_paths_count": support[f"{int(row['number']):02d}"]} for row in csv.DictReader(handle)]
+    with printed.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(row for row in rows if row["support_paths_count"])
+
+    board = pb.build_board(data, target.isoformat(), now=datetime.fromisoformat(f"{target}T08:00:00+00:00"))
+    entry = {e["id"]: e for e in board["lists"]}["path-loto-stable"]
+    assert entry["bridge"]["next"] == target.isoformat()
+    lags = set()
+    for item in entry["items"]:
+        assert item["bridge_total"] == support[item["rule"]["numbers"][0]] > 0
+        for bridge in item["bridges"]:
+            lags.add(bridge["lag"])
+            assert bridge["base"] == (target - timedelta(days=bridge["lag"])).isoformat()
+            assert f"{_formed(board, bridge['base'], bridge['a'], bridge['b']):02d}" == item["rule"]["numbers"][0]
+    assert min(lags) == 2, "độ trễ 1 rơi vào ngày nghỉ nên không có kỳ gốc"
 
 
 def test_each_bridge_source_embeds_the_draws_its_own_positions_need(tmp_path: Path) -> None:
