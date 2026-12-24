@@ -371,7 +371,7 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
             "Đếm số ngày thuộc tháng đang xem có giải Đặc Biệt trong sổ kết quả.",
         ])),
         _sec("#ma-tran-ngay, #db-tuan-thang", "Bảng theo ngày", _thong_ke(f, "Xếp kết quả đã lưu theo ngày, tuần và tháng.")),
-        _sec("#ai-ml", "Điểm cầu-kèo ngày mai", _cau_keo_ev(f, "Số trên mỗi thanh là điểm của số ấy; thanh dài hơn chỉ nghĩa là xếp trên trong kỳ này.")),
+        _sec("#ai-ml", "Điểm cầu-kèo kỳ tới", _cau_keo_ev(f, "Số trên mỗi thanh là điểm của số ấy; thanh dài hơn chỉ nghĩa là xếp trên trong kỳ này.")),
         _sec(".bar-label", "Số được mô tả", _ev([_ket_qua(f)], [
             "Nhãn là số 00–99 (hoặc cặp số) mà thanh bên cạnh mô tả — một định danh, không phải giá trị đo.",
             "Giá trị của số ấy in ở cuối thanh và có cách tính của khối chứa biểu đồ.",
@@ -556,7 +556,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             _sec("#live-predictions", "Dự đoán trong ngày · Cầu Kèo", _cau_keo_ev(
                 {k: v for k, v in f.items() if k != "target"},
                 "Số hiển thị là 10 số có điểm cầu-kèo cao nhất trong bảng đã chụp cho đúng ngày quay "
-                "ghi ở đầu khối — cùng bộ số khối «ngày mai» của trang chủ hiện trước kỳ quay ấy, "
+                "ghi ở đầu khối — cùng bộ số khối «kỳ tới» của trang chủ hiện trước kỳ quay ấy, "
                 "không phải kết quả.",
                 _GHI_CHU_CAU_KEO,
             )),

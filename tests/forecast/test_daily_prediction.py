@@ -1,17 +1,20 @@
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from core.time_policy import utc_cron_for_vietnam
+from core.time_policy import VIETNAM_TZ, utc_cron_for_vietnam
 from core.resilience import RetryPolicy, first_available, with_retry
 from core.xsmb_domain import FIELD_WIDTHS
+from forecast.modeling import run_daily_prediction
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/daily_prediction.yml"
@@ -119,6 +122,21 @@ def test_workflow_pins_the_vietnamese_timezone() -> None:
     assert "TZ: Asia/Ho_Chi_Minh" in WORKFLOW.read_text(encoding="utf-8")
 
 
+class _FlatModel:
+    baseline = 0.01
+
+    def fit(self, _data: object) -> _FlatModel:
+        return self
+
+    def predict_day(self, _matrix: object) -> np.ndarray:
+        return np.full(100, 0.01)
+
+
+class _NoReasons:
+    def group_shares(self, _matrix: object, _number: int) -> dict[str, float]:
+        return {}
+
+
 def _history(days: int, end: str) -> pd.DataFrame:
     rng = np.random.default_rng(4)
     dates = pd.date_range(end=end, periods=days, freq="D")
@@ -175,9 +193,30 @@ def test_runner_refuses_stale_data(tmp_path: Path) -> None:
     assert "cũ hơn" in result.stderr
 
 
-def test_published_bundle_carries_the_evidence_and_the_disclaimer() -> None:
-    import json
+@pytest.mark.parametrize(("local", "issued"), [
+    ("2026-02-16T07:00", True), ("2026-02-19T23:00", True), ("2026-02-20T18:00", True),
+    ("2026-02-20T18:40", False), ("2026-02-21T07:00", False),
+])
+def test_the_forecast_made_before_tet_stays_ahead_until_the_first_draw_after_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, local: str, issued: bool
+) -> None:
+    now = datetime.fromisoformat(local).replace(tzinfo=VIETNAM_TZ)
+    raw, out = tmp_path / "xsmb.csv", tmp_path / "out.json"
+    _history(12, "2026-02-15").to_csv(raw, index=False)
+    monkeypatch.setattr(run_daily_prediction, "now_vietnam", lambda: now)
+    monkeypatch.setattr(run_daily_prediction, "vietnam_date", lambda: now.date())
+    monkeypatch.setattr(run_daily_prediction, "LotoModel", _FlatModel)
+    monkeypatch.setattr(run_daily_prediction, "DeModel", _FlatModel)
+    monkeypatch.setattr(run_daily_prediction.Explainer, "from_training", lambda *_: _NoReasons())
+    monkeypatch.setattr(sys, "argv", ["x", "--raw", str(raw), "--out", str(out), "--warmup-days", "5",
+                                      "--research-dir", str(tmp_path), "--max-staleness-days", "1"])
+    assert run_daily_prediction.main() == (0 if issued else run_daily_prediction.PREDICTION_UNAVAILABLE)
+    assert out.exists() is issued
+    if issued:
+        assert json.loads(out.read_text(encoding="utf-8"))["date"] == "2026-02-20"
 
+
+def test_published_bundle_carries_the_evidence_and_the_disclaimer() -> None:
     path = ROOT / "data/predictions_today.json"
     if not path.exists():
         pytest.skip("chưa sinh dự đoán")

@@ -23,6 +23,7 @@ from core.xsmb_domain import (
 from web.web_security import json_for_html_script, security_meta_tags
 from web.page_output import write_page
 from core.paths import REPO_ROOT, TEMPLATES
+from core.time_policy import closed_days
 
 logger = logging.getLogger(__name__)
 
@@ -765,6 +766,7 @@ def render_page(page: StatPage, draws: list[dict[str, object]], *, generated: st
 {footer}</p>
 {app_shell_close(f"{page.slug}.html")}
 <script>window.__D_DRAWS__={json_for_html_script(draws)};
+window.__D_CLOSED__={json_for_html_script(sorted(closed_days()))};
 window.__D_PAIR_CHANCE__={json_for_html_script(pair_chance_grid())};
 window.__D_BO__={json_for_html_script(bo_lookup())};
 window.__D_CAP50__={json_for_html_script(cap_loto_50())};</script>

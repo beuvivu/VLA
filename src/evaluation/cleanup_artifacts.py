@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from core.time_policy import next_draw_day
 from evaluation.skill_monitor import update_ledger
 
 DATE_RE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
@@ -20,7 +21,7 @@ def _latest_date(xsmb_csv: Path) -> date:
     return pd.to_datetime(df["date"]).max().date()
 
 
-def _prune_dated_files(directory: Path, cutoff: date) -> int:
+def _prune_dated_files(directory: Path, cutoff: date, upcoming: date) -> int:
     removed = 0
     if not directory.exists():
         return removed
@@ -34,7 +35,7 @@ def _prune_dated_files(directory: Path, cutoff: date) -> int:
             file_date = date.fromisoformat(match.group(1))
         except ValueError:
             continue
-        if file_date < cutoff:
+        if not cutoff <= file_date <= upcoming:
             path.unlink(missing_ok=True)
             removed += 1
     return removed
@@ -49,12 +50,13 @@ def main() -> None:
     data_dir = Path(args.data_dir)
     latest = _latest_date(data_dir / "xsmb.csv")
     cutoff = latest - timedelta(days=max(1, args.retention_days))
+    upcoming = next_draw_day(latest)
 
     update_ledger(data_dir)
 
     removed = 0
     for rel in DATED_DIRS:
-        removed += _prune_dated_files(data_dir / rel, cutoff)
+        removed += _prune_dated_files(data_dir / rel, cutoff, upcoming)
 
     daily_dir = data_dir / "excel" / "daily"
     if daily_dir.exists():

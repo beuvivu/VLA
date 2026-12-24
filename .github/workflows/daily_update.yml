@@ -88,6 +88,13 @@ jobs:
             exit 0
           fi
 
+          closed="$(python -c 'import sys; from core.time_policy import closed_days; print(sys.argv[1] in closed_days())' "$today")"
+          if [ "$closed" = "True" ]; then
+            echo "::notice::${today} là ngày nghỉ đã khai trong data/non_draw_days.json; không có kỳ để thăm dò."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           now_min=$(( $(date '+%-H') * 60 + $(date '+%-M') ))
           win_min=$(( 10#${WINDOW_START%%:*} * 60 + 10#${WINDOW_START##*:} ))
           early=$(( win_min - now_min ))

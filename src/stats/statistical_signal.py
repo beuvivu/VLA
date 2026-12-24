@@ -5,7 +5,7 @@ from core.lottery_codes import write_code_csv
 
 import argparse
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +13,7 @@ import pandas as pd
 from scipy.stats import beta as beta_dist
 
 from core.calendar_alignment import require_daily_contiguous
+from core.time_policy import next_draw_day
 from ensemble.ensemble_utils import normalize_distribution
 from ensemble.hierarchical_pooling import PoolingFit, fit_pooling
 from ensemble.opinion_pool import (
@@ -425,7 +426,7 @@ def build_statistical_signal(
         raise ValueError("two-digit and sparse statistical histories are not date-aligned")
 
     anchor = two_calendar[-1].date()
-    target = anchor + timedelta(days=1)
+    target = next_draw_day(anchor)
 
     if mode == "de":
         de = (two["special"].astype(int).to_numpy() % 100).astype(int)

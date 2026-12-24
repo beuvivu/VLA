@@ -6,7 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -37,17 +37,27 @@ def _needs(job: dict) -> set[str]:
 
 
 SITECUSTOMIZE = """
+import datetime
+import os
 import time
+
+_real = datetime.datetime
+_start = _real.fromisoformat(os.environ["FAKE_NOW"])
 _clock = [0.0]
 def _sleep(seconds):
     _clock[0] += seconds
 time.sleep = _sleep
 time.monotonic = lambda: _clock[0]
+class _Clock(_real):
+    @classmethod
+    def now(cls, tz=None):
+        return cls.fromtimestamp(_start.timestamp() + _clock[0], tz)
+datetime.datetime = _Clock
 """
 
 FAKE_SYNC = """
-import json, sys
-from datetime import datetime, timedelta
+import json, os, sys
+from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -55,8 +65,10 @@ args = sys.argv[1:]
 with open("sync_calls.jsonl", "a", encoding="utf-8") as f:
     f.write(json.dumps(args) + "\\n")
 cutoff = args[args.index("--cutoff") + 1]
-today = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
-latest = today if cutoff <= "18:32" else today - timedelta(days=1)
+now = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
+latest = now.date() if now.time() >= time.fromisoformat(cutoff) else now.date() - timedelta(days=1)
+while latest.isoformat() in os.environ["FAKE_REST_DAYS"].split(","):
+    latest -= timedelta(days=1)
 Path("data/xsmb.csv").write_text("date,special\\n" + latest.isoformat() + ",12345\\n", encoding="utf-8")
 Path("data/source_audit.json").write_text(
     json.dumps({latest.isoformat(): {"accepted": True, "agreement": 1}}), encoding="utf-8"
@@ -64,10 +76,21 @@ Path("data/source_audit.json").write_text(
 """
 
 
+def _at(day: str, hhmm: str) -> datetime:
+    return datetime.fromisoformat(f"{day}T{hhmm}:00").replace(tzinfo=VN)
+
+
+DRAW_NIGHT = _at("2026-12-22", "18:20")
+LAST_BEFORE_TET = date(2026, 2, 15)
+TET = [date(2026, 2, day) for day in (16, 17, 18, 19)]
+FIRST_AFTER_TET = date(2026, 2, 20)
+
+
 class Runner:
 
-    def __init__(self, tmp: Path) -> None:
+    def __init__(self, tmp: Path, now: datetime = DRAW_NIGHT) -> None:
         self.tmp = tmp
+        self.now = now
         (tmp / "data" / "forecast" / "predict").mkdir(parents=True)
         (tmp / "src" / "ingest").mkdir(parents=True)
         (tmp / "src" / "ingest" / "sync.py").write_text(FAKE_SYNC, encoding="utf-8")
@@ -77,7 +100,7 @@ class Runner:
         shim = tmp / "bin" / "python"
         shim.write_text(f'#!/usr/bin/env bash\nexec "{sys.executable}" "$@"\n', encoding="utf-8")
         shim.chmod(0o755)
-        self.today = datetime.now(VN).date()
+        self.today = now.date()
 
     def stored(self, day) -> None:
         (self.tmp / "data" / "xsmb.csv").write_text(
@@ -99,7 +122,9 @@ class Runner:
         env = {
             **os.environ,
             "PATH": f"{self.tmp / 'bin'}{os.pathsep}{os.environ['PATH']}",
-            "PYTHONPATH": str(self.tmp / "site"),
+            "PYTHONPATH": f"{self.tmp / 'site'}{os.pathsep}{ROOT / 'src'}",
+            "FAKE_NOW": self.now.isoformat(),
+            "FAKE_REST_DAYS": ",".join(day.isoformat() for day in TET),
             "GITHUB_OUTPUT": str(output),
             "EVENT_NAME": event,
             "DISPATCH_REASON": reason,
@@ -170,15 +195,70 @@ def test_a_live_verified_call_for_a_new_draw_runs_in_full(tmp_path: Path) -> Non
     assert (out["run"], out["finalized"]) == ("true", "false")
 
 
-def test_a_manual_run_always_runs_in_full(tmp_path: Path) -> None:
-    runner = Runner(tmp_path)
-    now = datetime.now(VN)
-    target = runner.today if now.time() >= time(18, 35) else runner.today - timedelta(days=1)
+@pytest.mark.parametrize(("hhmm", "days_back"), [("18:34", 1), ("18:35", 0)])
+def test_a_manual_run_always_runs_in_full(tmp_path: Path, hhmm: str, days_back: int) -> None:
+    runner = Runner(tmp_path, _at("2026-12-22", hhmm))
+    target = runner.today - timedelta(days=days_back)
     runner.stored(target)
     runner.predicted(target + timedelta(days=1))
     out = runner.run("canonical", "guard", event="workflow_dispatch", reason="manual")
     assert out["target"] == target.isoformat()
     assert (out["run"], out["finalized"]) == ("true", "false")
+
+
+def test_the_tet_days_these_runs_use_are_the_registered_ones() -> None:
+    from core.time_policy import closed_days
+
+    assert {day.isoformat() for day in TET} <= closed_days()
+    assert LAST_BEFORE_TET.isoformat() not in closed_days()
+    assert FIRST_AFTER_TET.isoformat() not in closed_days()
+
+
+def test_the_last_draw_before_tet_is_finalized_with_the_first_draw_after_it(tmp_path: Path) -> None:
+    runner = Runner(tmp_path, _at(LAST_BEFORE_TET.isoformat(), "18:50"))
+    runner.stored(LAST_BEFORE_TET)
+    runner.predicted(FIRST_AFTER_TET)
+    out = runner.run("canonical", "guard", event="workflow_dispatch", reason="live_verified")
+    assert (out["target"], out["finalized"]) == (LAST_BEFORE_TET.isoformat(), "true")
+
+
+@pytest.mark.parametrize("day", [LAST_BEFORE_TET, *TET])
+@pytest.mark.parametrize(("event", "reason", "runs"), [
+    ("schedule", "manual", "false"), ("workflow_dispatch", "live_verified", "true"),
+])
+def test_no_evening_of_the_tet_break_waits_for_a_draw(
+    tmp_path: Path, day: date, event: str, reason: str, runs: str
+) -> None:
+    runner = Runner(tmp_path, _at(day.isoformat(), "19:05"))
+    runner.stored(LAST_BEFORE_TET)
+    runner.predicted(FIRST_AFTER_TET)
+    out = runner.run("canonical", "guard", event=event, reason=reason)
+    assert out["target"] == LAST_BEFORE_TET.isoformat()
+    assert out["run"] == runs
+
+
+@pytest.mark.parametrize("day", TET)
+@pytest.mark.parametrize(("event", "reason"), [
+    ("repository_dispatch", "manual"), ("workflow_dispatch", "live_verified"),
+])
+def test_a_forced_run_during_the_tet_break_ends_without_retrying(
+    tmp_path: Path, day: date, event: str, reason: str
+) -> None:
+    runner = Runner(tmp_path, _at(day.isoformat(), "19:05"))
+    runner.stored(LAST_BEFORE_TET)
+    out = runner.run("canonical", "canonical", event=event, reason=reason)
+    assert (out["ready"], out["target"]) == ("true", LAST_BEFORE_TET.isoformat())
+    assert len(runner.sync_calls()) <= 1
+
+
+def test_the_first_draw_after_tet_is_fetched_on_its_own_evening(tmp_path: Path) -> None:
+    runner = Runner(tmp_path, _at(FIRST_AFTER_TET.isoformat(), "18:36"))
+    runner.stored(LAST_BEFORE_TET)
+    guard = runner.run("canonical", "guard", event="schedule")
+    out = runner.run("canonical", "canonical", event="schedule")
+    assert (guard["run"], guard["target"]) == ("true", FIRST_AFTER_TET.isoformat())
+    assert (out["ready"], out["target"]) == ("true", FIRST_AFTER_TET.isoformat())
+    assert len(runner.sync_calls()) == 1
 
 
 _TOKEN = re.compile(

@@ -25,6 +25,7 @@ from soi_cau.path_prob import (
     prepare_path_history,
 )
 from research.vla import backtest
+from core.time_policy import next_draw_day
 from core.xsmb_domain import TOTAL_DIGITS, baseline_rate
 
 OUT = ROOT / "data" / "research" / "model_overhaul" / "bridge_inference.json"
@@ -55,7 +56,7 @@ def legacy_branch(stats_df: pd.DataFrame, raw_by_date: dict, anchor, *, kind: st
         paths = paths[paths["max_streak"] >= params.min_max_streak]
     if paths.empty:
         return np.full(100, base)
-    next_date = anchor + timedelta(days=1)
+    next_date = next_draw_day(anchor)
     lags = paths["lag"].to_numpy(dtype=int)
     i_arr = paths["i"].to_numpy(dtype=int)
     j_arr = paths["j"].to_numpy(dtype=int)

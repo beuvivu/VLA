@@ -3,13 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import timedelta
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 
+from core.time_policy import next_draw_day
 from ml.cau_keo_domain_challenger import (
     DOMAIN_FEATURE_GROUPS,
     DOMAIN_SCHEMA_VERSION,
@@ -21,10 +21,10 @@ from ml.cau_keo_ml import TRUST_POLICY_VERSION, trust_from_pack, trusted_probabi
 
 def validate(*, data_dir: Path, models_dir: Path) -> dict[str, object]:
     canonical = pd.read_csv(data_dir / "xsmb.csv", usecols=["date"])
-    latest = pd.to_datetime(canonical["date"]).max().date()
+    previous, latest = (day.date() for day in pd.to_datetime(canonical["date"]).nlargest(2).iloc[::-1])
     prediction_anchor = latest.isoformat()
-    supervised_anchor = (latest - timedelta(days=1)).isoformat()
-    next_target = (latest + timedelta(days=1)).isoformat()
+    supervised_anchor = previous.isoformat()
+    next_target = next_draw_day(latest).isoformat()
 
     result: dict[str, object] = {
         "schema_version": DOMAIN_SCHEMA_VERSION,

@@ -141,8 +141,8 @@ def test_artifacts_and_html_injection_are_idempotent(tmp_path: Path) -> None:
     assert text.count(f'id="{STYLE_ID}"') == 1
     assert "Dự đoán vui" in text
     assert "Không phải kết quả thật" in text
-    assert "LOTO ngày mai" in text
-    assert "Đặc Biệt ngày mai" in text
+    assert "LOTO kỳ tới" in text
+    assert "Đặc Biệt kỳ tới" in text
 
 
 def test_landing_simulation_does_not_repeat_its_neighbouring_prediction_panels(tmp_path: Path) -> None:
@@ -155,8 +155,8 @@ def test_landing_simulation_does_not_repeat_its_neighbouring_prediction_panels(t
     page.write_text(
         "<!doctype html><html><head></head><body><div class='next-day'>"
         "<section id='mo-phong' class='section'></section>"
-        "<article><h3>Đặc Biệt ngày mai</h3></article>"
-        "<article><h3>LOTO ngày mai</h3></article>"
+        "<article><h3>Đặc Biệt kỳ tới</h3></article>"
+        "<article><h3>LOTO kỳ tới</h3></article>"
         "</div></body></html>",
         encoding="utf-8",
     )

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from core.calendar_alignment import next_draw_date
 from core.safe_io import read_csv_or_empty, read_json_or_empty
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -76,7 +77,7 @@ def _path_payload(
         for _, row in raw_df.iterrows() if str(row["date"])[:10] <= anchor_date
     }
     days = [col[:-4] for col in ui_df.columns if col.endswith("_num")]
-    next_date = (date.fromisoformat(anchor_date) + timedelta(days=1)).isoformat()
+    next_date = next_draw_date(anchor_date)
     rows = []
     for _, rule in ui_df.iterrows():
         lag, i, j = (int(rule.get(key, 0)) for key in ("lag", "i", "j"))
