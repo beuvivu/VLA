@@ -114,11 +114,18 @@ Chỗ VLA làm khác trang tham chiếu:
 
 ### Không vào tổ hợp
 
-Đây là mô tả lịch sử. Dàn không vào tổ hợp xác suất, không vào `prediction_board.SOURCES`, không vào sổ đăng ký mô hình.
-Số đo ngày 21-12-2026 (3 938 kỳ đi tiến): không cặp nào trúng khác chọn bừa (p Holm nhỏ nhất bằng 1), chuỗi trượt dài nhất
-cũng trong mức của chọn bừa (p Holm nhỏ nhất 0,79). Muốn đưa một dàn vào sổ phỏng đoán thì phải xếp chỗ trong
-`build_next_draw_page.SECTIONS` và có luật trúng riêng; muốn coi một phương pháp là mô hình thì phải qua
-`scripts/research/benchmark_probability_models.py` như mọi ý tưởng khác.
+Đây là mô tả lịch sử. Dàn không vào tổ hợp xác suất, không vào sổ đăng ký mô hình. Số đo ngày 21-12-2026 (3 938 kỳ đi
+tiến): không cặp nào trúng khác chọn bừa (p Holm nhỏ nhất bằng 1), chuỗi trượt dài nhất cũng trong mức của chọn bừa (p Holm
+nhỏ nhất 0,79). Muốn coi một phương pháp là mô hình thì phải qua `scripts/research/benchmark_probability_models.py` như mọi ý
+tưởng khác.
+
+### Trong sổ phỏng đoán — 24-12-2026
+
+`prediction_board.SOURCES` có danh sách `special-methods`: mười hai dàn của kỳ tới ở cỡ `DEFAULT_LEVEL` = 36, khoá lúc 18:10,
+trang Live chấm từng kỳ. Vào sổ là để ĐO, không phải để dự đoán: thành tích của dàn đi cùng mọi danh sách khác trong khối
+«Thành tích qua các kỳ đã quay». Mục mang `name` (tên đầy đủ) và `query` (mở đúng dàn trên trang nguồn); mục Đặc Biệt có `name`
+là dàn, trang Live hiện các số của nó thay vì tra cầu. Chi tiết:
+`documentation/qa/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`, mục «Dàn vào sổ phỏng đoán».
 
 Đổi định nghĩa một phương pháp, `LEVELS` hay `START` thì tăng `VERSION`.
 

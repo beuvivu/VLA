@@ -48,8 +48,8 @@ def test_the_page_prints_the_report_and_carries_it_for_the_browser():
     data = re.search(r'<script id="app-dd-data" type="application/json">(.*?)</script>', markup, re.S).group(1)
     assert json.loads(data) == REPORT
     numbers = re.search(r'<ul class="app-dd-dan" id="app-dd-dan"[^>]*>(.*?)</ul>', markup).group(1)
-    assert re.findall(r"<li>(\d\d)</li>", numbers) == page.dan_numbers(REPORT, "consensus", 36)
-    assert len(page.dan_numbers(REPORT, "consensus", 36)) == 36
+    assert re.findall(r"<li>(\d\d)</li>", numbers) == sm.next_numbers(REPORT, "consensus", 36)
+    assert len(sm.next_numbers(REPORT, "consensus", 36)) == 36
     assert "vla" not in markup.lower()
     assert all("title" not in attrs for tag, attrs in _tags(markup) if tag != "link")
 
@@ -57,16 +57,29 @@ def test_the_page_prints_the_report_and_carries_it_for_the_browser():
 def test_each_kind_of_method_gives_its_own_dan():
     rank = REPORT["next"]["rank"]["v3"]
     top10 = [rank[i:i + 2] for i in range(0, 20, 2)]
-    assert page.dan_numbers(REPORT, "v3", 10) == sorted(top10) != top10
-    assert page.dan_numbers(REPORT, "union", 20) == re.findall("..", REPORT["next"]["sets"]["union"]["20"])
-    assert page.dan_numbers(REPORT, "consensus", 64) == re.findall("..", REPORT["next"]["sets"]["consensus"]["64"])
-    assert page.dan_numbers(REPORT, "msme", 10) == re.findall("..", REPORT["next"]["msme"]["numbers"])
-    assert page.dan_note(REPORT, "union", 20).startswith(f"{len(page.dan_numbers(REPORT, 'union', 20))} số: hợp top 20")
+    assert sm.next_numbers(REPORT, "v3", 10) == sorted(top10) != top10
+    assert sm.next_numbers(REPORT, "union", 20) == re.findall("..", REPORT["next"]["sets"]["union"]["20"])
+    assert sm.next_numbers(REPORT, "consensus", 64) == re.findall("..", REPORT["next"]["sets"]["consensus"]["64"])
+    assert sm.next_numbers(REPORT, "msme", 10) == re.findall("..", REPORT["next"]["msme"]["numbers"])
+    assert page.dan_note(REPORT, "union", 20).startswith(f"{len(sm.next_numbers(REPORT, 'union', 20))} số: hợp top 20")
     v5 = page.dan_note(REPORT, "v5", 50)
     assert "Bộ trọng số đang dùng" in v5 and f"{REPORT['next']['v5']['hits']}/{REPORT['next']['v5']['tests']} kỳ thử" in v5
     assert "Bộ trọng số" not in page.dan_note(REPORT, "v3", 50)
     state = REPORT["next"]["msme"]["state"]
     assert page.STATES[state] in page.dan_note(REPORT, "msme", 10)
+
+
+def test_the_board_opens_the_page_at_its_default_size():
+    assert page.DEFAULT_LEVEL == sm.DEFAULT_LEVEL
+    assert sm.DEFAULT_LEVEL in sm.LEVELS
+    script = (page.TEMPLATES / "special_methods.js").read_text(encoding="utf-8")
+    assert f"const DEFAULT_LEVEL = {sm.DEFAULT_LEVEL};" in script
+
+
+def test_every_method_has_its_own_short_name():
+    keys = [key for key, _, _, _ in sm.METHODS]
+    assert list(sm.SHORT) == keys
+    assert len(set(sm.SHORT.values())) == len(keys)
 
 
 def test_the_track_follows_each_kind_of_method():

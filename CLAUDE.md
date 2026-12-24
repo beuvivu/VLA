@@ -719,10 +719,12 @@ và các chỗ cố ý làm khác: `documentation/architecture/2026-12-21-tao-da
   `cage_bayes`; `build_special_methods`, `templates/special_methods.js`, `?pp=`/`?muc=`): mười hai phương pháp chọn dàn hai số
   cuối Đặc Biệt, chấm ĐI TIẾN từ kỳ thứ 365 (mỗi kỳ chỉ đọc kỳ trước nó; phép kiểm đổi một kỳ giữa sổ và buộc mọi điểm trước
   nó giữ nguyên). p chính xác so với chọn bừa cùng cỡ dàn; Holm riêng cho số lần trúng và cho chuỗi trượt trên 67 cặp phương
-  pháp × cỡ dàn; câu kết luận in TỪ hai họ p ấy. Số đo 21-12-2026: không cặp nào khác chọn bừa. Dàn là MÔ TẢ: không vào tổ hợp,
-  sổ phỏng đoán (`prediction_board.SOURCES`) hay sổ đăng ký mô hình; muốn đưa vào sổ phỏng đoán thì xếp chỗ trong
-  `build_next_draw_page.SECTIONS`. Đổi định nghĩa một phương pháp, `LEVELS` hay `START` thì tăng `VERSION`. Hoà điểm xếp theo
-  số nhỏ hơn, trên điểm làm tròn 9 chữ số.
+  pháp × cỡ dàn; câu kết luận in TỪ hai họ p ấy. Số đo 21-12-2026: không cặp nào khác chọn bừa. Dàn là MÔ TẢ: không vào tổ hợp
+  hay sổ đăng ký mô hình. Từ 24-12-2026 mười hai dàn cỡ `DEFAULT_LEVEL` = 36 là danh sách `special-methods` của sổ phỏng đoán
+  (`prediction_board`) để trang Live CHẤM chúng từng kỳ; trang và sổ lấy số từ cùng `special_methods.next_numbers`. Mục Đặc
+  Biệt mang `name` là một DÀN: trang Live hiện đủ các số (`setPanel`), không tra cầu đang chạy, và đếm trùng theo con số chứ
+  không theo nhãn. Đổi định nghĩa một phương pháp, `LEVELS` hay `START` thì tăng `VERSION`. Hoà điểm xếp theo số nhỏ hơn, trên
+  điểm làm tròn 9 chữ số.
 - Bảng 15 bộ số (`#sp-bo`, `renderFamilies` của `stat_pages.js`, 22-12-2026) trên `cau-giai-dac-biet.html` và
   `cap-lon-loto.html`: cửa sổ 7–100 kỳ và số kỳ chưa về lùi từ kỳ CUỐI của dải đang chọn, trên toàn sổ trước đó; cỡ bộ 4 hoặc
   8 số nên luôn in cạnh «Mức chọn bừa». Quy tắc màu cho ô `.sp-table` phải mang đủ `table.sp-table.sp-grid-lines.sp-crosshair`,

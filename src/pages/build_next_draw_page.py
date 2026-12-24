@@ -4,6 +4,7 @@ import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlencode
 
 import pandas as pd
 
@@ -30,6 +31,10 @@ SECTIONS: tuple[tuple[str, str, str, tuple[tuple[str, str, tuple[str, ...]], ...
          "Danh sách dựng từ cặp vị trí chữ số trên bảng kết quả; mỗi mục kèm số cầu hoặc số ngày cầu chạy.",
          ("best-db", "bridge-dac-biet", "bridge-dac-biet-theo-thu", "bridge-bo-so", "path-de-stable",
           "path-de-active")),
+        ("Dàn số",
+         "Mỗi mục là một dàn hai số cuối do một phương pháp chọn từ gan, tần suất và thứ trong tuần. Bấm một mục để xem "
+         "đủ các số của dàn và thành tích đi tiến của phương pháp.",
+         ("special-methods",)),
     )),
     ("loto", "LOTO", "Hai số cuối của 27 giải kỳ tới.", (
         ("Mô hình xác suất",
@@ -111,6 +116,14 @@ def rule_text(rule: dict) -> str:
     return f"Số trúng khi về {nhay} trong 27 giải."
 
 
+def list_rule(items: list[dict]) -> str:
+    rule = items[0]["rule"]
+    sizes = {len(i["rule"].get("numbers") or []) for i in items}
+    if rule.get("on") == "special" and len(sizes) > 1 and max(sizes) > 2:
+        return "Mục trúng khi hai số cuối Đặc Biệt nằm trong các số của mục."
+    return rule_text(rule)
+
+
 def split_label(label: str) -> tuple[str, str]:
     if label.endswith(")") and " (" in label:
         main, detail = label.rsplit(" (", 1)
@@ -127,7 +140,10 @@ def _items(entry: dict) -> str:
             f'<small>{h(detail)}</small>' if detail
             else f'<small>{ui.pct(float(prob))}</small>' if prob else ""
         )
-        chips.append(f'<li><b>{h(main)}</b>{extra}</li>')
+        body = f"<b>{h(main)}</b>{extra}"
+        if item.get("query"):
+            body = f'<a href="{h(entry["page"] + "?" + urlencode(item["query"]))}">{body}</a>'
+        chips.append(f"<li>{body}</li>")
     return f'<ol class="app-hub-chips" aria-label="{h(entry["title"])}">{"".join(chips)}</ol>'
 
 
@@ -170,11 +186,10 @@ def list_card(entry: dict | None, ident: str, rows: dict[str, dict], record: dic
             f'<p class="app-hub-empty">Kỳ này không có danh sách: {h(reason)}.</p>'
             f"{record_line(row, record)}</article>"
         )
-    first = entry["items"][0]["rule"]
     return (
         f'<article class="app-hub-card" id="app-next-{h(ident)}" data-list="{h(ident)}">'
         f'<header><h4>{h(entry["title"])}</h4>{ui.link(entry["page"], "Trang nguồn")}</header>'
-        f'<p class="app-hub-rule">{h(rule_text(first))} {h(_bases(entry))}</p>'
+        f'<p class="app-hub-rule">{h(list_rule(entry["items"]))} {h(_bases(entry))}</p>'
         f"{_items(entry)}{record_line(row, record)}</article>"
     )
 
@@ -259,7 +274,7 @@ def consensus_grid(board: dict, mode: str, label: str) -> tuple[str, list[tuple[
         f'<div class="app-hub-consensus-side"><p class="app-hub-kicker">Được nêu nhiều nhất</p>'
         f'<p class="app-hub-leaders" data-evidence-split>{h(leaders)}</p>'
         f'<ul class="app-hub-legend">{legend}</ul>'
-        f'<p class="app-hub-note">Tính trên {total} danh sách nêu đích danh số; danh sách theo bộ số và theo chạm '
+        f'<p class="app-hub-note">Tính trên {total} danh sách nêu đích danh số; danh sách theo bộ số, theo dàn và theo chạm '
         "không vào bản đồ. Nhiều danh sách cùng nêu một số không phải bằng chứng số ấy dễ về hơn: các danh sách "
         "dùng chung dữ liệu, và thành tích chung của chúng ghi ở đầu trang.</p></div></div>"
     )
@@ -402,7 +417,8 @@ def render(board: dict, record: dict | None, data_dir: Path, last: str, special:
         body = [ui.group("Bản đồ đồng thuận", "", grid, ident=f"app-next-{mode}-map")]
         for g_title, g_lead, ids in groups:
             cards = "".join(list_card(by_id.get(i), i, rows, record, missing) for i in ids)
-            body.append(ui.group(g_title, g_lead, f'<div class="app-hub-cards">{cards}</div>'))
+            if cards:
+                body.append(ui.group(g_title, g_lead, f'<div class="app-hub-cards">{cards}</div>'))
         extra = [list_card(e, e["id"], rows, record, missing) for e in stray if SECTION_OF_KIND.get(e["kind"]) == mode]
         if extra:
             body.append(ui.group("Danh sách khác", "", f'<div class="app-hub-cards">{"".join(extra)}</div>'))
@@ -430,7 +446,7 @@ def guide(record: dict | None) -> str:
     items = [
         ("Luật trúng", "Mỗi danh sách chấm theo đúng luật của trang đã in nó: LOTO về ít nhất một nháy, Lô VIP từ hai "
                        "nháy, cầu lộn cộng gộp nháy hai chiều, xiên cần cả hai số, cầu Đặc Biệt chạm so hàng chục "
-                       "hoặc hàng đơn vị."),
+                       "hoặc hàng đơn vị, dàn số cần hai số cuối Đặc Biệt nằm trong dàn."),
         ("Chọn bừa", "Xác suất chính xác của đúng sự kiện ấy khi 27 giải rơi đều trên 00–99."),
         ("Thành tích", f"Mục trúng trên các kỳ đã quay so với {sims} kỳ quay công bằng mô phỏng, chấm theo kỳ vì các "
                        "mục trong một danh sách không độc lập; p hai phía, hiệu chỉnh Holm trên mọi danh sách."),
