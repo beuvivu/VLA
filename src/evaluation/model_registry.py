@@ -352,6 +352,31 @@ def self_study(root: Path) -> dict:
     return _guarded(model_id, role, path, root, build)
 
 
+def special_rules(root: Path) -> dict:
+    model_id, role = "xsmb/special_rules", "Máy dò quy luật Đặc Biệt"
+    path = root / "data" / "forecast" / "special_rules" / "latest.json"
+
+    def build() -> dict:
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        proven = summary["state"] == "co-quy-luat"
+        reason = ("chạy bóng: đủ điều kiện xét đưa vào tổ hợp, chờ quyết định riêng" if proven else
+                  "chạy bóng: chưa có quy luật nào được các kỳ mới xác nhận")
+        return _entry(
+            model_id, role, artifact=path, root=root,
+            definition={"version": summary.get("version"), "config": _json(summary.get("config")),
+                        "rules": summary.get("rules")},
+            training={"data_through": summary.get("as_of"), "draws": summary.get("draws"),
+                      "registered_on": summary.get("launched_on")},
+            validation={"log10_e": _json(summary["evidence"]["log10_e"]),
+                        "any_rule": _json(summary["evidence"]["any_rule"]),
+                        "prospective_draws": summary["prospective"]["draws"],
+                        "prospective_log10_e": _json(summary["prospective"]["log10_e"]), "eligible": proven},
+            deployment="shadow", reason=reason,
+        )
+
+    return _guarded(model_id, role, path, root, build)
+
+
 def _count(values) -> dict[str, int]:
     out: dict[str, int] = {}
     for value in values:
@@ -416,6 +441,7 @@ def collect(root: Path) -> list[dict]:
     entries.append(knowledge_base(root))
     entries.append(cage_bayes(root))
     entries.append(self_study(root))
+    entries.append(special_rules(root))
     entries += [regional_forecast(root, region) for region in ("mt", "mn")]
     return sorted(entries, key=lambda entry: entry["model_id"])
 

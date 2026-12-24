@@ -948,6 +948,24 @@ Thiết kế: `documentation/architecture/2026-12-22-tu-hoc-hang-ngay.md`; số 
 - Mọi câu trên trang in từ `summary["reading"]`; đừng viết cứng kết luận. Thêm một căn cứ thì thêm cả cài đặt ngây thơ của nó
   trong `tests/forecast/test_self_study.py` (lớp `Plain`).
 
+## Máy dò quy luật Đặc Biệt — 25-12-2026
+
+`forecast.special_rules` (bước pipeline sau `self_study`; khối «Có quy luật nào không?» đầu phần Đặc Biệt của
+`du-doan-ky-toi.html`) trộn Bayes chính xác 48,8 triệu cách lấy số từ các kỳ trước với giả thuyết kỳ quay công bằng. Một phép
+tính cho cả bằng chứng lẫn dự báo: `E sau = E trước · 100 · p(số vừa về)`. Lý do cần nó: chuỗi đang chạy co mọi cầu về một mức
+chung nên cho đáp án đúng 1,007% khi cài một cầu trúng 11% số kỳ. Số đo và lý do:
+`documentation/research/2026-12-25-ra-soat-dac-biet.md`.
+
+- Kỳ quay công bằng thì E có lúc ≥ 100 với xác suất không quá 1%, dù thử bao nhiêu quy luật. Đừng thay bằng «chọn cầu trúng
+  nhiều nhất», đừng in tỉ lệ trúng trong mẫu như xác suất.
+- Đăng ký là hai hằng số `VERSION` và `LAUNCHED_ON`. Đổi quy luật, mức trúng, sức nặng hay `CONFIG` là đổi luật: tăng `VERSION`,
+  dời `LAUNCHED_ON` tới ngày chưa quay, ghim lại dấu vân tay trong phép kiểm. Mỗi bản có NỬA ngân sách sai của bản trước.
+- «Có quy luật» chỉ đến từ kỳ SAU `LAUNCHED_ON` và khi nhật ký khớp phép tính lại; bằng chứng trên kỳ cũ chỉ là «dấu hiệu».
+  `data/research/hypotheses/special_rules.csv` chỉ nối thêm.
+- `xsmb/special_rules` luôn `shadow`. Đưa vào tổ hợp hay `prediction_board.SOURCES` là quyết định riêng.
+- Sửa phép đếm thì chạy `scripts/research/benchmark_special_rules.py` (tám quy luật cài sẵn phải được tìm ra, bốn sổ công bằng
+  phải im lặng). Phép kiểm chính là đẳng thức ở trên, quanh ranh giới đoạn.
+
 ## Kỷ luật kiểm thử
 
 Phép kiểm phải ĐỎ khi hành vi nó đặt tên bị đảo. Mỗi phép kiểm mới phải được
