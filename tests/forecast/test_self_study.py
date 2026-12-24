@@ -387,16 +387,43 @@ def test_the_printed_rate_is_the_models_own_chance_draw_by_draw(fair: ss.Memory,
     assert path.rate_low[-1] < ss.base_rate(mode) < path.rate_high[-1]
 
 
+def _extreme(best, mode: str, row: np.ndarray, low: float, high: float) -> float:
+    for _ in range(3):
+        thetas = np.linspace(low, high, 401)
+        rates = [float(ss.draw_rates(mode, row, theta)[0]) for theta in thetas]
+        at = best(range(len(rates)), key=rates.__getitem__)
+        low, high = thetas[max(at - 1, 0)], thetas[min(at + 1, len(rates) - 1)]
+    return rates[at]
+
+
 @pytest.mark.parametrize("mode", MODES)
 @pytest.mark.parametrize("raised", [1, 20])
-def test_the_rate_stays_exact_however_steep_the_model_gets(mode: str, raised: int) -> None:
+def test_the_rate_and_its_range_stay_exact_however_steep_the_model_gets(mode: str, raised: int) -> None:
     row = ss.zscore_rows((np.arange(100) >= 100 - raised).astype(float)[None])
     ranked, live, pick = np.repeat(row, 4, axis=0), np.array([1.0, 1.0, 0.0, 1.0]), np.array([1, 3])
     for span in (0.5, 3.0):
-        theta = span * np.array([[-1.0, -0.4], [0.05, 0.3], [0.7, 1.0]])
-        rates = ss.mean_rates(mode, ranked, live, pick, theta)
-        want = np.vectorize(lambda x: ss.draw_rates(mode, row, float(x))[0])(theta)
-        assert rates == pytest.approx(want, abs=1e-6) and (rates >= 0).all()
+        effect, low, high = span * np.array([[0.05, 0.3], [-1.0, 0.2], [0.7, 1.0]])
+        rates = ss.mean_rates(mode, ranked, live, pick, effect, low, high)
+        for i in range(len(pick)):
+            want = (ss.draw_rates(mode, row, effect[i])[0], *(_extreme(best, mode, row, low[i], high[i]) for best in (min, max)))
+            assert rates[:, i] == pytest.approx(want, abs=1e-6)
+        assert (rates >= 0).all()
+
+
+def test_the_range_covers_a_rate_that_rises_and_falls_inside_the_interval() -> None:
+    lone = ss.zscore_rows((np.arange(100) == 99).astype(float)[None])
+    start, stop = (float(ss.draw_rates("loto", lone, theta)[0]) for theta in (0.1, 0.5))
+    rate, low, high = ss.mean_rates("loto", lone, np.ones(1), np.array([0]), *(np.array([x]) for x in (0.2, 0.1, 0.5)))[:, 0]
+    assert low == pytest.approx(min(start, stop)) and high > max(start, stop) + 0.015 and low < rate < high
+    path = ss.Path95("loto", *(np.array([x]) for x in (0.2, 0.1, 0.5, rate, low, high)))
+    assert path.reach()[0] == pytest.approx(high / ss.base_rate("loto") - 1) and path.margin()[0] > 0
+
+
+@pytest.mark.parametrize(("low", "high", "want"), [(-1.0, 1.0, (-0.69, 1.0)), (0.5, 1.0, (0.51, 0.96)), (-0.5, 0.1, (0.36, 0.96))])
+@pytest.mark.parametrize("noise", [0.0, 1e-20])
+def test_a_turning_point_counts_only_inside_the_interval(low: float, high: float, want: tuple[float, float], noise: float) -> None:
+    parabola = np.array([0.41, 0.6, -0.5, *[noise] * 10])
+    assert ss.rate_range(parabola, low, high) == pytest.approx(want, abs=1e-12)
 
 
 @pytest.mark.parametrize("mode", MODES)

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from numpy.polynomial.chebyshev import chebinterpolate, chebval
+from numpy.polynomial.chebyshev import chebder, chebinterpolate, chebroots, chebval
 
 from core.atomic_io import atomic_write_text
 from core.calendar_alignment import next_draw_date
@@ -541,9 +541,17 @@ def draw_rates(mode: str, ranked: np.ndarray, theta: float) -> np.ndarray:
     return q.sum(axis=1) if mode == "de" else -np.expm1(LOTO_DRAWS_PER_DAY * np.log1p(-q)).mean(axis=1)
 
 
-def mean_rates(mode: str, ranked: np.ndarray, live: np.ndarray, pick: np.ndarray, theta: np.ndarray) -> np.ndarray:
-    known = np.isfinite(theta)
-    span = float(np.abs(theta[known]).max(initial=0.0)) or 1.0
+def rate_range(curve: np.ndarray, low: float, high: float) -> tuple[float, float]:
+    turning = chebroots(chebder(curve)).real
+    rates = chebval(np.concatenate([[low, high], np.clip(turning, low, high)]), curve)
+    return float(rates.min()), float(rates.max())
+
+
+def mean_rates(mode: str, ranked: np.ndarray, live: np.ndarray, pick: np.ndarray,
+               effect: np.ndarray, low: np.ndarray, high: np.ndarray) -> np.ndarray:
+    known = np.isfinite(low) & np.isfinite(high)
+    ends = np.where(known, np.stack([low, high, effect]), 0.0)
+    span = float(np.abs(ends).max()) or 1.0
     seen = np.cumsum(live)[pick]
     drawn = np.maximum(seen, 1.0)
 
@@ -555,8 +563,8 @@ def mean_rates(mode: str, ranked: np.ndarray, live: np.ndarray, pick: np.ndarray
     while np.abs(curves[-3:]).max() > RATE_ERROR and degree < RATE_DEGREE_LIMIT:
         degree *= 2
         curves = chebinterpolate(at, degree)
-    rates = chebval(np.where(known, theta, 0.0) / span, curves[:, None], tensor=False)
-    return np.where(known, np.where(seen > 0, rates, base_rate(mode)), theta > 0)
+    return np.array([(chebval(best, curve), *rate_range(curve, start, stop)) if sure else (base_rate(mode), 0.0, 1.0)
+                     for sure, curve, start, stop, best in zip(known, curves.T, *(ends / span), strict=True)]).T
 
 
 def base_rate(mode: str, top: int = TOP) -> float:
@@ -604,7 +612,7 @@ def interval_path(mode: str, z: np.ndarray, counts: np.ndarray, ratios: np.ndarr
             theta = theta - np.where(slope != 0, value / np.where(slope != 0, slope, 1.0), 0.0)
         ends.append(np.where(info > 0, theta, side * math.inf))
     thetas = np.stack([score / size, *ends])
-    return Path95(mode, *thetas, *mean_rates(mode, np.sort(rows, axis=1, kind="stable"), live, pick, thetas))
+    return Path95(mode, *thetas, *mean_rates(mode, np.sort(rows, axis=1, kind="stable"), live, pick, *thetas))
 
 
 def _paired(values: np.ndarray) -> dict:

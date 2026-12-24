@@ -78,6 +78,8 @@ thế tính được chính xác, không xấp xỉ:
   lấy đúng xác suất mà mô hình `q` gán cho mười số điểm cao nhất, rồi lấy trung bình các kỳ (`draw_rates`, `mean_rates`;
   phép nội suy theo θ tự tăng bậc tới khi sai số không đáng kể).
   Đừng rút gọn thành `0,01·exp(θ × điểm trung bình)`: bản đầu làm thế, bỏ mẫu số của `q`, và lệch tới 1,2% giá trị trên sổ thật.
+  Khoảng 95% của tỉ lệ là giá trị thấp nhất và cao nhất trên CẢ khoảng θ (`rate_range`), không chỉ ở hai đầu mút: khi điểm dồn vào
+  một số, 27 lần quay LOTO cứ trúng lại số ấy, nên tỉ lệ về của mười số tăng rồi giảm theo θ.
 
 | Trạng thái của căn cứ | Điều kiện |
 | --- | --- |
