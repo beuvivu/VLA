@@ -112,6 +112,11 @@ với tệp dự báo.
 
 Trên sổ thật, q nhỏ nhất là 0,88 ở bảng độ trễ LOTO, 0,91 ở độ trễ Đặc Biệt, 0,68 ở Markov.
 
+**Một workflow đỏ ngay sau khi gộp.** `dashboard-refresh.yml` tự soi nội dung bảng trước khi đẩy, và vẫn đòi cụm «Độ nâng so với nền»
+mà đợt này đã bỏ. Bảng trên `main` không hỏng, vì bản mới nằm sẵn trong lần gộp, nhưng workflow ấy không làm việc được nữa. Phép kiểm
+của nó chạy trên một bảng giả chép tay các cụm workflow đòi, nên hai bên lệch nhau mà vẫn xanh. Nay phép kiểm chạy khối lệnh ấy trên
+bảng do trình dựng thật sinh ra (`tests/repo/test_dashboard_publication.py`).
+
 ## Đã xem và giữ nguyên
 
 **Thành phần thống kê trong tổ hợp.** Nó cũng có thể xếp một số Đặc Biệt cao hơn nền tới 1,3 lần. Đo 102 kỳ từ 14-09-2026: ngang

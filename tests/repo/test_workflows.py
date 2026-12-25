@@ -68,7 +68,7 @@ def test_watchdog_and_post_finalization_use_utc7_cutoff_and_recovery() -> None:
 
 def test_dashboard_refresh_checks_vietnamese_contract() -> None:
     text = _text("dashboard-refresh.yml")
-    for marker in ("lịch 7 cột", "Độ nâng so với nền", "Kiểm toán và liên kết chi tiết"):
+    for marker in ("lịch 7 cột", "Sau co về nền", "Kiểm toán và liên kết chi tiết"):
         assert marker in text
     assert "Lift vs baseline" not in text
 
