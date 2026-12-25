@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import ast
-import importlib.util
 import io
 import re
 import sys
+import sysconfig
 import tokenize
+from importlib.machinery import PathFinder
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_GROUPS = {
@@ -64,9 +67,10 @@ def script_offenders(scripts: Path) -> list[str]:
     return sorted(bad)
 
 
-def unresolved_imports(scripts: Path, src: Path) -> list[str]:
-    src_modules = {p.stem for p in src.glob("*.py")}
-    src_modules |= {p.name for p in src.iterdir() if (p / "__init__.py").exists()}
+def unresolved_imports(scripts: Path, *sources: Path) -> list[str]:
+    src_modules = {p.stem for src in sources for p in src.glob("*.py")}
+    src_modules |= {p.name for src in sources for p in src.iterdir() if (p / "__init__.py").exists()}
+    installed = [sysconfig.get_path("purelib"), sysconfig.get_path("platlib")]
     bad = []
     for path in sorted(scripts.glob("*/*.py")):
         siblings = {p.stem for p in path.parent.glob("*.py")}
@@ -81,7 +85,7 @@ def unresolved_imports(scripts: Path, src: Path) -> list[str]:
                 if (name == "__future__" or name in sys.stdlib_module_names or name in src_modules
                         or name in siblings or name in TOOL_ONLY):
                     continue
-                if importlib.util.find_spec(name) is None:
+                if PathFinder.find_spec(name, installed) is None:
                     bad.append(f"{path.relative_to(scripts).as_posix()}: import {name}")
     return bad
 
@@ -234,7 +238,7 @@ def test_the_test_layout_rule_catches_a_stray_test(tmp_path: Path) -> None:
 
 
 def test_every_script_import_resolves() -> None:
-    assert not unresolved_imports(ROOT / "scripts", ROOT / "src")
+    assert not unresolved_imports(ROOT / "scripts", ROOT / "src", ROOT / "vietlott" / "src")
 
 
 def test_the_layout_rules_catch_a_stray_file(tmp_path: Path) -> None:
@@ -264,7 +268,7 @@ def test_the_layout_rules_catch_a_stray_file(tmp_path: Path) -> None:
     assert [f.split(":")[0] for f in found] == ["loose.py", "ops/shallow.py", "release/shallow.sh"]
 
 
-def test_the_import_rule_catches_a_removed_sibling(tmp_path: Path) -> None:
+def test_the_import_rule_catches_a_removed_sibling(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     scripts, src = tmp_path / "scripts", tmp_path / "src"
     (scripts / "browser").mkdir(parents=True)
     src.mkdir()
@@ -275,6 +279,12 @@ def test_the_import_rule_catches_a_removed_sibling(tmp_path: Path) -> None:
     assert unresolved_imports(scripts, src) == []
     (scripts / "browser" / "helper.py").unlink()
     assert unresolved_imports(scripts, src) == ["browser/main.py: import helper"]
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    (elsewhere / "helper.py").write_text("", encoding="utf-8")
+    monkeypatch.syspath_prepend(elsewhere)
+    assert unresolved_imports(scripts, src) == ["browser/main.py: import helper"]
+    assert unresolved_imports(scripts, src, elsewhere) == []
 
 
 def test_the_reference_rule_catches_a_stale_path(tmp_path: Path) -> None:

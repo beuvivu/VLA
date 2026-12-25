@@ -129,7 +129,7 @@ chỉ khung của trang chủ lưu xác suất theo phần trăm. Ba độ co đ
 - Bảng độ trễ và bảng Markov được đếm lại bằng vòng lặp thẳng; dòng độ trễ 1 của hai bảng trùng nhau.
 - Cả 200 dòng «Bằng chứng» của kỳ 25-12-2026 được đếm lại thẳng từ `data/xsmb.csv`: không dòng nào sai.
 - p của hai bảng kiểm định trùng `scipy.stats.binom.sf` (lệch không quá 2,3·10⁻¹⁶).
-- Đột biến: 104/104 làm phép kiểm đỏ.
+- Đột biến: 106/106 làm phép kiểm đỏ; cùng các phép kiểm ấy xanh hết trên bản sao chưa đột biến.
 - Bảng Phòng nghiên cứu và bảng trang chủ in cùng một con số cho cùng một ô, trên sổ công bằng lẫn sổ cài sẵn.
 - Tái lập: `scripts/research/audit_multi_hit_vip.py --printed` (khoảng 27 giây), `scripts/research/benchmark_table_estimates.py`
   và cùng lệnh với `--repeat 0.3` (dưới 10 giây).
