@@ -17,9 +17,19 @@ pytestmark = pytest.mark.skipif(
 )
 
 
+@pytest.fixture(scope="module")
+def real_dashboard(tmp_path_factory) -> str:
+    output = tmp_path_factory.mktemp("bang") / "DASHBOARD.md"
+    subprocess.run(
+        [sys.executable, str(BUILDER), "--output", str(output)],
+        cwd=ROOT, env={**os.environ, "PYTHONPATH": "src"}, check=True, capture_output=True,
+    )
+    return output.read_text(encoding="utf-8")
+
+
 class DashboardRepo:
 
-    def __init__(self, tmp: Path) -> None:
+    def __init__(self, tmp: Path, dashboard: str) -> None:
         self.tmp = tmp
         bin_dir = tmp / "bin"
         bin_dir.mkdir()
@@ -46,14 +56,12 @@ class DashboardRepo:
         (self.other / BUILDER).parent.mkdir(parents=True)
         (self.other / BUILDER).write_text(
             "from pathlib import Path\n"
-            "text = Path('marker').read_text() + '\\n'\n"
-            "text += 'Màu | Khoảng giá trị | Ý nghĩa\\nlịch 7 cột\\n'\n"
-            "text += 'Độ nâng so với nền\\nKiểm toán và liên kết chi tiết\\n'\n"
-            "text += 'Đầu\\\\Đuôi\\n' * 12\n"
-            "text += '| Ý nghĩa | Thanh so sánh |\\n' * 20\n"
-            "Path('DASHBOARD.md').write_text(text + 'x' * 71000)\n",
+            "text = Path('marker').read_text(encoding='utf-8') + '\\n'\n"
+            "text += Path('built.md').read_text(encoding='utf-8')\n"
+            "Path('DASHBOARD.md').write_text(text, encoding='utf-8')\n",
             encoding="utf-8",
         )
+        (self.other / "built.md").write_text(dashboard, encoding="utf-8")
         (self.other / "marker").write_text("m1", encoding="utf-8")
         (self.other / "DASHBOARD.md").write_text("old", encoding="utf-8")
         self.push_from(self.other, "seed")
@@ -90,8 +98,8 @@ class DashboardRepo:
         )
 
 
-def test_dashboard_is_rebuilt_after_main_advances(tmp_path: Path) -> None:
-    repo = DashboardRepo(tmp_path)
+def test_dashboard_is_rebuilt_after_main_advances(tmp_path: Path, real_dashboard: str) -> None:
+    repo = DashboardRepo(tmp_path, real_dashboard)
     (repo.other / "marker").write_text("m2", encoding="utf-8")
     (repo.other / "DASHBOARD.md").write_text("another dashboard", encoding="utf-8")
     repo.push_from(repo.other, "new data")
@@ -104,8 +112,8 @@ def test_dashboard_is_rebuilt_after_main_advances(tmp_path: Path) -> None:
     assert repo.git(tmp_path, "--git-dir", str(repo.remote), "show", "main:marker") == "m2"
 
 
-def test_dashboard_stops_after_bounded_rejected_pushes(tmp_path: Path) -> None:
-    repo = DashboardRepo(tmp_path)
+def test_dashboard_stops_after_bounded_rejected_pushes(tmp_path: Path, real_dashboard: str) -> None:
+    repo = DashboardRepo(tmp_path, real_dashboard)
     attempts = tmp_path / "attempts"
     hook = repo.remote / "hooks/pre-receive"
     hook.write_text(f"#!/bin/sh\necho push >> '{attempts}'\nexit 1\n", encoding="utf-8")
@@ -118,8 +126,8 @@ def test_dashboard_stops_after_bounded_rejected_pushes(tmp_path: Path) -> None:
     assert repo.git(tmp_path, "--git-dir", str(repo.remote), "show", "main:DASHBOARD.md") == "old"
 
 
-def test_dashboard_retry_does_not_duplicate_an_already_published_build(tmp_path: Path) -> None:
-    repo = DashboardRepo(tmp_path)
+def test_dashboard_retry_does_not_duplicate_an_already_published_build(tmp_path: Path, real_dashboard: str) -> None:
+    repo = DashboardRepo(tmp_path, real_dashboard)
     (repo.other / "marker").write_text("m2", encoding="utf-8")
     subprocess.run([sys.executable, str(BUILDER)], cwd=repo.other, check=True)
     repo.push_from(repo.other, "already refreshed")
@@ -131,8 +139,8 @@ def test_dashboard_retry_does_not_duplicate_an_already_published_build(tmp_path:
     assert repo.git(tmp_path, "--git-dir", str(repo.remote), "rev-parse", "main") == before
 
 
-def test_dashboard_retry_validates_the_rebuilt_page(tmp_path: Path) -> None:
-    repo = DashboardRepo(tmp_path)
+def test_dashboard_retry_validates_the_rebuilt_page(tmp_path: Path, real_dashboard: str) -> None:
+    repo = DashboardRepo(tmp_path, real_dashboard)
     (repo.other / BUILDER).write_text(
         "from pathlib import Path\nPath('DASHBOARD.md').write_text('broken')\n",
         encoding="utf-8",
