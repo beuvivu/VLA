@@ -1,5 +1,6 @@
 "use strict";
 const DRAWS = window.__D_DEMO_DRAWS__ || window.__D_DRAWS__ || [];
+const CLOSED = new Set(window.__D_CLOSED__ || []);
 const NHAY_PER_DRAW = 27 / 100;
 const PAIR_BASELINE = 1 - 2 * Math.pow(0.99, 27) + Math.pow(0.98, 27);
 
@@ -109,7 +110,7 @@ function todayInVietnam() {
 
 function pendingDay(rows) {
   const today = todayInVietnam();
-  if (!today) return "";
+  if (!today || CLOSED.has(today)) return "";
   const latest = DRAWS.length ? DRAWS[DRAWS.length - 1].d : "";
   if (!latest || today <= latest) return "";
   const from = $("sp-from"), to = $("sp-to");
@@ -869,6 +870,61 @@ function renderReversePairs() {
   }
   specialMetricLegend("app-loto-reverse-frequency-legend", "frequency", maximum, "lượt",
     "Số lượt · chung cho hai chiều, tổng và số kép");
+  renderFamilies(rows, { numbersOf: (draw) => draw.n.map(Number), gapsOf: lotoGaps, perDraw: 27 });
+}
+
+const FAMILY_WINDOWS = [7, 10, 30, 100];
+
+function numberFamilies() {
+  const families = new Map();
+  BO_LOOKUP.forEach((id, number) => {
+    if (!families.has(id)) families.set(id, []);
+    families.get(id).push(number);
+  });
+  return [...families].map(([id, members]) => ({ id, members }));
+}
+
+function renderFamilies(rows, { numbersOf, gapsOf, perDraw }) {
+  const el = $("sp-bo");
+  if (!el) return;
+  const tally = (draws) => {
+    const count = new Array(100).fill(0);
+    draws.forEach((draw) => numbersOf(draw).forEach((number) => { count[number] += 1; }));
+    return count;
+  };
+  const history = rows.length ? DRAWS.slice(0, DRAWS.lastIndexOf(rows[rows.length - 1]) + 1) : [];
+  const inRange = tally(rows);
+  const recent = FAMILY_WINDOWS.map((size) => (history.length < size ? null : tally(history.slice(-size))));
+  const gaps = gapsOf(history).current;
+  const families = rows.length ? numberFamilies().map(({ id, members }) => {
+    const total = (count) => members.reduce((sum, number) => sum + count[number], 0);
+    const oldest = members.reduce((best, number) => (gaps[number] > gaps[best] ? number : best));
+    return {
+      id, members, oldest, hits: total(inRange),
+      expected: rows.length * perDraw * members.length / 100,
+      recent: recent.map((count) => (count ? total(count) : null)),
+      gap: Math.min(...members.map((number) => gaps[number])),
+    };
+  }) : [];
+  const listed = (members) => [members.slice(0, 4), members.slice(4)].filter((part) => part.length)
+    .map((part, index) => [index ? " " : "", mk("span", { class: "app-family-part" }, part.map(pad2).join(" "))]);
+  table(el, ["Bộ", "Các số", "Lượt trong dải", "Mức chọn bừa", ...FAMILY_WINDOWS.map((size) => `${size} kỳ cuối`),
+    "Bộ chưa về (kỳ)", "Số gan nhất (kỳ)"],
+    families.map((family) => [family.id, listed(family.members), family.hits,
+      family.expected.toFixed(1).replace(".", ","), ...family.recent.map((hits) => (hits === null ? "—" : hits)),
+      family.gap, [mk("b", null, gaps[family.oldest]), mk("i", { class: "sp-times" }, `số ${pad2(family.oldest)}`)]]),
+    { numeric: [2, 3, 4, 5, 6, 7, 8, 9], key: (y, i) => `family|bo${families[y].id}|field${i}` });
+  el.prepend(mk("colgroup", null, [8, 14, 10, 10, 9, 9, 9, 10, 10, 11].map((width) => mk("col", { style: `width:${width}%` }))));
+  const gapMaximum = Math.max(0, ...families.map((family) => family.gap));
+  const oldestMaximum = Math.max(0, ...families.map((family) => gaps[family.oldest]));
+  families.forEach((family, index) => {
+    const cells = el.tBodies[0].rows[index].cells;
+    specialMetricCell(cells[8], family.gap, gapMaximum, "gap", `Bộ ${family.id} · Chưa về`, "kỳ");
+    specialMetricCell(cells[9], gaps[family.oldest], oldestMaximum, "gap",
+      `Bộ ${family.id} · Số ${pad2(family.oldest)} gan nhất`, "kỳ");
+  });
+  specialMetricLegend("app-family-gap-legend", "gap", gapMaximum, "kỳ", "Bộ chưa về");
+  specialMetricLegend("app-family-oldest-legend", "gap", oldestMaximum, "kỳ", "Số gan nhất");
 }
 
 const CAP50 = window.__D_CAP50__ || [];
@@ -1258,7 +1314,7 @@ function renderTomorrow() {
   $("sp-tomorrow-heading").textContent = `Những lần Đặc Biệt về ${number}`;
   $("sp-tomorrow-summary").textContent = `Đặc Biệt ${number}: ${matches.length} lần xuất hiện · ${known} lần có kết quả hôm sau.`;
   const body = entries.map(({row, nextDate, next}) => {
-    const missing = nextDate > latest ? "Chờ kết quả" : "Chưa có dữ liệu";
+    const missing = CLOSED.has(nextDate) ? "Ngày nghỉ, không quay" : nextDate > latest ? "Chờ kết quả" : "Chưa có dữ liệu";
     return [
       format(row.d),
       mk("span", {"data-trigger-special": "true"}, specialFull(row.s)),
@@ -1571,6 +1627,7 @@ function renderSpecialBridge() {
       "frequency", `Cặp ${pad2(pair[0])} - ${pad2(pair[1])}`, "lần"));
     specialMetricLegend("app-special-reverse-legend", "frequency", pairMaximum, "lần");
   }
+  renderFamilies(rows, { numbersOf: (draw) => [Number(lastTwo(draw.s))], gapsOf: specialGaps, perDraw: 1 });
 
   const recent = $("sp-recent");
   if (recent) {

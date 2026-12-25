@@ -16,6 +16,7 @@ from scipy import stats
 from ingest.lottery import Lottery
 from core.number_reference import bo
 from core.table_cuts import cut_ranked
+from core.time_policy import next_draw_day
 from stats.statistical_corrections import benjamini_hochberg as bh_fdr
 
 Operator = Literal["concat", "lon", "bo", "cham", "tong"]
@@ -291,7 +292,7 @@ def _next_payload(
     lookup: dict[pd.Timestamp, int] | None = None,
 ) -> tuple[str | None, str | None]:
     latest = pd.Timestamp(dates[-1]).normalize()
-    target = latest + pd.Timedelta(days=1)
+    target = pd.Timestamp(next_draw_day(latest.date()))
     if lookup is None:
         lookup = _date_row_lookup(dates)
     ia = lookup.get(target - pd.Timedelta(days=rule.lag_a))

@@ -716,6 +716,7 @@ SITE_NAV_SECTIONS: tuple[
                 ("cau-giai-dac-biet.html", "Tần suất Đặc Biệt", "cau-giai-db"),
                 ("giai-dac-biet-theo-tong.html", "Đặc Biệt theo tổng", "theo-tong"),
                 ("chu-ky-dac-biet.html", "Chu kỳ Đặc Biệt", "chu-ky"),
+                ("xu-huong-dac-biet.html", "Xu hướng Đặc Biệt", "tan-suat"),
             )),
             ("LOTO", (
                 ("tan-suat-loto.html", "Tần suất LOTO", "tan-suat"),
@@ -759,10 +760,12 @@ SITE_NAV_SECTIONS: tuple[
             ("Mô hình AI/ML", (
                 ("dashboard.html", "Bảng điều khiển AI/ML", "ai-ml"),
                 ("dashboard.html#app-dash-ml-loto", "Thành phần ML", "top-loto"),
+                ("tu-hoc.html", "Tự học hằng ngày", "tu-hoc"),
             )),
             ("Tham khảo theo lịch sử", (
                 ("giai-db-ngay-mai.html", "Đặc Biệt ngày mai", "ngay-mai"),
                 ("lo-vip-nhieu-nhay.html", "Lô VIP nhiều nháy", "cau-hai-nhay"),
+                ("dan-dac-biet.html", "Dàn Đặc Biệt theo phương pháp", "top-de"),
             )),
             ("Đánh giá dự báo", (
                 ("do-tin-cay.html", "Độ tin cậy dự báo", "tin-cay"),
@@ -779,6 +782,7 @@ SITE_NAV_SECTIONS: tuple[
             )),
             ("Tiện ích", (
                 ("tao-phoi-tuan.html", "Tạo phôi tuần", "phoi-tuan"),
+                ("tao-dan.html", "Tạo dàn", "bo-so"),
             )),
         ),
     ),

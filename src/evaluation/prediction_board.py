@@ -14,10 +14,10 @@ from typing import Any
 import pandas as pd
 
 from core.atomic_io import atomic_write_text
-from core.calendar_alignment import known_non_draw_days
+from core.calendar_alignment import known_non_draw_days, next_draw_date
 from evaluation.fun_draw_ledger import VN, cutoff_utc, show_data_at
-from forecast.multi_hit_forecast import next_draw_date
 from core.xsmb_domain import LOTO_DRAWS_PER_DAY
+from forecast import special_methods
 from soi_cau import bridge_rules
 from soi_cau.position_bridges import WIDTHS
 
@@ -153,6 +153,19 @@ def _agents(data: Path, target: str, mode: str) -> list[dict]:
     return [make(_number(row["number"]), _float(row.get("candidate_probability"))) for row in rows]
 
 
+def _special_methods(data: Path, target: str) -> list[dict]:
+    report = _json(data / special_methods.OUT)
+    _require(report.get("target_date"), target, "forecast/special_methods/latest.json")
+    level = special_methods.DEFAULT_LEVEL
+    items = []
+    for method in report["methods"]:
+        key = method["key"]
+        numbers = [_number(n) for n in special_methods.next_numbers(report, key, level)]
+        item = _item(f"{special_methods.SHORT[key]} ({len(numbers)} số)", {"on": "special", "numbers": numbers})
+        items.append({**item, "name": method["label"], "query": {"pp": key, "muc": level}})
+    return items
+
+
 def _best_bridges(data: Path, target: str, key: str) -> list[dict]:
     report = _json(data / "soi_cau" / "position_bridges" / "latest.json")
     _require(report.get("target_date"), target, "soi_cau/position_bridges/latest.json")
@@ -222,6 +235,7 @@ SOURCES: tuple[tuple[str, str, str, str, str, Callable[[Path, str], list[dict]]]
      lambda d, t: _agents(d, t, "de")),
     ("agents-loto", "Độ tin cậy", "Hệ ba tác tử · 5 số LOTO", "do-tin-cay.html", "loto",
      lambda d, t: _agents(d, t, "loto")),
+    ("special-methods", "Dàn số", "Dàn Đặc Biệt theo phương pháp", "dan-dac-biet.html", "de", _special_methods),
     ("vip", "Lô VIP", "Lô VIP · 5 con về ≥ 2 nháy", "lo-vip-nhieu-nhay.html", "loto2", _vip),
     ("xien", "Lô VIP", "Xiên 2 · 5 cặp cùng về", "lo-vip-nhieu-nhay.html", "pair", _pairs),
     ("best-lo", "Cầu đẹp nhất", "Cầu Lotto", "soi-cau-vi-tri.html", "loto",
@@ -366,7 +380,7 @@ def _path_bridges(data: Path, entry: dict, mode: str, kind: str, target: str,
                     .get("draws", []))
     support = {_number(row["number"]): int(float(row.get("support_paths_count") or -1)) for row in _csv(
         data / "soi_cau" / "path_ui" / f"predict_next_{mode}_{kind}_{anchor}.csv").to_dict("records")}
-    following = date.fromisoformat(anchor) + timedelta(days=1)
+    following = date.fromisoformat(next_draw_date(anchor, known_non_draw_days()))
     by_number: dict[str, list[dict]] = {}
     for row in _csv(paths_file).to_dict("records"):
         lag, i, j = int(row["lag"]), int(row["i"]), int(row["j"])
@@ -489,7 +503,7 @@ def write_board(data_dir: Path, target: str, *, now: datetime) -> Path | None:
 def source_files(target: str) -> list[str]:
     files = [
         "forecast/multi_hit/vip.json", "forecast/agents/report.json", "soi_cau/position_bridges/latest.json",
-        "soi_cau/bridge_pages/latest.json", "forecast/predict/fun_draw_next.json",
+        "soi_cau/bridge_pages/latest.json", "forecast/predict/fun_draw_next.json", special_methods.OUT.as_posix(),
     ]
     for mode in ("loto", "de"):
         files += [

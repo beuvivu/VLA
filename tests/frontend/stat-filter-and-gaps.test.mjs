@@ -13,12 +13,16 @@ const draws = [
   {d: '2026-09-06', s: '00034', n: ['34', ...Array(26).fill('99')]},
   {d: '2026-09-07', s: '00012', n: ['12', ...Array(26).fill('99')]},
 ];
+const beforeBreak = ['2026-02-12', '2026-02-13', '2026-02-14', '2026-02-15']
+  .map(day => ({d: day, s: '00012', n: ['12', ...Array(26).fill('99')]}));
 const build = `import json,sys
 from pages.build_stat_pages import PAGES,render_page
-rows=json.load(sys.stdin)
-print(json.dumps({p.slug:render_page(p,rows,generated="2026-09-07T19:00:00Z") for p in PAGES if p.slug in {"lo-gan","tan-suat-loto","tan-suat-cap-loto"}}))`;
+data=json.load(sys.stdin)
+wanted=[p for p in PAGES if p.slug in {"lo-gan","tan-suat-loto","tan-suat-cap-loto"}]
+print(json.dumps({**{p.slug:render_page(p,data["draws"],generated="2026-09-07T19:00:00Z") for p in wanted},
+**{"tet/"+p.slug:render_page(p,data["beforeBreak"],generated="2026-02-15T19:00:00Z") for p in wanted}}))`;
 const pages = JSON.parse(execFileSync(process.env.CODEX_PRIMARY_RUNTIME_PYTHON || 'python3', ['-c', build], {
-  cwd: fileURLToPath(root), env: {...process.env, PYTHONPATH: 'src'}, input: JSON.stringify(draws), encoding: 'utf8',
+  cwd: fileURLToPath(root), env: {...process.env, PYTHONPATH: 'src'}, input: JSON.stringify({draws, beforeBreak}), encoding: 'utf8',
 }));
 const source = readFileSync(new URL('src/web/templates/stat_pages.js', root), 'utf8');
 function setup(t, slug, today = '2026-09-08') {
@@ -58,6 +62,12 @@ function rowFor(d, table, number) {
 }
 
 for (const slug of ['tan-suat-loto', 'tan-suat-cap-loto']) {
+  test(`${slug}: ngày nghỉ Tết không hiện thành một kỳ đang chờ kết quả`, t => {
+    for (const day of ['2026-02-16', '2026-02-19']) {
+      assert.deepEqual(pendingDates(setup(t, `tet/${slug}`, day).window.document), [], day);
+    }
+    assert.deepEqual(pendingDates(setup(t, `tet/${slug}`, '2026-02-20').window.document), ['2026-02-20']);
+  });
   test(`${slug}: dải lịch sử không chèn kỳ chờ ngoài khoảng ngày đã chọn`, t => {
     const dom = setup(t, slug), d = dom.window.document;
     change(dom, 'sp-to', '2026-09-02');

@@ -158,6 +158,30 @@ def test_the_real_cleanup_step_keeps_a_full_monitoring_window(
     assert set(ledger["target_date"]) == set(days)
 
 
+@pytest.mark.parametrize(("closed", "expected"), [
+    ((), "2026-02-16"), (("2026-02-16", "2026-02-17"), "2026-02-18"),
+])
+def test_a_forecast_beyond_the_next_draw_is_pruned_after_the_calendar_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, closed: tuple[str, ...], expected: str
+) -> None:
+    from core import time_policy
+    from evaluation import cleanup_artifacts
+
+    monkeypatch.setattr(time_policy, "closed_days", lambda: frozenset(closed))
+    pd.DataFrame({"date": ["2026-02-14", "2026-02-15"]}).to_csv(tmp_path / "xsmb.csv", index=False)
+    days = ["2026-02-15", "2026-02-16", "2026-02-18", "2026-02-20"]
+    for folder in cleanup_artifacts.DATED_DIRS:
+        (tmp_path / folder).mkdir(parents=True)
+        for day in days:
+            (tmp_path / folder / f"predict_next_de_all_{day}.csv").write_text("x", encoding="utf-8")
+    monkeypatch.setattr(cleanup_artifacts, "update_ledger", lambda _: None)
+    monkeypatch.setattr("sys.argv", ["cleanup_artifacts", "--data-dir", str(tmp_path)])
+    cleanup_artifacts.main()
+    for folder in cleanup_artifacts.DATED_DIRS:
+        left = sorted(path.name[-14:-4] for path in (tmp_path / folder).iterdir())
+        assert left == [day for day in days if day <= expected], folder
+
+
 def test_the_first_recorded_skill_is_never_overwritten(tmp_path: Path) -> None:
     days = _write_store(tmp_path, sm.MIN_DAYS)
     sm.update_ledger(tmp_path)

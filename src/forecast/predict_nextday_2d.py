@@ -5,7 +5,7 @@ from core.lottery_codes import write_code_csv
 import argparse
 import json
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date
 from numbers import Integral, Real
 from pathlib import Path
 from typing import Literal
@@ -13,6 +13,7 @@ from typing import Literal
 import joblib
 
 from core.model_io import MODEL_LOAD_ERRORS
+from core.time_policy import next_draw_day
 import numpy as np
 import pandas as pd
 
@@ -60,7 +61,7 @@ def _read_prob_file(path: Path) -> pd.DataFrame:
 def _load_probs(
     data_dir: Path, mode: Mode, anchor: date
 ) -> tuple[dict[str, np.ndarray], dict[str, bool], dict[str, str]]:
-    target = anchor + timedelta(days=1)
+    target = next_draw_day(anchor)
     path_ui = data_dir / "soi_cau" / "path_ui"
     df_a = _read_prob_file(
         path_ui / f"predict_next_{mode}_active_{anchor.isoformat()}_all.csv"
@@ -287,7 +288,7 @@ def main() -> None:
     data_dir = Path(args.data_dir)
     models_dir = Path(args.models_dir)
     anchor = _latest_anchor_date(data_dir / "xsmb.csv")
-    target = anchor + timedelta(days=1)
+    target = next_draw_day(anchor)
 
     configured_weights = load_ensemble_weights(data_dir, args.mode)
     calib = _load_calibration(data_dir, args.mode)

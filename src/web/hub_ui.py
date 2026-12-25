@@ -48,11 +48,11 @@ def hub_styles() -> str:
     return '<style id="app-hub-style">' + (TEMPLATES / "hub_pages.css").read_text(encoding="utf-8") + "</style>"
 
 
-def head(title: str) -> str:
+def head(title: str, extra: str = "") -> str:
     return (
         '<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8" />\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1" />\n'
-        f"{security_meta_tags()}\n{stylesheet_link()}\n{hub_styles()}\n"
+        f"{security_meta_tags()}\n{stylesheet_link()}\n{hub_styles()}{extra}\n"
         f"<title>{h(title)}</title>\n</head>\n"
     )
 
@@ -96,6 +96,19 @@ def group(title: str, lead: str, body: str, *, ident: str = "") -> str:
 
 def link(href: str, label: str) -> str:
     return f'<a class="app-hub-link" href="{h(href)}">{h(label)}<span aria-hidden="true"> →</span></a>'
+
+
+def kpi(label: str, value: str, sub: str, *, tone: str = "") -> str:
+    return (f'<div class="app-hub-kpi" data-tone="{h(tone)}"><p class="app-hub-kicker">{h(label)}</p>'
+            f'<p class="app-hub-kpi-value">{value}</p><p class="app-hub-note" data-evidence-split>{h(sub)}</p></div>')
+
+
+def card(title: str, body: str, *, href: str = "", link_label: str = "Xem bảng đầy đủ", ident: str = "",
+         wide: bool = False) -> str:
+    attr = f' id="{h(ident)}"' if ident else ""
+    span = ' data-wide="true"' if wide else ""
+    anchor = link(href, link_label) if href else ""
+    return f'<article class="app-hub-card"{attr}{span}><header><h4>{h(title)}</h4>{anchor}</header>{body}</article>'
 
 
 def footer(text: str) -> str:

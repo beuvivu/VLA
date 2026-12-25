@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from core.calendar_alignment import next_draw_date
 from ensemble.ensemble_components import probability_component
-from forecast.multi_hit_forecast import next_draw_date
 from ensemble.pick_diversity import diversified_order
 
 

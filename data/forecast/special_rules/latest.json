@@ -1,0 +1,214 @@
+{
+ "as_of": "2026-12-24",
+ "config": {
+  "alpha": 0.01,
+  "birth": 0.002,
+  "block": 100,
+  "lags": 30,
+  "rates": {
+   "cham": [
+    0.12,
+    0.26,
+    0.4
+   ],
+   "dau": [
+    0.06,
+    0.14,
+    0.22,
+    0.4
+   ],
+   "duoi": [
+    0.06,
+    0.14,
+    0.22,
+    0.4
+   ],
+   "so": [
+    0.025,
+    0.05,
+    0.1,
+    0.25
+   ],
+   "tong": [
+    0.06,
+    0.14,
+    0.22,
+    0.4
+   ]
+  }
+ },
+ "draws": 4306,
+ "evidence": {
+  "any_rule": 0.0259846,
+  "any_rule_before": 0.0843198,
+  "log10_e": -0.026822,
+  "log10_peak": 0.00291224,
+  "log10_threshold": 2.0
+ },
+ "families": [
+  {
+   "key": "pair",
+   "name": "Cầu hai vị trí",
+   "rules": 41559870,
+   "share": 0.00321501
+  },
+  {
+   "key": "single",
+   "name": "Cầu một vị trí",
+   "rules": 141240,
+   "share": 0.0104716
+  },
+  {
+   "key": "sum",
+   "name": "Cầu tổng hai vị trí",
+   "rules": 6933600,
+   "share": 0.00435509
+  },
+  {
+   "key": "prize",
+   "name": "Số của một giải kỳ trước",
+   "rules": 162000,
+   "share": 0.003368
+  },
+  {
+   "key": "fixed",
+   "name": "Số, đầu, đuôi, tổng, chạm về nhiều",
+   "rules": 1120,
+   "share": 0.0045749
+  }
+ ],
+ "launched_on": "2026-12-25",
+ "leaders": [
+  {
+   "base": 0.1,
+   "code": "single:duoi:1:13:0",
+   "draws": 1006,
+   "expected": 100.6,
+   "family": "single",
+   "hits": 58,
+   "rate": 0.06,
+   "says": "đuôi 5",
+   "share": 0.0073974,
+   "since": "2024-03-16",
+   "text": "đuôi bằng chữ số 4 của G2.1, kỳ trước"
+  },
+  {
+   "base": 0.01,
+   "code": "prize:so:1:16:0:0",
+   "draws": 1006,
+   "expected": 10.06,
+   "family": "prize",
+   "hits": 24,
+   "rate": 0.025,
+   "says": "79",
+   "share": 0.00150475,
+   "since": "2024-03-16",
+   "text": "hai số cuối G5.3, kỳ trước"
+  },
+  {
+   "base": 0.1,
+   "code": "sum:tong:3:75:81:4",
+   "draws": 2506,
+   "expected": 250.6,
+   "family": "sum",
+   "hits": 340,
+   "rate": 0.14,
+   "says": "tổng 3",
+   "share": 0.000450468,
+   "since": "2019-12-26",
+   "text": "tổng bằng chữ số 2 của G5.3 cộng chữ số 4 của G5.4 cộng 4, cách 3 kỳ"
+  },
+  {
+   "base": 0.01,
+   "code": "pair:so:5:32:0:42:5",
+   "draws": 2306,
+   "expected": 23.06,
+   "family": "pair",
+   "hits": 54,
+   "rate": 0.025,
+   "says": "12",
+   "share": 0.000317535,
+   "since": "2020-08-08",
+   "text": "ghép chữ số 3 của G3.3 với bóng dương chữ số 3 của G3.5, cách 5 kỳ"
+  },
+  {
+   "base": 0.01,
+   "code": "pair:so:1:82:7:96:0",
+   "draws": 506,
+   "expected": 5.06,
+   "family": "pair",
+   "hits": 22,
+   "rate": 0.05,
+   "says": "66",
+   "share": 0.000316969,
+   "since": "2025-08-02",
+   "text": "ghép chữ số 1 của G5.5 cộng 7 với chữ số 1 của G6.3, kỳ trước"
+  }
+ ],
+ "next": [
+  {
+   "number": "79",
+   "p": 0.0100269
+  },
+  {
+   "number": "66",
+   "p": 0.0100136
+  },
+  {
+   "number": "12",
+   "p": 0.01001
+  },
+  {
+   "number": "22",
+   "p": 0.0100084
+  },
+  {
+   "number": "67",
+   "p": 0.0100071
+  },
+  {
+   "number": "76",
+   "p": 0.0100067
+  },
+  {
+   "number": "36",
+   "p": 0.0100053
+  },
+  {
+   "number": "30",
+   "p": 0.0100052
+  },
+  {
+   "number": "77",
+   "p": 0.010005
+  },
+  {
+   "number": "94",
+   "p": 0.010005
+  }
+ ],
+ "prospective": {
+  "consistent": true,
+  "draws": 0,
+  "log10_e": 0.0,
+  "log10_peak": 0.0
+ },
+ "reach": [
+  {
+   "draws": 4306,
+   "rate": 0.026
+  },
+  {
+   "draws": 365,
+   "rate": 0.087
+  },
+  {
+   "draws": 100,
+   "rate": 0.2
+  }
+ ],
+ "rules": 48797830,
+ "state": "chua-co",
+ "target_date": "2026-12-25",
+ "version": 1
+}

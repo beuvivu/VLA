@@ -37,6 +37,15 @@ def test_the_expected_date_replaces_the_wall_clock(tmp_path: Path) -> None:
         monitor_health.main([*args, "--expected-date", "2026-11-24"])
 
 
+def test_closed_days_do_not_make_the_ledger_stale(tmp_path: Path) -> None:
+    args = ["--health", str(_health(tmp_path, "2026-02-15")), "--max-staleness-days", "0", "--fail-on-stale"]
+
+    for expected in ("2026-02-15", "2026-02-16", "2026-02-19"):
+        monitor_health.main([*args, "--expected-date", expected])
+    with pytest.raises(SystemExit, match="staleness=1 > 0"):
+        monitor_health.main([*args, "--expected-date", "2026-02-20"])
+
+
 def test_the_finalization_job_checks_health_against_the_settled_target() -> None:
     workflow = yaml.safe_load((ROOT / ".github/workflows/update-data.yml").read_text(encoding="utf-8"))
     step = next(s for s in workflow["jobs"]["update"]["steps"] if "src/evaluation/monitor_health.py" in s.get("run", ""))

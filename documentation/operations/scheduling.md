@@ -224,6 +224,27 @@ Hệ quả cần biết:
   - với độ trễ 0–23 giờ, sau 18:00 giờ VN luôn có lượt trong vòng một giờ;
   - cổng `due` chỉ trả `run=false` cho lượt hẹn giờ khi cả hai tệp có ngày đích. Phép kiểm chạy bước ấy bằng bash.
 
+### Từ 24-12-2026 — báo động khi một sổ quá hạn
+
+`overdue-alarm.yml` có hai mốc mỗi ngày và đỏ khi một sổ kết quả thiếu kỳ đã quay quá 12 giờ, hoặc khi một workflow theo lịch
+đỏ từ ba lượt liền và 12 giờ chưa có lượt xanh. Cách đọc khi nó đỏ:
+[`../qa/2026-12-24-bao-dong-qua-han.md`](../qa/2026-12-24-bao-dong-qua-han.md).
+
+### Từ 24-12-2026 — ngày nghỉ Tết đã khai
+
+`data/non_draw_days.json` khai trước các ngày XSMB nghỉ. Trong những ngày ấy:
+
+- `live-results.yml` không thăm dò từ 18:08. Lượt nào còn trong khung chờ thì đợi tới 18:45 rồi hỏi nguồn **một** lượt.
+  Nguồn vẫn hiện kỳ trước thì lượt kết thúc xanh, kèm thông báo. Nguồn có đủ một kỳ mới thì lượt **đỏ**: lịch đã khai sai,
+  phải gỡ ngày ấy khỏi danh sách rồi chạy tay `update-data.yml`.
+- `daily_update.yml` không thăm dò; `watchdog.yml` không đòi nhịp live và không đòi kỳ của ngày nghỉ.
+- `update-data.yml` lấy kỳ gần nhất đã quay làm đích, nên không đợi một kỳ không tồn tại.
+- `vlm-results.yml` vẫn chạy: Lotto 5/35, Keno và Bingo18 quay cả ngày Tết. Mega, Power, Max 3D, Max 3D Pro nghỉ hai ngày,
+  engine tự biết (`draws_on`). `regional-results.yml` không đổi: XSMT và XSMN quay mọi ngày.
+
+Bốn workflow XSMB hỏi `core.time_policy`; không khối `run:` nào tự cộng một ngày
+(`tests/repo/test_next_draw_has_one_source.py`). Chi tiết: `documentation/qa/2026-12-23-san-sang-tet-2027.md`.
+
 ## Cách chạy đúng giờ chắc chắn
 
 Gọi `workflow_dispatch` từ một bộ lập lịch bên ngoài.

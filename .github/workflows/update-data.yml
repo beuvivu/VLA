@@ -85,11 +85,12 @@ jobs:
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import csv
           import os
-          from datetime import datetime, time, timedelta
-          from zoneinfo import ZoneInfo
+          from datetime import datetime, time
 
-          now = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
-          target = now.date() if now.time() >= time(18, 35) else now.date() - timedelta(days=1)
+          from core.time_policy import VIETNAM_TZ, latest_complete_draw_date, latest_draw_day, next_draw_day
+
+          now = datetime.now(VIETNAM_TZ)
+          target = latest_complete_draw_date(now=now, cutoff=time(18, 35))
           latest = ""
           try:
               with open("data/xsmb.csv", newline="", encoding="utf-8") as f:
@@ -102,10 +103,10 @@ jobs:
           forced = event_name in {"workflow_dispatch", "repository_dispatch", "push"}
           live_verified = event_name == "workflow_dispatch" and dispatch_reason == "live_verified"
           if live_verified:
-              target = now.date()
+              target = latest_draw_day(now.date())
           should_run = forced or latest != target.isoformat()
           reason = "forced-" + dispatch_reason if forced else "scheduled-staleness"
-          next_day = (target + timedelta(days=1)).isoformat()
+          next_day = next_draw_day(target).isoformat()
           finalized = live_verified and latest == target.isoformat() and all(
               os.path.exists(f"data/forecast/predict/predict_next_{mode}_all_{next_day}.csv")
               for mode in ("loto", "de")
@@ -140,11 +141,11 @@ jobs:
           import subprocess
           import sys
           import time
-          from datetime import datetime, time as dtime, timedelta
+          from datetime import datetime, time as dtime
           from pathlib import Path
-          from zoneinfo import ZoneInfo
 
-          tz = ZoneInfo("Asia/Ho_Chi_Minh")
+          from core.time_policy import VIETNAM_TZ, latest_complete_draw_date, latest_draw_day
+
           output = Path(os.environ["GITHUB_OUTPUT"])
           event_name = os.environ.get("EVENT_NAME", "")
           dispatch_reason = os.environ.get("DISPATCH_REASON", "manual")
@@ -152,10 +153,10 @@ jobs:
           deadline = time.monotonic() + 15 * 60
 
           def expected_target():
-              now = datetime.now(tz)
+              now = datetime.now(VIETNAM_TZ)
               if live_verified:
-                  return now.date()
-              return now.date() if now.time() >= dtime(18, 35) else now.date() - timedelta(days=1)
+                  return latest_draw_day(now.date())
+              return latest_complete_draw_date(now=now, cutoff=dtime(18, 35))
 
           def latest_date():
               try:

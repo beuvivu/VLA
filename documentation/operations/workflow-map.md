@@ -111,7 +111,7 @@ flowchart LR
 | `daily_prediction.yml` | Dự đoán hằng ngày | cron `35 11 * * *`, `15 12 * * *`, `15 13 * * *`; sau «Hoàn tất XSMB, thống kê và AI/ML»; workflow_dispatch | — | có | — |
 | `daily_update.yml` | Thu thập XSMB đúng giờ | cron `13 1 * * *`, `55 1 * * *`, `37 2 * * *`, `19 3 * * *`, `1 4 * * *`, `43 4 * * *`, `27 5 * * *`, `17 8 * * *`; hẹn giờ ngoài `daily-collect`; workflow_dispatch | `update-data.yml` (API) | — | — |
 | `dashboard-refresh.yml` | Làm mới bảng điều khiển Markdown | push (2 bộ lọc đường dẫn); workflow_dispatch | — | có | — |
-| `dependency-audit.yml` | Kiểm lỗ hổng thư viện Python | cron `17 3 * * 1`; push (4 bộ lọc đường dẫn); workflow_dispatch | — | — | — |
+| `dependency-audit.yml` | Kiểm lỗ hổng thư viện Python | cron `17 3 * * 1`; push (6 bộ lọc đường dẫn); workflow_dispatch | — | — | — |
 | `diagnose-live-sources.yml` | Chẩn đoán nguồn live | workflow_dispatch | — | — | — |
 | `inspect-reference-articles.yml` | Đọc bài phân tích của trang tham chiếu | workflow_dispatch | — | — | — |
 | `inspect-reference-bridge.yml` | Đọc cách soi cầu của trang tham chiếu | workflow_dispatch | — | — | — |
@@ -121,6 +121,7 @@ flowchart LR
 | `inspect-reference-pages.yml` | Đọc cấu trúc trang tham chiếu | workflow_dispatch | — | — | — |
 | `inspect-reference-shell.yml` | Đo khung ứng dụng trang tham chiếu | workflow_dispatch | — | — | — |
 | `live-results.yml` | Kết quả XSMB gần thời gian thực | cron `23 0 * * *`, `23 1 * * *`, `23 2 * * *`, `23 3 * * *`, `23 4 * * *`, `23 5 * * *`, `23 6 * * *`, `23 7 * * *`, `23 8 * * *`, `23 9 * * *`, `23 10 * * *`, `23 11 * * *`, `23 12 * * *`, `23 13 * * *`, `23 14 * * *`, `23 15 * * *`, `23 16 * * *`, `23 17 * * *`, `23 18 * * *`, `23 19 * * *`, `23 20 * * *`, `23 21 * * *`, `23 22 * * *`, `23 23 * * *`; hẹn giờ ngoài `live-window`; workflow_dispatch | `update-data.yml` (API) | có | — |
+| `overdue-alarm.yml` | Báo động sổ quá hạn và workflow hỏng kéo dài | cron `23 0 * * *`, `23 12 * * *`; workflow_dispatch | — | — | — |
 | `pages.yml` | Triển khai GitHub Pages | push (2 bộ lọc đường dẫn); workflow_dispatch | — | — | có |
 | `post-finalization.yml` | Kiểm toán sau hoàn tất và đối soát trực tiếp | workflow_dispatch | — | có | — |
 | `regional-results.yml` | Đồng bộ XSMT và XSMN | cron `51 0 * * *`, `51 1 * * *`, `51 2 * * *`, `51 3 * * *`, `51 4 * * *`, `51 5 * * *`, `51 6 * * *`, `51 7 * * *`, `51 8 * * *`, `51 9 * * *`, `51 10 * * *`, `51 11 * * *`, `51 12 * * *`, `51 13 * * *`, `51 14 * * *`, `51 15 * * *`, `51 16 * * *`, `51 17 * * *`, `51 18 * * *`, `51 19 * * *`, `51 20 * * *`, `51 21 * * *`, `51 22 * * *`, `51 23 * * *`; push (11 bộ lọc đường dẫn); workflow_dispatch | — | có | có |

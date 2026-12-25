@@ -3,12 +3,12 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time
 from pathlib import Path
 import pandas as pd
 
 from core.calendar_alignment import unexpected_gap_dates
-from core.time_policy import DEFAULT_DRAW_CUTOFF, VIETNAM_TZ, latest_complete_draw_date
+from core.time_policy import DEFAULT_DRAW_CUTOFF, VIETNAM_TZ, latest_complete_draw_date, next_draw_day
 
 ROOT = Path(".")
 TZ = VIETNAM_TZ
@@ -45,6 +45,8 @@ REQUIRED_PATHS = [
     "data/forecast/online/agents_loto.json",
     "data/forecast/online/agents_de.json",
     "data/forecast/knowledge/kb.json",
+    "data/forecast/self_study/summary.json",
+    "data/forecast/special_rules/latest.json",
     "data/forecast/agents/report.json",
     "data/ensemble/meta_report_loto.json",
     "data/ensemble/meta_report_de.json",
@@ -126,6 +128,8 @@ ADAPTIVE_LEARNERS = (
     ("agents_online_de", "data/forecast/online/agents_de.json", ("history", "last_date")),
     ("agents_report", "data/forecast/agents/report.json", ("anchor_date",)),
     ("knowledge_base", "data/forecast/knowledge/kb.json", ("source_date",)),
+    ("self_study", "data/forecast/self_study/summary.json", ("as_of",)),
+    ("special_rules", "data/forecast/special_rules/latest.json", ("as_of",)),
 )
 
 
@@ -207,7 +211,7 @@ def audit(
         except Exception as exc:
             critical.append(f"source_audit_invalid={exc}")
 
-        target = latest + timedelta(days=1)
+        target = next_draw_day(latest)
         target_str = target.isoformat()
 
         try:

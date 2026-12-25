@@ -37,11 +37,15 @@ flowchart TD
   Markov dùng trạng thái hiện tại của từng con. Pattern dùng MLP hai tầng
   ẩn (24, 12), đặc trưng trước kỳ đích, chọn regularization trên khối sau
   theo thời gian, không random split. Không gọi biến động xổ số là thị trường.
-  Từ 20-10-2026 (`AGENT_POLICY` = 2) vector phát ra là `trust·mạng + (1 − trust)·nền`,
-  `trust = ml_train.model_trust(s)` với s là kỹ năng so với nền trên chính khối
-  thẩm định ấy; định nghĩa 1 trộn cố định 20%. Mỗi định nghĩa có sổ riêng (họ
-  `xsmb_three_agents_v2`); sổ định nghĩa 1 được cất nguyên thành
-  `agents_<mode>.xsmb_three_agents_v1.json`.
+  Từ 25-12-2026 (`AGENT_POLICY` = 3) mọi tác tử phát `trust·thô + (1 − trust)·nền`,
+  `trust = ml_train.model_trust(s)`, s là kỹ năng thẩm định so với nền: tần suất và
+  Markov trên 365 kỳ gần nhất, mỗi kỳ chỉ đọc kỳ trước nó (`walk`); mạng trên 30 kỳ
+  cuối. Markov lấy tần suất THÔ làm tiên nghiệm. Định nghĩa 1 trộn cố định 20% mạng;
+  định nghĩa 2 chỉ co mạng ([lý do đổi](../qa/2026-12-25-do-tin-ba-tac-tu.md)). Mỗi
+  định nghĩa có sổ riêng (họ `xsmb_three_agents_v3`); sổ cũ được cất nguyên thành
+  `agents_<mode>.<họ>.json`, và báo cáo tóm tắt chúng ở `retired_definitions`.
+  Năm số của hệ (`agent_picks`, bảng `candidate_top5`) xếp theo phần đóng góp của ba
+  tác tử, hoà thì theo điểm thô; vector đang công bố không tham gia xếp hạng.
 - `MetaLearner`: dùng chính lõi `online_learning`, profile riêng với ba tác tử,
   đương nhiệm và hằng số; không viết lại Hedge/settlement/lock/checksum.
   Sổ profile mới không sửa hoặc chấm lại sổ bảy chuyên gia cũ. Trọng số học

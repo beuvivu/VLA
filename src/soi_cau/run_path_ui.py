@@ -4,7 +4,7 @@ from core.lottery_codes import write_code_csv
 
 import argparse
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -12,6 +12,7 @@ import pandas as pd
 from core.calendar_alignment import require_daily_contiguous
 from ingest.lottery import Lottery
 from core.path_models import PathParams, build_daily_targets, index_to_label
+from core.time_policy import next_draw_day
 from soi_cau.path_prob import (
     fit_paths_with_evidence,
     paths_to_dataframe,
@@ -86,15 +87,12 @@ def _build_path_lines(
         hits = []
         reds = []
         for _, r in stats_df.iterrows():
-            lag = int(r["lag"])
-            base_idx = t - lag
-            if base_idx < 0:
+            raw = raw_by_date.get(d - timedelta(days=int(r["lag"])))
+            if raw is None:
                 nums.append(None)
                 hits.append(0)
                 reds.append(0)
                 continue
-            base_date = dates[base_idx]
-            raw = raw_by_date[base_date]
             n = int(10 * raw[int(r["i"])] + raw[int(r["j"])])
             nums.append(f"{n:02d}")
             if mode == "loto":
@@ -109,15 +107,13 @@ def _build_path_lines(
         stats_df[col_hit] = hits
         stats_df[col_red] = reds
 
-    next_date = _to_date(anchor_date + pd.Timedelta(days=1))
+    next_date = next_draw_day(anchor_date)
     pred_nums = []
     for _, r in stats_df.iterrows():
-        lag = int(r["lag"])
-        base_date = _to_date(next_date - pd.Timedelta(days=lag))
-        if base_date not in raw_by_date:
+        raw = raw_by_date.get(next_date - timedelta(days=int(r["lag"])))
+        if raw is None:
             pred_nums.append(None)
             continue
-        raw = raw_by_date[base_date]
         n = int(10 * raw[int(r["i"])] + raw[int(r["j"])])
         pred_nums.append(f"{n:02d}")
     stats_df["next_day_pred"] = pred_nums

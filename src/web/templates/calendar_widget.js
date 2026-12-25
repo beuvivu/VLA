@@ -10,6 +10,7 @@
   for (const [date, value] of Object.entries(payload.results || {})) {
     if (engine.getDay(date) && typeof value === 'string' && /^\d{5}$/.test(value)) results[date] = value;
   }
+  const closed = new Set(Array.isArray(payload.closed) ? payload.closed : []);
   const weekdays = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
   const $ = id => document.getElementById(`app-calendar-${id}`);
   const monthInput = $('month'), yearInput = $('year'), days = $('days'), detail = $('detail');
@@ -29,6 +30,7 @@
   }
   function state(iso) {
     if (Object.hasOwn(results, iso)) return `Đặc Biệt ${results[iso]}`;
+    if (closed.has(iso)) return iso > today ? 'Dự kiến nghỉ quay' : 'Không quay';
     return iso > today ? 'Chưa đến ngày quay' : 'Chưa có kết quả';
   }
   function specialNumber(value, className) {
@@ -60,7 +62,8 @@
         node('small', '', `Hai số cuối: ${results[selected].slice(-2)}`));
     } else {
       prize.append(node('p', 'app-calendar-no-result', state(selected)),
-        node('small', '', selected > today ? 'Kết quả được cập nhật sau kỳ quay.' : 'Dữ liệu đã lưu chưa có kết quả ngày này.'));
+        node('small', '', closed.has(selected) ? 'XSMB nghỉ ngày này.'
+          : selected > today ? 'Kết quả được cập nhật sau kỳ quay.' : 'Dữ liệu đã lưu chưa có kết quả ngày này.'));
     }
     const facts = node('dl', 'app-calendar-facts');
     facts.append(field('Ngày', info.canChi.day), field('Tháng', info.canChi.month),

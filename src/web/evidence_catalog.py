@@ -286,6 +286,10 @@ def _thong_ke(f: dict[str, str], *extra: str) -> Evidence:
     )
 
 
+_BO_SO = (
+    "Bộ số cộng lượt của mọi số trong bộ; mức chọn bừa = số kỳ × số giải được đếm mỗi kỳ × cỡ bộ ÷ 100. Bộ chưa về là "
+    "số kỳ kể từ lần gần nhất một số bất kỳ của bộ về; số gan nhất là số có quãng chưa về dài nhất trong bộ."
+)
 _SOI_PATH = (
     "Xác suất kỳ tới của một đường cầu = tỉ lệ trúng chung của mọi đường cầu + phần riêng của nó, "
     "co theo mức chênh THẬT giữa các cầu (Bayes thực nghiệm trên mọi cặp vị trí × độ trễ, không chỉ "
@@ -367,7 +371,7 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
             "Đếm số ngày thuộc tháng đang xem có giải Đặc Biệt trong sổ kết quả.",
         ])),
         _sec("#ma-tran-ngay, #db-tuan-thang", "Bảng theo ngày", _thong_ke(f, "Xếp kết quả đã lưu theo ngày, tuần và tháng.")),
-        _sec("#ai-ml", "Điểm cầu-kèo ngày mai", _cau_keo_ev(f, "Số trên mỗi thanh là điểm của số ấy; thanh dài hơn chỉ nghĩa là xếp trên trong kỳ này.")),
+        _sec("#ai-ml", "Điểm cầu-kèo kỳ tới", _cau_keo_ev(f, "Số trên mỗi thanh là điểm của số ấy; thanh dài hơn chỉ nghĩa là xếp trên trong kỳ này.")),
         _sec(".bar-label", "Số được mô tả", _ev([_ket_qua(f)], [
             "Nhãn là số 00–99 (hoặc cặp số) mà thanh bên cạnh mô tả — một định danh, không phải giá trị đo.",
             "Giá trị của số ấy in ở cuối thanh và có cách tính của khối chứa biểu đồ.",
@@ -552,7 +556,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             _sec("#live-predictions", "Dự đoán trong ngày · Cầu Kèo", _cau_keo_ev(
                 {k: v for k, v in f.items() if k != "target"},
                 "Số hiển thị là 10 số có điểm cầu-kèo cao nhất trong bảng đã chụp cho đúng ngày quay "
-                "ghi ở đầu khối — cùng bộ số khối «ngày mai» của trang chủ hiện trước kỳ quay ấy, "
+                "ghi ở đầu khối — cùng bộ số khối «kỳ tới» của trang chủ hiện trước kỳ quay ấy, "
                 "không phải kết quả.",
                 _GHI_CHU_CAU_KEO,
             )),
@@ -562,14 +566,15 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                     "title": "Sổ phỏng đoán đóng băng của kỳ",
                     "snippet": (
                         "Mọi danh sách số các trang công bố cho kỳ này — tổ hợp xác suất, Cầu Kèo, ML, "
-                        "hệ ba tác tử, Lô VIP, xiên 2, cầu đẹp nhất, các trang soi cầu và bảng mô phỏng — "
+                        "hệ ba tác tử, Lô VIP, xiên 2, cầu đẹp nhất, các trang soi cầu, dàn theo phương pháp và bảng mô phỏng — "
                         "chụp và khoá lúc 18:10 giờ Việt Nam, trước khi kỳ quay bắt đầu."
                     ),
                 }],
                 [
                     "Mỗi mục mang luật trúng của chính trang đã liệt kê nó: LOTO về ít nhất một nháy, "
                     "Lô VIP về từ hai nháy, cầu lộn cộng gộp nháy hai chiều, xiên 2 cần cả hai số, "
-                    "Đặc Biệt so hai số cuối, cầu Đặc Biệt chạm so hàng chục hoặc hàng đơn vị.",
+                    "Đặc Biệt so hai số cuối, cầu Đặc Biệt chạm so hàng chục hoặc hàng đơn vị, dàn cần hai số cuối Đặc "
+                    "Biệt nằm trong dàn.",
                     "Hàng trước giờ quay in xác suất đã công bố; mục chỉ xếp hạng in xác suất chọn bừa "
                     "chính xác của đúng sự kiện ấy (27 giải đều trên 00–99).",
                     "Hàng sau giờ quay chấm dần theo giải đã về; một mục chỉ trượt khi phần kết quả "
@@ -578,7 +583,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                     "số cầu tính lại trùng số trang đã in. Danh sách cầu (cầu đẹp nhất, bảy trang soi cầu, soi "
                     "đường) mở chính các cầu của nó; danh sách khác (tổ hợp, Cầu Kèo, ML…) không chọn số theo "
                     "cầu, nên bảng tra các cầu đang chạy trên trang Cầu LOTO (từ 3 kỳ) hoặc Cầu Đặc Biệt (chạm, "
-                    "từ 2 kỳ) ghép ra đúng số ấy.",
+                    "từ 2 kỳ) ghép ra đúng số ấy. Dàn theo phương pháp mở đủ các số của dàn.",
                     "Khi kỳ trước đã quay xong, mỗi danh sách có ba hàng để tra trong một chỗ: trước giờ quay của "
                     "kỳ sắp quay, rồi trước và sau giờ quay của kỳ vừa quay (trùng bảng kết quả đầu trang), nên "
                     "dấu về/trượt giữ tới phiên kế tiếp. Mỗi hàng ghi rõ kỳ của nó.",
@@ -621,8 +626,8 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "lo-vip-nhieu-nhay.html": _lo_vip(f),
         "tan-suat-loto.html": tk("Ma trận con lô × từng kỳ: mỗi ô là số nháy của con lô ở kỳ ấy."),
         "tan-suat-cap-loto.html": tk("Ma trận 50 họ cặp × từng kỳ; kèm bảng đồng xuất hiện."),
-        "cap-lon-loto.html": tk("45 cặp lộn thật (đảo hai chữ số), kèm 10 số kép liệt kê riêng."),
-        "cau-giai-dac-biet.html": tk("Tần suất hai số cuối giải Đặc Biệt theo Đầu, cặp lộn kèm số lần, ba kỳ gần nhất."),
+        "cap-lon-loto.html": tk("45 cặp lộn thật (đảo hai chữ số), kèm 10 số kép liệt kê riêng.", _BO_SO),
+        "cau-giai-dac-biet.html": tk("Tần suất hai số cuối giải Đặc Biệt theo Đầu, cặp lộn kèm số lần, ba kỳ gần nhất.", _BO_SO),
         "giai-dac-biet-theo-tong.html": tk("Tổng = (Đầu + Đuôi) mod 10. Gan theo tổng, chuyển tổng và chẵn lẻ hôm sau."),
         "dau-duoi-loto.html": tk("Phân bố chữ số đầu và chữ số đuôi của toàn bộ LOTO trong dải đã chọn."),
         "lo-gan.html": tk("Số kỳ chưa về của từng con LOTO, gan cực đại trong lịch sử, và cặp lô gan."),
@@ -646,7 +651,9 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         "soi-path-de-stable.html": cau("Ngày neo, số ngày cầu chạy và trạng thái ghi ở đầu trang.", _SOI_PATH),
         "du-doan-ky-toi.html": (_ev([_SO_PHONG_DOAN, _THANH_TICH, _du_bao(f), _cham(f)], [
             "Gom mọi danh sách của sổ phỏng đoán kỳ tới về một trang: Đặc Biệt trước, LOTO sau; trong mỗi "
-            "phần, mô hình xác suất trước, soi cầu sau.",
+            "phần, mô hình xác suất trước, soi cầu và dàn số sau.",
+            "Khối «Có quy luật nào không?» đứng đầu phần Đặc Biệt: máy dò xét lại hàng chục triệu cách lấy số trên cả "
+            "sổ sau mỗi kỳ và in bằng chứng của chúng; đó là mô hình chạy bóng, không vào tổ hợp.",
             "Mỗi mục in luật trúng và xác suất chọn bừa của chính nó; mô hình xác suất in thêm xác suất đã "
             "công bố.",
             "Dưới mỗi danh sách là số mục trúng trừ số mục chọn bừa kỳ vọng, cộng dồn qua các kỳ đã quay, cùng "
@@ -730,8 +737,10 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
         ]), [
             _sec_heading("Hệ tự học", "Hệ tự học ba tác tử XSMB", _ev([_ket_qua(f), _cham(f)], [
                 "Chỉ dùng kết quả trước ngày đích: tần suất cấp tiên nghiệm cho Bayes/Markov/đồ thị trễ; mạng hai tầng đọc đặc trưng chuỗi và ngữ cảnh quá khứ.",
+                "Mỗi tác tử phát độ tin × điểm thô + (1 − độ tin) × mức nền; độ tin = clip(20·s, 0, 1), s là kỹ năng thẩm định so với mức nền.",
                 "Trọng số Hedge học từ Brier của dự báo thật đã đóng băng; η và độ quên chọn bằng replay chỉ các kỳ đã có kết quả.",
                 "Xác suất công bố giữ nguyên; xác suất ứng viên = tổng xác suất các tác tử theo trọng số. Hai cột có vai trò riêng.",
+                "Năm số xếp theo phần của ba tác tử, không tính xác suất đang công bố; phần ấy bằng nhau thì xếp theo điểm thô.",
                 "Khoảng hiệu chuẩn là xấp xỉ theo nhóm xác suất và SE khối 7 kỳ sau ít nhất 60 kỳ; không phải bảo đảm riêng từng con.",
             ])),
             _sec_heading("Kết luận cho kỳ kế tiếp", "Kết luận cho kỳ kế tiếp", _ev([_NULL, _ket_qua(f)], [
@@ -854,6 +863,58 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             ])),
         ]),
         "tao-phoi-tuan.html": (_ev([_ket_qua(f), _DAC_BIET], ["Lấy giải Đặc Biệt đã lưu, xếp Thứ Hai → Chủ Nhật theo tuần.", "Tách 3 chữ số đầu và 2 chữ số cuối theo tuỳ chọn của phôi."]), []),
+        "tao-dan.html": (_ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+            "Lọc theo đầu, đuôi, tổng, chạm, bộ số, ghép chạm và dàn mẫu chỉ tính trên 100 số 00–99, không đọc sổ kết quả.",
+            "«Loại theo thống kê» đọc sổ kết quả đã lưu: lô gan từ 10 kỳ, lô về hai kỳ liền, Đặc Biệt gan từ 150 kỳ, và "
+            "gan của đầu, đuôi, tổng, chạm hai số cuối Đặc Biệt theo ngưỡng của chế độ đang chọn.",
+            "Ghép hai dàn, mức số, dàn 3D/4D và bộ xiên tính lại trong trình duyệt từ dàn đang nhập.",
+            "Dàn chỉ là một tập số: chọn theo cách nào thì mỗi số vẫn có cùng xác suất về trong một kỳ quay công bằng.",
+        ]), []),
+        "xu-huong-dac-biet.html": (_ev([_ket_qua(f), _DAC_BIET], [
+            "Đọc giải Đặc Biệt của mọi kỳ đã lưu và tách năm chữ số, từ hàng chục nghìn tới hàng đơn vị.",
+            "Ô của chữ số chưa về ghi số kỳ tính tới lần về gần nhất trước đó, đếm trên toàn sổ chứ không dừng ở mép bảng.",
+            "Tần số, không xuất hiện lâu nhất, trung bình không xuất hiện = (số kỳ − số lần về) ÷ (số lần về + 1) và liên tiếp "
+            "tối đa tính trên đúng số kỳ đang chọn.",
+            "Mỗi chữ số có xác suất 1/10 ở mỗi vị trí khi quay công bằng; bảng chỉ mô tả lịch sử.",
+        ]), []),
+        "dan-dac-biet.html": (_ev([_ket_qua(f), _DAC_BIET], [
+            "Mỗi phương pháp chấm điểm 100 số hai số cuối Đặc Biệt từ tần suất 30/100/365 kỳ, gan, thứ trong tuần và gan của "
+            "đầu, đuôi, tổng, chạm; dàn là các số điểm cao nhất ở mỗi cỡ.",
+            "Đi tiến: dàn của mỗi kỳ chỉ dùng các kỳ quay trước nó, rồi so số lần trúng với chọn bừa cùng cỡ dàn (p hai phía; "
+            "dàn đổi cỡ theo kỳ dùng phân phối Poisson-nhị thức).",
+            "Chuỗi trượt dài nhất so với chọn bừa cùng cỡ; Holm hiệu chỉnh riêng số lần trúng và chuỗi trượt trên mọi cặp "
+            "phương pháp × cỡ dàn.",
+            "Kết luận đầu trang in từ p sau Holm của phép đi tiến. Dàn không vào tổ hợp xác suất; dàn 36 số của mỗi phương pháp "
+            "được khoá vào sổ phỏng đoán trước giờ quay và trang Live chấm từng kỳ.",
+        ]), []),
+        "tu-hoc.html": (_ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+            "Trước mỗi kỳ, mỗi căn cứ chấm điểm 100 số chỉ bằng các kỳ đã quay; điểm được chuẩn hoá trong từng kỳ.",
+            "Hiệu ứng của một căn cứ là mức nó đẩy xác suất của số điểm cao lên; ước lượng từ mọi số của mọi kỳ, khoảng 95% dùng "
+            "được ở mọi thời điểm.",
+            "Bằng chứng chỉ tính trên kỳ quay sau ngày bộ học bắt đầu, với ngưỡng e đặt trước cho từng căn cứ và giả thuyết.",
+        ]), [
+            _sec_heading("Kiến thức tích luỹ", "Kiến thức tích luỹ · từng căn cứ chọn số", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Tỉ lệ về của mười số đứng đầu suy ra từ hiệu ứng đo trên cả 100 số, không đếm riêng mười số ấy.",
+                "«Đã rõ» khi cả khoảng 95% nằm trong ±5% quanh mức chọn bừa; biểu đồ là nửa bề rộng trung vị của các khoảng ấy qua "
+                "từng năm.",
+                "«Đáng theo dõi» khi z trên toàn lịch sử vượt ngưỡng Holm của mọi căn cứ cùng loại.",
+            ])),
+            _sec_heading("Giả thuyết tự tìm", "Giả thuyết tự tìm · ghi nhận rồi mới chấm", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Ứng viên là tích của hai căn cứ khác nhóm, hoặc một căn cứ chỉ tính riêng một thứ trong tuần.",
+                "Mỗi kỳ ghi nhận nhiều nhất một ứng viên có |z| từ 2,5 trên quá khứ; định nghĩa, chiều và ngày ghi nhận được đóng băng.",
+                "«Không giữ được» khi hiệu ứng trên các kỳ sau khác hẳn lúc ghi nhận và không còn đáng kể.",
+            ])),
+            _sec_heading("Kinh nghiệm", "Kinh nghiệm · kết quả đẹp giữ được bao lâu", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Mỗi năm chọn hai mươi ứng viên có |z| lớn nhất tính tới hôm ấy, rồi đo lại chính chúng trên năm sau.",
+                "Phần còn giữ là hệ số hồi quy của hiệu ứng năm sau theo hiệu ứng lúc chọn; quay công bằng thì quanh 0.",
+            ])),
+            _sec_heading("Dự báo của bộ học", "Dự báo của bộ học · trộn theo thành tích", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
+                "Mỗi căn cứ và giả thuyết là một chuyên gia; trọng số nhân theo xác suất nó gán cho kết quả đã về, và luôn giữ phần "
+                "cho dự báo đều.",
+                "Chấm đi tiến: dự báo cho mỗi kỳ chỉ dùng trọng số có trước kỳ ấy. Mức thua dự báo đều bị chặn trên bởi một cận tính trước.",
+                "Bộ học chạy bóng: không đổi xác suất công bố của tổ hợp.",
+            ])),
+        ]),
     }
 
 

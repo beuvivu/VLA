@@ -246,6 +246,8 @@ def test_a_learner_that_stops_following_new_draws_turns_the_audit_red(monkeypatc
         "data/forecast/online/agents_de.json": {"history": {"last_date": "2026-11-14"}},
         "data/forecast/agents/report.json": {"anchor_date": "2026-11-14"},
         "data/forecast/knowledge/kb.json": {"source_date": "2026-11-14"},
+        "data/forecast/self_study/summary.json": {"as_of": "2026-11-14"},
+        "data/forecast/special_rules/latest.json": {"as_of": "2026-11-14"},
         "data/ensemble/meta_report_loto.json": {"status": "insufficient_history", "trained_through_target_date": None},
         "data/ensemble/meta_report_de.json": {"status": "trained", "trained_through_target_date": "2026-11-14"},
     }
@@ -254,6 +256,8 @@ def test_a_learner_that_stops_following_new_draws_turns_the_audit_red(monkeypatc
     assert production_audit.stale_learners(latest) == []
     for path, stale in (("data/forecast/online/de.json", {"history": {"last_date": "2026-11-13"}}),
                         ("data/forecast/knowledge/kb.json", {"source_date": "2026-11-13"}),
+                        ("data/forecast/self_study/summary.json", {"as_of": "2026-11-13"}),
+                        ("data/forecast/special_rules/latest.json", {"as_of": "2026-11-13"}),
                         ("data/forecast/agents/report.json", {}),
                         ("data/ensemble/meta_report_de.json", {"status": "trained", "trained_through_target_date": "2026-11-13"})):
         files = {**fresh, path: stale}

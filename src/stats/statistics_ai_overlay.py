@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from core.lottery_codes import write_code_csv
+from core.time_policy import next_draw_day
 
 
 import argparse
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -336,7 +337,7 @@ def write_overlays() -> list[Path]:
         raise RuntimeError("No canonical lottery data loaded")
 
     latest = pd.to_datetime(raw["date"]).max().date()
-    expected_target = (latest + timedelta(days=1)).isoformat()
+    expected_target = next_draw_day(latest).isoformat()
     sparse_de = _de_sparse_from_raw(raw)
     out_dir = paths.data_dir / "stats" / "advanced"
     out_dir.mkdir(parents=True, exist_ok=True)

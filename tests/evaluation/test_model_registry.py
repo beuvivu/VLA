@@ -17,6 +17,8 @@ COPIED = (
     "data/forecast/online",
     "data/forecast/knowledge",
     "data/forecast/cage_bayes",
+    "data/forecast/self_study",
+    "data/forecast/special_rules",
     "data/forecast/predict",
     "data/evaluation/model_quality",
     "data/evaluation/regional_benchmark",
@@ -66,7 +68,8 @@ def test_the_registry_covers_every_stage_of_the_forecast_chain(root: Path) -> No
     assert ids == sorted(ids) and len(set(ids)) == len(ids)
     expected = {f"xsmb/{stage}/{mode}" for mode in mr.MODES for stage in (
         "published", "ensemble_weights", "calibration", "ml", "cau_keo", "stacking", "online_hedge", "agents")}
-    assert set(ids) == expected | {"xsmb/knowledge_base", "xsmb/cage_bayes", "xsmt/forecast", "xsmn/forecast"}
+    assert set(ids) == expected | {"xsmb/knowledge_base", "xsmb/cage_bayes", "xsmb/self_study", "xsmb/special_rules",
+                               "xsmt/forecast", "xsmn/forecast"}
     for entry in entries:
         assert entry["deployment"] in mr.DEPLOYMENTS and entry["deployment"] != "missing", entry["model_id"]
         assert entry["deployment_reason"] and entry["fingerprint"] == mr.digest(entry["definition"])
@@ -183,6 +186,38 @@ def test_the_cage_model_stays_in_shadow_even_when_eligible(root: Path) -> None:
     assert eligible["deployment_reason"] != entry["deployment_reason"]
 
 
+def test_the_self_study_learner_stays_in_shadow_even_when_ready(root: Path) -> None:
+    path = root / "data" / "forecast" / "self_study" / "summary.json"
+    _edit_json(path, lambda p: [p["modes"][mode]["prospective"].update(ready=False) for mode in mr.MODES])
+    entry = _by_id(mr.collect(root))["xsmb/self_study"]
+    assert entry["deployment"] == "shadow" and entry["artifact"] == "data/forecast/self_study/summary.json"
+    assert not any(ch.isdigit() for ch in entry["deployment_reason"].replace("2,326", ""))
+    assert {"loto_z", "de_z", "de_gain_nats", "loto_prospective_log10_e", "proven", "eligible"} <= set(entry["validation"])
+    assert entry["definition"]["config"]["ideas"]["loto"] and entry["definition"]["config"]["grid"]["de"]
+    _edit_json(path, lambda p: p["modes"]["loto"]["prospective"].update(ready=True))
+    ready = _by_id(mr.collect(root))["xsmb/self_study"]
+    assert ready["deployment"] == "shadow" and ready["validation"]["eligible"] == {"loto": True, "de": False}
+    assert ready["deployment_reason"] != entry["deployment_reason"] and ready["fingerprint"] == entry["fingerprint"]
+    _edit_json(path, lambda p: p["config"].update(min_z=9.0))
+    assert _by_id(mr.collect(root))["xsmb/self_study"]["fingerprint"] != entry["fingerprint"]
+
+
+def test_the_special_rule_detector_stays_in_shadow_even_when_a_rule_is_confirmed(root: Path) -> None:
+    path = root / "data" / "forecast" / "special_rules" / "latest.json"
+    _edit_json(path, lambda p: p.update(state="dau-hieu"))
+    entry = _by_id(mr.collect(root))["xsmb/special_rules"]
+    assert entry["deployment"] == "shadow" and entry["artifact"] == "data/forecast/special_rules/latest.json"
+    assert not any(ch.isdigit() for ch in entry["deployment_reason"]) and entry["validation"]["eligible"] is False
+    assert {"log10_e", "any_rule", "prospective_draws", "prospective_log10_e"} <= set(entry["validation"])
+    assert entry["definition"]["config"]["rates"]["so"] and entry["training"]["registered_on"]
+    _edit_json(path, lambda p: p.update(state="co-quy-luat"))
+    proven = _by_id(mr.collect(root))["xsmb/special_rules"]
+    assert proven["deployment"] == "shadow" and proven["validation"]["eligible"] is True
+    assert proven["deployment_reason"] != entry["deployment_reason"] and proven["fingerprint"] == entry["fingerprint"]
+    _edit_json(path, lambda p: p["config"].update(birth=0.5))
+    assert _by_id(mr.collect(root))["xsmb/special_rules"]["fingerprint"] != entry["fingerprint"]
+
+
 def test_a_corrupt_record_becomes_missing_without_losing_the_rest(root: Path) -> None:
     (root / "models" / "ml_loto.joblib").write_bytes(b"khong phai joblib")
     (root / "data" / "forecast" / "knowledge" / "kb.json").write_text("{", encoding="utf-8")
@@ -190,7 +225,7 @@ def test_a_corrupt_record_becomes_missing_without_losing_the_rest(root: Path) ->
     entries = _by_id(mr.collect(root))
     for model_id in ("xsmb/ml/loto", "xsmb/knowledge_base", "xsmt/forecast", "xsmn/forecast"):
         assert entries[model_id]["deployment"] == "missing", model_id
-    assert len(entries) == 20 and entries["xsmb/ml/de"]["deployment"] != "missing"
+    assert len(entries) == 22 and entries["xsmb/ml/de"]["deployment"] != "missing"
     assert mr.build(root)["summary"]["missing"] == 4
 
 

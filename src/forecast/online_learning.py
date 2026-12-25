@@ -19,7 +19,7 @@ import pandas as pd
 from core.atomic_io import atomic_write_bytes
 from core.calendar_alignment import known_non_draw_days, registered_date_moves
 from ensemble.hierarchical_pooling import fit_shrinkage_to_prior
-from core.time_policy import DEFAULT_DRAW_CUTOFF, VIETNAM_TZ, now_vietnam
+from core.time_policy import DEFAULT_DRAW_CUTOFF, VIETNAM_TZ, missed_draws, next_draw_day, now_vietnam
 from core.xsmb_domain import FIELD_WIDTHS, baseline_rate
 
 SCHEMA_VERSION = 1
@@ -46,8 +46,8 @@ RECIPE = {
     "minimum_logloss_skill": 0.002,
 }
 AGENT_EXPERTS = ("incumbent", "constant", "statistical", "probabilistic", "pattern")
-AGENT_RECIPE = {**RECIPE, "family": "xsmb_three_agents_v2"}
-RETIRED_AGENT_FAMILIES = ("xsmb_three_agents_v1",)
+AGENT_RECIPE = {**RECIPE, "family": "xsmb_three_agents_v3"}
+RETIRED_AGENT_FAMILIES = ("xsmb_three_agents_v1", "xsmb_three_agents_v2")
 KEEP_FULL_RECORDS = 365
 ARCHIVE_CHUNK = 64
 
@@ -293,6 +293,24 @@ def _profile(state: dict) -> tuple[dict, tuple[str, ...]]:
     raise ValueError("Schema hoặc cấu hình học trực tuyến không tương thích")
 
 
+def _follows(anchor: str, target: date) -> bool:
+    last, eve = _date(anchor), target - timedelta(days=1)
+    return last <= eve and missed_draws(last, eve, known_non_draw_days()) == 0
+
+
+def issued_forecast(state: dict, anchor: str, target_date: str) -> dict | None:
+    return next((r for r in state["records"] if r["target_date"] == target_date
+                 and (r["settlement"] is not None or r["anchor_fingerprint"]["last_date"] >= anchor)), None)
+
+
+def _overtaken(record: dict, anchor: str, target_date: str, now: datetime) -> bool:
+    if record["settlement"] is not None:
+        return False
+    if record["target_date"] < target_date:
+        return now < datetime.combine(_date(record["target_date"]), DEFAULT_DRAW_CUTOFF, VIETNAM_TZ)
+    return record["target_date"] > target_date or record["anchor_fingerprint"]["last_date"] < anchor
+
+
 def _validate_state(state: dict, mode: str) -> None:
     try:
         recipe, experts = _profile(state)
@@ -304,14 +322,17 @@ def _validate_state(state: dict, mode: str) -> None:
             raise ValueError("Schema hoặc cấu hình học trực tuyến không tương thích")
         _json_bytes(state)
         slow, fast, count, previous = np.zeros(len(experts)), np.zeros(len(experts)), 0, ""
-        for record in _all_records(state):
+        entries = _all_records(state)
+        for position, record in enumerate(entries, start=1):
             target = _date(record["target_date"])
+            newest_open = position == len(entries) and record["settlement"] is None
             generated = _clock(datetime.fromisoformat(record["generated_at"]))
             anchor = record["anchor_fingerprint"]
             if (
                 type(anchor["count"]) is not int
                 or anchor["count"] < 1
-                or _date(anchor["last_date"]) + timedelta(days=1) != target
+                or _date(anchor["last_date"]) >= target
+                or not (newest_open or _follows(anchor["last_date"], target))
                 or not isinstance(anchor["digest"], str)
                 or len(anchor["digest"]) != 64
                 or any(c not in "0123456789abcdef" for c in anchor["digest"])
@@ -505,7 +526,10 @@ def advance(
     old_prefix = state["history"]
     if old_prefix is not None and not _prefix_holds(old_prefix, frame):
         raise ValueError("Tiền tố lịch sử đã bị đổi hoặc bị cắt (history prefix)")
-    existing = next((r for r in state["records"] if r["target_date"] == target_date), None)
+    anchor = str(frame.iloc[-1]["date"])
+    if state["records"] and _overtaken(state["records"][-1], anchor, target_date, local):
+        state = {**state, "records": state["records"][:-1]}
+    existing = issued_forecast(state, anchor, target_date)
     if existing is not None:
         if local < _clock(datetime.fromisoformat(existing["generated_at"])):
             raise ValueError("Đồng hồ lùi trước thời gian đã lưu")
@@ -514,8 +538,8 @@ def advance(
         raise ValueError("Ngày đích đã có kết quả biết trước (known target)")
     if local >= datetime.combine(target, FORECAST_CUTOFF, VIETNAM_TZ):
         raise ValueError("Đã quá giờ lưu dự báo trước quay (cutoff 18:00 ICT)")
-    if target != _date(frame.iloc[-1]["date"]) + timedelta(days=1):
-        raise ValueError("Ngày đích phải tiếp ngay ngày neo của lịch sử")
+    if not _follows(anchor, target):
+        raise ValueError("Ngày đích phải tiếp ngay ngày neo của lịch sử, chỉ được bỏ qua ngày nghỉ đã khai")
     records = _all_records(state)
     if records and target_date <= records[-1]["target_date"]:
         raise ValueError("Không được thêm lại kỳ cũ đã nén trong sổ")
@@ -632,15 +656,20 @@ def save_state(
     atomic_write_bytes(Path(path), payload, before_replace=before_replace)
 
 
+def read_sealed(path: Path) -> dict:
+    state = json.loads(Path(path).read_text(encoding="utf-8"))
+    checksum = state.pop("_checksum")
+    if checksum != _digest(state):
+        raise ValueError("Checksum sổ không khớp; mất toàn vẹn")
+    return state
+
+
 def load_state(path: Path, mode: str, *, profile: str = "legacy") -> dict:
     path = Path(path)
     if not path.exists():
         return new_state(mode, profile=profile)
     try:
-        state = json.loads(path.read_text(encoding="utf-8"))
-        checksum = state.pop("_checksum")
-        if checksum != _digest(state):
-            raise ValueError("Checksum sổ không khớp; mất toàn vẹn")
+        state = read_sealed(path)
         _validate_state(state, mode)
         expected = AGENT_RECIPE if profile == "agents" else RECIPE
         if profile not in {"legacy", "agents"} or state["recipe"] != expected:
@@ -685,11 +714,11 @@ def run_online(
     with _locked(state_path.with_suffix(".lock")):
         local = clock()
         frame = _history(pd.read_csv(data_dir / "xsmb.csv", dtype={"date": str}))
-        target = (_date(frame.iloc[-1]["date"]) + timedelta(days=1)).isoformat()
+        target = next_draw_day(_date(frame.iloc[-1]["date"]), known_non_draw_days()).isoformat()
         prediction_path = out_dir / f"predict_next_{mode}_all_{target}.csv"
         published_frame, incumbent = _prediction_frame(prediction_path, mode)
         state = load_state(state_path, mode)
-        existing = any(record["target_date"] == target for record in state["records"])
+        existing = issued_forecast(state, str(frame.iloc[-1]["date"]), target)
         updated, record = advance(state, frame, incumbent, target, now=local)
         report = {
             "schema_version": SCHEMA_VERSION,
@@ -710,7 +739,7 @@ def run_online(
             "provenance": "Dự báo đủ 100 số đã đóng băng trước 18:00 ICT; không đánh giá hồi cứu",
             "journal_sha256": _digest(updated),
         }
-        save_state(state_path, updated, forecast_target=None if existing else target, clock=clock)
+        save_state(state_path, updated, forecast_target=target if existing is None else None, clock=clock)
         final = np.asarray(record["published"])
         changed = not np.array_equal(incumbent, final)
         if changed:

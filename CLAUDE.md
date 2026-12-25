@@ -157,13 +157,19 @@ Docker engine `python:3.15-slim`; ma trận `vlm-ci.yml` kiểm 3.11 (sàn `requ
 mô hình phụ thuộc scikit-learn), kể cả `requirements-ml-engine.txt`/`-dev.txt` và lệnh `pip install` viết thẳng trong
 workflow (khoảng `>=` cũng bị bắt). Dependabot không cập nhật pip cho Python 3.15 (`tool_version_not_supported`), nên
 `dependency-audit.yml` chạy `pip-audit` mỗi thứ Hai trên đúng các bản đã ghim của VLA và engine, cộng mọi gói và mọi phần tuỳ
-chọn engine mà workflow cài thẳng (`scripts/ops/audit_install_set.py` đọc từ chính các workflow): có lỗ hổng là đỏ. Đổi phiên bản thì chạy lại phép so đầu ra pipeline cũ/mới
+chọn engine mà workflow cài thẳng (`scripts/ops/audit_install_set.py` đọc từ chính các workflow): có lỗ hổng là đỏ, trừ lỗ hổng CHƯA có bản vá đã khai trong
+`.github/accepted-vulnerabilities.json` (lý do mã không đi qua chỗ hỏng, hạn xem lại ≤ 100 ngày); có bản vá, đổi bản hay quá hạn là đỏ lại
+(`scripts/ops/audit_report.py`, `documentation/qa/2026-12-24-lo-hong-chua-co-ban-va.md`). Đổi phiên bản thì chạy lại phép so đầu ra pipeline cũ/mới
 (`documentation/qa/2026-11-01-python-3-15-va-dong-bo-keno.md`): đợt này xác suất công bố trùng từng bit.
 Bộ đọc CSV mặc định của pandas ≥ 3.1 đúng từng bit nên không còn `float_precision`
 (`tests/core/test_csv_float_round_trip.py`).
 Mắt xích giữa workflow (tên `workflow_run`, tệp gọi qua API, không vòng) và bản đồ
 `documentation/operations/workflow-map.md` dựng bằng `scripts/ops/workflow_map.py --write`;
-`tests/repo/test_workflow_map.py` canh. Dựng lại trang Vietlott mà chỉ đổi giờ dựng thì KHÔNG commit
+`tests/repo/test_workflow_map.py` canh. `overdue-alarm.yml` (24-12-2026) chạy hai lượt mỗi ngày và đỏ khi một trong mười sổ
+kết quả thiếu kỳ đã quay quá 12 giờ, hoặc khi một workflow có `cron` đỏ từ ba lượt liền và 12 giờ chưa có lượt xanh
+(`scripts/ops/check_overdue.py`). Sổ kết quả mới thì thêm vào `ledger_findings`; workflow mới có `cron` được canh sẵn. Đừng nới
+ngưỡng cho hết đỏ: phát lại sáu tuần lịch sử thật không có lần báo nhầm nào
+(`documentation/qa/2026-12-24-bao-dong-qua-han.md`). Dựng lại trang Vietlott mà chỉ đổi giờ dựng thì KHÔNG commit
 (`scripts/web/stamp_only_change.py`).
 
 ## Khung ứng dụng
@@ -211,18 +217,19 @@ các phép kiểm bất biến trang trên mỗi commit của pipeline.
 
 Giao diện đang phát triển theo yêu cầu ngày 26-09-2026 kết hợp Crafto Application
 với khung Nexlink. Dark/Light phải đồng bộ trên mọi trang; KHÔNG khôi phục
-khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười lăm
+khối pinlight cũ. Dock chân trang đã nghỉ, không sinh lại. Bộ "Master Design System" trong lịch sử không phải nguồn chuẩn. Mười chín
 trình dựng rời (`build_docs`, `build_dashboard`,
 `build_model_quality`, `build_confidence_page`, `build_position_bridges`,
 `build_bridge_pages`,
 `build_markdown_dashboard_v3`,
 `build_landing_page`, `build_fun_prediction`,
 `build_research_lab`, `build_stat_pages`, `build_traditional_results`,
-`build_multi_hit_page`, `build_next_draw_page`, `build_stats_overview`) sinh ra 32 trang trong `docs/`, gọi từ khối
+`build_multi_hit_page`, `build_next_draw_page`, `build_stats_overview`, `build_special_trend`, `build_special_methods`,
+`build_number_tools`, `build_self_study`) sinh ra 36 trang trong `docs/`, gọi từ khối
 `if not args.skip_docs` của `src/pipeline.py`; `build_not_found_page` dựng `docs/404.html`.
 
 Hai trang tổng hợp (13-12-2026, `documentation/qa/2026-12-13-trang-thong-ke-va-du-doan.md`): `thong-ke.html` «Tổng quan
-thống kê» (Đặc Biệt → LOTO → quan hệ giữa các kỳ → kiểm định, dẫn tới đủ chín trang của nhóm «Thống kê») và
+thống kê» (Đặc Biệt → LOTO → quan hệ giữa các kỳ → kiểm định, dẫn tới đủ mười trang của nhóm «Thống kê») và
 `du-doan-ky-toi.html` «Dự đoán kỳ tới» (mọi danh sách của sổ phỏng đoán kỳ tới, Đặc Biệt trước LOTO sau, mỗi danh sách kèm
 luật trúng, xác suất chọn bừa và thành tích từ `board_record`). Khung dùng chung `web.hub_ui` + `templates/hub_pages.css`
 (lớp `app-hub-*`). Danh sách mới thêm vào `prediction_board.SOURCES` thì xếp chỗ trong `build_next_draw_page.SECTIONS`
@@ -377,9 +384,12 @@ xác suất công bố = `trust·thô + (1 − trust)·nền`. Đừng khôi ph�
   là xác suất THÔ: nơi HỌC từ sổ (trọng số, hiệu chỉnh, xếp chồng) và bảng đóng góp gọi
   `availability_from_history_day(..., current_policy=True)`. Đổi định nghĩa một thành phần thì tăng
   `ensemble_components.COMPONENT_POLICY`, đừng viết lại sổ.
-- Tác tử mẫu hình (`forecast.xsmb_agents.algorithms.pattern`): cùng luật. Mỗi định nghĩa một SỔ (họ
-  `online.AGENT_RECIPE` = `xsmb_three_agents_v<AGENT_POLICY>`); đổi định nghĩa thì tăng `AGENT_POLICY`, đổi họ và thêm họ cũ
-  vào `RETIRED_AGENT_FAMILIES` — `retire_superseded_ledgers` cất nguyên sổ cũ, không chấm lại.
+- Ba tác tử (`forecast.xsmb_agents.algorithms`): cùng luật cho CẢ BA. Đến 25-12-2026 tần suất và Markov phát thẳng số thô nên
+  số Đặc Biệt đứng đầu in trung bình 1,3% và 1,8%. Hai tác tử ấy thẩm định trên 365 kỳ bằng `walk`, bản DUY NHẤT của cách tính
+  thô; mạng trên 30 kỳ. Mỗi định nghĩa một SỔ (họ `online.AGENT_RECIPE` = `xsmb_three_agents_v<AGENT_POLICY>`); đổi định nghĩa
+  thì tăng `AGENT_POLICY`, đổi họ và thêm họ cũ vào `RETIRED_AGENT_FAMILIES` — `retire_superseded_ledgers` cất nguyên sổ cũ,
+  không chấm lại. Năm số của hệ (`EnsembleResult.picks`) xếp theo phần của ba tác tử, hoà thì theo điểm thô; đừng xếp theo hỗn
+  hợp ứng viên: mọi độ tin bằng 0 thì đó là bản sao của tổ hợp đang công bố.
 - `ml_engine`: trọng số mũ trên log-loss (`aggregation.ExponentialWeights`) rồi cổng `fallback.SafeModeController`; đo
   kỹ năng trên phép trộn TRƯỚC cổng (đo trên dự báo đã qua cổng thì trust = 0 và cổng không bao giờ mở lại).
 
@@ -485,8 +495,8 @@ Các mục trong một danh sách thường trùng nhau (cùng chữ số chạm
 Vị trí cầu (schema 2, 02-11-2026): mục của 14 danh sách sinh từ cặp vị trí (`best-*`, `bridge-*`, `path-*`) mang
 `bridges` (a, b, độ dài; soi đường thêm độ trễ và kỳ gốc), `bridge_total`, và sổ nhúng `draws` — đúng các kỳ cần vẽ.
 Trang Live biến số ở hàng "Trước giờ quay" của các danh sách ấy thành nút mở đường cầu qua các kỳ. Cầu được TÍNH
-LẠI từ kỳ đã nhúng của chính nguồn (`bridge_rules.find`, cùng lọc theo thứ; soi đường: kỳ gốc = ngày dữ liệu + 1 −
-độ trễ) và chỉ gắn khi số cầu tính lại TRÙNG số trang đã in (`bridges` của nhóm, `support_paths_count`); lệch là cả
+LẠI từ kỳ đã nhúng của chính nguồn (`bridge_rules.find`, cùng lọc theo thứ; soi đường: kỳ gốc = ngày của kỳ tới −
+độ trễ, đếm theo ngày lịch) và chỉ gắn khi số cầu tính lại TRÙNG số trang đã in (`bridges` của nhóm, `support_paths_count`); lệch là cả
 danh sách không có vị trí, bảng vẫn đủ. Cầu Kèo KHÔNG mang vị trí riêng: đặc trưng "cầu" của nó
 (`ml_features._path_support_matrix`) đếm mọi cặp vị trí trong 30 ngày, không phải một cầu cụ thể — đừng gán cho nó
 một cặp vị trí "tiêu biểu".
@@ -551,6 +561,11 @@ Nguồn mà mọi giá trị trùng đúng ô của kỳ đã lưu gần nhất 
 lấy kỳ MỚI NHẤT trong ảnh chụp KV, khoá `previous-draw.json` và sổ chuẩn `data/xsmb.json` (khởi
 động lạnh); không có gì để so thì không chốt kỳ đủ ô. Sổ chuẩn
 (`Lottery.fetch`) bỏ nguồn trùng khít rồi hỏi nguồn kế tiếp, không dừng ở nguồn đầu.
+Từ 24-12-2026 bộ bóc đọc NGÀY IN trên trang (`extract_partial_prize_map(text, selected_date)`, bản JS cùng luật): ngày của một
+bảng là dòng ngày gần nhất phía trên nó (≤ `BOARD_DATE_LINES` dòng, không vượt bảng trước). Chỉ nhận bảng của ngày được hỏi, kể
+cả khi nó còn trống và bảng hôm qua ngay dưới đã đủ; trang chỉ có bảng ngày khác ném `StalePage`; bảng không in ngày thì đọc như
+trước và chốt trùng khít vẫn canh. Đừng lấy ngày từ tiêu đề: nó chép lại ngày được hỏi
+(`documentation/qa/2026-12-24-ngay-in-tren-trang.md`).
 
 Một hàng giải = dòng nhãn + các dòng NGAY SAU mà mọi mẩu là số ASCII đúng độ rộng của giải;
 gặp dòng khác là hết hàng. Trước đó giải 7 (nhãn cuối bảng) vớ số của bảng lô tô, ô chọn tháng
@@ -653,6 +668,10 @@ Luật phải giữ:
   `behind_schedule`. Đừng rút ân hạn về 0: nguồn dự phòng đăng 18:45–19:45 nên tối nào cũng đỏ, và đỏ thật (sổ Mega lệch
   mã kỳ 11 → 13-12) lẫn vào đó. Trạng thái mới phải vào bảng tóm tắt của workflow
   (`documentation/qa/2026-12-15-an-han-dang-ket-qua-vietlott.md`).
+- Nghỉ Tết (24-12-2026): Mega, Power, Max 3D, Max 3D Pro không quay ngày cuối năm âm lịch và mùng 1, đúng ở mọi Tết
+  2017–2026; Lotto 5/35, Keno, Bingo18 quay mọi ngày. Hỏi CHỈ qua `vietlott_engine.forecast.schedule.draws_on` (kỳ đích, kỳ
+  phải có, nhịp thăm dò, báo cáo khoảng hở). Kỳ thật rơi vào ngày đã khai nghỉ vẫn được nhận
+  (`vietlott/tests/test_tet_closure.py`).
 - Lịch `vlm-results.yml` (08-12-2026): 48 dòng cron, mỗi dòng MỘT giờ cố định, cách nhau 30 phút suốt 24 giờ. Mỗi dòng
   cron của GitHub giữ tối đa một sự kiện chờ, nên dòng khớp dày đặc chỉ nổ khoảng một lần mỗi chu kỳ trễ (10–13 giờ):
   hai dòng cũ (`*/10` + hằng giờ đêm, 109 mốc/ngày) chỉ nổ ~3 lần/ngày. Đừng quay lại `*/N`; muốn đúng giờ thì dùng bộ lập
@@ -698,6 +717,34 @@ thích, không vào tổ hợp. `explain()` in đúng xác suất đã công b�
 Đổi bất kỳ tham số nào trong `rule_config()` (kể cả `VERSION`, `HORIZON`, lưới cược) thì `carry_over`
 cất nguyên lô cũ vào `retired` — KHÔNG chấm lại bằng luật chấm mới — và đăng ký lô mới ngay.
 Ngân sách α (`alpha_budget`) chốt khi tạo kho: đổi `ALPHA` trên kho đã có bị `run` từ chối.
+
+## Tạo dàn, Xu hướng Đặc Biệt, Dàn Đặc Biệt theo phương pháp — 21-12-2026
+
+Ba trang bóc tách từ một trang tạo dàn số công khai theo yêu cầu chủ dự án; trang xuất bản không nêu tên trang ấy. Thiết kế
+và các chỗ cố ý làm khác: `documentation/architecture/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`.
+
+- `tao-dan.html` (`soi_cau.number_sets`, `build_number_tools`, `templates/number_tools.js`): mười thẻ lọc, ghép, mức, 3D/4D,
+  xiên, loại theo thống kê. Phép tính tập chạy trong trình duyệt; dàn mẫu và tiêu chí đọc sổ dựng bằng Python, và phép kiểm
+  buộc JS khớp phép vét cạn lẫn bản Python. Chỉ có ô Thêm thì kết quả chỉ gồm số đã thêm (trang tham chiếu trả cả 100 số).
+- `xu-huong-dac-biet.html` (`stats.special_trend`, `build_special_trend`, `templates/special_trend.js`, `?ky=`): số kỳ chưa về
+  đếm trên TOÀN sổ, không dừng ở mép bảng; trung bình không xuất hiện = (số kỳ − số lần về) ÷ (số lần về + 1). Thẻ «Gan theo vị
+  trí» của `thong-ke.html` dùng cùng định nghĩa.
+- `dan-dac-biet.html` (`forecast.special_methods` ghi `data/forecast/special_methods/latest.json`, bước pipeline sau
+  `cage_bayes`; `build_special_methods`, `templates/special_methods.js`, `?pp=`/`?muc=`): mười hai phương pháp chọn dàn hai số
+  cuối Đặc Biệt, chấm ĐI TIẾN từ kỳ thứ 365 (mỗi kỳ chỉ đọc kỳ trước nó; phép kiểm đổi một kỳ giữa sổ và buộc mọi điểm trước
+  nó giữ nguyên). p chính xác so với chọn bừa cùng cỡ dàn; Holm riêng cho số lần trúng và cho chuỗi trượt trên 67 cặp phương
+  pháp × cỡ dàn; câu kết luận in TỪ hai họ p ấy. Số đo 21-12-2026: không cặp nào khác chọn bừa. Dàn là MÔ TẢ: không vào tổ hợp
+  hay sổ đăng ký mô hình. Từ 24-12-2026 mười hai dàn cỡ `DEFAULT_LEVEL` = 36 là danh sách `special-methods` của sổ phỏng đoán
+  (`prediction_board`) để trang Live CHẤM chúng từng kỳ; trang và sổ lấy số từ cùng `special_methods.next_numbers`. Mục Đặc
+  Biệt mang `name` là một DÀN: trang Live hiện đủ các số (`setPanel`), không tra cầu đang chạy, và đếm trùng theo con số chứ
+  không theo nhãn. Đổi định nghĩa một phương pháp, `LEVELS` hay `START` thì tăng `VERSION`. Hoà điểm xếp theo số nhỏ hơn, trên
+  điểm làm tròn 9 chữ số.
+- Bảng 15 bộ số (`#sp-bo`, `renderFamilies` của `stat_pages.js`, 22-12-2026) trên `cau-giai-dac-biet.html` và
+  `cap-lon-loto.html`: cửa sổ 7–100 kỳ và số kỳ chưa về lùi từ kỳ CUỐI của dải đang chọn, trên toàn sổ trước đó; cỡ bộ 4 hoặc
+  8 số nên luôn in cạnh «Mức chọn bừa». Quy tắc màu cho ô `.sp-table` phải mang đủ `table.sp-table.sp-grid-lines.sp-crosshair`,
+  nếu không quy tắc sọc hàng chẵn thắng và nửa số ô mất màu nhiệt (`tests/web/test_stat_heat_browser.py`).
+
+Kiểm chứng: `documentation/qa/2026-12-21-tao-dan-xu-huong-phuong-phap-dan.md`, `documentation/qa/2026-12-22-thong-ke-15-bo-so.md`.
 
 ## Phương pháp "tổng – bóng – chạm" của chuyên mục bài dự đoán — 05-10-2026
 
@@ -848,9 +895,19 @@ XSMB nghỉ bốn ngày mỗi Tết, từ ngày cuối năm âm lịch tới h�
 kỳ gần nhất ĐÃ quay, nên trong một chuỗi ngày nguồn trả bộ số trùng khít, ngày ĐẦU là kỳ thật. Đến 20-12-2026, năm kỳ cuối
 trước Tết 2015–2019 nằm ở mùng 3 và lịch nghỉ các năm ấy lệch sớm một ngày. Ba điều gây ra lỗi: lần bổ sung lịch sử
 16-09-2026 hỏi từ ngày mới về ngày cũ; bộ bóc gán ngày được hỏi cho kết quả (`sources._parse_result_from_prize_map`); và
-`Lottery.fetch` một nguồn loại kỳ trùng khít mọi kỳ đã lưu, nên giữ ngày CUỐI của chuỗi. Khi bộ bóc chưa đọc ngày in trên
-trang, đừng bổ sung lịch sử lùi qua dải có ngày nghỉ. `tests/ingest/test_shipped_history_calendar.py` buộc mọi Tết trong
-sổ theo đúng luật ấy, dùng mùng 1 Tết ghim trong `tests/fixtures/tet_calendar.json` (tới 2035).
+`Lottery.fetch` một nguồn loại kỳ trùng khít mọi kỳ đã lưu, nên giữ ngày CUỐI của chuỗi. Từ 24-12-2026 bộ bóc đọc ngày in
+trên trang nên lỗi ấy không lặp lại, trừ với nguồn không in ngày. `tests/ingest/test_shipped_history_calendar.py` buộc mọi Tết
+trong sổ theo đúng luật ấy, dùng mùng 1 Tết ghim trong `tests/fixtures/tet_calendar.json` (tới 2035).
+
+Kỳ kế tiếp, kỳ gần nhất và số kỳ còn thiếu CHỈ qua `core.time_policy` (`next_draw_day`, `latest_draw_day`, `missed_draws`,
+`latest_complete_draw_date`; bản dùng chuỗi là `calendar_alignment.next_draw_date`), kể cả trong khối `run:` của workflow
+(24-12-2026). Đừng viết `+ timedelta(days=1)` cho kỳ sau: đúng 361 ngày mỗi năm và sai ngay trước Tết.
+`tests/repo/test_next_draw_has_one_source.py` đỏ khi có phép cộng trừ một ngày ngoài danh sách nêu tên ở đó.
+`data/non_draw_days.json` khai TRƯỚC chín Tết 2027–2035 theo luật bốn ngày; đó là dự kiến, lịch chính thức chỉ công bố sát
+Tết. Khác thì chỉ sửa danh sách ấy (Vietlott: `TET_NEW_YEAR`) rồi chạy tay `update-data.yml`: bộ học trực tuyến dời dự báo
+đang mở theo lịch mới (`online_learning._overtaken`), `cleanup_artifacts` xoá tệp dự báo của ngày sau kỳ tới. Vào ngày đã
+khai nghỉ, `live-results.yml` dò MỘT lượt lúc 18:45 và đỏ khi nguồn có đủ một kỳ mới.
+`documentation/qa/2026-12-23-san-sang-tet-2027.md`.
 
 Dời ngày một kỳ đã lưu thì đăng ký vào `data/date_corrections.json`. Mỗi lần dời cần ít nhất hai nơi ghi độc lập, đối
 chiếu bằng `diagnose-live-sources.yml` với `crosscheck_start`. Lý do: dấu vân tay lịch sử của bộ học trực tuyến băm cả
@@ -873,6 +930,44 @@ trọng số riêng từng chuyên gia thì mất tính chung ấy. Số đo: wa
 z ≥ 2,326 VÀ phép kiểm tiến cứu (`data/research/hypotheses/cage_bayes.*`, đăng ký trên dữ liệu tới 23-11-2026, e vượt
 1/α = 100) qua — việc đưa vào vẫn là quyết định riêng. Đổi `CONFIG` thì tăng `VERSION`: đăng ký cũ vào `retired`, không
 chấm lại kỳ cũ; sổ tiến cứu chỉ nối thêm. Chi tiết: `documentation/research/2026-11-24-bo-may-bayes-theo-doan.md`.
+
+## Tự học hằng ngày — 22-12-2026
+
+`forecast.self_study` (bước pipeline sau `special_methods`; trang `docs/tu-hoc.html` từ `pages.build_self_study`) mỗi tối đọc
+lại toàn sổ, chấm 62 căn cứ chọn số (`IDEAS`), thử 1 265 giả thuyết ghép và đóng băng nhiều nhất một giả thuyết mỗi chế độ, đo
+kết quả đẹp trên quá khứ còn giữ bao nhiêu ở năm sau, rồi trộn tất cả thành một dự báo CHẠY BÓNG. Nó không thay
+`online_learning` (bầu chọn giữa các thành phần đang dùng) hay `knowledge_base` (luật số → số, vẫn chấm theo luật lúc đăng ký).
+Thiết kế: `documentation/architecture/2026-12-22-tu-hoc-hang-ngay.md`; số đo: `documentation/qa/2026-12-22-tu-hoc-hang-ngay.md`.
+
+- «Có bằng chứng» chỉ đến từ kỳ SAU `launched_on` (22-12-2026), bằng e-process trên tỉ số hợp lý CHÍNH XÁC của 27 (hoặc 1) lần
+  rút đều. Mọi phép kiểm chia chung ngân sách α = 1% mỗi lần khởi động (`blend_threshold`, `idea_threshold`,
+  `found_threshold`). z, khoảng 95% và trạng thái «còn dấu hiệu» đo trên quá khứ là mô tả; đừng để chúng thành bằng chứng.
+- Đổi `CONFIG`, `GRID` hay danh sách `IDEAS` là đổi luật: tăng `VERSION`. `open_registry` cất sổ cũ vào `retired`, chấm lại từ
+  đầu trên kỳ mới với NỬA ngân sách. Đừng sửa tay `data/research/hypotheses/self_study.{json,csv}`; giả thuyết đã ghi nhận
+  không sửa, không xoá.
+- Đừng bỏ chuyên gia «đều» hay phần chia sẻ của hỗn hợp: cận tất định `fixed_share_bound` dựa vào chúng.
+- `xsmb/self_study` luôn `shadow` trong sổ đăng ký mô hình; `ready` (z đi tiến ≥ 2,326 và e vượt 600 trên kỳ mới) chỉ là điều
+  kiện cần, việc đưa vào tổ hợp hay `prediction_board.SOURCES` là quyết định riêng.
+- Mọi câu trên trang in từ `summary["reading"]`; đừng viết cứng kết luận. Thêm một căn cứ thì thêm cả cài đặt ngây thơ của nó
+  trong `tests/forecast/test_self_study.py` (lớp `Plain`).
+
+## Máy dò quy luật Đặc Biệt — 25-12-2026
+
+`forecast.special_rules` (bước pipeline sau `self_study`; khối «Có quy luật nào không?» đầu phần Đặc Biệt của
+`du-doan-ky-toi.html`) trộn Bayes chính xác 48,8 triệu cách lấy số từ các kỳ trước với giả thuyết kỳ quay công bằng. Một phép
+tính cho cả bằng chứng lẫn dự báo: `E sau = E trước · 100 · p(số vừa về)`. Lý do cần nó: chuỗi đang chạy co mọi cầu về một mức
+chung nên cho đáp án đúng 1,007% khi cài một cầu trúng 11% số kỳ. Số đo và lý do:
+`documentation/research/2026-12-25-ra-soat-dac-biet.md`.
+
+- Kỳ quay công bằng thì E có lúc ≥ 100 với xác suất không quá 1%, dù thử bao nhiêu quy luật. Đừng thay bằng «chọn cầu trúng
+  nhiều nhất», đừng in tỉ lệ trúng trong mẫu như xác suất.
+- Đăng ký là hai hằng số `VERSION` và `LAUNCHED_ON`. Đổi quy luật, mức trúng, sức nặng hay `CONFIG` là đổi luật: tăng `VERSION`,
+  dời `LAUNCHED_ON` tới ngày chưa quay, ghim lại dấu vân tay trong phép kiểm. Mỗi bản có NỬA ngân sách sai của bản trước.
+- «Có quy luật» chỉ đến từ kỳ SAU `LAUNCHED_ON` và khi nhật ký khớp phép tính lại; bằng chứng trên kỳ cũ chỉ là «dấu hiệu».
+  `data/research/hypotheses/special_rules.csv` chỉ nối thêm.
+- `xsmb/special_rules` luôn `shadow`. Đưa vào tổ hợp hay `prediction_board.SOURCES` là quyết định riêng.
+- Sửa phép đếm thì chạy `scripts/research/benchmark_special_rules.py` (tám quy luật cài sẵn phải được tìm ra, bốn sổ công bằng
+  phải im lặng). Phép kiểm chính là đẳng thức ở trên, quanh ranh giới đoạn.
 
 ## Kỷ luật kiểm thử
 

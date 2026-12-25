@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SLUGS = ("dau-duoi-loto", "cap-lon-loto", "lo-gan")
 TABLES = {
     "dau-duoi-loto": {"sp-head", "sp-tail", "sp-sum", "sp-day-head", "sp-day-tail", "sp-day-sum"},
-    "cap-lon-loto": {"sp-grid", "sp-kep"},
+    "cap-lon-loto": {"sp-grid", "sp-kep", "sp-bo"},
     "lo-gan": {"sp-grid", "sp-max-lo", "sp-max-hi", "sp-pair-gan"},
 }
 DRAWS = [{"d": "2026-10-01", "s": "00007", "n": ["07"] * 27}]

@@ -48,6 +48,18 @@ def test_special_statistics_owns_the_filter_to_table_flow(tmp_path: Path, slug: 
     assert "máy chủ" not in footer.get_text()
 
 
+def test_special_frequency_reads_numbers_then_reverse_pairs_then_families() -> None:
+    spec = next(page for page in PAGES if page.slug == "cau-giai-dac-biet")
+    page = BeautifulSoup(render_page(spec, DRAWS, generated=""), "html.parser")
+    panels = page.select(".app-specialstats-panel")
+    assert [[table["id"] for table in panel.select("table")] for panel in panels] == [["sp-grid"], ["sp-lon"], ["sp-bo"]]
+    copy = panels[2].header.get_text(" ", strip=True)
+    assert "10 bộ có 8 số, 5 bộ có 4 số" in copy and "Mức chọn bừa" in copy
+    assert {legend["id"] for legend in panels[2].select(".app-specialstats-legend")} == {
+        "app-family-gap-legend", "app-family-oldest-legend",
+    }
+
+
 def test_special_layout_keeps_the_existing_date_and_preset_modes() -> None:
     for slug in SLUGS:
         spec = next(page for page in PAGES if page.slug == slug)

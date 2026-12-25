@@ -647,8 +647,8 @@ def test_next_day_order_is_simulation_then_special_then_loto_stacked() -> None:
     kids = [k for k in grid.find_all(recursive=False)]
     assert kids[0].get("id") == "mo-phong"
     titles = [k.get_text(" ", strip=True)[:60] for k in kids[1:]]
-    assert any("Đặc Biệt ngày mai" in t for t in titles[:1]), titles
-    assert any("LOTO ngày mai" in t for t in titles[1:2]), titles
+    assert any("Đặc Biệt kỳ tới" in t for t in titles[:1]), titles
+    assert any("LOTO kỳ tới" in t for t in titles[1:2]), titles
 
 
 def test_bar_chart_uses_columns_instead_of_one_long_bar() -> None:
@@ -671,7 +671,7 @@ def test_simulation_uses_the_same_compact_prize_grid() -> None:
     src = (ROOT / "src" / "pages" / "build_fun_prediction.py").read_text(encoding="utf-8")
     assert "minmax(0, 1.5fr) minmax(300px, 1fr)" in src
     assert "min-width: 520px" not in src
-    assert src.index("Đặc Biệt ngày mai") < src.index("LOTO ngày mai")
+    assert src.index("Đặc Biệt kỳ tới") < src.index("LOTO kỳ tới")
 
 
 def test_pair_frequency_screen_exists() -> None:

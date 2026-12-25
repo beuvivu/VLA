@@ -120,7 +120,40 @@ def _prize_row_values(lines: list[str], label_idx: int, stop_idx: int, key: str)
     return values[: EXPECTED_COUNTS[key]]
 
 
-def extract_partial_prize_map(text: str) -> dict[str, list[str]]:
+BOARD_DATE_LINES: Final[int] = 20
+_PRINTED_DATE = re.compile(r"(?<![0-9])([0-9]{1,2})[-/]([0-9]{1,2})[-/](20[0-9]{2})(?![0-9])")
+STALE_PAGE_REASON: Final[str] = "nguồn còn hiện kỳ trước"
+
+
+class StalePage(Exception):
+    def __init__(self, shown: date) -> None:
+        super().__init__(STALE_PAGE_REASON)
+        self.shown = shown
+
+
+def printed_date(line: str) -> date | None:
+    found: set[date] = set()
+    for day, month, year in _PRINTED_DATE.findall(line):
+        try:
+            found.add(date(int(year), int(month), int(day)))
+        except ValueError:
+            continue
+    return found.pop() if len(found) == 1 else None
+
+
+def _board_date(lines: list[str], board_idx: int, floor_idx: int) -> date | None:
+    for idx in range(board_idx - 1, max(floor_idx, board_idx - BOARD_DATE_LINES) - 1, -1):
+        shown = printed_date(lines[idx])
+        if shown is not None:
+            return shown
+    return None
+
+
+def received_values(prize_map: dict[str, list[str]]) -> int:
+    return sum(len(prize_map.get(key, [])) for key in PRIZE_ORDER)
+
+
+def extract_partial_prize_map(text: str, selected_date: date | None = None) -> dict[str, list[str]]:
     soup = BeautifulSoup(text or "", "lxml")
     lines = [re.sub(r"\s+", " ", line).strip() for line in soup.get_text("\n", strip=True).splitlines()]
     lines = [line for line in lines if line]
@@ -136,14 +169,20 @@ def extract_partial_prize_map(text: str) -> dict[str, list[str]]:
     if not labels:
         return {k: [] for k in PRIZE_ORDER}
 
-    candidates: list[dict[str, list[str]]] = []
+    candidates: list[tuple[date | None, dict[str, list[str]]]] = []
     special_positions = [n for n, (_, key) in enumerate(labels) if key == "special"]
     if not special_positions:
         special_positions = [0]
 
+    floor_idx = 0
+    shown: date | None = None
     for label_pos in special_positions:
         prize_map: dict[str, list[str]] = {k: [] for k in PRIZE_ORDER}
         seen_order = -1
+        board_idx = labels[label_pos][0]
+        same_board = label_pos > 0 and labels[label_pos - 1][1] == "special"
+        shown = _board_date(lines, board_idx, floor_idx) or (shown if same_board else None)
+        floor_idx = board_idx + 1
         for pos in range(label_pos, len(labels)):
             line_idx, key = labels[pos]
             key_order = PRIZE_ORDER.index(key)
@@ -159,14 +198,21 @@ def extract_partial_prize_map(text: str) -> dict[str, list[str]]:
             next_key = labels[pos + 1][1] if pos + 1 < len(labels) else None
             if key == "prize7" and (prize_map["prize7"] or next_key != "prize7"):
                 break
-        candidates.append(prize_map)
+        candidates.append((shown, prize_map))
 
     def score(candidate: dict[str, list[str]]) -> tuple[int, int]:
-        received = sum(len(candidate[k]) for k in PRIZE_ORDER)
         complete_fields = sum(len(candidate[k]) == EXPECTED_COUNTS[k] for k in PRIZE_ORDER)
-        return received, complete_fields
+        return received_values(candidate), complete_fields
 
-    return max(candidates, key=score) if candidates else {k: [] for k in PRIZE_ORDER}
+    boards = [prize_map for _, prize_map in candidates]
+    if selected_date is not None:
+        asked = [prize_map for day, prize_map in candidates if day == selected_date]
+        others = [day for day, prize_map in candidates
+                  if day not in (None, selected_date) and received_values(prize_map)]
+        if others and not asked:
+            raise StalePage(max(others))
+        boards = asked or boards
+    return max(boards, key=score) if boards else {k: [] for k in PRIZE_ORDER}
 
 
 def _parse_result_from_prize_map(selected_date: date, *, prize_map: dict[str, list[str]]) -> Result | None:
@@ -267,16 +313,23 @@ class _TextPageSource:
         empty = {k: [] for k in PRIZE_ORDER}
         best = empty
         best_score = 0
+        stale: StalePage | None = None
         for url in urls:
             html = _request_page(http, url, timeout=15 if live else 20)
             if not html:
                 continue
-            prize_map = extract_partial_prize_map(self.select_section(html, selected_date))
-            score = sum(len(prize_map[k]) for k in PRIZE_ORDER)
+            try:
+                prize_map = extract_partial_prize_map(self.select_section(html, selected_date), selected_date)
+            except StalePage as exc:
+                stale = exc
+                continue
+            score = received_values(prize_map)
             if score > best_score:
                 best, best_score = prize_map, score
             if best_score == sum(EXPECTED_COUNTS.values()):
                 break
+        if best_score == 0 and stale is not None:
+            raise stale
         return best
 
     def fetch(self, selected_date: date, http: HttpClient) -> Result | None:
@@ -501,7 +554,7 @@ def independent_group_count(observations: list[SourceObservation]) -> int:
     )
 
 
-STALE_PAGE_ERROR: Final[str] = "StalePage: nguồn còn hiện kỳ trước"
+STALE_PAGE_ERROR: Final[str] = f"{StalePage.__name__}: {STALE_PAGE_REASON}"
 
 
 def shows_previous_draw(
@@ -542,7 +595,7 @@ def load_previous_draw(path: Path, *, before: date) -> dict[str, list[str]] | No
 def primary_has_failed(
     prize_map: dict[str, list[str]], *, target: date, now: datetime
 ) -> tuple[bool, str]:
-    received = sum(len(prize_map.get(k, [])) for k in PRIZE_ORDER)
+    received = received_values(prize_map)
     if received == 0:
         return True, "nguồn chính không trả giá trị nào"
     deadline = datetime.combine(target, PRIMARY_COMPLETE_BY, tzinfo=now.tzinfo)
