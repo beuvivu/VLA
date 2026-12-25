@@ -396,7 +396,7 @@ xác suất công bố = `trust·thô + (1 − trust)·nền`. Đừng khôi ph�
 - Con số in ra là số ĐẾM ĐƯỢC hoặc số đã qua luật tin. Xác suất lưu và nhúng chỉ theo đơn vị 0–1, hàm in luôn nhân 100; đừng đoán
   đơn vị theo độ lớn (đến 25-12-2026 khung căn cứ của trang chủ in 100,0% cho 98/100 số Đặc Biệt vì thế). Đặc trưng làm trơn như
   `cond_de_rate` = (c + 1)/(n + 10) là đầu vào của mô hình, không in như tỉ lệ: trích số đếm (`cau_keo_ml._evidence_line`,
-  `multi_hit_forecast.follow_reasons`).
+  `multi_hit_forecast.follow_reasons`). Tỉ lệ trúng của mô hình luôn in cạnh mức chọn bừa và p (`build_landing_page._beside_chance`).
 - `ml_engine`: trọng số mũ trên log-loss (`aggregation.ExponentialWeights`) rồi cổng `fallback.SafeModeController`; đo
   kỹ năng trên phép trộn TRƯỚC cổng (đo trên dự báo đã qua cổng thì trust = 0 và cổng không bao giờ mở lại).
 

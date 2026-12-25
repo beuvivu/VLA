@@ -77,7 +77,10 @@ gọi đúng xác suất của một quy luật thật là phần của `forecas
 - Dòng «Bằng chứng» in `ML=0.0126; cầu=1725; Đặc Biệt→x=0.020; …`: số thô của mô hình không kèm mức nền, và đặc trưng làm trơn
   `(c + 1)/(n + 10)` in như một tỉ lệ. Số 01 chưa về lần nào trong 39 lần sau Đặc Biệt 56, mà dòng ấy ghi 0,020.
 - Mỗi đường cầu in «P:», là tỉ lệ trong mẫu đã làm trơn chứ không phải xác suất.
-- Lời giải thích của ô «Cầu đẹp nhất» gắn nhầm vào bảng đường cầu, còn khung căn cứ không có lời giải thích riêng.
+- Bảng «Báo cáo kiểm định» in tỉ lệ ngày trúng mà không có mốc: 95,0% ở 10 số LOTO, trong khi 10 số chọn bừa trúng 94,2% số ngày.
+- Lời giải thích gắn nhầm khối. Ma trận «Điểm AI» được giải thích là tần suất. Hai bảng «hôm trước → hôm sau», bảng gan giải nhất
+  và bảng tần suất tháng được giải thích là kiểm định mô hình. Bảng đường cầu mang lời của ô «Cầu đẹp nhất», còn khung căn cứ
+  không có lời nào. Ở trang Độ tin cậy, thẻ «tổng – bóng – chạm» mang lời của thẻ «đuôi nóng».
 
 **Sửa.** Con số in ra phải là số đếm được hoặc số đã qua luật tin, và xác suất chỉ có một đơn vị.
 
@@ -89,6 +92,10 @@ gọi đúng xác suất của một quy luật thật là phần của `forecas
 - Đường cầu ghi độ trễ, chuỗi hiện tại, điểm quy tắc và câu có sẵn số trúng trên cỡ mẫu. Cột «Tỷ lệ» của hai bảng cầu nổi bật
   nay đúng bằng cột «Trúng/Mẫu» (sáu ô trước đó lệch 0,1 điểm phần trăm), cột «Loại cầu» in tiếng Việt.
 - Ba lý do «từng về …%» của Lô VIP cũng trích đặc trưng làm trơn; nay đếm thẳng từ sổ (`multi_hit_forecast.follow_reasons`).
+- Hai bảng kiểm định có thêm mức «Chọn bừa» và p hiệu chỉnh Holm trên cả mười nhóm; câu kết luận in từ p ấy. Kỳ 25-12-2026: cả năm
+  nhóm LOTO trúng mỗi ngày ít hơn chọn bừa (10 số: 2,13 so với 2,38 số); 10 số Đặc Biệt trúng 12/60 ngày, chọn bừa khoảng 6, p Holm
+  0,15.
+- Mỗi khối có lời giải thích của chính nó. Mọi con số đang hiện trên cả 47 trang được hỏi bằng chính mã của trang, trong Chromium.
 
 **Vì sao lọt tới nay.** Phép kiểm cũ chỉ kiểm việc chọn số, không đọc con số trong khung. Lần rà đầu của chính đợt này cũng chỉ đọc
 các bảng đã dựng, không bấm mở khung. Nay `tests/frontend/landing-selection.test.mjs` bấm đủ 200 số trên trang đang xuất bản và so
@@ -111,8 +118,8 @@ Trên sổ thật, q nhỏ nhất là 0,88 ở bảng độ trễ LOTO, 0,91 ở
 nền (z = −0,07 ở Đặc Biệt, +0,11 ở LOTO). Phần nó làm lệch xác suất Đặc Biệt công bố không quá 1,3% (tức 1,000% thành nhiều nhất
 1,013%). Đổi định nghĩa của nó thì mọi bộ học phải đếm lại số ngày đủ năm thành phần từ đầu, mà lợi ích chưa đo được.
 
-**Các nơi khác đã rà và đúng:** các danh sách còn lại của sổ phỏng đoán, các bảng của trang chủ, `dashboard.html`, Độ tin cậy, Soi
-đường, Tự học, Dàn Đặc Biệt, Chất lượng mô hình, README, trang Vietlott. Lần này rà cả các giá trị nhúng dạng JSON trong 46 trang:
+**Các nơi khác đã rà và đúng:** các danh sách còn lại của sổ phỏng đoán, các bảng khác của trang chủ, `dashboard.html`, Độ tin cậy, Soi
+đường, Tự học, Dàn Đặc Biệt, Chất lượng mô hình, README, trang Vietlott. Lần này rà cả các giá trị nhúng dạng JSON của mọi trang:
 chỉ khung của trang chủ lưu xác suất theo phần trăm. Ba độ co đặt tay còn lại trong mã (`significance_stats`,
 `research_legacy_extensions`, `research_firewall`) không có trang nào in ra.
 
@@ -121,7 +128,8 @@ chỉ khung của trang chủ lưu xác suất theo phần trăm. Ba độ co đ
 - Độ tin từng kỳ được so với một cách tính viết riêng từ tổng dồn: lệch không quá 3,1·10⁻¹² trên 3 881 điểm.
 - Bảng độ trễ và bảng Markov được đếm lại bằng vòng lặp thẳng; dòng độ trễ 1 của hai bảng trùng nhau.
 - Cả 200 dòng «Bằng chứng» của kỳ 25-12-2026 được đếm lại thẳng từ `data/xsmb.csv`: không dòng nào sai.
-- Đột biến: 83/83 làm phép kiểm đỏ.
+- p của hai bảng kiểm định trùng `scipy.stats.binom.sf` (lệch không quá 2,3·10⁻¹⁶).
+- Đột biến: 104/104 làm phép kiểm đỏ.
 - Bảng Phòng nghiên cứu và bảng trang chủ in cùng một con số cho cùng một ô, trên sổ công bằng lẫn sổ cài sẵn.
 - Tái lập: `scripts/research/audit_multi_hit_vip.py --printed` (khoảng 27 giây), `scripts/research/benchmark_table_estimates.py`
   và cùng lệnh với `--repeat 0.3` (dưới 10 giây).

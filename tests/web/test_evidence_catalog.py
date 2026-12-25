@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -9,6 +10,7 @@ import pandas as pd
 import pytest
 from bs4 import BeautifulSoup
 
+from research import digit_sum_hypothesis, hot_tail_test
 from web import evidence_catalog
 from web.evidence_catalog import covered_pages, ml_row_evidence, registry, registry_json, tag_rows, values_block
 from web.page_output import _attach_evidence
@@ -68,14 +70,21 @@ def _deepest_entry(soup: BeautifulSoup, element) -> dict:
     return best
 
 
-def test_the_home_page_explains_each_bridge_number_by_its_own_calculation() -> None:
+def test_the_home_page_explains_each_number_by_its_own_calculation() -> None:
     soup = BeautifulSoup((ROOT / "docs/index.html").read_text(encoding="utf-8"), "html.parser")
     expected = {
         "#inspect-prob": ("Căn cứ của số đang chọn", "Xác suất = độ tin × xác suất thô của mô hình"),
         "#inspect-score": ("Căn cứ của số đang chọn", "Trọng số các tín hiệu đặt cố định"),
         ".basis-merged td.col-hit_rate": ("Vị trí đường cầu", "«Tỷ lệ» là thương của hai số ấy"),
         "#inspect-lines li": ("Vị trí đường cầu", "Điểm quy tắc cộng tỉ lệ trúng"),
-        ".tr-day-extra h3": ("Cầu đẹp nhất", "Ô cầu đẹp nhất xếp theo độ dài cầu"),
+        ".app-bridge-best h3": ("Cầu đẹp nhất", "Ô cầu đẹp nhất xếp theo độ dài cầu"),
+        ".app-ai-score [data-number]": ("Điểm AI của 100 số", "Trọng số các tín hiệu đặt cố định"),
+        "#tan-suat-loto [data-number]": ("Tần suất", "Đếm số lần mỗi số"),
+        ".app-next-day td": ("Hôm trước → hôm sau", "mức nền là tỉ lệ có về của chính số hôm sau ấy"),
+        ".app-first-prize-gap td": ("Giải nhất lâu chưa về", "hai số cuối của giải nhất"),
+        ".app-month-loto td": ("Tần suất LOTO của tháng", "Chỉ đếm các kỳ của tháng đang chạy"),
+        ".app-model-report td": ("Kiểm định AI/ML", "«Chọn bừa» là xác suất ấy của K số bất kỳ"),
+        ".app-next-forecast h3": ("Bảng kết quả", "Lấy kỳ quay đã lưu"),
     }
     for selector, (title, phrase) in expected.items():
         element = soup.select_one(selector)
@@ -83,6 +92,7 @@ def test_the_home_page_explains_each_bridge_number_by_its_own_calculation() -> N
         entry = _deepest_entry(soup, element)
         assert entry["title"] == title, (selector, entry["title"])
         assert any(phrase in step for step in entry["reasoningTrace"]["steps"]), selector
+    assert {len(soup.select(css)) for css in (".app-ai-score", ".app-next-day", ".app-model-report")} == {2}
     path_steps = [s for s in _deepest_entry(soup, soup.select_one("#inspect-lines li"))["reasoningTrace"]["steps"]]
     assert not any("cầu đẹp nhất" in s or "Tỷ lệ lịch sử" in s for s in path_steps)
 
@@ -255,7 +265,21 @@ def test_confidence_page_risk_numbers_get_the_simulation_derivation() -> None:
     risk = " ".join(sections["Rủi ro / lợi nhuận"]["reasoningTrace"]["steps"])
     assert "10 000 kỳ" in risk and "100/27" in risk
     assert "High" not in risk and "Medium" not in risk
-    assert {"Vòng phản hồi", "Giả thuyết đang kiểm tiến cứu"} <= set(sections)
+    assert "Vòng phản hồi" in sections
+
+
+def test_each_registered_hypothesis_card_is_explained_by_its_own_registration() -> None:
+    sections = {s.get("heading"): s for s in registry("do-tin-cay.html")["sections"]}
+    opening = "Giả thuyết đang kiểm tiến cứu: "
+    cards = [h for h in _card_headings("do-tin-cay.html") if h.startswith(opening)]
+    assert cards == [opening + "đuôi nóng", opening + "tổng – bóng – chạm"]
+    for card, module in zip(cards, (hot_tail_test, digit_sum_hypothesis), strict=True):
+        [entry] = [s for h, s in sections.items() if h and card.startswith(h)]
+        steps = " ".join(entry["reasoningTrace"]["steps"])
+        for day in (module.REGISTERED_ON, module.FIRST_TARGET):
+            assert date.fromisoformat(day).strftime("%d-%m-%Y") in steps, (card, day)
+        assert f"{module.MIN_DRAWS} kỳ" in steps and f"α = {module.ALPHA:.2f}".replace(".", ",") in steps, card
+        assert card.removeprefix(opening) in entry["title"]
 
 
 def test_cau_keo_scores_get_the_score_formula_not_the_probability_derivation() -> None:

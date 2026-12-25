@@ -1,11 +1,23 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
-from pages.build_landing_page import _fmt2, build_landing_page
+import pandas as pd
+import pytest
+from bs4 import BeautifulSoup
+
+from pages.build_landing_page import _beside_chance, _chance_note, _fmt2, build_landing_page
 from web.web_security import json_for_html_script
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.fixture(scope="module")
+def landing(tmp_path_factory: pytest.TempPathFactory) -> BeautifulSoup:
+    out = tmp_path_factory.mktemp("landing")
+    build_landing_page(repo_root=ROOT, docs_dir=out)
+    return BeautifulSoup((out / "index.html").read_text(encoding="utf-8"), "html.parser")
 
 
 def test_landing_page_contains_navigation_and_sections(tmp_path: Path) -> None:
@@ -95,8 +107,6 @@ def test_every_number_element_on_the_landing_page_can_still_be_opened() -> None:
 
 
 def test_the_panel_receives_probabilities_between_zero_and_one(tmp_path: Path) -> None:
-    import pandas as pd
-
     from pages.build_landing_page import _load_explain_map
 
     out = tmp_path / "data" / "ai_ml"
@@ -121,28 +131,94 @@ def test_a_rate_is_never_read_as_a_percentage_by_its_size() -> None:
     assert [_pct(v) for v in (0.0, 0.0101, 0.2379, 1.0, 1.5)] == ["0.0%", "1.0%", "23.8%", "100.0%", "150.0%"]
 
 
-def test_the_bridge_tables_print_the_ratio_they_can_be_checked_against(tmp_path: Path) -> None:
-    import re
+def _cell(row, column: str) -> str:
+    return row.select_one(f"td.col-{column}").get_text(strip=True)
 
-    from bs4 import BeautifulSoup
 
-    build_landing_page(repo_root=ROOT, docs_dir=tmp_path)
-    tables = BeautifulSoup((tmp_path / "index.html").read_text(encoding="utf-8"), "html.parser").select(
-        ".basis-merged table")
+def test_the_model_reports_print_chance_beside_every_hit_rate(landing: BeautifulSoup) -> None:
+    from scipy.stats import binom
+
+    cards = landing.select(".app-model-report")
+    tails, shown = [], []
+    for card, draws in zip(cards, (27, 1), strict=True):
+        for row in card.select("tbody tr"):
+            size, (hits, days) = int(_cell(row, "top_k")), map(int, _cell(row, "hit_ratio").split("/"))
+            fair = 1 - (1 - size / 100) ** draws
+            assert _cell(row, "hit_any_rate") == f"{100 * hits / days:.1f}%"
+            assert _cell(row, "fair_any_rate") == f"{100 * fair:.1f}%"
+            assert float(_cell(row, "fair_hits_per_day")) == round(size * (1 - 0.99 ** draws), 2)
+            tails.append(binom.sf(hits - 1, days, fair))
+            shown.append(float(_cell(row, "p_holm")))
+    assert len(tails) == 10
+    worst = 0.0
+    for rank, i in enumerate(sorted(range(len(tails)), key=tails.__getitem__)):
+        worst = max(worst, min(1.0, (len(tails) - rank) * tails[i]))
+        assert shown[i] == pytest.approx(worst, abs=0.0051)
+
+
+@pytest.mark.parametrize(("block", "titles"), [
+    ("app-ai-score", ["Điểm AI LOTO", "Điểm AI Đặc Biệt"]),
+    ("app-model-report", ["Báo cáo kiểm định LOTO", "Báo cáo kiểm định Đặc Biệt"]),
+    ("app-next-day", ["Điều kiện Đặc Biệt hôm trước → LOTO hôm sau", "Điều kiện LOTO hôm trước → LOTO hôm sau"]),
+    ("app-first-prize-gap", ["Giải nhất lâu chưa về"]),
+    ("app-month-loto", ["Tần suất LOTO nổi bật tháng hiện tại"]),
+])
+def test_each_block_with_its_own_explanation_keeps_its_hook(landing: BeautifulSoup, block: str, titles: list[str]) -> None:
+    assert [card.h3.get_text(strip=True) for card in landing.select(f".{block}")] == titles
+
+
+def test_every_daily_pick_opens_the_explanation_of_its_own_number(landing: BeautifulSoup) -> None:
+    import json
+
+    card = landing.select_one(".app-next-forecast")
+    entries = json.loads(card.select_one("script[data-app-evidence-values]").string)
+    picks = card.select("li.app-forecast-pick")
+    assert len(picks) == len(entries) == 10
+    for pick in picks:
+        number, percent = (el.get_text(strip=True) for el in pick.select("[data-evidence]"))
+        [ident] = {el["data-evidence"] for el in pick.select("[data-evidence]")}
+        label = {"de": "Đặc Biệt", "loto": "LOTO"}[ident.split("-")[2]]
+        assert entries[ident]["title"] == f"Số {number} · tổ hợp {label}"
+        steps = " ".join(entries[ident]["reasoningTrace"]["steps"])
+        shown = float(percent.rstrip("%").replace(",", "."))
+        assert round(100 * float(re.search(r"xác suất gốc ([\d.e-]+?)\.(?: |$)", steps).group(1)), 2) == shown
+
+
+def test_the_report_note_is_written_from_the_corrected_p() -> None:
+    def report(hits: str) -> pd.DataFrame:
+        return pd.DataFrame({"top_k": ["10"], "validation_days": ["60"], "hit_any_days": [hits],
+                             "logloss_skill": ["0.0123"], "brier_skill": ["-0.0045"]})
+
+    lucky = _beside_chance({"de": report("10"), "loto": report("60")})
+    assert _chance_note(lucky["de"], 2) == (
+        "K số đứng đầu của mô hình trên 60 ngày không dùng để học, cạnh mức của K số chọn bừa. Không nhóm nào trúng nhiều "
+        "ngày hơn chọn bừa một cách có ý nghĩa (p Holm nhỏ nhất 0,073, hiệu chỉnh trên 2 nhóm của hai bảng). "
+        "Kỹ năng xác suất so với mức nền: log-loss +1,23%, Brier -0,45%."
+    )
+    assert float(lucky["loto"]["p_value"].iloc[0]) < 0.05
+    assert "Không nhóm nào" in _chance_note(lucky["loto"], 2) and "p Holm nhỏ nhất 0,055," in _chance_note(lucky["loto"], 2)
+    real = _beside_chance({"de": report("20"), "loto": report("57")})
+    assert "Có nhóm trúng nhiều ngày hơn chọn bừa (p Holm nhỏ nhất < 0,001," in _chance_note(real["de"], 2)
+    assert "Không nhóm nào" in _chance_note(real["loto"], 2)
+    missing = _beside_chance({"de": pd.DataFrame(), "loto": report("57")})
+    assert missing["de"].empty and _chance_note(missing["de"], 1) == "Chưa có số đo kiểm định."
+    assert missing["loto"]["p_holm"].tolist() == missing["loto"]["p_value"].tolist()
+
+
+def test_the_bridge_tables_print_the_ratio_they_can_be_checked_against(landing: BeautifulSoup) -> None:
+    tables = landing.select(".basis-merged table")
     assert len(tables) == 2
     for table in tables:
         rows = table.select("tbody tr")
         assert rows
         for row in rows:
-            hits, trials = map(int, row.select_one("td.col-hit_ratio").get_text(strip=True).split("/"))
-            assert row.select_one("td.col-hit_rate").get_text(strip=True) == f"{100 * hits / trials:.1f}%"
-            assert row.select_one("td.col-rule_kind").get_text(strip=True) in {"Đang chạy", "Ổn định"}
-            assert re.search(r"dự báo kỳ tới \d+,\d{2}%", row.select_one("td.col-reason").get_text(strip=True))
+            hits, trials = map(int, _cell(row, "hit_ratio").split("/"))
+            assert _cell(row, "hit_rate") == f"{100 * hits / trials:.1f}%"
+            assert _cell(row, "rule_kind") in {"Đang chạy", "Ổn định"}
+            assert re.search(r"dự báo kỳ tới \d+,\d{2}%", _cell(row, "reason"))
 
 
 def test_the_conditional_tables_print_the_baseline_and_fdr_beside_the_raw_rate() -> None:
-    import pandas as pd
-
     from pages.build_landing_page import CONDITIONAL_COLUMNS, _render_table
 
     df = pd.DataFrame([{"prev_special_2d": "42", "next_loto": "96", "count": 21, "base_count": 40,
@@ -157,8 +233,6 @@ def test_the_conditional_tables_print_the_baseline_and_fdr_beside_the_raw_rate()
 
 
 def test_tied_rows_keep_their_file_order_on_every_machine() -> None:
-    import pandas as pd
-
     from pages.build_landing_page import _sort_top
 
     df = pd.DataFrame({"id": range(300), "rule_score": [1.0, 2.0, 3.0] * 100})

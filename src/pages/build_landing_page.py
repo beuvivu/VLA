@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import math
 import re
 from collections import Counter
 from datetime import UTC, datetime
@@ -26,9 +27,12 @@ from pages.build_position_bridges import best_panel, bridge_css
 from pages.build_position_bridges import load as load_position_bridges
 from web.shared_results import draw_from_row, render_result_board, shared_results_css
 from web.ui_locale import COLUMN_LABELS, mode_label, path_kind_label, value_label
-from core.xsmb_domain import PAIR_COOCCURRENCE_RATE, pair_chance_maximum
+from core.xsmb_domain import (
+    LOTO_DRAWS_PER_DAY, PAIR_COOCCURRENCE_RATE, UNIFORM_TWO_DIGIT_RATE, baseline_rate, pair_chance_maximum,
+)
 from stats.conditional_reading import DISPLAY_COLUMNS as CONDITIONAL_DISPLAY
 from stats.conditional_reading import reading_note as conditional_reading_note
+from stats.statistical_corrections import holm
 from web.ui_theme import readable_ink, stylesheet_link, write_stylesheet
 from web.web_security import json_for_html_script, security_meta_tags
 from web.page_output import write_page
@@ -71,10 +75,15 @@ NUMERIC_TABLE_COLUMNS = frozenset({
     "top_k", "validation_days", "hit_any_days", "avg_hits_per_day", "val_brier",
     "val_logloss", "base_count", "current_gap", "hit_count", "mean_gap", "max_gap",
     "z_score", "lag_days", "hit_ratio", "current_streak", "rule_score", "q_value_fdr",
+    "p_holm", "fair_hits_per_day",
 })
 TABLE_DECIMALS = {
     "avg_per_draw": 2, "avg_hits_per_day": 2, "mean_gap": 2, "z_score": 2,
-    "val_brier": 4, "val_logloss": 3, "rule_score": 1, "q_value_fdr": 2,
+    "val_brier": 4, "val_logloss": 3, "rule_score": 1, "q_value_fdr": 2, "p_holm": 2, "fair_hits_per_day": 2,
+}
+REPORT_LABELS = {
+    "top_k": "K số", "hit_ratio": "Ngày trúng", "hit_any_rate": "Tỷ lệ", "fair_any_rate": "Chọn bừa", "p_holm": "p (Holm)",
+    "avg_hits_per_day": "Số trúng mỗi ngày", "fair_hits_per_day": "Chọn bừa mỗi ngày",
 }
 CONDITIONAL_COLUMNS = {prev: [prev, "next_loto", *CONDITIONAL_DISPLAY] for prev in ("prev_special_2d", "prev_loto")}
 
@@ -405,6 +414,7 @@ def _render_matrix_card(
     mode: str,
     value_suffix: str = "",
     decimals: int = 0,
+    block: str = "",
 ) -> str:
     numbers = [f"{i:02d}" for i in range(100)]
     vals = [float(values.get(n, 0.0)) for n in numbers]
@@ -430,7 +440,7 @@ def _render_matrix_card(
     header = "<div></div>" + "".join(f"<div class='matrix-axis'>{i}</div>" for i in range(10))
     legend_low, legend_high = PALETTES.get(palette, PALETTES["blue"])
     return f"""
-    <article class="card matrix-card">
+    <article class="{f'card matrix-card {block}'.strip()}">
       <div class="card-head">
         <div>
           <p class="eyebrow">Ma trận 00–99</p>
@@ -519,6 +529,40 @@ def _hit_ratio_column(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _beside_chance(reports: Mapping[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    out = {mode: report.copy() for mode, report in reports.items()}
+    filled = {mode: frame for mode, frame in out.items() if not frame.empty}
+    for mode, frame in filled.items():
+        sizes, days, hits = ([_to_int(v) for v in frame[c]] for c in ("top_k", "validation_days", "hit_any_days"))
+        draws = 1 if mode == "de" else LOTO_DRAWS_PER_DAY
+        rates = [1.0 - (1.0 - k * UNIFORM_TWO_DIGIT_RATE) ** draws for k in sizes]
+        frame["hit_ratio"] = [f"{h}/{n}" for h, n in zip(hits, days, strict=True)]
+        frame["fair_any_rate"] = rates
+        frame["fair_hits_per_day"] = [k * baseline_rate(mode) for k in sizes]
+        frame["p_value"] = [
+            math.fsum(math.comb(n, j) * r**j * (1.0 - r) ** (n - j) for j in range(h, n + 1))
+            for n, h, r in zip(days, hits, rates, strict=True)
+        ]
+    adjusted = iter(holm([p for frame in filled.values() for p in frame["p_value"]]))
+    for frame in filled.values():
+        frame["p_holm"] = [next(adjusted) for _ in range(len(frame))]
+    return out
+
+
+def _chance_note(frame: pd.DataFrame, groups: int) -> str:
+    if frame.empty:
+        return "Chưa có số đo kiểm định."
+    best = float(frame["p_holm"].min())
+    verdict = ("Có nhóm trúng nhiều ngày hơn chọn bừa" if best < 0.05
+               else "Không nhóm nào trúng nhiều ngày hơn chọn bừa một cách có ý nghĩa")
+    skills = [f"{100 * _to_float(frame[c].iloc[0]):+.2f}%".replace(".", ",") for c in ("logloss_skill", "brier_skill")]
+    return (
+        f"K số đứng đầu của mô hình trên {_to_int(frame['validation_days'].iloc[0])} ngày không dùng để học, cạnh mức của "
+        f"K số chọn bừa. {verdict} (p Holm nhỏ nhất {_vn_p(best)}, hiệu chỉnh trên {groups} nhóm của hai bảng). "
+        f"Kỹ năng xác suất so với mức nền: log-loss {skills[0]}, Brier {skills[1]}."
+    )
+
+
 def _render_pair_frequency(repo_root: Path, *, limit: int = 20) -> str:
     df = _read_csv(repo_root / "data" / "stats" / "pairs" / "top_unordered_pairs_top300.csv")
     if df.empty or "count" not in df.columns:
@@ -604,6 +648,7 @@ def _render_table(
     number_mode: str = "loto",
     labels: Mapping[str, str] | None = None,
     framed: bool = True,
+    block: str = "",
 ) -> str:
     rows = _df_to_rows(df, columns, limit=limit)
     if not rows:
@@ -652,7 +697,7 @@ def _render_table(
             else ""
         )
         body = f"{search}<div class='table-wrap'><table class='stat-table {'dense' if dense else ''}'><thead><tr>{thead}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>"
-    card_class = "card table-card" if framed else "table-card table-card-plain"
+    card_class = f"{'card table-card' if framed else 'table-card table-card-plain'} {block}".strip()
     return f"""
     <article class="{card_class}">
       <div class="card-head">
@@ -770,6 +815,7 @@ def _render_daily_forecast(repo_root: Path, anchor_date: str) -> str:
                 f'<span data-evidence="{ident}">{percent}</span></li>'
             )
             evidence.append((ident, {
+                "title": f"Số {number} · tổ hợp {label}",
                 "sources": [{"title": f"Dự báo tổ hợp {label} · {shown_date}",
                              "snippet": "Xác suất đã công bố của mô hình tổ hợp cho kỳ được ghi trên thẻ.",
                              "url": "model-quality.html"}],
@@ -1411,6 +1457,8 @@ _LANDING_CSS = """\
     }
     .stat-table td.numeric { white-space: nowrap; }
     .stat-table tbody tr:last-child td { border-bottom: 0; }
+    .app-model-report .stat-table { min-width: 0; }
+    .app-model-report .stat-table th, .app-model-report .stat-table td { padding-inline: 5px; }
     .pair-frequency-table { min-width: 560px; table-layout: fixed; }
     .pair-frequency-table col { width: 25%; }
     .pair-frequency-table td { vertical-align: middle; }
@@ -2163,8 +2211,10 @@ def _render_html(
         "current_gap",
         10,
     )
-    report_loto = _read_csv(repo_root / "data" / "ai_ml" / "cau_keo_report_loto.csv", dtype=str)
-    report_de = _read_csv(repo_root / "data" / "ai_ml" / "cau_keo_report_de.csv", dtype=str)
+    reports = _beside_chance({
+        mode: _read_csv(repo_root / "data" / "ai_ml" / f"cau_keo_report_{mode}.csv", dtype=str) for mode in ("de", "loto")
+    })
+    report_groups = sum(len(frame) for frame in reports.values())
     evidence_loto = _sort_top(
         _read_csv(repo_root / "data" / "ai_ml" / "cau_position_evidence_loto.csv", dtype=str),
         "rule_score",
@@ -2416,8 +2466,8 @@ def _render_html(
         <div class="matrix-two">
           {_render_matrix_card(title="Đặc Biệt tháng hiện tại", subtitle="Tần suất 2 số cuối giải Đặc Biệt trong tháng.", values=_current_period_matrix(repo_root, "de", "month"), palette="orange", mode="de")}
           {_render_matrix_card(title="Đặc Biệt năm hiện tại", subtitle="Tần suất 2 số cuối giải Đặc Biệt trong năm.", values=_current_period_matrix(repo_root, "de", "year"), palette="orange", mode="de")}
-          {_render_matrix_card(title="Điểm AI LOTO", subtitle="Điểm AI/ML kết hợp tần suất, nhịp, điều kiện và cầu vị trí.", values=_ai_matrix(repo_root, "loto"), palette="sky", mode="loto", decimals=1)}
-          {_render_matrix_card(title="Điểm AI Đặc Biệt", subtitle="Điểm AI/ML dành riêng cho 2 số cuối giải Đặc Biệt.", values=_ai_matrix(repo_root, "de"), palette="rose", mode="de", decimals=1)}
+          {_render_matrix_card(title="Điểm AI LOTO", subtitle="Điểm AI/ML kết hợp tần suất, nhịp, điều kiện và cầu vị trí.", values=_ai_matrix(repo_root, "loto"), palette="sky", mode="loto", decimals=1, block="app-ai-score")}
+          {_render_matrix_card(title="Điểm AI Đặc Biệt", subtitle="Điểm AI/ML dành riêng cho 2 số cuối giải Đặc Biệt.", values=_ai_matrix(repo_root, "de"), palette="rose", mode="de", decimals=1, block="app-ai-score")}
         </div>
       </section>
 
@@ -2515,12 +2565,12 @@ def _render_html(
           </div>
         </div>
         <div class="two-col">
-          {_render_table(title="Báo cáo kiểm định LOTO", subtitle="Tỷ lệ trúng theo nhóm K và chỉ số hiệu chỉnh của mô hình LOTO.", df=report_loto, columns=["mode", "top_k", "validation_days", "hit_any_days", "hit_any_rate", "avg_hits_per_day", "val_brier", "val_logloss"], limit=8, dense=False)}
-          {_render_table(title="Báo cáo kiểm định Đặc Biệt", subtitle="Tỷ lệ trúng theo nhóm K và chỉ số hiệu chỉnh của mô hình Đặc Biệt.", df=report_de, columns=["mode", "top_k", "validation_days", "hit_any_days", "hit_any_rate", "avg_hits_per_day", "val_brier", "val_logloss"], limit=8, dense=False)}
-          {_render_table(title="Điều kiện Đặc Biệt hôm trước → LOTO hôm sau", subtitle=conditional_reading_note(conditional_special), df=conditional_special, columns=CONDITIONAL_COLUMNS["prev_special_2d"], limit=12, dense=False, searchable=True)}
-          {_render_table(title="Điều kiện LOTO hôm trước → LOTO hôm sau", subtitle=conditional_reading_note(conditional_loto), df=conditional_loto, columns=CONDITIONAL_COLUMNS["prev_loto"], limit=12, dense=False, searchable=True)}
-          {_render_table(title="Giải nhất lâu chưa về", subtitle="Một bảng phụ để đối chiếu giải nhất với nhịp chung.", df=first_prize, columns=["number_str", "last_seen", "current_gap", "hit_count", "mean_gap", "max_gap"], limit=10, dense=False)}
-          {_render_table(title="Tần suất LOTO nổi bật tháng hiện tại", subtitle="Bảng hỗ trợ đọc số liệu bên cạnh ma trận.", df=_sort_top(loto_snapshot[loto_snapshot["period_kind"] == "month"] if not loto_snapshot.empty and "period_kind" in loto_snapshot.columns else loto_snapshot, "freq", 10), columns=["number_str", "freq", "days_hit", "hit_rate", "avg_per_draw", "z_score", "rank_in_period"], limit=10, dense=False)}
+          {_render_table(title="Báo cáo kiểm định LOTO", subtitle=_chance_note(reports["loto"], report_groups), df=reports["loto"], columns=list(REPORT_LABELS), limit=8, dense=False, labels=REPORT_LABELS, block="app-model-report")}
+          {_render_table(title="Báo cáo kiểm định Đặc Biệt", subtitle=_chance_note(reports["de"], report_groups), df=reports["de"], columns=list(REPORT_LABELS), limit=8, dense=False, labels=REPORT_LABELS, block="app-model-report")}
+          {_render_table(title="Điều kiện Đặc Biệt hôm trước → LOTO hôm sau", subtitle=conditional_reading_note(conditional_special), df=conditional_special, columns=CONDITIONAL_COLUMNS["prev_special_2d"], limit=12, dense=False, searchable=True, block="app-next-day")}
+          {_render_table(title="Điều kiện LOTO hôm trước → LOTO hôm sau", subtitle=conditional_reading_note(conditional_loto), df=conditional_loto, columns=CONDITIONAL_COLUMNS["prev_loto"], limit=12, dense=False, searchable=True, block="app-next-day")}
+          {_render_table(title="Giải nhất lâu chưa về", subtitle="Một bảng phụ để đối chiếu giải nhất với nhịp chung.", df=first_prize, columns=["number_str", "last_seen", "current_gap", "hit_count", "mean_gap", "max_gap"], limit=10, dense=False, block="app-first-prize-gap")}
+          {_render_table(title="Tần suất LOTO nổi bật tháng hiện tại", subtitle="Bảng hỗ trợ đọc số liệu bên cạnh ma trận.", df=_sort_top(loto_snapshot[loto_snapshot["period_kind"] == "month"] if not loto_snapshot.empty and "period_kind" in loto_snapshot.columns else loto_snapshot, "freq", 10), columns=["number_str", "freq", "days_hit", "hit_rate", "avg_per_draw", "z_score", "rank_in_period"], limit=10, dense=False, block="app-month-loto")}
         </div>
       </section>
 
