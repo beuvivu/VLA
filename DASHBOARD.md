@@ -10,7 +10,7 @@
 ![Meta LOTO](https://img.shields.io/badge/META_LO_TO-NEN-22c55e?style=for-the-badge)
 ![Meta Đặc Biệt](https://img.shields.io/badge/META_DAC_BIET-DA_CHAN-fb7185?style=for-the-badge)
 
-<sub>Tạo lúc 2026-12-25T09:19:41Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
+<sub>Tạo lúc 2026-12-25T10:04:14Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
 
 </div>
 
@@ -461,31 +461,31 @@
 ### Tỷ suất xuất hiện theo gan LOTO
 | Mức gan | Tỷ suất xuất hiện | Trúng / số lần quan sát | Mức nền | Ý nghĩa | Thanh so sánh |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 23.93% | 24478 / 102272 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 2 | 23.83% | 18477 / 77552 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 3 | 23.98% | 14117 / 58878 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 4 | 23.63% | 10544 / 44614 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 5 | 23.79% | 8151 / 34258 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 6 | 23.44% | 6151 / 26244 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 7 | 24.16% | 4880 / 20200 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | 24.42% | 3759 / 15391 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 9 | 23.30% | 2722 / 11680 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 10 | 23.62% | 2123 / 8988 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 11 | 24.03% | 1655 / 6887 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 12 | 23.30% | 1226 / 5261 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 13 | 24.01% | 974 / 4056 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 14 | 23.31% | 723 / 3102 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 15 | 23.02% | 552 / 2398 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 16 | 23.83% | 443 / 1859 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 17 | 22.77% | 324 / 1423 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 18 | 24.55% | 270 / 1100 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 19 | 23.26% | 194 / 834 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 20 | 22.81% | 146 / 640 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 21 | 22.54% | 112 / 497 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
-| 22 | 27.51% | 107 / 389 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
-| 23 | 24.27% | 75 / 309 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 24 | 24.51% | 62 / 253 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
-| 25 | 25.12% | 52 / 207 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 1 | 23.93% | 24478 / 102272 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 2 | 23.83% | 18477 / 77552 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 3 | 23.98% | 14117 / 58878 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 4 | 23.63% | 10544 / 44614 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 5 | 23.79% | 8151 / 34258 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 6 | 23.44% | 6151 / 26244 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 7 | 24.16% | 4880 / 20200 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | 24.42% | 3759 / 15391 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 9 | 23.30% | 2722 / 11680 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 10 | 23.62% | 2123 / 8988 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 11 | 24.03% | 1655 / 6887 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 12 | 23.30% | 1226 / 5261 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 13 | 24.01% | 974 / 4056 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 14 | 23.31% | 723 / 3102 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 15 | 23.02% | 552 / 2398 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 16 | 23.83% | 443 / 1859 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 17 | 22.77% | 324 / 1423 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 18 | 24.55% | 270 / 1100 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 19 | 23.26% | 194 / 834 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 20 | 22.81% | 146 / 640 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 21 | 22.54% | 112 / 497 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 22 | 27.51% | 107 / 389 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
+| 23 | 24.27% | 75 / 309 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 24 | 24.51% | 62 / 253 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 25 | 25.12% | 52 / 207 | 23.82% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
 
 ### Tỷ suất xuất hiện theo gan Đặc Biệt
 | Mức gan | Tỷ suất xuất hiện | Trúng / số lần quan sát | Mức nền | Ý nghĩa | Thanh so sánh |
@@ -900,25 +900,25 @@
 | 15 | **35-53** | 14 | cùng về 3 ngày | Cặp lộn/kép-bóng có tần suất cao trong tháng | ▰▰▰▰▰▰▱▱▱▱ |
 
 ### Cặp LOTO cùng về nhiều nhất · cả sổ
-> Có 4950 cặp nên cặp đứng đầu luôn cao hơn kỳ vọng. Quay công bằng đúng 4306 kỳ thì cặp đứng đầu cùng về trung bình 293 kỳ, 90% số lần trong khoảng 286–302. Đặc Biệt không có bảng này: mỗi kỳ chỉ có một số.
+> Có 4950 cặp nên cặp đứng đầu luôn cao hơn kỳ vọng. Quay công bằng đúng 4306 kỳ thì cặp đứng đầu cùng về trung bình 294 kỳ, 90% số lần trong khoảng 287–304. Đặc Biệt không có bảng này: mỗi kỳ chỉ có một số.
 
 | # | Cặp số | Cùng về | So với quay công bằng | Ý nghĩa | Thanh so sánh |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **12-68** | 298 kỳ | kỳ vọng 236.3 · 1.26× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
-| 2 | **49-54** | 288 kỳ | kỳ vọng 236.3 · 1.22× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
-| 3 | **10-13** | 287 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
-| 4 | **10-49** | 287 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
-| 5 | **11-76** | 286 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
-| 6 | **40-88** | 286 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
-| 7 | **46-49** | 283 kỳ | kỳ vọng 236.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | **49-95** | 283 kỳ | kỳ vọng 236.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 9 | **52-64** | 283 kỳ | kỳ vọng 236.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 10 | **11-49** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 11 | **22-24** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 12 | **49-79** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 13 | **68-97** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 14 | **12-76** | 281 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
-| 15 | **68-76** | 281 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 1 | **12-68** | 298 kỳ | kỳ vọng 237.3 · 1.26× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 2 | **49-54** | 288 kỳ | kỳ vọng 237.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 3 | **10-13** | 287 kỳ | kỳ vọng 237.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 4 | **10-49** | 287 kỳ | kỳ vọng 237.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 5 | **11-76** | 286 kỳ | kỳ vọng 237.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 6 | **40-88** | 286 kỳ | kỳ vọng 237.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 7 | **46-49** | 283 kỳ | kỳ vọng 237.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | **49-95** | 283 kỳ | kỳ vọng 237.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 9 | **52-64** | 283 kỳ | kỳ vọng 237.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 10 | **11-49** | 282 kỳ | kỳ vọng 237.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 11 | **22-24** | 282 kỳ | kỳ vọng 237.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 12 | **49-79** | 282 kỳ | kỳ vọng 237.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 13 | **68-97** | 282 kỳ | kỳ vọng 237.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 14 | **12-76** | 281 kỳ | kỳ vọng 237.3 · 1.18× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 15 | **68-76** | 281 kỳ | kỳ vọng 237.3 · 1.18× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
 
 ---
 
@@ -1133,21 +1133,21 @@
 
 | # | Chiến lược | Trúng / chọn bừa | Độ nâng | 25% kỳ cuối | p | q (FDR) | Ý nghĩa |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Bộ Đặc Biệt | 7202 / 7076.5 | 1.018 | 1.006 | 0.0399 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 2 | Đặc Biệt lộn | 1024 / 980.3 | 1.045 | 1.023 | 0.0577 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 3 | Dàn tổng Đặc Biệt | 9926 / 9803.4 | 1.013 | 0.989 | 0.0706 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 4 | Dàn đuôi Đặc Biệt | 9925 / 9803.4 | 1.012 | 1.027 | 0.0722 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 5 | Đặc Biệt lặp lại | 1020 / 980.3 | 1.040 | 1.007 | 0.0765 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 6 | Lô rơi | 23521 / 23364.1 | 1.007 | 0.994 | 0.0948 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 7 | 5 số nóng nhất trong 90 ngày | 4977 / 4901.7 | 1.015 | 0.994 | 0.1065 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 8 | Đồng thuận vị trí đầu–đuôi | 2998 / 2941.0 | 1.019 | 1.032 | 0.1145 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 9 | Chạm đuôi Đặc Biệt | 18758 / 18626.4 | 1.007 | 1.009 | 0.1152 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 10 | Bóng Đặc Biệt | 1013 / 980.3 | 1.033 | 1.007 | 0.1199 | 0.24 | Chưa có bằng chứng khác chọn bừa |
-| 11 | Ghép ĐB×G1 | 1893 / 1855.2 | 1.020 | 0.983 | 0.1593 | 0.29 | Chưa có bằng chứng khác chọn bừa |
-| 12 | Lô lộn | 23444 / 23364.1 | 1.003 | 0.992 | 0.2526 | 0.39 | Chưa có bằng chứng khác chọn bừa |
-| 13 | Kép bằng + lệch | 19680 / 19606.7 | 1.004 | 1.002 | 0.2570 | 0.39 | Chưa có bằng chứng khác chọn bừa |
-| 14 | 5 số nóng nhất trong 30 ngày | 4938 / 4901.7 | 1.007 | 1.032 | 0.2751 | 0.39 | Chưa có bằng chứng khác chọn bừa |
-| 15 | Chạm đầu Đặc Biệt | 18667 / 18626.4 | 1.002 | 0.991 | 0.3566 | 0.48 | Chưa có bằng chứng khác chọn bừa |
+| 1 | Bộ Đặc Biệt | 7202 / 7091.8 | 1.016 | 1.004 | 0.0622 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 2 | Đặc Biệt lộn | 1024 / 982.5 | 1.042 | 1.021 | 0.0673 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 3 | Đặc Biệt lặp lại | 1020 / 982.5 | 1.038 | 1.005 | 0.0883 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 4 | Dàn tổng Đặc Biệt | 9926 / 9824.5 | 1.010 | 0.987 | 0.1120 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 5 | Dàn đuôi Đặc Biệt | 9925 / 9824.5 | 1.010 | 1.024 | 0.1143 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 6 | Bóng Đặc Biệt | 1013 / 982.5 | 1.031 | 1.005 | 0.1362 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 7 | 5 số nóng nhất trong 90 ngày | 4977 / 4912.3 | 1.013 | 0.992 | 0.1426 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 8 | Đồng thuận vị trí đầu–đuôi | 2998 / 2947.4 | 1.017 | 1.029 | 0.1429 | 0.36 | Chưa có bằng chứng khác chọn bừa |
+| 9 | Ghép ĐB×G1 | 1893 / 1859.2 | 1.018 | 0.981 | 0.1867 | 0.37 | Chưa có bằng chứng khác chọn bừa |
+| 10 | Lô rơi | 23521 / 23414.6 | 1.005 | 0.992 | 0.1872 | 0.37 | Chưa có bằng chứng khác chọn bừa |
+| 11 | Chạm đuôi Đặc Biệt | 18758 / 18666.6 | 1.005 | 1.007 | 0.2030 | 0.37 | Chưa có bằng chứng khác chọn bừa |
+| 12 | 5 số nóng nhất trong 30 ngày | 4938 / 4912.3 | 1.005 | 1.030 | 0.3369 | 0.56 | Chưa có bằng chứng khác chọn bừa |
+| 13 | Kép bằng + lệch | 19680 / 19649.1 | 1.002 | 0.999 | 0.3924 | 0.58 | Chưa có bằng chứng khác chọn bừa |
+| 14 | Lô lộn | 23444 / 23414.6 | 1.001 | 0.990 | 0.4040 | 0.58 | Chưa có bằng chứng khác chọn bừa |
+| 15 | Đồng thuận vị trí đuôi–đuôi | 2954 / 2947.4 | 1.002 | 1.027 | 0.4473 | 0.60 | Chưa có bằng chứng khác chọn bừa |
 
 ### Phòng chiến lược · Đặc Biệt
 > Luật chọn số cố định, chấm trên cả sổ so với quay công bằng. «25% kỳ cuối» là độ nâng của phần tư kỳ gần nhất, chỉ để tham khảo: khoảng ấy trượt mỗi ngày nên có lúc đẹp do may.
