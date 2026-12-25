@@ -99,7 +99,7 @@ def test_research_firewall_has_full_position_family() -> None:
     assert 0 <= report["reality_check"]["p_value"] <= 1
 
 
-def test_strategy_lab_standardizes_registry_and_holdout() -> None:
+def test_strategy_lab_scores_the_whole_registry_the_same_way() -> None:
     two, sparse = _synthetic(days=360)
     table, agreement, diversity = evaluate_lab(two, sparse, mode="loto", warmup=60)
     assert len(registry()) == 20

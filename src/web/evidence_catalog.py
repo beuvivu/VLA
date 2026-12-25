@@ -881,8 +881,9 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                 "Chấm lại đúng những đường ấy trên tập kiểm định rồi tập giữ lại theo thời gian, chưa từng dùng để chọn; độ nâng = tỉ lệ trúng / tỉ lệ nền.",
             ])),
             _sec_heading("Phòng chiến lược", "Phòng chiến lược", _ev([_ket_qua(f)], [
-                "Mỗi chiến lược chọn số bằng một luật cố định; độ chính xác và độ nâng (so với tỉ lệ nền chỉ tính trên tập huấn luyện) chấm trên tập giữ lại theo thời gian.",
-                "q là BH-FDR trên tập giữ lại; «ĐẠT» khi q ≤ 0,05, độ nâng ≥ 1,03, hiệu ứng đủ lớn và ít nhất 100 lượt chọn trên tập giữ lại — vẫn chưa phải đủ điều kiện vận hành.",
+                "Mỗi chiến lược chọn số bằng một luật cố định, không học gì từ dữ liệu, nên được chấm trên mọi kỳ của sổ sau 181 kỳ đầu. «Chọn bừa» là số lần trúng kỳ vọng khi quay công bằng; độ nâng = trúng / chọn bừa.",
+                "p là xác suất chính xác để một lịch sử quay công bằng trúng nhiều đến thế; q là BH-FDR trên 20 chiến lược của bảng. «ĐẠT» khi q ≤ 0,01, độ nâng ≥ 1,03, hiệu ứng đủ lớn và phần tư kỳ gần nhất cũng hơn chọn bừa — vẫn chưa phải đủ điều kiện vận hành.",
+                "«25% kỳ cuối» không dùng để kết luận: khoảng ấy trượt mỗi ngày, nên một luật vô ích cũng có lúc trông đẹp.",
             ])),
             _sec_heading("Họ vị trí chéo độ trễ", "Họ vị trí chéo độ trễ", _ev([_ket_qua(f), _CAU], [
                 "Mỗi quy tắc ghép chữ số ở vị trí A (trễ A ngày) với vị trí B (trễ B ngày; −1 là không dùng) bằng phép biến đổi ghi ở cột đầu.",

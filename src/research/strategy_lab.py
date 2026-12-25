@@ -11,7 +11,6 @@ from collections.abc import Callable
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 from core.calendar_alignment import require_daily_contiguous
 from ingest.lottery import Lottery
@@ -27,9 +26,15 @@ from core.number_reference import (
     reverse,
     sat_kep,
 )
+from core.xsmb_domain import LOTO_DRAWS_PER_DAY, baseline_rate
 from stats.statistical_corrections import benjamini_hochberg as bh_fdr
 
 Mode = Literal["loto", "de"]
+
+GATE_Q = 0.01
+MIN_LIFT = 1.03
+MIN_EFFECT: dict[str, float] = {"loto": 0.005, "de": 0.0007}
+RECENT_SHARE = 0.25
 
 
 @dataclass(frozen=True)
@@ -212,16 +217,28 @@ def registry() -> list[Strategy]:
     ]
 
 
-def _baseline(target: np.ndarray, train_end: int, mode: Mode) -> np.ndarray:
-    view = target[:train_end]
-    counts = view.sum(axis=0, dtype=float)
-    if mode == "de":
-        prior = np.full(100, 0.01)
-        strength = 100.0
-    else:
-        prior = np.full(100, float(view.mean()))
-        strength = 50.0
-    return (counts + strength * prior) / (len(view) + strength)
+def _day_hits(size: int, mode: Mode) -> np.ndarray:
+    draws = 1 if mode == "de" else LOTO_DRAWS_PER_DAY
+    law = np.zeros(min(size, draws) + 1)
+    law[0] = 1.0
+    still_out = (size - np.arange(law.size)) / 100.0
+    for _ in range(draws):
+        moved = law * still_out
+        law = law - moved
+        law[1:] += moved[:-1]
+    return law
+
+
+def fair_tail(hits: int, sizes: np.ndarray, mode: Mode) -> float:
+    kinds, days = np.unique(np.asarray(sizes, dtype=int), return_counts=True)
+    laws = [_day_hits(int(size), mode) for size in kinds]
+    most = int(sum(int(d) * (law.size - 1) for law, d in zip(laws, days, strict=True)))
+    width = 1 << int(most + 1).bit_length()
+    spectrum = np.ones(width // 2 + 1, dtype=complex)
+    for law, d in zip(laws, days, strict=True):
+        spectrum *= np.fft.rfft(law, width) ** int(d)
+    total = np.fft.irfft(spectrum, width)[: most + 1]
+    return float(np.clip(total[max(0, hits):].sum(), 0.0, 1.0))
 
 
 def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -237,47 +254,33 @@ def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def _evaluate_events(
     events: list[tuple[int, set[int]]],
     target: np.ndarray,
-    baseline: np.ndarray,
+    mode: Mode,
 ) -> dict[str, float | int]:
-    n_pred = 0
-    hits = 0
-    expected = 0.0
-    variance = 0.0
-    active_days = 0
-    day_hits = 0
+    rate = baseline_rate(mode)
+    hits = day_hits = 0
+    sizes: list[int] = []
     for t, picks in events:
-        if not picks:
-            continue
         valid = np.array(sorted(n for n in picks if 0 <= n <= 99), dtype=int)
         if valid.size == 0:
             continue
-        active_days += 1
-        y = target[t, valid]
-        p = baseline[valid]
-        n_pred += int(valid.size)
-        hits += int(y.sum())
-        expected += float(p.sum())
-        variance += float((p * (1.0 - p)).sum())
-        day_hits += int(y.any())
+        seen = int(target[t, valid].sum())
+        sizes.append(int(valid.size))
+        hits += seen
+        day_hits += int(seen > 0)
+    n_pred = sum(sizes)
+    active_days = len(sizes)
     precision = hits / n_pred if n_pred else float("nan")
-    base_rate = expected / n_pred if n_pred else float("nan")
-    lift = precision / base_rate if n_pred and base_rate > 0 else float("nan")
-    effect = precision - base_rate if n_pred else float("nan")
-    if n_pred and variance > 0:
-        z = (hits - 0.5 - expected) / np.sqrt(variance)
-        p_value = float(stats.norm.sf(z))
-    else:
-        p_value = float("nan")
     ci_low, ci_high = _wilson(hits, n_pred)
     return {
         "active_days": active_days,
         "predicted_numbers": n_pred,
         "hits": hits,
+        "expected": n_pred * rate,
         "precision": precision,
-        "baseline_rate": base_rate,
-        "lift": lift,
-        "effect": effect,
-        "p_value": p_value,
+        "baseline_rate": rate,
+        "lift": precision / rate,
+        "effect": precision - rate,
+        "p_value": fair_tail(hits, np.array(sizes), mode) if sizes else float("nan"),
         "wilson_ci_low": ci_low,
         "wilson_ci_high": ci_high,
         "day_hit_rate": day_hits / active_days if active_days else float("nan"),
@@ -294,13 +297,21 @@ def _target_matrix(two: pd.DataFrame, sparse: pd.DataFrame, mode: Mode) -> np.nd
     return target
 
 
+def gate(table: pd.DataFrame, mode: Mode) -> pd.Series:
+    return (
+        (table["full_q_value_fdr"] <= GATE_Q)
+        & (table["full_lift"] >= MIN_LIFT)
+        & (table["full_effect"] >= MIN_EFFECT[mode])
+        & (table["recent_lift"] > 1.0)
+    )
+
+
 def evaluate_lab(
     two: pd.DataFrame,
     sparse: pd.DataFrame,
     *,
     mode: Mode,
     warmup: int = 180,
-    holdout_fraction: float = 0.25,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     if two.empty or sparse.empty:
         raise ValueError("strategy lab requires non-empty two-digit and sparse histories")
@@ -326,11 +337,9 @@ def evaluate_lab(
     strategies = registry()
     last_source_day = len(two) - 2
     first = min(max(30, warmup), max(30, last_source_day - 30))
-    split = first + int(
-        (last_source_day - first + 1) * (1.0 - holdout_fraction)
-    )
+    split = first + int((last_source_day - first + 1) * (1.0 - RECENT_SHARE))
     split = min(max(first + 20, split), last_source_day - 10)
-    baseline = _baseline(target, split + 1, mode)
+    rate = baseline_rate(mode)
 
     all_events: dict[str, list[tuple[int, set[int]]]] = {}
     masks: dict[str, np.ndarray] = {}
@@ -348,10 +357,8 @@ def evaluate_lab(
                     mask[target_t, valid] = True
         all_events[strat.name] = events
         masks[strat.name] = mask
-        full = _evaluate_events(events, target, baseline)
-        hold = _evaluate_events(
-            [(t, p) for t, p in events if t >= split + 1], target, baseline
-        )
+        full = _evaluate_events(events, target, mode)
+        recent = _evaluate_events([(t, p) for t, p in events if t >= split + 1], target, mode)
         rows.append(
             {
                 "mode": mode,
@@ -359,38 +366,23 @@ def evaluate_lab(
                 "category": strat.category,
                 "description": strat.description,
                 "warmup_days": first,
-                "holdout_start_index": split + 1,
+                "recent_start_index": split + 1,
                 "calendar_start": two_calendar[0].date().isoformat(),
                 "calendar_end": two_calendar[-1].date().isoformat(),
                 "calendar_contiguous": True,
                 **{f"full_{k}": v for k, v in full.items()},
-                **{f"holdout_{k}": v for k, v in hold.items()},
+                **{f"recent_{k}": v for k, v in recent.items()},
             }
         )
 
     table = pd.DataFrame(rows)
-    q = bh_fdr(
-        pd.to_numeric(table["holdout_p_value"], errors="coerce").to_numpy(dtype=float)
-    )
-    table["holdout_q_value_fdr"] = q
-    min_effect = 0.005 if mode == "loto" else 0.0007
-    table["research_gate_pass"] = (
-        (table["holdout_q_value_fdr"] <= 0.05)
-        & (table["holdout_lift"] >= 1.03)
-        & (table["holdout_effect"] >= min_effect)
-        & (table["holdout_predicted_numbers"] >= 100)
-    )
-    table = table.sort_values(
-        ["research_gate_pass", "holdout_lift", "holdout_q_value_fdr"],
-        ascending=[False, False, True],
-        ignore_index=True,
-    )
+    table["full_q_value_fdr"] = bh_fdr(table["full_p_value"].to_numpy(dtype=float))
+    table["research_gate_pass"] = gate(table, mode)
+    table = table.sort_values(["full_p_value", "strategy"], ignore_index=True, kind="stable")
 
     agreement_rows: list[dict[str, object]] = []
     for k in range(1, 6):
-        n_pred = hits = 0
-        expected = 0.0
-        days = 0
+        n_pred = hits = days = 0
         for target_t in range(split + 1, len(two)):
             votes = np.zeros(100, dtype=int)
             for strat in strategies:
@@ -406,9 +398,7 @@ def evaluate_lab(
             days += 1
             n_pred += int(chosen.size)
             hits += int(target[target_t, chosen].sum())
-            expected += float(baseline[chosen].sum())
         precision = hits / n_pred if n_pred else float("nan")
-        base_rate = expected / n_pred if n_pred else float("nan")
         agreement_rows.append(
             {
                 "mode": mode,
@@ -417,10 +407,8 @@ def evaluate_lab(
                 "predicted_numbers": n_pred,
                 "hits": hits,
                 "precision": precision,
-                "baseline_rate": base_rate,
-                "lift": precision / base_rate
-                if n_pred and base_rate > 0
-                else float("nan"),
+                "baseline_rate": rate,
+                "lift": precision / rate,
             }
         )
     agreement = pd.DataFrame(agreement_rows)
@@ -476,7 +464,7 @@ def main() -> None:
 
     modes = ("loto", "de") if args.mode == "both" else (args.mode,)
     manifest: dict[str, object] = {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_at_utc": datetime.now(UTC)
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
@@ -498,9 +486,8 @@ def main() -> None:
         diversity.to_csv(out / f"strategy_diversity_{mode}.csv", index=False)
         manifest["modes"][mode] = {
             "research_gate_pass_count": int(table["research_gate_pass"].sum()),
-            "best_holdout_lift": float(
-                pd.to_numeric(table["holdout_lift"], errors="coerce").max()
-            ),
+            "smallest_p_value": float(table["full_p_value"].min()),
+            "smallest_q_value_fdr": float(table["full_q_value_fdr"].min()),
         }
     (out / "strategy_lab_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",

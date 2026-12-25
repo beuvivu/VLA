@@ -344,16 +344,21 @@ def _gap_table(df: pd.DataFrame, top_n: int = 15) -> str:
 
 
 def _hazard_table(df: pd.DataFrame, max_gap: int = 25) -> str:
-    if df.empty or "hazard" not in df.columns:
+    if df.empty or not {"gap", "denom", "hits", "hazard", "baseline_rate"} <= set(df.columns):
         return "_Chưa có dữ liệu._"
-    view = df[pd.to_numeric(df.get("gap"), errors="coerce").fillna(0) <= max_gap].copy()
+    seen = pd.to_numeric(df["denom"], errors="coerce").fillna(0)
+    view = df[(pd.to_numeric(df["gap"], errors="coerce") <= max_gap) & (seen > 0)]
     max_h = float(pd.to_numeric(view["hazard"], errors="coerce").fillna(0).max()) if not view.empty else 1.0
     rows = []
     for _, r in view.iterrows():
-        h = _safe_float(r.get("hazard"))
-        rows.append([int(_safe_float(r.get("gap"))), _fmt_pct(h,2), f"{int(_safe_float(r.get('hits')))} / {int(_safe_float(r.get('denom')))}", "Xác suất thực nghiệm có điều kiện tại mức gan này", _bar(h,max_h)])
+        h, base, n = _safe_float(r["hazard"]), _safe_float(r["baseline_rate"]), int(_safe_float(r["denom"]))
+        near = abs(h - base) <= 3.0 * math.sqrt(base * (1.0 - base) / n)
+        rows.append([
+            int(_safe_float(r["gap"])), _fmt_pct(h, 2), f"{int(_safe_float(r['hits']))} / {n}", _fmt_pct(base, 2),
+            "Ngang nền trong sai số" if near else "Lệch nền quá 3 sai số chuẩn", _bar(h, max_h),
+        ])
     return _md_table(
-        ["Mức gan", "Tỷ suất xuất hiện", "Trúng / số lần quan sát", "Ý nghĩa", "Thanh so sánh"],
+        ["Mức gan", "Tỷ suất xuất hiện", "Trúng / số lần quan sát", "Mức nền", "Ý nghĩa", "Thanh so sánh"],
         rows,
     )
 
@@ -514,19 +519,25 @@ def _significance(path: Path, top_n: int=15) -> str:
 
 def _strategy(path: Path, top_n: int=15) -> str:
     df=_read_csv(path)
-    if df.empty or "holdout_lift" not in df.columns:
+    if df.empty or "full_q_value_fdr" not in df.columns:
         return "_Chưa có dữ liệu._"
-    df["__l"]=pd.to_numeric(df["holdout_lift"],errors="coerce").fillna(0)
-    df=df.sort_values("__l",ascending=False, kind="stable").head(top_n)
-    max_v=float(df["__l"].max()) if not df.empty else 1.0
     rows=[]
-    for i,(_,r) in enumerate(df.iterrows(),1):
-        lift=_safe_float(r.get("holdout_lift"))
-        q=_safe_float(r.get("holdout_q_value_fdr"),1.0)
+    for i,(_,r) in enumerate(df.head(top_n).iterrows(),1):
         gate=str(r.get("research_gate_pass","")).lower()=="true"
-        meaning="Qua cổng nghiên cứu" if gate else "Chỉ nghiên cứu; chưa qua FDR/cổng"
-        rows.append([i,_short(strategy_label(r.get("strategy")),28),_fmt_num(lift,3),f"độ chính xác {_fmt_pct(r.get('holdout_precision'),2)} · q {_fmt_num(q,3)}",meaning,_bar(lift,max_v)])
-    return _md_table(["#","Chiến lược","Độ nâng ngoài mẫu","Tập giữ lại","Ý nghĩa","Thanh so sánh"],rows)
+        rows.append([
+            i,_short(strategy_label(r.get("strategy")),28),
+            f"{int(_safe_float(r.get('full_hits')))} / {_fmt_num(r.get('full_expected'),1)}",
+            _fmt_num(r.get("full_lift"),3),_fmt_num(r.get("recent_lift"),3),
+            _fmt_num(r.get("full_p_value"),4),_fmt_num(r.get("full_q_value_fdr"),2),
+            "Đáng xem tiếp" if gate else "Chưa có bằng chứng khác chọn bừa",
+        ])
+    return _md_table(["#","Chiến lược","Trúng / chọn bừa","Độ nâng","25% kỳ cuối","p","q (FDR)","Ý nghĩa"],rows)
+
+
+STRATEGY_NOTE = (
+    "> Luật chọn số cố định, chấm trên cả sổ so với quay công bằng. «25% kỳ cuối» là độ nâng của phần tư kỳ gần nhất, "
+    "chỉ để tham khảo: khoảng ấy trượt mỗi ngày nên có lúc đẹp do may."
+)
 
 
 DYNAMICS_NOTE = (
@@ -838,10 +849,14 @@ def main(argv: Sequence[str] | None = None) -> None:
 ### Đặc Biệt · mức ý nghĩa 90 ngày
 {_significance(DATA/'stats' / 'significance'/'number_significance_de_90d.csv')}
 
-### Phòng chiến lược · LOTO ngoài mẫu
+### Phòng chiến lược · LOTO
+{STRATEGY_NOTE}
+
 {_strategy(DATA/'research'/'strategy_lab_loto.csv')}
 
-### Phòng chiến lược · Đặc Biệt ngoài mẫu
+### Phòng chiến lược · Đặc Biệt
+{STRATEGY_NOTE}
+
 {_strategy(DATA/'research'/'strategy_lab_de.csv')}
 
 ### Chẩn đoán

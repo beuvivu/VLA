@@ -10,7 +10,7 @@
 ![Meta LOTO](https://img.shields.io/badge/META_LO_TO-NEN-22c55e?style=for-the-badge)
 ![Meta Đặc Biệt](https://img.shields.io/badge/META_DAC_BIET-DA_CHAN-fb7185?style=for-the-badge)
 
-<sub>Tạo lúc 2026-12-25T05:03:40Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
+<sub>Tạo lúc 2026-12-25T08:17:23Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
 
 </div>
 
@@ -459,64 +459,62 @@
 | 12 | **69** | 303 | TB 87.16 · lớn nhất 331 | Gan hiện tại vượt gan trung bình | ▰▰▰▰▰▱▱▱▱▱ |
 
 ### Tỷ suất xuất hiện theo gan LOTO
-| Mức gan | Tỷ suất xuất hiện | Trúng / số lần quan sát | Ý nghĩa | Thanh so sánh |
-| --- | --- | --- | --- | --- |
-| 0 | 0.00% | 0 / 0 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▱▱▱▱▱▱▱▱▱▱ |
-| 1 | 23.93% | 24478 / 102272 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 2 | 23.83% | 18477 / 77552 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 3 | 23.98% | 14117 / 58878 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 4 | 23.63% | 10544 / 44614 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 5 | 23.79% | 8151 / 34258 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 6 | 23.44% | 6151 / 26244 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 7 | 24.16% | 4880 / 20200 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | 24.42% | 3759 / 15391 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 9 | 23.30% | 2722 / 11680 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 10 | 23.62% | 2123 / 8988 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 11 | 24.03% | 1655 / 6887 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 12 | 23.30% | 1226 / 5261 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 13 | 24.01% | 974 / 4056 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 14 | 23.31% | 723 / 3102 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 15 | 23.02% | 552 / 2398 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 16 | 23.83% | 443 / 1859 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 17 | 22.77% | 324 / 1423 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 18 | 24.55% | 270 / 1100 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 19 | 23.26% | 194 / 834 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 20 | 22.81% | 146 / 640 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 21 | 22.54% | 112 / 497 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 22 | 27.51% | 107 / 389 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 23 | 24.27% | 75 / 309 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 24 | 24.51% | 62 / 253 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 25 | 25.12% | 52 / 207 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| Mức gan | Tỷ suất xuất hiện | Trúng / số lần quan sát | Mức nền | Ý nghĩa | Thanh so sánh |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 23.93% | 24478 / 102272 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 2 | 23.83% | 18477 / 77552 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 3 | 23.98% | 14117 / 58878 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 4 | 23.63% | 10544 / 44614 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 5 | 23.79% | 8151 / 34258 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 6 | 23.44% | 6151 / 26244 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 7 | 24.16% | 4880 / 20200 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | 24.42% | 3759 / 15391 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 9 | 23.30% | 2722 / 11680 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 10 | 23.62% | 2123 / 8988 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 11 | 24.03% | 1655 / 6887 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 12 | 23.30% | 1226 / 5261 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 13 | 24.01% | 974 / 4056 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 14 | 23.31% | 723 / 3102 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 15 | 23.02% | 552 / 2398 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 16 | 23.83% | 443 / 1859 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 17 | 22.77% | 324 / 1423 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 18 | 24.55% | 270 / 1100 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 19 | 23.26% | 194 / 834 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 20 | 22.81% | 146 / 640 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 21 | 22.54% | 112 / 497 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 22 | 27.51% | 107 / 389 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
+| 23 | 24.27% | 75 / 309 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 24 | 24.51% | 62 / 253 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 25 | 25.12% | 52 / 207 | 23.77% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
 
 ### Tỷ suất xuất hiện theo gan Đặc Biệt
-| Mức gan | Tỷ suất xuất hiện | Trúng / số lần quan sát | Ý nghĩa | Thanh so sánh |
-| --- | --- | --- | --- | --- |
-| 0 | 0.00% | 0 / 0 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▱▱▱▱▱▱▱▱▱▱ |
-| 1 | 1.05% | 45 / 4292 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 2 | 0.78% | 33 / 4233 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▱▱▱▱ |
-| 3 | 1.03% | 43 / 4187 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 4 | 1.21% | 50 / 4130 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 5 | 1.18% | 48 / 4078 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 6 | 1.02% | 41 / 4028 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 7 | 1.05% | 42 / 3986 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | 1.04% | 41 / 3946 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 9 | 1.23% | 48 / 3904 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 10 | 0.75% | 29 / 3854 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▱▱▱▱ |
-| 11 | 1.20% | 46 / 3823 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 12 | 0.98% | 37 / 3773 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 13 | 0.75% | 28 / 3734 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▱▱▱▱ |
-| 14 | 0.81% | 30 / 3705 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
-| 15 | 1.03% | 38 / 3675 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 16 | 1.10% | 40 / 3635 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 17 | 1.03% | 37 / 3596 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▱▱ |
-| 18 | 1.10% | 39 / 3557 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 19 | 0.85% | 30 / 3515 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
-| 20 | 0.86% | 30 / 3483 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
-| 21 | 1.19% | 41 / 3451 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▰ |
-| 22 | 0.82% | 28 / 3409 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▱▱▱ |
-| 23 | 1.15% | 39 / 3382 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 24 | 1.08% | 36 / 3341 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
-| 25 | 1.12% | 37 / 3303 | Xác suất thực nghiệm có điều kiện tại mức gan này | ▰▰▰▰▰▰▰▰▰▱ |
+| Mức gan | Tỷ suất xuất hiện | Trúng / số lần quan sát | Mức nền | Ý nghĩa | Thanh so sánh |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1.05% | 45 / 4292 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 2 | 0.78% | 33 / 4233 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▱▱▱▱ |
+| 3 | 1.03% | 43 / 4187 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 4 | 1.21% | 50 / 4130 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
+| 5 | 1.18% | 48 / 4078 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
+| 6 | 1.02% | 41 / 4028 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 7 | 1.05% | 42 / 3986 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | 1.04% | 41 / 3946 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 9 | 1.23% | 48 / 3904 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
+| 10 | 0.75% | 29 / 3854 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▱▱▱▱ |
+| 11 | 1.20% | 46 / 3823 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
+| 12 | 0.98% | 37 / 3773 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 13 | 0.75% | 28 / 3734 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▱▱▱▱ |
+| 14 | 0.81% | 30 / 3705 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▱▱▱ |
+| 15 | 1.03% | 38 / 3675 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 16 | 1.10% | 40 / 3635 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 17 | 1.03% | 37 / 3596 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▱▱ |
+| 18 | 1.10% | 39 / 3557 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 19 | 0.85% | 30 / 3515 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▱▱▱ |
+| 20 | 0.86% | 30 / 3483 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▱▱▱ |
+| 21 | 1.19% | 41 / 3451 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▰ |
+| 22 | 0.82% | 28 / 3409 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▱▱▱ |
+| 23 | 1.15% | 39 / 3382 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 24 | 1.08% | 36 / 3341 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
+| 25 | 1.12% | 37 / 3303 | 1.00% | Ngang nền trong sai số | ▰▰▰▰▰▰▰▰▰▱ |
 
 ---
 
@@ -1157,43 +1155,47 @@
 | 14 | **37** | 2.222 | p 0.2273 · q 0.9449 | Chưa đủ bằng chứng sau hiệu chỉnh đa kiểm định | ▰▰▰▰▱▱▱▱▱▱ |
 | 15 | **39** | 2.222 | p 0.2273 · q 0.9449 | Chưa đủ bằng chứng sau hiệu chỉnh đa kiểm định | ▰▰▰▰▱▱▱▱▱▱ |
 
-### Phòng chiến lược · LOTO ngoài mẫu
-| # | Chiến lược | Độ nâng ngoài mẫu | Tập giữ lại | Ý nghĩa | Thanh so sánh |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 5 số nóng nhất trong 30 ngày | 1.032 | độ chính xác 24.53% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 2 | Đồng thuận vị trí đầu–đuôi | 1.028 | độ chính xác 24.52% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 3 | Đồng thuận vị trí đuôi–đuôi | 1.025 | độ chính xác 24.45% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 4 | Dàn đuôi Đặc Biệt | 1.024 | độ chính xác 24.40% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 5 | 5 số lạnh nhất trong 30 ngày | 1.022 | độ chính xác 24.42% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 6 | Đặc Biệt lộn | 1.019 | độ chính xác 24.32% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 7 | 5 số gan nhất | 1.008 | độ chính xác 24.05% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 8 | Chạm đuôi Đặc Biệt | 1.007 | độ chính xác 23.99% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 9 | Đặc Biệt lặp lại | 1.005 | độ chính xác 23.93% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 10 | Bộ Đặc Biệt | 1.003 | độ chính xác 23.91% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 11 | Bóng Đặc Biệt | 1.003 | độ chính xác 23.93% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 12 | Dàn đầu Đặc Biệt | 0.999 | độ chính xác 23.81% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 13 | Sát kép | 0.996 | độ chính xác 23.71% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 14 | Kép bằng + lệch | 0.996 | độ chính xác 23.80% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
-| 15 | 5 số nóng nhất trong 90 ngày | 0.993 | độ chính xác 23.62% · q 0.840 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▰▰ |
+### Phòng chiến lược · LOTO
+> Luật chọn số cố định, chấm trên cả sổ so với quay công bằng. «25% kỳ cuối» là độ nâng của phần tư kỳ gần nhất, chỉ để tham khảo: khoảng ấy trượt mỗi ngày nên có lúc đẹp do may.
 
-### Phòng chiến lược · Đặc Biệt ngoài mẫu
-| # | Chiến lược | Độ nâng ngoài mẫu | Tập giữ lại | Ý nghĩa | Thanh so sánh |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Đồng thuận vị trí đuôi–đuôi | 1.610 | độ chính xác 1.58% · q 0.010 | Qua cổng nghiên cứu | ▰▰▰▰▰▰▰▰▰▰ |
-| 2 | Đồng thuận vị trí đầu–đuôi | 1.523 | độ chính xác 1.52% · q 0.023 | Qua cổng nghiên cứu | ▰▰▰▰▰▰▰▰▰▱ |
-| 3 | Đặc Biệt lộn | 1.360 | độ chính xác 1.36% · q 0.524 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▰▱▱ |
-| 4 | Đặc Biệt lặp lại | 1.162 | độ chính xác 1.16% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▱▱▱ |
-| 5 | Lô lộn | 1.139 | độ chính xác 1.14% · q 0.104 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▱▱▱ |
-| 6 | Dàn tổng Đặc Biệt | 1.127 | độ chính xác 1.12% · q 0.426 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▱▱▱ |
-| 7 | 5 số nóng nhất trong 90 ngày | 1.113 | độ chính xác 1.10% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▱▱▱ |
-| 8 | Lô rơi | 1.094 | độ chính xác 1.09% · q 0.370 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▱▱▱ |
-| 9 | Bóng Đặc Biệt | 1.066 | độ chính xác 1.07% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▱▱▱ |
-| 10 | Dàn đầu Đặc Biệt | 1.047 | độ chính xác 1.05% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▰▱▱▱ |
-| 11 | Chạm đuôi Đặc Biệt | 1.043 | độ chính xác 1.05% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▱▱▱▱ |
-| 12 | 5 số nóng nhất trong 30 ngày | 1.037 | độ chính xác 1.03% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▱▱▱▱ |
-| 13 | Kép bằng + lệch | 1.032 | độ chính xác 1.00% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▱▱▱▱ |
-| 14 | Chạm đầu Đặc Biệt | 1.019 | độ chính xác 1.02% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▱▱▱▱ |
-| 15 | Dàn đuôi Đặc Biệt | 1.017 | độ chính xác 1.02% · q 0.637 | Chỉ nghiên cứu; chưa qua FDR/cổng | ▰▰▰▰▰▰▱▱▱▱ |
+| # | Chiến lược | Trúng / chọn bừa | Độ nâng | 25% kỳ cuối | p | q (FDR) | Ý nghĩa |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Bộ Đặc Biệt | 7202 / 7076.5 | 1.018 | 1.006 | 0.0399 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 2 | Đặc Biệt lộn | 1024 / 980.3 | 1.045 | 1.023 | 0.0577 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 3 | Dàn tổng Đặc Biệt | 9926 / 9803.4 | 1.013 | 0.989 | 0.0706 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 4 | Dàn đuôi Đặc Biệt | 9925 / 9803.4 | 1.012 | 1.027 | 0.0722 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 5 | Đặc Biệt lặp lại | 1020 / 980.3 | 1.040 | 1.007 | 0.0765 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 6 | Lô rơi | 23521 / 23364.1 | 1.007 | 0.994 | 0.0948 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 7 | 5 số nóng nhất trong 90 ngày | 4977 / 4901.7 | 1.015 | 0.994 | 0.1065 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 8 | Đồng thuận vị trí đầu–đuôi | 2998 / 2941.0 | 1.019 | 1.032 | 0.1145 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 9 | Chạm đuôi Đặc Biệt | 18758 / 18626.4 | 1.007 | 1.009 | 0.1152 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 10 | Bóng Đặc Biệt | 1013 / 980.3 | 1.033 | 1.007 | 0.1199 | 0.24 | Chưa có bằng chứng khác chọn bừa |
+| 11 | Ghép ĐB×G1 | 1893 / 1855.2 | 1.020 | 0.983 | 0.1593 | 0.29 | Chưa có bằng chứng khác chọn bừa |
+| 12 | Lô lộn | 23444 / 23364.1 | 1.003 | 0.992 | 0.2526 | 0.39 | Chưa có bằng chứng khác chọn bừa |
+| 13 | Kép bằng + lệch | 19680 / 19606.7 | 1.004 | 1.002 | 0.2570 | 0.39 | Chưa có bằng chứng khác chọn bừa |
+| 14 | 5 số nóng nhất trong 30 ngày | 4938 / 4901.7 | 1.007 | 1.032 | 0.2751 | 0.39 | Chưa có bằng chứng khác chọn bừa |
+| 15 | Chạm đầu Đặc Biệt | 18667 / 18626.4 | 1.002 | 0.991 | 0.3566 | 0.48 | Chưa có bằng chứng khác chọn bừa |
+
+### Phòng chiến lược · Đặc Biệt
+> Luật chọn số cố định, chấm trên cả sổ so với quay công bằng. «25% kỳ cuối» là độ nâng của phần tư kỳ gần nhất, chỉ để tham khảo: khoảng ấy trượt mỗi ngày nên có lúc đẹp do may.
+
+| # | Chiến lược | Trúng / chọn bừa | Độ nâng | 25% kỳ cuối | p | q (FDR) | Ý nghĩa |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Đồng thuận vị trí đuôi–đuôi | 147 / 123.8 | 1.188 | 1.583 | 0.0210 | 0.26 | Chưa có bằng chứng khác chọn bừa |
+| 2 | 5 số nóng nhất trong 90 ngày | 234 / 206.2 | 1.135 | 1.105 | 0.0275 | 0.26 | Chưa có bằng chứng khác chọn bừa |
+| 3 | Lô rơi | 1032 / 983.1 | 1.050 | 1.094 | 0.0389 | 0.26 | Chưa có bằng chứng khác chọn bừa |
+| 4 | Đồng thuận vị trí đầu–đuôi | 140 / 123.8 | 1.131 | 1.518 | 0.0773 | 0.39 | Chưa có bằng chứng khác chọn bừa |
+| 5 | Sát kép | 775 / 742.5 | 1.044 | 0.996 | 0.0978 | 0.39 | Chưa có bằng chứng khác chọn bừa |
+| 6 | Lô lộn | 1012 / 983.1 | 1.029 | 1.139 | 0.1496 | 0.41 | Chưa có bằng chứng khác chọn bừa |
+| 7 | Bóng Đặc Biệt | 48 / 41.2 | 1.164 | 1.066 | 0.1635 | 0.41 | Chưa có bằng chứng khác chọn bừa |
+| 8 | Chạm đầu Đặc Biệt | 807 / 783.8 | 1.030 | 1.020 | 0.1831 | 0.41 | Chưa có bằng chứng khác chọn bừa |
+| 9 | 5 số nóng nhất trong 30 ngày | 219 / 206.2 | 1.062 | 1.027 | 0.1900 | 0.41 | Chưa có bằng chứng khác chọn bừa |
+| 10 | Bộ Đặc Biệt | 311 / 297.8 | 1.044 | 0.956 | 0.2202 | 0.41 | Chưa có bằng chứng khác chọn bừa |
+| 11 | Đặc Biệt lộn | 46 / 41.2 | 1.115 | 1.357 | 0.2484 | 0.41 | Chưa có bằng chứng khác chọn bừa |
+| 12 | Dàn đầu Đặc Biệt | 426 / 412.5 | 1.033 | 1.047 | 0.2487 | 0.41 | Chưa có bằng chứng khác chọn bừa |
+| 13 | Ghép ĐB×G1 | 83 / 78.1 | 1.063 | 0.973 | 0.3012 | 0.43 | Chưa có bằng chứng khác chọn bừa |
+| 14 | Chạm đuôi Đặc Biệt | 796 / 783.8 | 1.016 | 1.045 | 0.3193 | 0.43 | Chưa có bằng chứng khác chọn bừa |
+| 15 | 5 số lạnh nhất trong 30 ngày | 213 / 206.2 | 1.033 | 0.950 | 0.3245 | 0.43 | Chưa có bằng chứng khác chọn bừa |
 
 ### Chẩn đoán
 | Lớp | Giá trị | So sánh | Ý nghĩa |

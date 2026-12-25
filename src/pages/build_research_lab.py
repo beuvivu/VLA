@@ -250,23 +250,53 @@ def _firewall_cards(report: dict, cross: dict, conditional: dict, bong: dict) ->
     return "".join(cards)
 
 
+STRATEGY_HEAD = ["Chiến lược", "Nhóm", "Trúng / chọn bừa", "Độ nâng", "25% kỳ cuối", "p", "q", "Cổng"]
+
+
+def _has_strategies(df: pd.DataFrame) -> bool:
+    return not df.empty and "full_q_value_fdr" in df.columns
+
+
 def _strategy_table(df: pd.DataFrame, top: int = 10) -> str:
-    if df.empty:
-        return '<tr><td colspan="6">Chưa có dữ liệu</td></tr>'
-    view = df.head(top)
+    if not _has_strategies(df):
+        return f'<tr><td colspan="{len(STRATEGY_HEAD)}">Chưa có dữ liệu</td></tr>'
     rows = []
-    for _, r in view.iterrows():
+    for _, r in df.head(top).iterrows():
         rows.append(
             "<tr>"
-            f"<td>{html.escape(strategy_label(r.get('strategy', '')))}</td>"
-            f"<td>{html.escape(CATEGORY_LABELS.get(str(r.get('category', '')), str(r.get('category', ''))))}</td>"
-            f"<td>{_fmt(r.get('holdout_precision'), 4)}</td>"
-            f"<td>{_fmt(r.get('holdout_lift'), 3)}</td>"
-            f"<td>{_fmt(r.get('holdout_q_value_fdr'), 4)}</td>"
-            f"<td>{'ĐẠT' if bool(r.get('research_gate_pass')) else '—'}</td>"
+            f"<td>{html.escape(strategy_label(r['strategy']))}</td>"
+            f"<td>{html.escape(CATEGORY_LABELS.get(str(r['category']), str(r['category'])))}</td>"
+            f"<td>{int(r['full_hits'])} / {_fmt(r['full_expected'], 1)}</td>"
+            f"<td>{_fmt(r['full_lift'], 3)}</td>"
+            f"<td>{_fmt(r['recent_lift'], 3)}</td>"
+            f"<td>{_fmt(r['full_p_value'], 4)}</td>"
+            f"<td>{_fmt(r['full_q_value_fdr'], 2)}</td>"
+            f"<td>{'ĐẠT' if bool(r['research_gate_pass']) else '—'}</td>"
             "</tr>"
         )
     return "".join(rows)
+
+
+def _strategy_note(df: pd.DataFrame) -> str:
+    if not _has_strategies(df):
+        return ""
+
+    def number(value: float, digits: int) -> str:
+        return f"{float(value):,.{digits}f}".translate(str.maketrans(",.", ".,"))
+
+    first = df.iloc[0]
+    passed = [f"«{html.escape(strategy_label(name))}»" for name in df.loc[df["research_gate_pass"].astype(bool), "strategy"]]
+    verdict = (
+        f"Qua cổng: {', '.join(passed)}. Đó là đáng xem tiếp, chưa phải đủ điều kiện vận hành."
+        if passed else "Không luật nào qua cổng: chưa có bằng chứng khác chọn bừa."
+    )
+    return (
+        f"{len(df)} luật chọn số cố định, chấm trên cả {_count(first['full_active_days'])} kỳ. "
+        f"Lệch nhất là «{html.escape(strategy_label(first['strategy']))}»: trúng {_count(first['full_hits'])}, "
+        f"chọn bừa {number(first['full_expected'], 1)} (p = {number(first['full_p_value'], 3)}; "
+        f"q = {number(first['full_q_value_fdr'], 2)}). {verdict} Cột «25% kỳ cuối» là độ nâng của phần tư kỳ gần nhất, "
+        "chỉ để tham khảo: khoảng ấy trượt mỗi ngày nên có lúc đẹp do may."
+    )
 
 
 def _gap_table(touch: pd.DataFrame, sums: pd.DataFrame, top: int = 6) -> str:
@@ -475,16 +505,16 @@ def build(data_dir: Path, docs_dir: Path) -> Path:
             ),
             _table(
                 "Phòng chiến lược · LOTO",
-                "",
-                ["Chiến lược", "Nhóm", "Độ chính xác", "Độ nâng", "q", "Cổng"],
-                "ui-r3 ui-r4 ui-r5 ui-m6",
+                _strategy_note(strategy_loto),
+                STRATEGY_HEAD,
+                "ui-r3 ui-r4 ui-r5 ui-r6 ui-r7 ui-m8",
                 _strategy_table(strategy_loto),
             ),
             _table(
                 "Phòng chiến lược · Đặc Biệt",
-                "",
-                ["Chiến lược", "Nhóm", "Độ chính xác", "Độ nâng", "q", "Cổng"],
-                "ui-r3 ui-r4 ui-r5 ui-m6",
+                _strategy_note(strategy_de),
+                STRATEGY_HEAD,
+                "ui-r3 ui-r4 ui-r5 ui-r6 ui-r7 ui-m8",
                 _strategy_table(strategy_de),
             ),
             _table(

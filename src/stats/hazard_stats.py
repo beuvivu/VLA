@@ -8,6 +8,7 @@ import pandas as pd
 
 from ingest.lottery import Lottery
 from core.path_models import build_daily_targets
+from core.xsmb_domain import baseline_rate
 
 
 def _calendar_ordinals(df_2d: pd.DataFrame) -> np.ndarray:
@@ -59,6 +60,7 @@ def hazard_curve_loto(df_2d: pd.DataFrame, max_gap: int = 60) -> pd.DataFrame:
             "denom": denom,
             "hits": numer,
             "hazard": p,
+            "baseline_rate": baseline_rate("loto"),
             "gap_unit": "calendar_days_since_previous_hit",
         }
     )
@@ -104,6 +106,7 @@ def hazard_curve_de(df_2d: pd.DataFrame, max_gap: int = 200) -> pd.DataFrame:
             "denom": denom,
             "hits": numer,
             "hazard": p,
+            "baseline_rate": baseline_rate("de"),
             "gap_unit": "calendar_days_since_previous_hit",
         }
     )
