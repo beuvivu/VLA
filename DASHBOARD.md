@@ -10,7 +10,7 @@
 ![Meta LOTO](https://img.shields.io/badge/META_LO_TO-NEN-22c55e?style=for-the-badge)
 ![Meta Đặc Biệt](https://img.shields.io/badge/META_DAC_BIET-DA_CHAN-fb7185?style=for-the-badge)
 
-<sub>Tạo lúc 2026-12-25T08:17:23Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
+<sub>Tạo lúc 2026-12-25T09:19:41Z · dữ liệu chuẩn + thống kê + ML + bằng chứng nghiên cứu.</sub>
 
 </div>
 
@@ -783,54 +783,6 @@
 | 14 | có về → **`55`** về lại kỳ sau | 24.70% | 247/1000 | 23.32% | 23.32% | 0.87 | Chưa có bằng chứng lệch khỏi mức nền |
 | 15 | có về → **`04`** về lại kỳ sau | 25.67% | 268/1044 | 24.32% | 24.32% | 0.87 | Chưa có bằng chứng lệch khỏi mức nền |
 
-### Đồng xuất hiện Phi LOTO · bỏ đường chéo tự thân
-| # | Quan hệ | Giá trị | Chỉ số | Ý nghĩa | Thanh so sánh |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `40` → **`88`** | 0.0458 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▰ |
-| 2 | `88` → **`40`** | 0.0458 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▰ |
-| 3 | `22` → **`24`** | 0.0414 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▱ |
-| 4 | `24` → **`22`** | 0.0414 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▱ |
-| 5 | `11` → **`76`** | 0.0398 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▱ |
-| 6 | `76` → **`11`** | 0.0398 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▱ |
-| 7 | `12` → **`68`** | 0.0391 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▱ |
-| 8 | `68` → **`12`** | 0.0391 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▰▱ |
-| 9 | `27` → **`60`** | 0.0378 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 10 | `60` → **`27`** | 0.0378 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 11 | `06` → **`89`** | 0.0376 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 12 | `89` → **`06`** | 0.0376 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 13 | `00` → **`12`** | 0.0375 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 14 | `12` → **`00`** | 0.0375 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 15 | `44` → **`61`** | 0.0369 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 16 | `61` → **`44`** | 0.0369 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 17 | `17` → **`88`** | 0.0365 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 18 | `88` → **`17`** | 0.0365 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 19 | `15` → **`84`** | 0.0355 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-| 20 | `84` → **`15`** | 0.0355 | Đồng xuất hiện Phi | Đồng xuất hiện dương mạnh hơn các cặp khác | ▰▰▰▰▰▰▰▰▱▱ |
-
-### Đồng xuất hiện Phi Đặc Biệt · bỏ đường chéo tự thân
-| # | Quan hệ | Giá trị | Chỉ số | Ý nghĩa | Thanh so sánh |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `06` → **`72`** | -0.0068 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 2 | `26` → **`72`** | -0.0068 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 3 | `72` → **`06`** | -0.0068 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 4 | `72` → **`26`** | -0.0068 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 5 | `28` → **`72`** | -0.0069 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 6 | `72` → **`28`** | -0.0069 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 7 | `06` → **`26`** | -0.0069 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 8 | `26` → **`06`** | -0.0069 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 9 | `72` → **`99`** | -0.0070 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 10 | `99` → **`72`** | -0.0070 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 11 | `06` → **`28`** | -0.0070 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 12 | `26` → **`28`** | -0.0070 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 13 | `28` → **`06`** | -0.0070 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 14 | `28` → **`26`** | -0.0070 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 15 | `07` → **`72`** | -0.0071 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 16 | `58` → **`72`** | -0.0071 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 17 | `72` → **`07`** | -0.0071 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 18 | `72` → **`58`** | -0.0071 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 19 | `72` → **`74`** | -0.0071 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-| 20 | `72` → **`84`** | -0.0071 | Đồng xuất hiện Phi | Đồng xuất hiện âm | ▰▰▰▰▰▰▰▰▰▰ |
-
 ### Phụ thuộc đa độ trễ LOTO
 > Xếp theo p tăng dần: ô lệch khỏi mức nền mạnh nhất lên đầu. Không ô nào lệch khỏi mức nền có ý nghĩa sau hiệu chỉnh đa kiểm trên 1200 ô (q nhỏ nhất 0,88): tỉ lệ thô ở đầu bảng là ô may mắn nhất trong cả bảng, nên ước lượng sau co bằng mức nền.
 
@@ -946,6 +898,27 @@
 | 13 | **14-41** | 15 | cùng về 2 ngày | Cặp lộn/kép-bóng có tần suất cao trong tháng | ▰▰▰▰▰▰▰▱▱▱ |
 | 14 | **37-73** | 15 | cùng về 2 ngày | Cặp lộn/kép-bóng có tần suất cao trong tháng | ▰▰▰▰▰▰▰▱▱▱ |
 | 15 | **35-53** | 14 | cùng về 3 ngày | Cặp lộn/kép-bóng có tần suất cao trong tháng | ▰▰▰▰▰▰▱▱▱▱ |
+
+### Cặp LOTO cùng về nhiều nhất · cả sổ
+> Có 4950 cặp nên cặp đứng đầu luôn cao hơn kỳ vọng. Quay công bằng đúng 4306 kỳ thì cặp đứng đầu cùng về trung bình 293 kỳ, 90% số lần trong khoảng 286–302. Đặc Biệt không có bảng này: mỗi kỳ chỉ có một số.
+
+| # | Cặp số | Cùng về | So với quay công bằng | Ý nghĩa | Thanh so sánh |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **12-68** | 298 kỳ | kỳ vọng 236.3 · 1.26× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 2 | **49-54** | 288 kỳ | kỳ vọng 236.3 · 1.22× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 3 | **10-13** | 287 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 4 | **10-49** | 287 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 5 | **11-76** | 286 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 6 | **40-88** | 286 kỳ | kỳ vọng 236.3 · 1.21× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▰ |
+| 7 | **46-49** | 283 kỳ | kỳ vọng 236.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 8 | **49-95** | 283 kỳ | kỳ vọng 236.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 9 | **52-64** | 283 kỳ | kỳ vọng 236.3 · 1.20× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 10 | **11-49** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 11 | **22-24** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 12 | **49-79** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 13 | **68-97** | 282 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 14 | **12-76** | 281 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
+| 15 | **68-76** | 281 kỳ | kỳ vọng 236.3 · 1.19× | Trong mức may rủi của mọi cặp | ▰▰▰▰▰▰▰▰▰▱ |
 
 ---
 

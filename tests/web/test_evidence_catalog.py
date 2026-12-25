@@ -333,6 +333,12 @@ def test_the_strategy_text_quotes_the_gate_the_code_applies() -> None:
     assert "tập giữ lại" not in text and "tập huấn luyện" not in text
 
 
+def test_the_cross_lag_text_says_what_ranks_the_table_and_what_only_checks_it() -> None:
+    lab = {s.get("heading"): s for s in registry("research-lab.html")["sections"]}
+    text = " ".join(lab["Họ vị trí chéo độ trễ"]["reasoningTrace"]["steps"])
+    assert "xếp theo p ở tập huấn luyện" in text and "tập giữ lại" in text and "không dùng để xếp hạng" in text
+
+
 def test_sharpness_counts_get_the_histogram_not_the_brier_decomposition() -> None:
     sections = {s.get("heading"): s for s in registry("model-quality.html")["sections"]}
     sharp = " ".join(sections["Độ sắc"]["reasoningTrace"]["steps"])

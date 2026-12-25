@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-24T11:38:21Z",
+  "generated_at_utc": "2026-12-25T09:08:30Z",
   "anchor_date": "2026-12-24",
   "research_only": true,
   "production_wired": false,
@@ -31,6 +31,6 @@
   "train_bonferroni_05_count": 0,
   "research_gate_pass_count": 0,
   "note": "Cross-day positional rules remain research-only even when research_gate_pass is true. A separate preregistered validation/promotion process is required before any production use.",
-  "cut_rows": 198,
-  "cut_rule": "Mọi quy tắc qua cổng nghiên cứu, cộng 100 dòng đầu theo thứ tự của bảng, cộng 100 quy tắc có p huấn luyện nhỏ nhất. Bảng đầy đủ chỉ nằm trong artifact của workflow, không nằm trong git."
+  "cut_rows": 100,
+  "cut_rule": "Mọi quy tắc qua cổng nghiên cứu, cộng 100 quy tắc có p huấn luyện nhỏ nhất. Bảng đầy đủ chỉ nằm trong artifact của workflow, không nằm trong git."
 }

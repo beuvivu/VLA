@@ -73,6 +73,15 @@ def test_lab_is_chronological_fdr_controlled_and_never_production_eligible():
     assert int(report["holdout_days"]) > 0
 
 
+def test_the_lab_ranks_rules_by_what_chose_them_not_by_the_held_out_result():
+    table, _ = evaluate_lab(*_history(300), lag_pairs=((1, 1), (1, 2)), ops=("concat", "tong"), warmup=30)
+    p = table["train_p_value"].to_numpy()
+    assert not table["research_gate_pass"].any()
+    assert (np.diff(p) >= 0).all() and p[0] < p[-1]
+    head = table.head(20)["holdout_lift"].mean()
+    assert head < table["holdout_lift"].nlargest(20).mean() - 0.5
+
+
 def test_crosslag_next_payload_uses_only_dates_before_target():
     two, sparse = _history(80)
     table, _ = evaluate_lab(

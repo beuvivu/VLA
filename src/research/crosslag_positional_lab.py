@@ -21,14 +21,11 @@ from stats.statistical_corrections import benjamini_hochberg as bh_fdr
 
 Operator = Literal["concat", "lon", "bo", "cham", "tong"]
 
-LAB_ORDER: tuple[list[str], list[bool]] = (
-    ["research_gate_pass", "holdout_lift", "validation_lift", "train_q_value_fdr"],
-    [False, False, False, True],
-)
+LAB_ORDER: tuple[list[str], list[bool]] = (["research_gate_pass", "train_p_value"], [False, True])
 CUT_ROWS = 100
 CUT_RULE = (
-    f"Mọi quy tắc qua cổng nghiên cứu, cộng {CUT_ROWS} dòng đầu theo thứ tự của bảng, cộng {CUT_ROWS} "
-    "quy tắc có p huấn luyện nhỏ nhất. Bảng đầy đủ chỉ nằm trong artifact của workflow, không nằm trong git."
+    f"Mọi quy tắc qua cổng nghiên cứu, cộng {CUT_ROWS} quy tắc có p huấn luyện nhỏ nhất. "
+    "Bảng đầy đủ chỉ nằm trong artifact của workflow, không nằm trong git."
 )
 
 

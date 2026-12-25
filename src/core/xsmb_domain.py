@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 
+import math
 from typing import Final
 
 import numpy as np
@@ -75,15 +76,14 @@ def pair_chance_maximum(
     if n_draws <= 0:
         return 0.0, (0, 0)
 
-    from scipy.stats import binom
-
-    ceiling = int(binom.ppf(1.0 - 1e-12, n_draws, rate)) + 20
+    ceiling = min(n_draws, int(n_draws * rate + 12.0 * math.sqrt(n_draws * rate * (1.0 - rate))) + 20)
     support = np.arange(ceiling + 1)
-    cdf_max = binom.cdf(support, n_draws, rate) ** pair_count
-    mean = float((1.0 - cdf_max).sum())
-    low = int(support[np.searchsorted(cdf_max, 0.05)])
-    high = int(support[np.searchsorted(cdf_max, 0.95)])
-    return mean, (low, high)
+    steps = np.log((n_draws - support[:-1]) / support[1:]) + math.log(rate / (1.0 - rate))
+    pmf = np.exp(n_draws * math.log1p(-rate) + np.append(0.0, np.cumsum(steps)))
+    above = np.append(np.cumsum(pmf[:0:-1])[::-1], 0.0)
+    log_cdf_max = pair_count * np.log1p(-np.minimum(above, 1.0 - 1e-15))
+    low, high = (int(np.searchsorted(log_cdf_max, math.log(level))) for level in (0.05, 0.95))
+    return float(-np.expm1(log_cdf_max).sum()), (low, high)
 
 
 def baseline_rate(mode: str) -> float:

@@ -37,7 +37,7 @@ def test_markdown_dashboard_builder_runs_on_repository_data(tmp_path: Path) -> N
         "Điểm động lực",
         "Sau co về nền",
         "lịch 7 cột",
-        "Đồng xuất hiện Phi",
+        "Cặp LOTO cùng về nhiều nhất",
         "Phòng chiến lược",
         "chấm trên cả sổ so với quay công bằng",
         "q (FDR)",
@@ -54,7 +54,7 @@ def test_markdown_dashboard_builder_runs_on_repository_data(tmp_path: Path) -> N
 
     assert "| month_key | 01 | 02 | 03 | 04 | 05 |" not in text
     assert "_Chưa có dữ liệu._" not in text
-    for claim in ("Xác suất động lực", "Độ nâng chuyển tiếp", "duy trì dương", "Tín hiệu tăng so với nền"):
+    for claim in ("Xác suất động lực", "Độ nâng chuyển tiếp", "duy trì dương", "Tín hiệu tăng so với nền", "Đồng xuất hiện"):
         assert claim not in text, claim
 
     assert "Complete Data Catalog" not in text
@@ -137,6 +137,23 @@ def test_the_repeat_table_reads_evidence_instead_of_claiming_persistence() -> No
     first, second = _rows(text)
     assert first[1:4] == ["có về → **`73`** về lại kỳ sau", "40.00%", "400/1000"] and first[7] == "Qua FDR 5%"
     assert second[4:6] == ["24.90%", "24.90%"] and second[7] == "Chưa có bằng chứng lệch khỏi mức nền"
+
+
+def test_the_pair_table_sets_the_top_pair_beside_what_fair_draws_give() -> None:
+    import pandas as pd
+
+    from core.xsmb_domain import pair_chance_maximum
+    from pages.build_markdown_dashboard_v3 import _loto_pairs
+
+    mean, (low, high) = pair_chance_maximum(1000)
+    text = _loto_pairs(pd.DataFrame({"pair": ["12-68", "49-54", "10-13"], "count": [high, high + 1, low - 5]}), 1000)
+    rows, note = _rows(text), text.splitlines()[0]
+    assert [row[1] for row in rows] == ["**49-54**", "**12-68**", "**10-13**"]
+    assert [row[4].split()[0] for row in rows] == ["Vượt", "Trong", "Trong"]
+    assert rows[0][2:4] == [f"{high + 1} kỳ", f"kỳ vọng 54.9 · {(high + 1) / 54.89:.2f}×"]
+    assert f"đúng 1000 kỳ thì cặp đứng đầu cùng về trung bình {mean:.0f} kỳ, 90% số lần trong khoảng {low}–{high}" in note
+    assert "mỗi kỳ chỉ có một số" in note
+    assert _loto_pairs(pd.DataFrame(), 1000) == _loto_pairs(pd.DataFrame({"pair": ["1"], "count": [2]}), 0) == "_Chưa có dữ liệu._"
 
 
 def test_the_dynamics_score_is_never_printed_as_a_probability() -> None:

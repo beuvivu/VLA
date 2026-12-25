@@ -129,6 +129,63 @@ def test_a_strategy_table_of_the_old_gate_prints_no_verdict(tmp_path: Path) -> N
     assert "ĐẠT" not in text and "Qua cổng" not in text
 
 
+CROSSLAG_COLUMNS = ("operator,position_a_name,position_b_name,lag_a_days,lag_b_days,train_p_value,train_lift,"
+                    "validation_lift,holdout_lift,train_q_value_fdr,research_gate_pass\n")
+
+
+def _crosslag_panel(tmp_path: Path, rows: str, **counts: int):
+    folder = tmp_path / "data" / "research" / "crosslag_positional"
+    folder.mkdir(parents=True)
+    (folder / "report.json").write_text(json.dumps(counts), encoding="utf-8")
+    (folder / "crosslag_rules_top.csv").write_text(CROSSLAG_COLUMNS + rows, encoding="utf-8")
+    page = BeautifulSoup(build(tmp_path / "data", tmp_path / "docs").read_text(), "html.parser")
+    panel = page.select_one("#rl-crosslag")
+    return panel, [[td.get_text(strip=True) for td in tr.select("td")] for tr in panel.select("tbody tr")]
+
+
+def test_the_cross_lag_table_is_ranked_by_training_and_shows_what_came_after(tmp_path: Path) -> None:
+    panel, rows = _crosslag_panel(
+        tmp_path,
+        "tong,prize7_3,prize5_5,1,2,0.38,1.02,0.90,1.43,0.92,False\n"
+        "tong,prize5_5,prize7_3,1,2,0.50,1.01,0.95,1.10,0.93,False\n"
+        "tong,prize6_3,prize5_4,1,1,0.002,1.20,1.03,0.89,0.33,False\n"
+        "concat,special,prize3_4,1,1,0.0001,1.14,1.01,1.05,0.21,False\n"
+        "tong,prize5_4,prize6_3,1,1,0.002,1.20,1.03,0.89,0.33,False\n"
+        "concat,prize3_4,special,1,1,0.05,1.10,0.98,1.02,0.70,False\n"
+        "cham,prize1,,1,-1,0.06,1.08,1.00,0.97,0.71,False\n",
+        hypotheses=5832, train_fdr_05_count=0, research_gate_pass_count=0)
+    assert len(panel.select("thead th")) == len(rows[0])
+    assert rows == [
+        ["Ghép → LOTO", "special", "1", "prize3_4", "1", "1.140", "1.010", "1.050", "0.21", "—"],
+        ["Tổng → đuôi Đặc Biệt", "prize6_3", "1", "prize5_4", "1", "1.200", "1.030", "0.890", "0.33", "—"],
+        ["Ghép → LOTO", "prize3_4", "1", "special", "1", "1.100", "0.980", "1.020", "0.70", "—"],
+        ["Chạm → Đặc Biệt", "prize1", "1", "—", "—", "1.080", "1.000", "0.970", "0.71", "—"],
+        ["Tổng → đuôi Đặc Biệt", "prize7_3", "1", "prize5_5", "2", "1.020", "0.900", "1.430", "0.92", "—"],
+        ["Tổng → đuôi Đặc Biệt", "prize5_5", "1", "prize7_3", "2", "1.010", "0.950", "1.100", "0.93", "—"],
+    ]
+    text = panel.get_text()
+    assert "5.832 quy tắc, 0 quy tắc qua FDR 5% ở tập huấn luyện." in text
+    assert "6 dòng của bảng có độ nâng trung bình 1,09 ở huấn luyện, 0,98 ở kiểm định và 1,08 ở giữ lại" in text
+    assert "Không quy tắc nào qua cổng." in text
+
+
+def test_a_cross_lag_rule_that_passed_the_gate_comes_first_and_is_counted(tmp_path: Path) -> None:
+    panel, rows = _crosslag_panel(
+        tmp_path,
+        "lon,prize2_1,prize1,1,2,0.0001,1.30,0.97,0.95,0.04,False\n"
+        "bo,prize4_2,prize1,1,2,0.0004,1.25,1.20,1.19,0.05,True\n",
+        hypotheses=1200, train_fdr_05_count=2, research_gate_pass_count=1)
+    assert [(row[0], row[-1]) for row in rows] == [("Bộ → LOTO", "CẦN XEM XÉT"), ("Lộn → LOTO", "—")]
+    assert "1.200 quy tắc, 2 quy tắc qua FDR 5%" in panel.get_text()
+    assert "1 quy tắc qua cổng: đáng xem tiếp, chưa phải đủ điều kiện vận hành." in panel.get_text()
+
+
+def test_an_empty_cross_lag_table_spans_every_column_and_reads_nothing(tmp_path: Path) -> None:
+    panel = _render(tmp_path, {}, {}).select_one("#rl-crosslag")
+    assert int(panel.select_one("tbody td")["colspan"]) == len(panel.select("thead th"))
+    assert "quy tắc qua cổng" not in panel.get_text() and "Không quy tắc nào" not in panel.get_text()
+
+
 def test_venue_cards_print_the_measured_reading_or_say_nothing_is_measured(tmp_path: Path) -> None:
     empty = _render(tmp_path / "trong", {}, {})
     assert "Chưa có số đo theo đài quay." in empty.select_one("#rl-venue").get_text()
