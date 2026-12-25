@@ -340,27 +340,61 @@ def _legacy_diagnostics(advanced: dict) -> str:
     return "".join(rows) if rows else '<tr><td colspan="4">Chưa có dữ liệu</td></tr>'
 
 
+CROSSLAG_HEAD = ["Phép biến đổi", "Vị trí A", "Trễ A", "Vị trí B", "Trễ B", "Huấn luyện", "Kiểm định", "Giữ lại", "q", "Cổng"]
+CROSSLAG_OPERATORS = {
+    "concat": "Ghép → LOTO", "lon": "Lộn → LOTO", "bo": "Bộ → LOTO", "cham": "Chạm → Đặc Biệt", "tong": "Tổng → đuôi Đặc Biệt",
+}
+
+
+def _crosslag_view(df: pd.DataFrame, top: int = 10) -> pd.DataFrame:
+    view = df.sort_values(["research_gate_pass", "train_p_value"], ascending=[False, True], kind="stable")
+    first, second = view["position_a_name"].astype(str), view["position_b_name"].fillna("").astype(str)
+    swap = view["operator"].ne("concat") & view["lag_a_days"].eq(view["lag_b_days"]) & (first > second)
+    same = pd.DataFrame({
+        "operator": view["operator"], "lag_a": view["lag_a_days"], "lag_b": view["lag_b_days"],
+        "first": first.where(~swap, second), "second": second.where(~swap, first),
+    })
+    return view[~same.duplicated()].head(top)
+
+
 def _crosslag_table(df: pd.DataFrame, top: int = 10) -> str:
     if df.empty:
-        return '<tr><td colspan="7">Chưa có dữ liệu</td></tr>'
-    view = df.sort_values(
-        ["research_gate_pass", "holdout_lift", "validation_lift", "train_q_value_fdr"],
-        ascending=[False, False, False, True],
-    ).head(top)
+        return f'<tr><td colspan="{len(CROSSLAG_HEAD)}">Chưa có dữ liệu</td></tr>'
     rows = []
-    for _, r in view.iterrows():
+    for _, r in _crosslag_view(df, top).iterrows():
         rows.append(
             "<tr>"
-            f"<td>{html.escape(str(r.get('operator', '')))}</td>"
-            f"<td>{html.escape(str(r.get('position_a_name', '')))}</td>"
-            f"<td>{int(r.get('lag_a_days', 0))}</td>"
-            f"<td>{html.escape(str(r.get('position_b_name', '—')) or '—')}</td>"
-            f"<td>{int(r.get('lag_b_days', -1)) if pd.notna(r.get('lag_b_days')) else -1}</td>"
-            f"<td>{_fmt(r.get('holdout_lift'), 3)}</td>"
-            f"<td>{'CẦN XEM XÉT' if bool(r.get('research_gate_pass')) else '—'}</td>"
+            f"<td>{html.escape(CROSSLAG_OPERATORS.get(str(r['operator']), str(r['operator'])))}</td>"
+            f"<td>{html.escape(str(r['position_a_name']))}</td>"
+            f"<td>{int(r['lag_a_days'])}</td>"
+            f"<td>{html.escape(str(r['position_b_name'])) if int(r['lag_b_days']) > 0 else '—'}</td>"
+            f"<td>{int(r['lag_b_days']) if int(r['lag_b_days']) > 0 else '—'}</td>"
+            f"<td>{_fmt(r['train_lift'], 3)}</td>"
+            f"<td>{_fmt(r['validation_lift'], 3)}</td>"
+            f"<td>{_fmt(r['holdout_lift'], 3)}</td>"
+            f"<td>{_fmt(r['train_q_value_fdr'], 2)}</td>"
+            f"<td>{'CẦN XEM XÉT' if bool(r['research_gate_pass']) else '—'}</td>"
             "</tr>"
         )
     return "".join(rows)
+
+
+def _crosslag_note(df: pd.DataFrame, report: dict) -> str:
+    if df.empty or "hypotheses" not in report:
+        return ""
+    view = _crosslag_view(df)
+    lifts = [f"{pd.to_numeric(view[f'{part}_lift'], errors='coerce').mean():.2f}".replace(".", ",")
+             for part in ("train", "validation", "holdout")]
+    passed = int(report["research_gate_pass_count"])
+    verdict = (
+        f"{_count(passed)} quy tắc qua cổng: đáng xem tiếp, chưa phải đủ điều kiện vận hành."
+        if passed else "Không quy tắc nào qua cổng."
+    )
+    return (
+        f"{_count(report['hypotheses'])} quy tắc, {_count(report['train_fdr_05_count'])} quy tắc qua FDR 5% ở tập huấn luyện. "
+        f"{len(view)} dòng của bảng có độ nâng trung bình {lifts[0]} ở huấn luyện, {lifts[1]} ở kiểm định và {lifts[2]} ở giữ lại. "
+        f"{verdict}"
+    )
 
 
 def _bong_bridge_table(df: pd.DataFrame, top: int = 10) -> str:
@@ -519,20 +553,11 @@ def build(data_dir: Path, docs_dir: Path) -> Path:
             ),
             _table(
                 "Họ vị trí chéo độ trễ",
-                "Khôi phục họ cầu dọc/chéo giữa các ngày khác nhau: ghép, lộn, bộ-bóng, chạm và tổng. "
-                "Mỗi quy tắc chỉ đọc ngày mục tiêu trừ độ trễ theo lịch, sau đó đi qua tập huấn luyện, "
-                "kiểm định và tập giữ lại chưa chạm cùng FDR/Bonferroni. “Qua cổng nghiên cứu” chỉ có "
-                "nghĩa là đáng xem tiếp, không phải đủ điều kiện vận hành.",
-                [
-                    "Phép biến đổi",
-                    "Vị trí A",
-                    "Trễ A",
-                    "Vị trí B",
-                    "Trễ B",
-                    "Độ nâng trên tập giữ lại",
-                    "Cổng",
-                ],
-                "ui-r3 ui-r5 ui-r6 ui-m7",
+                "Ghép chữ số của các kỳ trước theo năm phép: ghép, lộn, bộ, chạm và tổng. Bảng xếp theo p ở tập huấn luyện "
+                "nên độ nâng ở cột ấy đẹp vì được chọn; hai cột sau chấm lại đúng những quy tắc ấy trên các kỳ về sau. "
+                + _crosslag_note(cross_rules, cross_report),
+                CROSSLAG_HEAD,
+                "ui-r3 ui-r5 ui-r6 ui-r7 ui-r8 ui-r9 ui-m10",
                 _crosslag_table(cross_rules),
                 span=12,
             ),
@@ -628,7 +653,7 @@ def build(data_dir: Path, docs_dir: Path) -> Path:
 </section>
 <section class="rl-family-section" aria-label="Các họ giả thuyết"><header class="rl-section-heading"><div><p class="rl-eyebrow">BẢN ĐỒ NGHIÊN CỨU</p><h2>Các họ giả thuyết đang được đánh giá</h2></div><span class="rl-label">KẾT QUẢ TỪ BÁO CÁO</span></header>
 <section class="rl-metrics" data-evidence-split>{_firewall_cards(firewall, cross_report, conditional_manifest, bong_report) or '<p class="rl-empty">Chưa có báo cáo cho các họ giả thuyết.</p>'}</section></section>
-<section class="rl-glossary" id="rl-glossary" aria-label="Thuật ngữ nghiên cứu"><details><summary>Đọc hiểu các chỉ số nghiên cứu <span>p · q · lift · holdout</span></summary><dl><div><dt>p-value & q (FDR)</dt><dd>p-value đo mức tương thích với giả thuyết không; q hiệu chỉnh nhiều phép thử. Riêng p thô và p EB trong bảng có điều kiện là các ước lượng xác suất trúng.</dd></div><div><dt>Độ nâng (lift)</dt><dd>Tỉ lệ trúng chia cho tỉ lệ nền. Cần xem độ nâng ngoài mẫu cùng cỡ mẫu và độ bất định.</dd></div><div><dt>Tập giữ lại (holdout)</dt><dd>Các kỳ được giữ riêng theo thời gian, không dùng để chọn giả thuyết, để đánh giá kết quả ngoài mẫu.</dd></div><div><dt>Cổng nghiên cứu</dt><dd>Kết quả đạt cổng vẫn cần thẩm định độc lập trước khi xem xét đưa vào vận hành.</dd></div></dl></details></section>
+<section class="rl-glossary" id="rl-glossary" aria-label="Thuật ngữ nghiên cứu"><details><summary>Đọc hiểu các chỉ số nghiên cứu <span>p · q · lift · holdout</span></summary><dl><div><dt>p-value & q (FDR)</dt><dd>p-value đo mức tương thích với giả thuyết không; q hiệu chỉnh nhiều phép thử. Trong bảng có điều kiện, «Tỉ lệ thô» và «Sau co» là ước lượng xác suất, không phải p-value.</dd></div><div><dt>Độ nâng (lift)</dt><dd>Tỉ lệ trúng chia cho tỉ lệ nền. Cần xem độ nâng ngoài mẫu cùng cỡ mẫu và độ bất định.</dd></div><div><dt>Tập giữ lại (holdout)</dt><dd>Các kỳ được giữ riêng theo thời gian, không dùng để chọn giả thuyết, để đánh giá kết quả ngoài mẫu.</dd></div><div><dt>Cổng nghiên cứu</dt><dd>Kết quả đạt cổng vẫn cần thẩm định độc lập trước khi xem xét đưa vào vận hành.</dd></div></dl></details></section>
 <div class="rl-section-heading rl-dossiers"><div><p class="rl-eyebrow">HỒ SƠ THỰC NGHIỆM</p><h2>Bằng chứng & kết quả kiểm định</h2></div><span class="rl-label">ĐỐI CHIẾU TỪNG HỌ</span></div>
 <div class="ui-grid rl-evidence-grid">{cards}</div>
 <footer class="rl-footer"><span>RESEARCH LAB / EVIDENCE FIRST</span><a href="do-tin-cay.html">Xem đánh giá độ tin cậy ↗</a><a href="#rl-top">Về đầu trang ↑</a></footer>

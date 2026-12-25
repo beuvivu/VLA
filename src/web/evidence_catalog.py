@@ -886,8 +886,9 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                 "«25% kỳ cuối» không dùng để kết luận: khoảng ấy trượt mỗi ngày, nên một luật vô ích cũng có lúc trông đẹp.",
             ])),
             _sec_heading("Họ vị trí chéo độ trễ", "Họ vị trí chéo độ trễ", _ev([_ket_qua(f), _CAU], [
-                "Mỗi quy tắc ghép chữ số ở vị trí A (trễ A ngày) với vị trí B (trễ B ngày; −1 là không dùng) bằng phép biến đổi ghi ở cột đầu.",
-                "Độ nâng chấm trên tập giữ lại chưa chạm; «CẦN XEM XÉT» khi q (BH-FDR, tập huấn luyện) ≤ 0,05 và độ nâng ở cả tập kiểm định lẫn tập giữ lại ≥ 1,03 — chỉ là đáng xem tiếp, không nối vào vận hành.",
+                "Mỗi quy tắc ghép chữ số ở vị trí A (trễ A ngày) với vị trí B (trễ B ngày; «—» là không dùng) bằng phép biến đổi ghi ở cột đầu, rồi so với LOTO hoặc giải Đặc Biệt của kỳ sau.",
+                "Bảng xếp theo p ở tập huấn luyện. Độ nâng ở tập kiểm định và tập giữ lại là của chính quy tắc ấy trên các kỳ về sau, không dùng để xếp hạng.",
+                "«CẦN XEM XÉT» khi q (BH-FDR, tập huấn luyện) ≤ 0,05 và độ nâng ở cả hai tập sau ≥ 1,03 — chỉ là đáng xem tiếp, không nối vào vận hành.",
             ])),
             _sec_heading("Đài quay miền Bắc · lồng cầu", "Đài quay miền Bắc · lồng cầu và phát hiện thay đổi",
                          _ev([_ket_qua(f)], [

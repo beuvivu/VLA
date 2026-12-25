@@ -37,6 +37,7 @@ def _rules(n: int, seed: int, gate: int = 0) -> pd.DataFrame:
         "position_b_name": [f"b{i % 13}" for i in range(n)],
         "lag_a_days": 1,
         "lag_b_days": rng.choice([1, 2], n),
+        "train_lift": rng.normal(1, 0.1, n).round(2),
         "holdout_lift": rng.normal(1, 0.1, n).round(2),
         "validation_lift": rng.normal(1, 0.1, n).round(2),
         "train_p_value": rng.uniform(0, 1, n),
@@ -79,7 +80,8 @@ def test_the_cut_keeps_every_gate_pass_and_the_strongest_training_rules() -> Non
 def test_the_crosslag_writer_puts_the_page_rows_in_the_tracked_file(tmp_path: Path) -> None:
     full = _rules(800, seed=3)
     out = tmp_path / "data" / CROSS_DIR.relative_to("data")
-    full_path, cut_path, report_path = crosslag.write_outputs(full, {"hypotheses": len(full)}, out)
+    counts = {"hypotheses": len(full), "train_fdr_05_count": 0, "research_gate_pass_count": 0}
+    full_path, cut_path, report_path = crosslag.write_outputs(full, counts, out)
     assert cut_path.name == crosslag.CUT_TABLE
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["cut_rows"] == len(pd.read_csv(cut_path)) < len(full)

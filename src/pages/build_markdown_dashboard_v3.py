@@ -18,6 +18,7 @@ from core.safe_io import read_csv_or_empty, read_json_or_empty
 
 from web.ui_locale import strategy_label, value_label
 from core.paths import REPO_ROOT
+from core.xsmb_domain import PAIR_COOCCURRENCE_RATE, PAIR_COUNT, pair_chance_maximum
 from stats.conditional_reading import FDR_LEVEL, reading_note
 
 ROOT = REPO_ROOT
@@ -410,29 +411,23 @@ def _reverse_pairs(df: pd.DataFrame, top_n: int = 15) -> str:
     return _md_table(["#","Cặp lộn","Tần suất","So sánh","Ý nghĩa","Thanh so sánh"],rows)
 
 
-def _wide_top_pairs(path: Path, *, top_n: int = 20, metric_name: str) -> str:
-    df = _read_csv(path)
-    if df.empty or len(df.columns) < 3:
+def _loto_pairs(df: pd.DataFrame, draws: int, top_n: int = 15) -> str:
+    if draws <= 0 or not {"pair", "count"} <= set(df.columns):
         return "_Chưa có dữ liệu._"
-    source_col = df.columns[0]
-    pairs: list[tuple[str,str,float]]=[]
-    for _,r in df.iterrows():
-        src=_fmt2(r[source_col])
-        for c in df.columns[1:]:
-            dst=_fmt2(c)
-            if src == dst:
-                continue
-            v=_safe_float(r[c],float("nan"))
-            if math.isfinite(v):
-                pairs.append((src,dst,v))
-    pairs.sort(key=lambda x:x[2],reverse=True)
-    chosen=pairs[:top_n]
-    max_v=max((abs(v) for _,_,v in chosen),default=1.0)
-    rows=[]
-    for i,(src,dst,v) in enumerate(chosen,1):
-        meaning = "Đồng xuất hiện dương mạnh hơn các cặp khác" if v>0 else "Đồng xuất hiện âm"
-        rows.append([i,f"`{src}` → **`{dst}`**",_fmt_num(v,4),metric_name,meaning,_bar(v,max_v)])
-    return _md_table(["#","Quan hệ","Giá trị","Chỉ số","Ý nghĩa","Thanh so sánh"],rows)
+    expected = PAIR_COOCCURRENCE_RATE * draws
+    mean, (low, high) = pair_chance_maximum(draws)
+    view = df.assign(count=pd.to_numeric(df["count"], errors="coerce")).sort_values("count", ascending=False, kind="stable").head(top_n)
+    top = float(view["count"].max())
+    rows = [
+        [i, f"**{r['pair']}**", f"{int(r['count'])} kỳ", f"kỳ vọng {_fmt_num(expected, 1)} · {_fmt_num(r['count'] / expected, 2)}×",
+         "Vượt mức may rủi của mọi cặp" if r["count"] > high else "Trong mức may rủi của mọi cặp", _bar(r["count"], top)]
+        for i, (_, r) in enumerate(view.iterrows(), 1)
+    ]
+    note = (
+        f"> Có {PAIR_COUNT} cặp nên cặp đứng đầu luôn cao hơn kỳ vọng. Quay công bằng đúng {draws} kỳ thì cặp đứng đầu cùng về "
+        f"trung bình {mean:.0f} kỳ, 90% số lần trong khoảng {low}–{high}. Đặc Biệt không có bảng này: mỗi kỳ chỉ có một số."
+    )
+    return f"{note}\n\n" + _md_table(["#", "Cặp số", "Cùng về", "So với quay công bằng", "Ý nghĩa", "Thanh so sánh"], rows)
 
 
 def _evidence_table(df: pd.DataFrame, label: Callable[[pd.Series], str], scope: str, top_n: int=15) -> str:
@@ -777,12 +772,6 @@ def main(argv: Sequence[str] | None = None) -> None:
 ### Markov bậc 1 · LOTO
 {_markov(markov)}
 
-### Đồng xuất hiện Phi LOTO · bỏ đường chéo tự thân
-{_wide_top_pairs(DATA/'stats' / 'number_dynamics'/'cooccurrence_phi_loto.csv',top_n=20,metric_name='Đồng xuất hiện Phi')}
-
-### Đồng xuất hiện Phi Đặc Biệt · bỏ đường chéo tự thân
-{_wide_top_pairs(DATA/'stats' / 'number_dynamics'/'cooccurrence_phi_de.csv',top_n=20,metric_name='Đồng xuất hiện Phi')}
-
 ### Phụ thuộc đa độ trễ LOTO
 {_lag_dependency(DATA/'stats' / 'number_dynamics'/'lag_dependency_loto.csv')}
 
@@ -808,6 +797,9 @@ def main(argv: Sequence[str] | None = None) -> None:
 
 ### Cặp lộn · tháng
 {_reverse_pairs(pairs)}
+
+### Cặp LOTO cùng về nhiều nhất · cả sổ
+{_loto_pairs(_read_csv(DATA/"stats"/"pairs"/"top_unordered_pairs_top300.csv"),len(xsmb))}
 
 ---
 
