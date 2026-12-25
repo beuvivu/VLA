@@ -26,9 +26,7 @@ def _frames(days: int = 120) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def test_strategy_lab_runs_only_on_verified_daily_calendar() -> None:
     two, sparse = _frames()
-    table, agreement, diversity = evaluate_lab(
-        two, sparse, mode="loto", warmup=30, holdout_fraction=0.25
-    )
+    table, agreement, diversity = evaluate_lab(two, sparse, mode="loto", warmup=30)
     assert len(table) == 20
     assert table["calendar_contiguous"].all()
     assert not agreement.empty

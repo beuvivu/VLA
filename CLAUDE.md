@@ -397,6 +397,9 @@ xác suất công bố = `trust·thô + (1 − trust)·nền`. Đừng khôi ph�
   đơn vị theo độ lớn (đến 25-12-2026 khung căn cứ của trang chủ in 100,0% cho 98/100 số Đặc Biệt vì thế). Đặc trưng làm trơn như
   `cond_de_rate` = (c + 1)/(n + 10) là đầu vào của mô hình, không in như tỉ lệ: trích số đếm (`cau_keo_ml._evidence_line`,
   `multi_hit_forecast.follow_reasons`). Tỉ lệ trúng của mô hình luôn in cạnh mức chọn bừa và p (`build_landing_page._beside_chance`).
+- Phòng chiến lược (`research.strategy_lab`, 25-12-2026): 20 luật chọn số cố định không học gì từ sổ, nên cổng xét CẢ SỔ bằng p chính
+  xác (`fair_tail`), BH ≤ 1%. Đừng quay lại cổng trên 25% kỳ cuối: khoảng ấy trượt và được xét lại mỗi tối, nên 536/2 806 ngày của sổ
+  thật có luật «ĐẠT» mà sau đó không luật nào hơn chọn bừa (`documentation/qa/2026-12-25-cong-phong-chien-luoc.md`).
 - `ml_engine`: trọng số mũ trên log-loss (`aggregation.ExponentialWeights`) rồi cổng `fallback.SafeModeController`; đo
   kỹ năng trên phép trộn TRƯỚC cổng (đo trên dự báo đã qua cổng thì trust = 0 và cổng không bao giờ mở lại).
 

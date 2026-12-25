@@ -15,6 +15,12 @@ def _render(tmp_path: Path, diagnostics: dict, firewall: dict) -> BeautifulSoup:
     return BeautifulSoup(build(tmp_path / "data", tmp_path / "docs").read_text(), "html.parser")
 
 
+def _render_folder(tmp_path: Path) -> str:
+    page = BeautifulSoup(build(tmp_path / "data", tmp_path / "docs").read_text(), "html.parser")
+    return "\n".join(panel.get_text(" ") for panel in page.select(".rl-panel")
+                     if panel.select_one("h2").get_text().startswith("Phòng chiến lược"))
+
+
 def test_overview_keeps_family_counts_and_holdout_scope_separate(tmp_path: Path) -> None:
     page = _render(tmp_path, {"draw_days": 123, "end_date": "2026-10-06"}, {
         "anchor_date": "2026-10-05", "modes": {
@@ -73,6 +79,54 @@ def test_the_conditional_table_sets_each_rate_beside_that_numbers_own_base(tmp_p
 def test_an_empty_conditional_table_spans_every_column(tmp_path: Path) -> None:
     table = _render(tmp_path, {}, {}).select_one("#rl-conditional table")
     assert int(table.select_one("tbody td")["colspan"]) == len(table.select("thead th"))
+
+
+STRATEGY_HEAD = ("mode,strategy,category,full_active_days,full_hits,full_expected,full_lift,recent_lift,"
+                 "full_p_value,full_q_value_fdr,research_gate_pass\n")
+
+
+def _strategy_panels(tmp_path: Path, second: str) -> list:
+    folder = tmp_path / "data" / "research"
+    folder.mkdir(parents=True)
+    (folder / "strategy_lab_loto.csv").write_text(
+        STRATEGY_HEAD + "loto,Bộ Đặc Biệt,bong,4125,7202,7076.5,1.018,1.006,0.0399,0.24,False\n", encoding="utf-8")
+    (folder / "strategy_lab_de.csv").write_text(STRATEGY_HEAD + second, encoding="utf-8")
+    page = BeautifulSoup(build(tmp_path / "data", tmp_path / "docs").read_text(), "html.parser")
+    return [panel for panel in page.select(".rl-panel") if panel.select_one("h2").get_text().startswith("Phòng chiến lược")]
+
+
+def test_the_strategy_panels_say_no_rule_passed_when_the_table_says_so(tmp_path: Path) -> None:
+    loto, special = _strategy_panels(tmp_path, (
+        "de,Vị trí tail-tail plurality,position,4125,147,123.8,1.188,1.583,0.0210,0.26,False\n"
+        "de,Lô rơi,repeat,4125,1032,983.1,1.050,1.094,0.0389,0.26,False\n"))
+    rows = [[td.get_text(strip=True) for td in tr.select("td")] for tr in special.select("tbody tr")]
+    assert rows[0] == ["Đồng thuận vị trí đuôi–đuôi", "Vị trí", "147 / 123.8", "1.188", "1.583", "0.0210", "0.26", "—"]
+    assert [row[-1] for row in rows] == ["—", "—"]
+    assert len(special.select("thead th")) == len(rows[0])
+    text = special.get_text()
+    assert "Không luật nào qua cổng: chưa có bằng chứng khác chọn bừa." in text and "Qua cổng:" not in text
+    assert "2 luật chọn số cố định, chấm trên cả 4.125 kỳ" in text
+    assert "«Đồng thuận vị trí đuôi–đuôi»: trúng 147, chọn bừa 123,8 (p = 0,021; q = 0,26)" in text
+    assert "trúng 7.202, chọn bừa 7.076,5 (p = 0,040; q = 0,24)" in loto.get_text()
+
+
+def test_the_strategy_panels_name_the_rule_that_passed(tmp_path: Path) -> None:
+    _, special = _strategy_panels(tmp_path, (
+        "de,Lô rơi,repeat,4125,1300,983.1,1.322,1.2,0.0000001,0.000002,True\n"
+        "de,Sát kép,kep,4125,775,742.5,1.044,0.996,0.0978,0.39,False\n"))
+    assert [tr.select("td")[-1].get_text(strip=True) for tr in special.select("tbody tr")] == ["ĐẠT", "—"]
+    assert "Qua cổng: «Lô rơi»." in special.get_text() and "Không luật nào qua cổng" not in special.get_text()
+    assert "chưa phải đủ điều kiện vận hành" in special.get_text()
+
+
+def test_a_strategy_table_of_the_old_gate_prints_no_verdict(tmp_path: Path) -> None:
+    folder = tmp_path / "data" / "research"
+    folder.mkdir(parents=True)
+    (folder / "strategy_lab_de.csv").write_text(
+        "mode,strategy,category,holdout_precision,holdout_lift,holdout_q_value_fdr,research_gate_pass\n"
+        "de,Lô rơi,repeat,0.0158,1.61,0.01,True\n", encoding="utf-8")
+    text = _render_folder(tmp_path)
+    assert "ĐẠT" not in text and "Qua cổng" not in text
 
 
 def test_venue_cards_print_the_measured_reading_or_say_nothing_is_measured(tmp_path: Path) -> None:

@@ -39,6 +39,7 @@ def test_markdown_dashboard_builder_runs_on_repository_data(tmp_path: Path) -> N
         "lịch 7 cột",
         "Đồng xuất hiện Phi",
         "Phòng chiến lược",
+        "chấm trên cả sổ so với quay công bằng",
         "q (FDR)",
         "Kiểm toán và liên kết chi tiết",
     ]
@@ -149,3 +150,42 @@ def test_the_dynamics_score_is_never_printed_as_a_probability() -> None:
     assert "%" not in text and "không phải xác suất" in text.splitlines()[0]
     (number, score), *_ = [row[1:3] for row in _rows(text)]
     assert (number, score) == ("**79**", "1.170")
+
+
+def test_the_strategy_table_prints_hits_beside_chance_and_the_verdict_of_the_gate(tmp_path: Path) -> None:
+    import pandas as pd
+
+    from pages.build_markdown_dashboard_v3 import _strategy
+
+    path = tmp_path / "strategy.csv"
+    shared = {"full_expected": 123.75, "full_lift": 1.188, "recent_lift": 1.583, "full_p_value": 0.021}
+    pd.DataFrame([
+        {"strategy": "Lô rơi", "full_hits": 300, "full_q_value_fdr": 0.002, "research_gate_pass": True, **shared},
+        {"strategy": "Vị trí tail-tail plurality", "full_hits": 147, "full_q_value_fdr": 0.26,
+         "research_gate_pass": False, **shared},
+    ]).to_csv(path, index=False)
+    first, second = _rows(_strategy(path))
+    assert first[1:3] == ["Lô rơi", "300 / 123.8"] and first[-1] == "Đáng xem tiếp"
+    assert second[1:] == ["Đồng thuận vị trí đuôi–đuôi", "147 / 123.8", "1.188", "1.583", "0.0210", "0.26",
+                          "Chưa có bằng chứng khác chọn bừa"]
+    pd.DataFrame([{"strategy": "Lô rơi", "holdout_lift": 1.61, "holdout_q_value_fdr": 0.01, "research_gate_pass": True}]
+                 ).to_csv(path, index=False)
+    assert _strategy(path) == "_Chưa có dữ liệu._"
+
+
+def test_the_hazard_table_drops_gaps_nobody_saw_and_sets_each_rate_beside_the_base() -> None:
+    import pandas as pd
+
+    from pages.build_markdown_dashboard_v3 import _hazard_table
+
+    frame = pd.DataFrame([
+        {"gap": 0, "denom": 0, "hits": 0, "hazard": 0.0},
+        {"gap": 1, "denom": 4292, "hits": 45, "hazard": 45 / 4292},
+        {"gap": 2, "denom": 4000, "hits": 80, "hazard": 0.02},
+        {"gap": 26, "denom": 3000, "hits": 30, "hazard": 0.01},
+    ])
+    assert _hazard_table(frame) == "_Chưa có dữ liệu._"
+    first, second = _rows(_hazard_table(frame.assign(baseline_rate=0.01)))
+    assert first[:5] == ["1", "1.05%", "45 / 4292", "1.00%", "Ngang nền trong sai số"]
+    assert second[:5] == ["2", "2.00%", "80 / 4000", "1.00%", "Lệch nền quá 3 sai số chuẩn"]
+    assert [row[3] for row in _rows(_hazard_table(frame.assign(baseline_rate=0.2377)))] == ["23.77%", "23.77%"]

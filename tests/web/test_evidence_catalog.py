@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 from bs4 import BeautifulSoup
 
-from research import digit_sum_hypothesis, hot_tail_test
+from research import digit_sum_hypothesis, hot_tail_test, strategy_lab
 from web import evidence_catalog
 from web.evidence_catalog import covered_pages, ml_row_evidence, registry, registry_json, tag_rows, values_block
 from web.page_output import _attach_evidence
@@ -322,6 +322,15 @@ def test_research_blocks_describe_what_their_numbers_are() -> None:
     oos = " ".join(conf["Kiểm ngoài mẫu"]["reasoningTrace"]["steps"])
     assert "2015–2023" in oos and "từng kỳ" in oos
     assert "Holm" in " ".join(conf["Giả thuyết kỳ quay bị sắp đặt"]["reasoningTrace"]["steps"])
+
+
+def test_the_strategy_text_quotes_the_gate_the_code_applies() -> None:
+    lab = {s.get("heading"): s for s in registry("research-lab.html")["sections"]}
+    text = " ".join(lab["Phòng chiến lược"]["reasoningTrace"]["steps"])
+    limits = [f"{value:g}".replace(".", ",") for value in (strategy_lab.GATE_Q, strategy_lab.MIN_LIFT)]
+    assert f"q ≤ {limits[0]}, độ nâng ≥ {limits[1]}" in text
+    assert f"BH-FDR trên {len(strategy_lab.registry())} chiến lược" in text
+    assert "tập giữ lại" not in text and "tập huấn luyện" not in text
 
 
 def test_sharpness_counts_get_the_histogram_not_the_brier_decomposition() -> None:

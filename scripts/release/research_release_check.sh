@@ -95,7 +95,12 @@ for mode in ("loto", "de"):
 
     strategy = pd.read_csv(root / f"strategy_lab_{mode}.csv")
     assert len(strategy) == 20
-    assert strategy["holdout_q_value_fdr"].dropna().between(0, 1).all()
+    assert strategy["full_q_value_fdr"].between(0, 1).all()
+    from research import strategy_lab
+    from stats.statistical_corrections import benjamini_hochberg
+    whole_q = benjamini_hochberg(strategy["full_p_value"].to_numpy(dtype=float))
+    assert (abs(whole_q - strategy["full_q_value_fdr"]) < 1e-12).all()
+    assert (strategy.loc[strategy["research_gate_pass"], "full_q_value_fdr"] <= strategy_lab.GATE_Q).all()
     agreement = pd.read_csv(root / f"strategy_agreement_{mode}.csv")
     assert not agreement.empty
     diversity = pd.read_csv(root / f"strategy_diversity_{mode}.csv")
