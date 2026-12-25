@@ -3,12 +3,17 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+
+from evaluation.prediction_board import base_probability
+
 BOARDS = ROOT / "data" / "evaluation" / "prediction_board"
 RESULTS = ROOT / "data" / "xsmb-2-digits.csv"
 
@@ -42,14 +47,14 @@ def audit(boards: Path, results: Path) -> list[dict]:
             continue
         for source in board.get("lists", []):
             for item in source.get("items", []):
-                prob, base = item.get("prob"), item.get("base")
-                if prob is None or base is None:
+                prob = item.get("prob")
+                if prob is None:
                     continue
                 y = outcome(item.get("rule", {}), result)
                 if y is None:
                     continue
                 rows.append({"list": source.get("id"), "date": board["target_date"],
-                             "prob": float(prob), "base": float(base), "y": y})
+                             "prob": float(prob), "base": base_probability(item["rule"]), "y": y})
     frame = pd.DataFrame(rows)
     out = []
     for name, g in frame.groupby("list", sort=True):

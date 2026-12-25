@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import draw_law_helpers as law
 from soi_cau import digit_sum_rules as r
 from core.xsmb_domain import FIELD_WIDTHS
 
@@ -98,7 +99,7 @@ def test_backtest_expectation_is_the_exact_chance_of_a_same_size_random_pick() -
     rows = {row["rule"]: row for row in r.backtest(raw)}
     assert rows["dau_db"]["expected_rate"] == pytest.approx(0.2)
     assert rows["duoi_db"]["expected_rate"] == pytest.approx(0.2)
-    assert 1 - 0.99**27 < rows["lo_g5"]["expected_rate"] <= 1 - 0.98**27
+    assert law.ONE < rows["lo_g5"]["expected_rate"] <= law.EITHER
     assert all(abs(row["z"]) < 4 for row in rows.values())
 
 

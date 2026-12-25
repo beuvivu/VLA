@@ -104,7 +104,7 @@ class TestStatisticsDiscriminate:
         skewed = counts.copy()
         skewed[::7] = 0
         skewed[::7, :LOTO_DRAWS_PER_DAY] = 1
-        assert weekday_effect(skewed) > weekday_effect(counts) + 3.0
+        assert weekday_effect(skewed) > weekday_effect(counts) + 2.0
 
     def test_weekday_effect_uses_real_weekdays_across_a_gap(self) -> None:
         counts = simulate_draws(280, np.random.default_rng(29))

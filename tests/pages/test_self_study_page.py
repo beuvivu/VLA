@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
+from draw_law_helpers import ONE
 from forecast import self_study as ss
 from pages import build_self_study as page
 
@@ -221,7 +222,8 @@ def test_the_other_learners_come_from_the_model_registry() -> None:
 def test_the_guide_explains_every_limit_with_the_rule_in_force() -> None:
     guide = _text(_soup({**SUMMARY, "alpha": 0.01}).select_one("#app-study-guide"))
     assert "không quá 1,0%" in guide and page.ui.day(SUMMARY["launched_on"]) in guide
-    assert "Đặc Biệt từ 9,50% đến 10,50%; LOTO từ 22,58% đến 24,95%" in guide
+    low, high = (f"{100 * edge * ONE:.2f}".replace(".", ",") for edge in (0.95, 1.05))
+    assert f"Đặc Biệt từ 9,50% đến 10,50%; LOTO từ {low}% đến {high}%" in guide
     halved = _text(_soup({**SUMMARY, "alpha": 0.005}).select_one("#app-study-guide"))
     assert "không quá 0,5%" in halved
 

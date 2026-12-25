@@ -2,7 +2,7 @@
 const DRAWS = window.__D_DEMO_DRAWS__ || window.__D_DRAWS__ || [];
 const CLOSED = new Set(window.__D_CLOSED__ || []);
 const NHAY_PER_DRAW = 27 / 100;
-const PAIR_BASELINE = 1 - 2 * Math.pow(0.99, 27) + Math.pow(0.98, 27);
+const PAIR_BASELINE = window.__D_PAIR_RATE__;
 
 const PAIR_CHANCE_GRID = window.__D_PAIR_CHANCE__ || [];
 

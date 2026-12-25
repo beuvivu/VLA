@@ -46,8 +46,8 @@ RECIPE = {
     "minimum_logloss_skill": 0.002,
 }
 AGENT_EXPERTS = ("incumbent", "constant", "statistical", "probabilistic", "pattern")
-AGENT_RECIPE = {**RECIPE, "family": "xsmb_three_agents_v3"}
-RETIRED_AGENT_FAMILIES = ("xsmb_three_agents_v1", "xsmb_three_agents_v2")
+AGENT_RECIPE = {**RECIPE, "family": "xsmb_three_agents_v4"}
+RETIRED_AGENT_FAMILIES = ("xsmb_three_agents_v1", "xsmb_three_agents_v2", "xsmb_three_agents_v3")
 KEEP_FULL_RECORDS = 365
 ARCHIVE_CHUNK = 64
 

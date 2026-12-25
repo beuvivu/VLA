@@ -16,7 +16,7 @@ from numpy.polynomial.chebyshev import chebder, chebinterpolate, chebroots, cheb
 from core.atomic_io import atomic_write_text
 from core.calendar_alignment import next_draw_date
 from core.number_reference import BONG_DUONG, all_bo
-from core.xsmb_domain import LOTO_BASELINE_RATE, LOTO_DRAWS_PER_DAY
+from core.xsmb_domain import LOTO_BASELINE_RATE, LOTO_DRAWS_PER_DAY, appear_rate
 from soi_cau.position_bridges import bridge_numbers, hit_matrix, load_draws, run_lengths
 from stats.statistical_corrections import holm
 
@@ -519,26 +519,28 @@ def fixed_share_bound(draws: int, config: dict = CONFIG) -> float:
     return -math.log(config["prior_uniform"]) - draws * math.log1p(-config["share"])
 
 
+def seen_rate(share: np.ndarray | float, balls: int) -> np.ndarray | float:
+    return share if balls == 1 else appear_rate(share)
+
+
 def predictive(rows: np.ndarray, weight: np.ndarray, grid: np.ndarray, balls: int) -> np.ndarray:
     tilt = np.exp(grid[None, :, None] * rows[:, None, :])
     q = tilt / tilt.sum(axis=2, keepdims=True)
-    hit = -np.expm1(balls * np.log1p(-q))
-    flat = -math.expm1(balls * math.log1p(-0.01))
     w = weight[1:].reshape(len(rows), len(grid))
-    return weight[0] * flat + np.einsum("hg,hgn->n", w, hit)
+    return weight[0] * seen_rate(0.01, balls) + np.einsum("hg,hgn->n", w, seen_rate(q, balls))
 
 
 def contributions(rows: np.ndarray, weight: np.ndarray, grid: np.ndarray, balls: int) -> np.ndarray:
     tilt = np.exp(grid[None, :, None] * rows[:, None, :])
     q = tilt / tilt.sum(axis=2, keepdims=True)
-    hit = -np.expm1(balls * np.log1p(-q)) + math.expm1(balls * math.log1p(-0.01))
-    return np.einsum("hg,hgn->hn", weight[1:].reshape(len(rows), len(grid)), hit)
+    gain = seen_rate(q, balls) - seen_rate(0.01, balls)
+    return np.einsum("hg,hgn->hn", weight[1:].reshape(len(rows), len(grid)), gain)
 
 
 def draw_rates(mode: str, ranked: np.ndarray, theta: float) -> np.ndarray:
     tilt = np.exp(theta * ranked)
     q = tilt[:, -TOP:] / tilt.sum(axis=1, keepdims=True)
-    return q.sum(axis=1) if mode == "de" else -np.expm1(LOTO_DRAWS_PER_DAY * np.log1p(-q)).mean(axis=1)
+    return q.sum(axis=1) if mode == "de" else appear_rate(q).mean(axis=1)
 
 
 def rate_range(curve: np.ndarray, low: float, high: float) -> tuple[float, float]:

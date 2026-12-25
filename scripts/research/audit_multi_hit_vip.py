@@ -7,15 +7,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import binom
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from forecast.multi_hit_forecast import ForecastConfig, build_table, measure_trust, published, walk_forward
 from forecast.multi_hit_report import load_history, load_raw
-from forecast.multi_hit_vip import (LOTO_PER_DRAW, N_NUMBERS, any_multi_chance, base_rate, counts_matrix,
-                                    random_any_hit)
+from forecast.multi_hit_vip import N_NUMBERS, any_multi_chance, base_rate, counts_matrix, random_any_hit
 
 KS = (1, 3, 5, 10, 20, 50, 100)
 LAGS = (1, 2, 3, 7)
@@ -25,11 +23,11 @@ TRUST_WINDOWS = (180, 365, 730, None)
 def ceiling(multi: np.ndarray) -> list[dict]:
     n_multi = multi.sum(axis=1)
     return [{"k": k, "fair": any_multi_chance(k), "random_on_history": float(random_any_hit(n_multi, k).mean()),
-             "expected_hits": k * float(binom.sf(1, LOTO_PER_DRAW, 1 / N_NUMBERS))} for k in KS]
+             "expected_hits": k * base_rate()} for k in KS]
 
 
 def repeat_level(multi: np.ndarray, labels: list[str]) -> dict:
-    theory = N_NUMBERS * float(binom.sf(1, LOTO_PER_DRAW, 1 / N_NUMBERS))
+    theory = N_NUMBERS * base_rate()
     per_draw = multi.sum(axis=1).astype(float)
 
     def z(values: np.ndarray) -> float:

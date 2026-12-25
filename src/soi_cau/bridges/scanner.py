@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from typing import Final
 
@@ -12,11 +11,12 @@ from core.calendar_alignment import require_daily_contiguous
 from core.number_reference import BONG_AM, BONG_DUONG, bo
 from core.xsmb_domain import (
     FIELD_WIDTHS,
-    LOTO_DRAWS_PER_DAY,
     TOTAL_DIGITS,
     UNIFORM_TWO_DIGIT_RATE,
+    absent_rate,
     build_position_labels,
     raw_digit_matrix,
+    repeat_rate,
 )
 
 
@@ -211,20 +211,6 @@ _BO_SIZE: Final[np.ndarray] = np.array(
 _MAX_SET_SIZE: Final[int] = int(_BO_SIZE.max())
 
 
-def _two_nhay_rate(set_size: int) -> float:
-    n, m = LOTO_DRAWS_PER_DAY, int(set_size)
-    if m <= 0:
-        return 0.0
-    q = m * UNIFORM_TWO_DIGIT_RATE
-    all_at_most_once = 0.0
-    for j in range(0, min(n, m) + 1):
-        distinct = 1.0
-        for i in range(j):
-            distinct *= (m - i) / m
-        all_at_most_once += math.comb(n, j) * q**j * (1.0 - q) ** (n - j) * distinct
-    return float(1.0 - all_at_most_once)
-
-
 def target_baseline_rate(target_type: str, set_size: int = 1) -> float:
     m = int(set_size)
     if m <= 0:
@@ -232,8 +218,8 @@ def target_baseline_rate(target_type: str, set_size: int = 1) -> float:
     if target_type == TARGET_DE:
         return float(min(1.0, m * UNIFORM_TWO_DIGIT_RATE))
     if target_type == TARGET_LOTO_2_NHAY:
-        return _two_nhay_rate(m)
-    return float(1.0 - (1.0 - m * UNIFORM_TWO_DIGIT_RATE) ** LOTO_DRAWS_PER_DAY)
+        return repeat_rate(m)
+    return 1.0 - absent_rate(m)
 
 
 def baseline_rate_table(target_type: str) -> np.ndarray:

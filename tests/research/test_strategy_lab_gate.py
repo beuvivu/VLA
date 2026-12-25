@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-from math import comb
-
 import numpy as np
 import pandas as pd
 import pytest
 from scipy import stats
 
 from core.xsmb_domain import baseline_rate
+from draw_law_helpers import seen_law
 from research.strategy_lab import evaluate_lab, fair_tail, gate, registry
 from stats.statistical_corrections import benjamini_hochberg
 
@@ -88,13 +87,6 @@ def test_every_rule_is_scored_against_the_fair_draw_and_corrected_for_the_whole_
     assert (table["full_active_days"] >= 4 * table["recent_active_days"] - 4).all()
 
 
-def _seen_of(size: int) -> np.ndarray:
-    return np.array([
-        comb(size, j) * sum((-1) ** i * comb(j, i) * (100 - size + j - i) ** 27 for i in range(j + 1)) / 100**27
-        for j in range(min(size, 27) + 1)
-    ])
-
-
 def test_the_tail_is_exact_for_the_special_prize() -> None:
     for size, days, hits in ((1, 4125, 55), (3, 1031, 49), (10, 200, 31), (100, 7, 7)):
         assert fair_tail(hits, np.full(days, size), "de") == pytest.approx(stats.binom.sf(hits - 1, days, size / 100), rel=1e-6)
@@ -110,8 +102,8 @@ def test_the_tail_is_exact_for_the_twenty_seven_prizes() -> None:
     sizes = np.array([1, 5, 24, 24, 10, 3, 5])
     law = np.array([1.0])
     for size in sizes:
-        law = np.convolve(law, _seen_of(int(size)))
+        law = np.convolve(law, seen_law(int(size)))
     for hits in range(0, len(law), 3):
         assert fair_tail(hits, sizes, "loto") == pytest.approx(law[hits:].sum(), abs=1e-9)
-    mean = sum(j * w for j, w in enumerate(_seen_of(10)))
+    mean = sum(j * w for j, w in enumerate(seen_law(10)))
     assert mean == pytest.approx(10 * baseline_rate("loto"), rel=1e-9)

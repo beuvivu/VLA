@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import draw_law_helpers as law
 from core.number_reference import BONG_DUONG, all_bo
 from forecast import self_study as ss
 from soi_cau.position_bridges import COLUMNS, WIDTHS, load_draws
@@ -330,10 +331,11 @@ def test_the_forecast_is_the_base_plus_the_reasons_it_prints(mode: str, balls: i
     rows, weight = ss.zscore_rows(rng.normal(size=(3, 100))), rng.random(1 + 3 * len(grid))
     weight /= weight.sum()
     p = ss.predictive(rows, weight, grid, balls)
-    plain = np.full(100, weight[0] * (1 - 0.99**balls))
+    seen = law.appears if balls == law.BALLS else np.asarray
+    plain = np.full(100, weight[0] * float(seen(0.01)))
     for h, g in itertools.product(range(3), range(len(grid))):
         q = np.exp(grid[g] * rows[h])
-        plain += weight[1 + h * len(grid) + g] * (1 - (1 - q / q.sum()) ** balls)
+        plain += weight[1 + h * len(grid) + g] * seen(q / q.sum())
     assert np.allclose(p, plain, rtol=1e-12)
     assert np.allclose(ss.base_rate(mode, 1) + ss.contributions(rows, weight, grid, balls).sum(axis=0), p, rtol=1e-12)
 
@@ -371,7 +373,7 @@ def _model_rate(mode: str, rows: np.ndarray, theta: float) -> float:
         weight = [math.exp(theta * z) for z in row]
         chosen = sorted(range(100), key=lambda n: (-row[n], n))[:10]
         q = [weight[n] / sum(weight) for n in chosen]
-        rates.append(sum(q) if mode == "de" else sum(1 - (1 - x) ** 27 for x in q) / 10)
+        rates.append(sum(q) if mode == "de" else float(law.appears(q).sum()) / 10)
     return sum(rates) / len(rates)
 
 

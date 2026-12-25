@@ -3,18 +3,18 @@
   "benchmark": {
     "adaptive_cage": {
       "always": {
-        "mean_gain": -0.000293766756516995,
+        "mean_gain": -0.00029371031583536294,
         "promoted": false,
-        "se": 5.0521994596487126e-05,
-        "z": -5.814631010974002
+        "se": 5.053889664733817e-05,
+        "z": -5.811569609144452
       },
       "draws": 3942,
       "first": "2016-01-05",
       "gated": {
-        "mean_gain": 1.6984678105346233e-05,
+        "mean_gain": 1.7011462865134252e-05,
         "promoted": false,
-        "se": 1.8762691927953658e-05,
-        "z": 0.9052367416448145
+        "se": 1.8769151789377453e-05,
+        "z": 0.9063522452177099
       },
       "last": "2026-12-25",
       "memory": 104.0
@@ -83,56 +83,56 @@
         "comparisons": {
           "pooled": {
             "vs_constant": {
-              "mean_gain": -0.000128511504213477,
-              "se": 5.502458800024993e-05,
-              "z": -2.33552869515158
+              "mean_gain": -0.0001285207240707865,
+              "se": 5.50429268677256e-05,
+              "z": -2.3349180609460753
             }
           },
           "thứ": {
             "kappa": 100000000.0,
             "promoted": false,
             "vs_constant": {
-              "mean_gain": -0.00012849770274097342,
-              "se": 5.5023482883057973e-05,
-              "z": -2.335324774225416
+              "mean_gain": -0.00012850691831331094,
+              "se": 5.5041821387723866e-05,
+              "z": -2.334714133242186
             },
             "vs_pooled": {
-              "mean_gain": 1.3801472503586224e-08,
-              "se": 2.0159692118931378e-08,
-              "z": 0.6846073056158266
+              "mean_gain": 1.3805757475582934e-08,
+              "se": 2.0166431960904783e-08,
+              "z": 0.684590982794932
             }
           },
           "đài": {
             "kappa": 100000000.0,
             "promoted": false,
             "vs_constant": {
-              "mean_gain": -0.0001284689632509964,
-              "se": 5.5021905173863e-05,
-              "z": -2.33486940964783
+              "mean_gain": -0.00012847817026586959,
+              "se": 5.50402431547805e-05,
+              "z": -2.334258769616476
             },
             "vs_pooled": {
-              "mean_gain": 4.25409624806161e-08,
-              "se": 2.3697736849250384e-08,
-              "z": 1.7951487414698748
+              "mean_gain": 4.255380491693901e-08,
+              "se": 2.3705634644736892e-08,
+              "z": 1.7950924138783508
             }
           }
         },
         "models": {
           "constant": {
-            "log_loss": 0.5491950072056938,
+            "log_loss": 0.5491937160268336,
             "skill_vs_constant": 0.0
           },
           "pooled": {
-            "log_loss": 0.5493235187099074,
-            "skill_vs_constant": -0.00023399976789195698
+            "log_loss": 0.5493222367509044,
+            "skill_vs_constant": -0.00023401710602333203
           },
           "thứ": {
-            "log_loss": 0.5493235049084348,
-            "skill_vs_constant": -0.00023397463752417025
+            "log_loss": 0.549322222945147,
+            "skill_vs_constant": -0.0002339919677942781
           },
           "đài": {
-            "log_loss": 0.5493234761689448,
-            "skill_vs_constant": -0.00023392230731422714
+            "log_loss": 0.5493221941970995,
+            "skill_vs_constant": -0.00023393962187934214
           }
         }
       }
@@ -573,7 +573,7 @@
     "de": 100000000.0,
     "loto": 100000000.0
   },
-  "reading": "Trên 4307 kỳ (01/01/2015 → 25/12/2026), không thống kê nào cho thấy kết quả khác nhau giữa các đài hay các thứ: p sau Holm nhỏ nhất là 0,465 (2 số cuối Đặc Biệt theo đài). Tính trên toàn quãng từ kỳ đầu, chưa dãy nào lệch khỏi phân bố đều theo lồng. Bộ phát hiện thay đổi theo lồng từng báo động ở: Toàn miền Bắc (từ 20/04/2024 tới 24/11/2024, nay đã về dưới ngưỡng, đỉnh 10^13,5, ngưỡng 10^7,0). Mô hình lồng thích nghi chỉ bật khi báo động không thắng hằng số trên toàn lịch sử (z = +0,91). Xác suất riêng từng đài không thắng ngoài mẫu: so với tần suất gộp z = +1,80, so với hằng số z = −2,33 (chính tần suất gộp đã kém hằng số, z = −2,34). Vì vậy xác suất cho mọi đài giữ mức chung: mỗi con LOTO 23,77%, mỗi số Đặc Biệt 1%.",
+  "reading": "Trên 4307 kỳ (01/01/2015 → 25/12/2026), không thống kê nào cho thấy kết quả khác nhau giữa các đài hay các thứ: p sau Holm nhỏ nhất là 0,465 (2 số cuối Đặc Biệt theo đài). Tính trên toàn quãng từ kỳ đầu, chưa dãy nào lệch khỏi phân bố đều theo lồng. Bộ phát hiện thay đổi theo lồng từng báo động ở: Toàn miền Bắc (từ 20/04/2024 tới 24/11/2024, nay đã về dưới ngưỡng, đỉnh 10^13,5, ngưỡng 10^7,0). Mô hình lồng thích nghi chỉ bật khi báo động không thắng hằng số trên toàn lịch sử (z = +0,91). Xác suất riêng từng đài không thắng ngoài mẫu: so với tần suất gộp z = +1,80, so với hằng số z = −2,33 (chính tần suất gộp đã kém hằng số, z = −2,33). Vì vậy xác suất cho mọi đài giữ mức chung: mỗi con LOTO 23,82%, mỗi số Đặc Biệt 1%.",
   "schedule": [
     {
       "basis": "Quay chung từ 01-09-2005 (Quyết định 2564/QĐ-BTC); lịch luân phiên đang ghi nhận.",

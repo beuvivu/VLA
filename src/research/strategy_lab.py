@@ -26,7 +26,7 @@ from core.number_reference import (
     reverse,
     sat_kep,
 )
-from core.xsmb_domain import LOTO_DRAWS_PER_DAY, baseline_rate
+from core.xsmb_domain import baseline_rate, present_law
 from stats.statistical_corrections import benjamini_hochberg as bh_fdr
 
 Mode = Literal["loto", "de"]
@@ -218,15 +218,7 @@ def registry() -> list[Strategy]:
 
 
 def _day_hits(size: int, mode: Mode) -> np.ndarray:
-    draws = 1 if mode == "de" else LOTO_DRAWS_PER_DAY
-    law = np.zeros(min(size, draws) + 1)
-    law[0] = 1.0
-    still_out = (size - np.arange(law.size)) / 100.0
-    for _ in range(draws):
-        moved = law * still_out
-        law = law - moved
-        law[1:] += moved[:-1]
-    return law
+    return present_law(size) if mode == "loto" else np.array([100 - size, size]) / 100
 
 
 def fair_tail(hits: int, sizes: np.ndarray, mode: Mode) -> float:

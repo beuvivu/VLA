@@ -62,11 +62,11 @@ def test_prize_widths_sum_to_the_107_digit_board() -> None:
 
 
 def test_loto_baseline_is_the_known_constant() -> None:
-    assert LOTO_BASELINE == pytest.approx(0.2377, abs=5e-4)
+    assert LOTO_BASELINE == pytest.approx(0.23817, abs=5e-6)
 
 
 def test_pair_baseline_uses_inclusion_exclusion() -> None:
-    assert PAIR_BASELINE == pytest.approx(0.0549, abs=5e-4)
+    assert PAIR_BASELINE == pytest.approx(0.05512, abs=5e-6)
     assert PAIR_BASELINE != pytest.approx(LOTO_BASELINE**2, abs=1e-6)
 
 
@@ -123,10 +123,10 @@ def test_pair_chance_note_scales_with_the_embedded_history() -> None:
     short = chance_note_context(393)
     long = chance_note_context(2200)
 
-    assert short["chance_max"] == "39,9"
-    assert long["chance_max"] == "161,8"
-    assert short["pair_expected"] == "21,6"
-    assert long["pair_expected"] == "120,7"
+    assert short["chance_max"] == "40,0"
+    assert long["chance_max"] == "162,4"
+    assert short["pair_expected"] == "21,7"
+    assert long["pair_expected"] == "121,3"
 
 
 def test_pair_chance_grid_matches_the_exact_formula() -> None:
@@ -186,6 +186,13 @@ def test_pair_page_recomputes_the_chance_note_for_the_filtered_range() -> None:
     assert "updateChanceNote(" in body, (
         "renderPairFrequency phải cập nhật ghi chú, nếu không nó đứng yên khi lọc"
     )
+
+
+def test_the_pair_page_embeds_the_rate_its_script_multiplies(draws) -> None:
+    page = next(page for page in PAGES if page.slug == "tan-suat-cap-loto")
+    published = (DOCS / "tan-suat-cap-loto.html").read_text(encoding="utf-8")
+    for html in (render_page(page, draws, generated="2026-12-25T00:00:00Z"), published):
+        assert json.loads(re.search(r"__D_PAIR_RATE__=([^;]+);", html).group(1)) == PAIR_BASELINE
 
 
 def test_chance_notes_are_format_safe() -> None:

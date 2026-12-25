@@ -147,7 +147,7 @@ sequenceDiagram
   - Dự báo là tỉ lệ con về ở kỳ ngay sau các ngữ cảnh ấy, co về nền bằng 50 kỳ ảo.
 
 ### Tầng hợp nhất
-- **`finalize_blend`**: một phép chốt cho mọi nơi. Đặc Biệt có sàn đều; LOTO neo Σp = 23,77.
+- **`finalize_blend`**: một phép chốt cho mọi nơi. Đặc Biệt có sàn đều; LOTO neo Σp = 23,82.
 - **`opinion_pool`**: logit(p) = logit(p₀) + s·Σwᵢ·(logit pᵢ − logit p₀), với độ sắc s học được. s < 1 khi các nguồn chồng lấn.
 - **`online_learning`**: Hedge với hai trí nhớ và cổng đề bạt. Chỉ công bố hỗn hợp khi nó thắng cả hằng số lẫn tổ hợp sản xuất, với cận dưới vượt 0.
 

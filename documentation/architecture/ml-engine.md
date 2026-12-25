@@ -236,7 +236,7 @@ phát `0,8·nền + 0,2·tần suất dài hạn` — một mô hình khác, kh�
 
 ## 5. Chỉ số, và vì sao không dùng độ chính xác
 
-Ở nền 23.77%, mô hình luôn nói "không về" đạt **76.23% độ chính xác** mà không
+Ở nền 23.82%, mô hình luôn nói "không về" đạt **76.18% độ chính xác** mà không
 mang một bit thông tin nào.
 
 | Nhóm | Chỉ số | Dùng để |
@@ -258,7 +258,7 @@ cải thiện tương đối cần để hòa vốn   = +6.48%
 
 Tiền thưởng tính theo số nháy thực, kể cả một con về nhiều lần; Hit-Rate,
 precision, recall, Brier và log-loss vẫn chấm việc con đó có về hay không.
-Nền **23,77%** là xác suất về ít nhất một lần, không phải số nháy kỳ vọng.
+Nền **23,82%** là xác suất về ít nhất một lần, không phải số nháy kỳ vọng.
 Phép tính công suất cho biến nhị phân không trực tiếp xác định công suất cho
 ROI; muốn kết luận có lãi cần đánh giá riêng doanh thu theo số nháy ngoài mẫu.
 

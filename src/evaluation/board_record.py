@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 
 from core.atomic_io import atomic_write_text
-from core.xsmb_domain import PRIZE_FIELDS
-from evaluation.prediction_board import OUT as BOARD_DIR
+from core.xsmb_domain import PRIZE_FIELDS, fair_endings
+from evaluation.prediction_board import OUT as BOARD_DIR, base_probability
 from stats.statistical_corrections import holm
 
 LOGGER = logging.getLogger(__name__)
@@ -25,7 +25,6 @@ SEED = 20261104
 ALPHA = 0.05
 BAND_LEVEL = 0.95
 BAND_REPLICATES = 10_000
-DRAWS_PER_DAY = 27
 PRIZE_COLUMNS = list(PRIZE_FIELDS)
 
 
@@ -59,9 +58,9 @@ def outcome(values: list[str]) -> tuple[np.ndarray, np.ndarray]:
 
 
 def fair_draws(rng: np.random.Generator, n: int) -> tuple[np.ndarray, np.ndarray]:
-    tails = rng.integers(0, 100, size=(n, DRAWS_PER_DAY))
+    tails = fair_endings(rng, n)
     counts = np.zeros((n, 100), dtype=np.int16)
-    rows = np.repeat(np.arange(n), DRAWS_PER_DAY)
+    rows = np.repeat(np.arange(n), tails.shape[1])
     np.add.at(counts, (rows, tails.ravel()), 1)
     return counts, tails[:, 0]
 
@@ -171,14 +170,15 @@ def build_record(boards: list[dict], draws: dict[str, list[str]], *, simulations
             seen["title"] = entry["title"]
             observed = int(list_hits(items, counts, special)[0])
             simulated = list_hits(items, sim_counts, sim_special)
-            base = sum(float(item["base"]) for item in items)
+            chance = [base_probability(item["rule"]) for item in items]
+            base = sum(chance)
             published = [float(item["prob"]) for item in items if item.get("prob") is not None]
             seen["draws"] += 1
             seen["items"] += len(items)
             seen["hits"] += observed
             seen["expected"] += base
             seen["expected_published"] += sum(published) + sum(
-                float(item["base"]) for item in items if item.get("prob") is None)
+                own for own, item in zip(chance, items, strict=True) if item.get("prob") is None)
             seen["published_items"] += len(published)
             seen["days_hit"] += int(observed > 0)
             seen["days_expected"] += float((simulated > 0).mean())

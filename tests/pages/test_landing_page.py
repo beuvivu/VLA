@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 from bs4 import BeautifulSoup
 
+import draw_law_helpers as law
 from pages.build_landing_page import _beside_chance, _chance_note, _fmt2, build_landing_page
 from web.web_security import json_for_html_script
 
@@ -140,13 +141,13 @@ def test_the_model_reports_print_chance_beside_every_hit_rate(landing: Beautiful
 
     cards = landing.select(".app-model-report")
     tails, shown = [], []
-    for card, draws in zip(cards, (27, 1), strict=True):
+    for card, mode in zip(cards, ("loto", "de"), strict=True):
         for row in card.select("tbody tr"):
             size, (hits, days) = int(_cell(row, "top_k")), map(int, _cell(row, "hit_ratio").split("/"))
-            fair = 1 - (1 - size / 100) ** draws
+            fair, each = (1 - float(law.absent(size)), law.ONE) if mode == "loto" else (size / 100, 0.01)
             assert _cell(row, "hit_any_rate") == f"{100 * hits / days:.1f}%"
             assert _cell(row, "fair_any_rate") == f"{100 * fair:.1f}%"
-            assert float(_cell(row, "fair_hits_per_day")) == round(size * (1 - 0.99 ** draws), 2)
+            assert float(_cell(row, "fair_hits_per_day")) == round(size * each, 2)
             tails.append(binom.sf(hits - 1, days, fair))
             shown.append(float(_cell(row, "p_holm")))
     assert len(tails) == 10
@@ -196,7 +197,7 @@ def test_the_report_note_is_written_from_the_corrected_p() -> None:
         "Kỹ năng xác suất so với mức nền: log-loss +1,23%, Brier -0,45%."
     )
     assert float(lucky["loto"]["p_value"].iloc[0]) < 0.05
-    assert "Không nhóm nào" in _chance_note(lucky["loto"], 2) and "p Holm nhỏ nhất 0,055," in _chance_note(lucky["loto"], 2)
+    assert "Không nhóm nào" in _chance_note(lucky["loto"], 2) and "p Holm nhỏ nhất 0,056," in _chance_note(lucky["loto"], 2)
     real = _beside_chance({"de": report("20"), "loto": report("57")})
     assert "Có nhóm trúng nhiều ngày hơn chọn bừa (p Holm nhỏ nhất < 0,001," in _chance_note(real["de"], 2)
     assert "Không nhóm nào" in _chance_note(real["loto"], 2)

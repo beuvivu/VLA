@@ -9,7 +9,6 @@ from evaluation.forecast_metrics import (
     auc_by_draw,
     by_period,
     calibration_error,
-    chance_presence,
     chance_reciprocal_rank,
     cluster_bootstrap_ci,
     paired_sign_flip_p,
@@ -86,18 +85,6 @@ def test_a_strict_ranking_matches_the_plain_count() -> None:
 
 def test_chance_levels_are_the_exact_fair_draw_values() -> None:
     assert chance_reciprocal_rank(100) == pytest.approx(sum(1 / r for r in range(1, 101)) / 100)
-    assert chance_presence(27) == pytest.approx(1 - 0.99**27)
-    assert chance_presence(18) == pytest.approx(1 - 0.99**18)
-    outcomes = list(itertools.product(range(4), repeat=3))
-    exact = sum(1 for draw in outcomes if {0, 1} & set(draw)) / len(outcomes)
-    assert chance_presence(3, size=4, picks=2) == pytest.approx(exact)
-
-
-def test_chance_presence_matches_a_simulated_fair_draw() -> None:
-    rng = np.random.default_rng(5)
-    draws = rng.integers(0, 100, size=(200_000, 27))
-    hit = (draws < 10).any(axis=1).mean()
-    assert chance_presence(27, picks=10) == pytest.approx(hit, abs=3 * np.sqrt(0.06 * 0.94 / 200_000))
 
 
 def test_calibration_error_is_the_weighted_gap_of_the_given_bins() -> None:
@@ -173,8 +160,6 @@ def test_invalid_inputs_are_rejected_instead_of_scored() -> None:
         top_k_mass(np.array([[0.1, np.nan]]), np.ones((1, 2)), 1)
     with pytest.raises(ValueError):
         rank_of_truth(np.ones((2, 5)), np.array([0, 5]))
-    with pytest.raises(ValueError):
-        chance_presence(27, picks=101)
 
 
 def _pairwise_auc(scores: np.ndarray, hits: np.ndarray) -> float:

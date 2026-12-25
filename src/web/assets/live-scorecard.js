@@ -5,7 +5,6 @@
 
   var PRIZES = { special: 1, prize1: 1, prize2: 2, prize3: 6, prize4: 4, prize5: 6, prize6: 3, prize7: 4 };
   var TOTAL = 27;
-  var LOTO_BASE = 1 - Math.pow(0.99, TOTAL);
   var RETRY_MISSING_MS = 300000;
   var RETRY_ERROR_MS = 60000;
   var REFRESH_MS = 600000;
@@ -23,6 +22,10 @@
   var LAYOUT = [['ĐB', 'Đặc Biệt', 1, 5], ['G1', 'Giải Nhất', 1, 5], ['G2', 'Giải Nhì', 2, 5],
     ['G3', 'Giải Ba', 6, 5], ['G4', 'Giải Tư', 4, 4], ['G5', 'Giải Năm', 6, 4], ['G6', 'Giải Sáu', 3, 3],
     ['G7', 'Giải Bảy', 4, 2]];
+  var LOTO_BASE = 1 - LAYOUT.reduce(function (absent, row) {
+    for (var drawn = 0; drawn < row[2]; drawn++) absent *= 1 - 1 / (100 - drawn * Math.pow(10, 2 - row[3]));
+    return absent;
+  }, 1);
   var SHADOW = [5, 6, 7, 8, 9, 0, 1, 2, 3, 4];
   var POSITIONS = [];
   var VALUE_FIRST = [];
@@ -1204,7 +1207,8 @@
     scroll.appendChild(tableNode);
     var method = data.method || {};
     var note = el('p', 'live-record-note', 'Chấm theo kỳ, so với ' + Number(method.simulations || 0).toLocaleString('vi-VN') +
-      ' kỳ quay công bằng mô phỏng (27 đuôi độc lập, đều trên 00–99), nên tính đúng việc các mục trong một danh sách ' +
+      ' kỳ quay công bằng mô phỏng (27 giải đều trên 00–99, trong một giải không có hai số trùng nhau), nên tính đúng ' +
+      'việc các mục trong một danh sách ' +
       'trùng nhau. «Chọn bừa» là số mục trúng kỳ vọng khi mọi số như nhau; «Kỳ có trúng» là số kỳ có ít nhất một mục ' +
       'trúng so với kỳ vọng. p hai phía, hiệu chỉnh ' + (method.adjust || 'Holm') + ' trên ' + data.lists.length +
       ' danh sách; «chưa khác chọn bừa» nghĩa là chênh lệch nằm trong dao động ngẫu nhiên của chừng ấy kỳ.');

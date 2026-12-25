@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import draw_law_helpers as law
 from soi_cau import bridge_rules
 from forecast import multi_hit_forecast as mf
 from forecast import multi_hit_vip as m
@@ -156,7 +157,7 @@ def _plain_trust(raw: np.ndarray, hit: np.ndarray, j: int, cfg: mf.ForecastConfi
     seen = range(max(0, j - cfg.trust_draws), j)
     if len(seen) < cfg.min_trust_draws:
         return 0.0
-    base = 1 - 0.99 ** 27 - 27 * 0.01 * 0.99 ** 26
+    base = law.TWICE
     own_log = own_sq = flat_log = flat_sq = 0.0
     for t in seen:
         for p, y in zip(raw[t], hit[t], strict=True):
@@ -259,7 +260,7 @@ def test_every_feature_has_a_reader_facing_reason(planted_table) -> None:
     assert mf.reason("is_bong_prev_special", 1, 89, 34) == "bóng của Đặc Biệt 34"
     assert mf.reason("cau_hai_nhay", 0, 12, 34) is None
     assert mf.reason("cau_hai_nhay", 4, 12, 34) == "4 cầu hai nháy đang chạy"
-    assert mf.reason("ti_le_nhieu_nhay", 0.0312, 12, 34) == "về ≥ 2 nháy 3,1% số kỳ (mức chung 3,0%)"
+    assert mf.reason("ti_le_nhieu_nhay", 0.0312, 12, 34) == "về ≥ 2 nháy 3,1% số kỳ (mức chung 2,9%)"
     assert mf.reason("trend_7_vs_30", 1.25, 12, 34) == "đà 7 kỳ so với 30 kỳ +1,2"
 
 

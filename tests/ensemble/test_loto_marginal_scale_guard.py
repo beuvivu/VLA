@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import draw_law_helpers as law
 from ensemble.ensemble_components import (
     LOTO_EXPECTED_MARGINAL_SUM,
     LOTO_PRIZE_SLOTS,
@@ -16,9 +17,8 @@ from ensemble.ensemble_components import (
 
 def test_the_ceiling_comes_from_the_draw_mechanism() -> None:
     assert LOTO_PRIZE_SLOTS == 27
-    expected = 100.0 * (1.0 - (99.0 / 100.0) ** LOTO_PRIZE_SLOTS)
-    assert LOTO_EXPECTED_MARGINAL_SUM == pytest.approx(expected)
-    assert LOTO_EXPECTED_MARGINAL_SUM == pytest.approx(23.7657, abs=1e-3)
+    assert LOTO_EXPECTED_MARGINAL_SUM == pytest.approx(100.0 * law.ONE)
+    assert LOTO_EXPECTED_MARGINAL_SUM == pytest.approx(23.8171, abs=1e-3)
 
 
 def _vector(value: float) -> pd.DataFrame:

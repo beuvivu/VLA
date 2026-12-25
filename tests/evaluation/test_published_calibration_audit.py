@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+import draw_law_helpers as law
+
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("audit_published_calibration",
                                               ROOT / "scripts" / "research" / "audit_published_calibration.py")
@@ -53,9 +55,10 @@ def test_a_list_that_raises_the_losers_scores_below_its_base(tmp_path) -> None:
     assert out[0]["shift_slope"] < 0
 
 
-def test_a_list_printed_at_its_base_has_zero_skill(tmp_path) -> None:
+def test_a_list_printed_at_the_fair_rate_has_zero_skill_whatever_base_the_board_kept(tmp_path) -> None:
     rows = [("2026-03-01", ["00"] + ["11"] * 26)]
-    _board(tmp_path, "2026-03-01", [{"prob": 0.2, "base": 0.2,
+    _board(tmp_path, "2026-03-01", [{"prob": law.ONE, "base": 0.2,
                                      "rule": {"on": "loto", "numbers": ["11"], "need": 1}}])
     out = audit.audit(tmp_path / "boards", _results(tmp_path, rows))
+    assert out[0]["mean_base"] == pytest.approx(law.ONE)
     assert out[0]["logloss_skill"] == pytest.approx(0.0)

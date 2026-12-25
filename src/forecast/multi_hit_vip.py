@@ -9,8 +9,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import binom, norm, rankdata
+from scipy.stats import norm, rankdata
 from sklearn.linear_model import LogisticRegression
+
+from core.xsmb_domain import fair_endings, repeat_rate
 
 N_NUMBERS = 100
 LOTO_PER_DRAW = 27
@@ -32,16 +34,14 @@ DEFAULT_PLANTED = (7, 38, 68)
 TIE_SEED = 20261008
 
 
-def base_rate(per_draw: int = LOTO_PER_DRAW, p: float = 1 / N_NUMBERS) -> float:
-    return float(binom.sf(1, per_draw, p))
+def base_rate() -> float:
+    return repeat_rate()
 
 
-def any_multi_chance(k: int, per_draw: int = LOTO_PER_DRAW, n: int = N_NUMBERS) -> float:
-    if not 0 <= k <= n:
-        raise ValueError("cần 0 ≤ k ≤ n")
-    none = sum(math.comb(per_draw, j) * math.perm(k, j) * (n - k) ** (per_draw - j)
-               for j in range(min(k, per_draw) + 1))
-    return 1 - none / n ** per_draw
+def any_multi_chance(k: int) -> float:
+    if not 0 <= k <= N_NUMBERS:
+        raise ValueError("cần 0 ≤ k ≤ 100")
+    return repeat_rate(k)
 
 
 def random_any_hit(n_multi: np.ndarray, k: int) -> np.ndarray:
@@ -121,7 +121,7 @@ def counts_matrix(draws: np.ndarray) -> np.ndarray:
 def mock_history(n_draws: int = 100, seed: int = 2026, planted: tuple[int, ...] = (),
                  plant_rate: float = 0.3) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
-    draws = rng.integers(0, N_NUMBERS, size=(n_draws, LOTO_PER_DRAW))
+    draws = fair_endings(rng, n_draws)
     for t in range(n_draws):
         for number in planted:
             if rng.random() < plant_rate:

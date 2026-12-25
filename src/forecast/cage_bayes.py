@@ -14,7 +14,7 @@ from scipy.special import gammaln
 
 from core.atomic_io import atomic_write_text
 from core.paths import REPO_ROOT
-from core.xsmb_domain import LOTO_BASELINE_RATE, LOTO_DRAWS_PER_DAY
+from core.xsmb_domain import LOTO_BASELINE_RATE, appear_rate
 from stats.xsmb_venue_effects import CAGE_OF_DIGIT, Draws, load
 
 SCHEMA_VERSION = 1
@@ -115,12 +115,11 @@ class CageBayes:
         q = alpha / alpha.sum(axis=-1, keepdims=True)
         theta = q[:, :, 1, :, None] * q[:, :, 0, None, :]
         theta = theta.reshape(theta.shape[0], theta.shape[1], 100)
-        appear = -np.expm1(LOTO_DRAWS_PER_DAY * np.log1p(-theta))
         run = np.exp(self.log_run)
         expert_w = weight[1:].reshape(run.shape[0], run.shape[1])
         mixed_run = expert_w[:, :, None] * run
         per_k = mixed_run.sum(axis=1)
-        loto = weight[0] * np.full(100, LOTO_BASELINE_RATE) + np.einsum("kr,krn->n", per_k, appear)
+        loto = weight[0] * np.full(100, LOTO_BASELINE_RATE) + np.einsum("kr,krn->n", per_k, appear_rate(theta))
         special = weight[0] * np.full(100, _SPECIAL_BASE) + np.einsum("kr,krn->n", per_k, theta)
         digits = weight[0] * np.full((len(CAGES), 10), 0.1) + np.einsum("kr,krcd->cd", per_k, q)
         bocpd_total = float(per_k.sum())

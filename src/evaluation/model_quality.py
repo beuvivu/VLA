@@ -19,7 +19,7 @@ from ensemble.ensemble_utils import (
     finalize_blend,
     load_ensemble_weights,
 )
-from core.xsmb_domain import LOTO_DRAWS_PER_DAY, baseline_rate
+from core.xsmb_domain import appear_share, baseline_rate, drawn_endings
 from evaluation.forecast_metrics import (
     auc_by_draw,
     by_period,
@@ -181,14 +181,14 @@ ECE_SEED = 20261116
 
 def simulate_calibrated_outcomes(p: np.ndarray, mode: str, rng: np.random.Generator) -> np.ndarray:
     p = np.asarray(p, dtype=float)
-    if mode == "de":
-        per_slot, slots = p / p.sum(axis=1, keepdims=True), 1
-    else:
-        per_slot = 1.0 - (1.0 - np.clip(p, 0.0, 1.0 - 1e-12)) ** (1.0 / LOTO_DRAWS_PER_DAY)
-        per_slot, slots = per_slot / per_slot.sum(axis=1, keepdims=True), LOTO_DRAWS_PER_DAY
-    cumulative = np.cumsum(per_slot, axis=1)
+    share = p if mode == "de" else appear_share(np.clip(p, 0.0, 1.0 - 1e-12))
+    cumulative = np.cumsum(share / share.sum(axis=1, keepdims=True), axis=1)
     cumulative[:, -1] = 1.0
-    picks = (rng.random((len(p), slots, 1)) >= cumulative[:, None, :]).sum(axis=2)
+
+    def pick(rows: np.ndarray, count: int) -> np.ndarray:
+        return (rng.random((rows.size, count, 1)) >= cumulative[rows, None, :]).sum(axis=2)
+
+    picks = pick(np.arange(len(p)), 1) if mode == "de" else drawn_endings(rng, len(p), pick)
     outcomes = np.zeros(p.shape)
     outcomes[np.arange(len(p))[:, None], picks] = 1.0
     return outcomes

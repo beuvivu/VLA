@@ -5,6 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+import draw_law_helpers as law
 from soi_cau import bridge_rules
 from research.vla import backtest
 from research.vla.features import synthetic_history
@@ -190,6 +191,10 @@ def test_roi_follows_the_payout_rules() -> None:
     assert lo["stake"] == 2 * 2 * 23 and lo["return"] == 2 * 80
     de = backtest.roi_top_k("de", p, counts, special, 2, pay)
     assert de["stake"] == 4 and de["return"] == 70
+
+
+def test_the_fair_chance_of_a_number_means_twenty_seven_hundredths_of_a_hit() -> None:
+    assert backtest.expected_hits_per_number(np.array([law.ONE])) == pytest.approx([0.27], rel=1e-12)
 
 
 def test_a_calibrated_base_rate_never_places_a_positive_ev_bet() -> None:

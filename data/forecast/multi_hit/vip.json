@@ -1,11 +1,11 @@
 {
-  "version": 11,
-  "generated_at": "2026-12-25T11:43:16Z",
+  "version": 12,
+  "generated_at": "2026-12-25T12:03:23Z",
   "source_date": "2026-12-25",
   "target_date": "2026-12-26",
   "draws": 4307,
   "history_sha256": "6ebb3e96a08410c9a7adec21d40c84bdc3cc6938eff488ff6184a776a9a7a8c2",
-  "base_theory": 0.02974563628550431,
+  "base_theory": 0.02935542621514997,
   "rule": "lo-vip-cau-keo-v1",
   "config": {
     "top_k": 5,
@@ -71,12 +71,12 @@
       {
         "start_date": "2022-06-23",
         "C": 0.0001,
-        "inner_gain": -3.2690302466525933e-05
+        "inner_gain": -3.269030246655369e-05
       },
       {
         "start_date": "2023-03-04",
         "C": 0.0001,
-        "inner_gain": -2.9808259663477443e-05
+        "inner_gain": -2.98082596635052e-05
       },
       {
         "start_date": "2023-11-09",
@@ -110,8 +110,8 @@
     "draws": 365,
     "window": 365,
     "minimum": 60,
-    "logloss_skill": -0.0029985529908989838,
-    "brier_skill": -0.0007748940054200822
+    "logloss_skill": -0.0022656471783201,
+    "brier_skill": -0.000588846776039683
   },
   "experience": [
     {
@@ -150,13 +150,13 @@
     "lift": 1.0198851082633673,
     "z": 0.4916119002136422,
     "p_value": 0.311496864593712,
-    "predicted": 0.029742242202665498,
-    "raw_predicted": 0.028595949018262495,
+    "predicted": 0.029353558308029225,
+    "raw_predicted": 0.028595949018262595,
     "days_hit": 551,
     "day_rate": 0.14197371811388818,
     "day_random_rate": 0.13845863269676476,
     "day_z": 0.6440746733423912,
-    "day_fair": 0.1411458666344927
+    "day_fair": 0.13939246494602453
   },
   "prospective": {
     "after": "2026-10-15",
@@ -174,8 +174,8 @@
   "picks": [
     {
       "number": "61",
-      "probability": 0.02974563628550431,
-      "raw_probability": 0.03154621293685838,
+      "probability": 0.02935542621514997,
+      "raw_probability": 0.031546212936858394,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
@@ -185,8 +185,8 @@
     },
     {
       "number": "34",
-      "probability": 0.02974563628550431,
-      "raw_probability": 0.03089218372772494,
+      "probability": 0.02935542621514997,
+      "raw_probability": 0.03089218372772491,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
@@ -196,8 +196,8 @@
     },
     {
       "number": "71",
-      "probability": 0.02974563628550431,
-      "raw_probability": 0.030204193381515646,
+      "probability": 0.02935542621514997,
+      "raw_probability": 0.030204193381515632,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
@@ -207,8 +207,8 @@
     },
     {
       "number": "25",
-      "probability": 0.02974563628550431,
-      "raw_probability": 0.029671558185209855,
+      "probability": 0.02935542621514997,
+      "raw_probability": 0.029671558185209845,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
@@ -218,7 +218,7 @@
     },
     {
       "number": "16",
-      "probability": 0.02974563628550431,
+      "probability": 0.02935542621514997,
       "raw_probability": 0.029638174272737555,
       "x_base": 1.0,
       "confidence": "Low",
@@ -512,7 +512,7 @@
   ],
   "pairs": {
     "frozen_at": "2026-10-12",
-    "base_theory": 0.05488209778544517,
+    "base_theory": 0.05512055086191381,
     "config": {
       "window": 100,
       "top_k": 5,

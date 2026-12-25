@@ -6,7 +6,7 @@ from typing import Literal, Protocol
 
 import numpy as np
 
-from core.xsmb_domain import LOTO_DRAWS_PER_DAY
+from core.xsmb_domain import LOTO_DRAWS_PER_DAY, appear_share
 
 
 Mode = Literal["loto", "de"]
@@ -50,8 +50,7 @@ def top_k(p: np.ndarray, k: int) -> np.ndarray:
 
 
 def expected_hits_per_number(p: np.ndarray) -> np.ndarray:
-    q = 1.0 - np.power(np.clip(1.0 - p, EPS, 1.0), 1.0 / LOTO_DRAWS_PER_DAY)
-    return LOTO_DRAWS_PER_DAY * q
+    return LOTO_DRAWS_PER_DAY * appear_share(np.clip(p, 0.0, 1.0 - EPS))
 
 
 def roi_top_k(mode: Mode, p: np.ndarray, counts: np.ndarray, special: np.ndarray, k: int, pay: Payout) -> dict:
