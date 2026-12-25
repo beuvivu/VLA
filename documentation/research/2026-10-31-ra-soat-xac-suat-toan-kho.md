@@ -185,7 +185,9 @@ Không lịch sử nào có q < 0,05. Lệch theo hướng mất bớt độ nh�
 
 ## Còn mở — chủ dự án quyết
 
-- `research.conditional_nextday` vẫn co bằng κ riêng từng hàng. Đầu ra của nó là bảng nghiên cứu có
-  q đi kèm, không in lên trang chính. Muốn thống nhất thì đổi sang κ chung như trên.
+- **Đã xử lý 25-12-2026.** `research.conditional_nextday` khi ấy có mã co bằng κ riêng từng hàng. Pipeline lại truyền
+  `--prior-strength 60`, nên bảng xuất bản co bằng độ co đặt tay, và trang Dự đoán kỳ tới in 31,4% cho một ô ngang nền. Nay mọi
+  bảng dùng chung `cell_evidence`: một κ cho cả bảng, chỉ học khi có ô q < 0,05
+  ([ghi chú](../qa/2026-12-25-do-tin-lo-vip.md)).
 - χ² "mọi giải" trên 30 lịch sử công bằng cho p < 0,05 ở 3,3%. KS đều có p = 0,028, lệch về phía thận
   trọng, nên chưa sửa.

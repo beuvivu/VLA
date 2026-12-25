@@ -72,9 +72,10 @@ def test_summary_names_the_kind_of_error_from_a_fixed_list_never_the_message(tmp
     assert '| bingo18 | 193999 | 2026-11-01 | date_only | có | kỳ chưa xác minh, bản sao chưa đủ tin |' in text
 
 
-def test_summary_names_the_kind_of_error_the_updater_actually_records(tmp_path):
+def test_summary_names_the_kind_of_error_the_updater_actually_records(tmp_path, monkeypatch):
     import asyncio
     from datetime import datetime
+    monkeypatch.syspath_prepend(WORKFLOW.parents[2] / 'vietlott/src')
     from vlm.updates.runner import UpdateRunner
 
     async def update(product):

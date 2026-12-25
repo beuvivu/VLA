@@ -19,7 +19,7 @@ def test_ml_table_restores_codes_after_csv_type_inference():
 
 def test_research_conditional_restores_code_including_zero():
     frame = pd.DataFrame({"special": [8, 8], "number": [0, 3],
-                          "number_str": [0, 3], "p_eb": [.3, .2],
+                          "number_str": [0, 3], "p_eb": [.3, .2], "p_value": [.1, .2],
                           "q_value_fdr": [.1, .2], "hits": [2, 1], "trials": [9, 9]})
     rows = BeautifulSoup(_conditional_table(frame, "08"), "html.parser").select("tr")
     assert [r.select_one("td").text for r in rows] == ["00", "03"]

@@ -55,8 +55,8 @@ def _long(seed: int) -> pd.DataFrame:
     p_eb = ((hits + 60 * 0.24) / (trials + 60)).round(3)
     return pd.DataFrame({
         "special": special.ravel(), "number": number.ravel(), "trials": trials, "hits": hits,
-        "p_raw": hits / trials, "p_eb": p_eb, "q_value_fdr": rng.uniform(0.5, 1, special.size).round(2),
-        "fdr_05": False, "prior_strength": 60.0,
+        "p_raw": hits / trials, "p_eb": p_eb, "baseline": 0.24, "p_value": rng.uniform(0, 1, special.size).round(2),
+        "q_value_fdr": rng.uniform(0.5, 1, special.size).round(2), "fdr_05": False, "prior_strength": 60.0,
     })
 
 

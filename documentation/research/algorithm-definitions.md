@@ -155,7 +155,9 @@ kết quả Bernoulli; tỷ lệ có điều kiện đã làm trơn là:
 (count(A and B) + alpha) / (count(A) + 2*alpha)
 ```
 
-Các hàng không bị ép có tổng bằng một. Bộ khai phá luật kết hợp
+Các hàng không bị ép có tổng bằng một. Bảng in ra trang không dùng tỷ lệ làm trơn ấy mà đi qua
+`conditional_matrices.cell_evidence` (mức nền của số đích, p chính xác, q trên mọi ô, một độ co chung chỉ được học
+khi có ô q < 0,05). Bộ khai phá luật kết hợp
 `association_rules.mine_association_rules` (đã gỡ 20-10-2026 vì không bước pipeline, workflow hay script nào gọi) từng thêm ngưỡng bằng chứng
 tối thiểu và cận dưới Wilson để mẫu `1/1` không vượt mẫu `70/100` chỉ vì độ tin
 cậy thô. Luật trễ "a về → b về kỳ sau" hiện được khai phá, đóng băng và chấm tiến

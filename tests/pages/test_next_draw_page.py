@@ -309,6 +309,37 @@ def test_the_rule_detector_is_left_out_when_it_speaks_of_another_draw(tmp_path: 
     assert _with_rules(tmp_path, _rules("chua-co")).select_one("#app-next-rules") is not None
 
 
+def _conditional_files(data_dir: Path, *, flagged: int = 0) -> None:
+    folder = data_dir / page.CONDITIONAL
+    folder.mkdir(parents=True)
+    (folder / "manifest.json").write_text(json.dumps({
+        "anchor_date": "2026-12-24", "current_special_2d": "56", "rows": 9900, "fdr_05_count": flagged,
+    }), encoding="utf-8")
+    (folder / "current_special_next_loto.csv").write_text(
+        "special_str,number_str,trials,hits,p_raw,p_eb,baseline,p_value,q_value_fdr\n"
+        "56,08,39,16,0.4103,0.2411,0.2410,0.0140,0.98\n"
+        "56,94,39,17,0.4359,0.2602,0.2601,0.0140,0.98\n"
+        "56,85,39,17,0.4359,0.2342,0.2342,0.0050,0.97\n", encoding="utf-8")
+
+
+def test_the_conditional_card_sets_each_rate_beside_that_numbers_own_base(tmp_path: Path) -> None:
+    _conditional_files(tmp_path)
+    card = BeautifulSoup(page.conditional_reference(tmp_path, "2026-12-24"), "html.parser")
+    assert [th.text for th in card.select("thead th")] == ["Số", "Có về / số kỳ", "Nền", "Sau co", "q"]
+    assert [[td.text for td in tr.select("td")] for tr in card.select("tbody tr")] == [
+        ["85", "17/39 · 43,6%", "23,4%", "23,4%", "0,97"],
+        ["94", "17/39 · 43,6%", "26,0%", "26,0%", "0,98"],
+        ["08", "16/39 · 41,0%", "24,1%", "24,1%", "0,98"],
+    ]
+    assert f"Không ô nào trong {page.ui.count(9900)} ô" in card.select_one(".app-hub-note").text
+
+
+def test_the_conditional_card_says_when_a_cell_passes_and_waits_for_its_own_draw(tmp_path: Path) -> None:
+    _conditional_files(tmp_path, flagged=2)
+    assert "2 ô trong bảng có q &lt; 0,05" in page.conditional_reference(tmp_path, "2026-12-24")
+    assert page.conditional_reference(tmp_path, "2026-12-25") == ""
+
+
 def test_no_chart_carries_a_native_tooltip() -> None:
     html = page.render(_board(), _record(), ROOT / "data", "2026-12-13", "56008")
     soup = BeautifulSoup(html, "html.parser")

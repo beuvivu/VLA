@@ -182,7 +182,7 @@ def main() -> None:
         allow_fail=True,
     )
     _run(
-        _py("src/research/conditional_nextday.py", "--top", "20", "--prior-strength", "60"),
+        _py("src/research/conditional_nextday.py", "--top", "20"),
         allow_fail=True,
     )
     _run(

@@ -50,6 +50,31 @@ def test_lab_navigation_reaches_all_existing_research_tables(tmp_path: Path) -> 
     assert all(table.select("th[scope='col']") for table in page.select(".rl-panel table"))
 
 
+def test_the_conditional_table_sets_each_rate_beside_that_numbers_own_base(tmp_path: Path) -> None:
+    folder = tmp_path / "data" / "stats" / "conditional"
+    folder.mkdir(parents=True)
+    (folder / "manifest.json").write_text(json.dumps({
+        "anchor_date": "2026-12-24", "current_special_2d": "56", "rows": 9900, "fdr_05_count": 0}), encoding="utf-8")
+    (folder / "current_special_next_loto.csv").write_text(
+        "special,special_str,number,number_str,trials,hits,p_raw,p_eb,baseline,p_value,q_value_fdr\n"
+        "56,56,8,08,39,16,0.4103,0.2411,0.2410,0.0140,0.98\n"
+        "56,56,94,94,39,17,0.4359,0.2602,0.2601,0.0140,0.98\n"
+        "56,56,85,85,39,17,0.4359,0.2342,0.2342,0.0050,0.97\n", encoding="utf-8")
+    table = _render(tmp_path, {}, {}).select_one("#rl-conditional table")
+    assert [th.text for th in table.select("thead th")] == [
+        "Số", "Có về / số kỳ", "Tỉ lệ thô", "Nền", "Sau co", "p", "q"]
+    assert [[td.text for td in tr.select("td")][:5] for tr in table.select("tbody tr")] == [
+        ["85", "17/39", "0.4359", "0.2342", "0.2342"],
+        ["94", "17/39", "0.4359", "0.2601", "0.2602"],
+        ["08", "16/39", "0.4103", "0.2410", "0.2411"],
+    ]
+
+
+def test_an_empty_conditional_table_spans_every_column(tmp_path: Path) -> None:
+    table = _render(tmp_path, {}, {}).select_one("#rl-conditional table")
+    assert int(table.select_one("tbody td")["colspan"]) == len(table.select("thead th"))
+
+
 def test_venue_cards_print_the_measured_reading_or_say_nothing_is_measured(tmp_path: Path) -> None:
     empty = _render(tmp_path / "trong", {}, {})
     assert "Chưa có số đo theo đài quay." in empty.select_one("#rl-venue").get_text()

@@ -1,6 +1,6 @@
 {
-  "version": 10,
-  "generated_at": "2026-12-24T11:41:12Z",
+  "version": 11,
+  "generated_at": "2026-12-25T05:01:22Z",
   "source_date": "2026-12-24",
   "target_date": "2026-12-25",
   "draws": 4306,
@@ -105,6 +105,14 @@
       }
     ]
   },
+  "trust": {
+    "value": 0.0,
+    "draws": 365,
+    "window": 365,
+    "minimum": 60,
+    "logloss_skill": -0.002966018932494707,
+    "brier_skill": -0.0007663767667952638
+  },
   "experience": [
     {
       "label": "không có cầu",
@@ -142,7 +150,8 @@
     "lift": 1.0202457784457608,
     "z": 0.5004397092151661,
     "p_value": 0.30838274937865545,
-    "predicted": 0.02859542134894997,
+    "predicted": 0.02974224132790188,
+    "raw_predicted": 0.02859542134894997,
     "days_hit": 551,
     "day_rate": 0.1420103092783505,
     "day_random_rate": 0.13844583211641778,
@@ -165,8 +174,9 @@
   "picks": [
     {
       "number": "01",
-      "probability": 0.034813593304459274,
-      "x_base": 1.1703764871698068,
+      "probability": 0.02974563628550431,
+      "raw_probability": 0.034813593304459274,
+      "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
         "bóng của Đặc Biệt 56",
@@ -175,8 +185,9 @@
     },
     {
       "number": "59",
-      "probability": 0.0300242642403224,
-      "x_base": 1.009367019489641,
+      "probability": 0.02974563628550431,
+      "raw_probability": 0.0300242642403224,
+      "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
         "cùng đầu với Đặc Biệt 56",
@@ -185,18 +196,20 @@
     },
     {
       "number": "99",
-      "probability": 0.029527730464645144,
-      "x_base": 0.9926743600719223,
+      "probability": 0.02974563628550431,
+      "raw_probability": 0.029527730464645144,
+      "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
         "về ở kỳ trước nữa",
-        "xác suất chuyển cao nhất 25.1%"
+        "từng về 25,2% số lần sau lô có lợi nhất của kỳ mới nhất (mức chung 23,8%)"
       ]
     },
     {
       "number": "50",
-      "probability": 0.02942863130574147,
-      "x_base": 0.9893428072366593,
+      "probability": 0.02974563628550431,
+      "raw_probability": 0.02942863130574147,
+      "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
         "cùng đầu với Đặc Biệt 56",
@@ -205,12 +218,13 @@
     },
     {
       "number": "29",
-      "probability": 0.02942231044116999,
-      "x_base": 0.9891303100316639,
+      "probability": 0.02974563628550431,
+      "raw_probability": 0.02942231044116999,
+      "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
         "cùng tổng với Đặc Biệt 56",
-        "xác suất chuyển cao nhất 25.2%"
+        "từng về 25,3% số lần sau lô có lợi nhất của kỳ mới nhất (mức chung 23,8%)"
       ]
     }
   ],

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import math
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +12,7 @@ import pytest
 from soi_cau import bridge_rules
 from forecast import multi_hit_forecast as mf
 from forecast import multi_hit_vip as m
+from ml.ml_train import model_trust
 from soi_cau.position_bridges import load_draws
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -131,7 +134,7 @@ def test_the_forecast_row_uses_the_real_next_draw_date() -> None:
                                        next_date=target)
 
 
-def test_the_printed_rate_is_calibrated_only_on_earlier_blocks(planted_table, monkeypatch) -> None:
+def test_the_raw_rate_is_calibrated_only_on_earlier_blocks(planted_table, monkeypatch) -> None:
     sizes = []
     real = mf.Calibrator
 
@@ -146,7 +149,77 @@ def test_the_printed_rate_is_calibrated_only_on_earlier_blocks(planted_table, mo
     blocks = [b["start"] for b in wf.blocks]
     assert sizes == [k * (s - blocks[0]) for s in blocks]
     first = wf.rows < blocks[1]
-    assert np.allclose(wf.printed[first], 1 / (1 + np.exp(-wf.scores[first])))
+    assert np.allclose(wf.raw[first], 1 / (1 + np.exp(-wf.scores[first])))
+
+
+def _plain_trust(raw: np.ndarray, hit: np.ndarray, j: int, cfg: mf.ForecastConfig) -> float:
+    seen = range(max(0, j - cfg.trust_draws), j)
+    if len(seen) < cfg.min_trust_draws:
+        return 0.0
+    base = 1 - 0.99 ** 27 - 27 * 0.01 * 0.99 ** 26
+    own_log = own_sq = flat_log = flat_sq = 0.0
+    for t in seen:
+        for p, y in zip(raw[t], hit[t], strict=True):
+            own_log -= math.log(p if y else 1 - p)
+            flat_log -= math.log(base if y else 1 - base)
+            own_sq += (p - y) ** 2
+            flat_sq += (base - y) ** 2
+    return min(1.0, max(0.0, 20 * min(1 - own_log / flat_log, 1 - own_sq / flat_sq)))
+
+
+@pytest.mark.parametrize("planted", [(), PLANTED])
+@pytest.mark.parametrize("window", [(35, 20), (365, 60)])
+def test_the_printed_rate_leans_on_the_model_only_as_far_as_past_draws_earned(planted, window) -> None:
+    cfg = replace(SMALL, trust_draws=window[0], min_trust_draws=window[1])
+    table = mf.build_table(*mf.mock_raw_history(170, seed=2026, planted=planted), cfg)
+    wf = mf.walk_forward(table, cfg)
+    hit = np.array([table.y[r, picks] for r, picks in zip(wf.rows, wf.picks, strict=True)])
+    expected = np.array([_plain_trust(wf.raw, hit, j, cfg) for j in range(len(wf.rows) + 1)])
+    assert np.allclose(wf.trust, expected[:-1], rtol=0, atol=1e-9)
+    assert wf.forecast.trust.value == pytest.approx(expected[-1], abs=1e-9)
+    assert wf.forecast.trust.draws == min(len(wf.rows), window[0])
+    assert (wf.trust[: window[1]] == 0).all() and (wf.trust == 0).any()
+    base = m.base_rate()
+    assert np.allclose(wf.printed, wf.trust[:, None] * wf.raw + (1 - wf.trust[:, None]) * base, rtol=0, atol=1e-15)
+    assert (wf.printed[wf.trust == 0] == base).all() and (wf.raw[wf.trust == 0] != base).any()
+    if planted:
+        assert wf.trust.max() == 1.0 and wf.forecast.trust.value == 1.0
+        assert np.array_equal(wf.forecast.printed, wf.forecast.raw)
+
+
+def test_a_model_without_skill_prints_exactly_the_base_and_keeps_its_order() -> None:
+    table = mf.build_table(*mf.mock_raw_history(260, seed=7), SMALL)
+    wf = mf.walk_forward(table, SMALL)
+    assert wf.forecast.trust.draws >= SMALL.min_trust_draws and wf.forecast.trust.value == 0.0
+    assert min(wf.forecast.trust.logloss_skill, wf.forecast.trust.brier_skill) <= 0
+    assert (wf.forecast.printed == m.base_rate()).all()
+    assert len(set(wf.forecast.raw)) > 1
+    scores = wf.forecast.model.score(table.X[-1:])[0]
+    assert list(wf.forecast.picks) == list(mf.rank(scores, int(table.anchors[-1]) + 1)[: SMALL.top_k])
+
+
+def test_trust_needs_both_scores_to_beat_the_base() -> None:
+    cfg = replace(SMALL, trust_draws=100, min_trust_draws=10)
+    base = m.base_rate()
+    hits = np.zeros((100, 5))
+    hits[:15, 0] = 1
+    honest = np.full((100, 5), base)
+    honest[:, 0] = 0.15
+    split = honest.copy()
+    split[0, 0] = 1e-12
+    for raw in (honest, split):
+        own = (-np.mean(hits * np.log(raw) + (1 - hits) * np.log(1 - raw)), np.mean((raw - hits) ** 2))
+        flat = (-np.mean(hits * np.log(base) + (1 - hits) * np.log(1 - base)), np.mean((base - hits) ** 2))
+        trust = mf.measure_trust(raw, hits, cfg)
+        assert (trust.logloss_skill, trust.brier_skill) == pytest.approx(
+            (1 - own[0] / flat[0], 1 - own[1] / flat[1]))
+        assert trust.value == model_trust(trust.logloss_skill, trust.brier_skill)
+    assert mf.measure_trust(honest, hits, cfg).value == 1.0
+    mixed = mf.measure_trust(split, hits, cfg)
+    assert mixed.brier_skill > 0 > mixed.logloss_skill and mixed.value == 0.0
+    assert mf.measure_trust(honest[:9], hits[:9], cfg) == mf.Trust(0.0, 9)
+    with pytest.raises(ValueError, match="min_trust_draws"):
+        replace(SMALL, trust_draws=30, min_trust_draws=31)
 
 
 def test_a_planted_signal_is_found_and_the_printed_rate_matches_the_real_one(planted_table) -> None:
@@ -173,26 +246,67 @@ def test_inner_validation_chooses_regularisation_by_held_out_loss() -> None:
         mf.fit(X, np.zeros((60, 100)))
 
 
-def test_every_feature_has_a_reader_facing_reason() -> None:
-    for name in mf.FEATURES:
+def test_every_feature_has_a_reader_facing_reason(planted_table) -> None:
+    counted = mf.follow_reasons(planted_table, 12)
+    assert set(counted) == {name for name in mf.FEATURES if name.startswith("cond_")}
+    for name in set(mf.FEATURES) - set(counted):
         for value in (0.0, 1.0, 3.0):
             text = mf.reason(name, value, 12, 34)
             assert text is None or isinstance(text, str)
+    for name in counted:
+        with pytest.raises(KeyError):
+            mf.reason(name, 0.25, 12, 34)
     assert mf.reason("is_bong_prev_special", 1, 89, 34) == "bóng của Đặc Biệt 34"
     assert mf.reason("cau_hai_nhay", 0, 12, 34) is None
     assert mf.reason("cau_hai_nhay", 4, 12, 34) == "4 cầu hai nháy đang chạy"
+    assert mf.reason("ti_le_nhieu_nhay", 0.0312, 12, 34) == "về ≥ 2 nháy 3,1% số kỳ (mức chung 3,0%)"
+    assert mf.reason("trend_7_vs_30", 1.25, 12, 34) == "đà 7 kỳ so với 30 kỳ +1,2"
+
+
+@pytest.mark.parametrize("name", [n for n in mf.FEATURES if not n.startswith("cond_")])
+def test_no_reason_reads_like_a_forecast(name) -> None:
+    assert "xác suất" not in (mf.reason(name, 0.251, 12, 34) or mf.reason(name, 3.0, 12, 34) or "")
+
+
+def test_the_quoted_follow_up_rates_are_plain_counts_beside_their_base(planted_table) -> None:
+    special, counts, last = planted_table.special % 3, planted_table.counts.copy(), len(planted_table.counts) - 1
+    newcomer = int(np.flatnonzero(counts[last])[0])
+    counts[:last, newcomer] = 0
+    table = replace(planted_table, special=special, counts=counts)
+    hit = counts > 0
+    same = [t for t in range(last) if special[t] == special[last]]
+    latest = [a for a in range(100) if hit[last, a] and a != newcomer]
+    for number in (0, 45, 99):
+        rates = []
+        for a in latest:
+            seen = [t for t in range(last) if hit[t, a]]
+            rates.append(sum(hit[t + 1, number] for t in seen) / len(seen))
+        assert mf.follow_reasons(table, number) == {
+            "cond_de_rate": f"về {sum(hit[t + 1, number] for t in same)}/{len(same)} lần sau Đặc Biệt "
+                            f"{special[last]:02d} (mức chung 23,8%)",
+            "cond_loto_mean_rate": f"từng về trung bình {100 * np.mean(rates):.1f}% số lần sau các lô của kỳ mới nhất "
+                                   "(mức chung 23,8%)".replace(".", ","),
+            "cond_loto_max_rate": f"từng về {100 * max(rates):.1f}% số lần sau lô có lợi nhất của kỳ mới nhất "
+                                  "(mức chung 23,8%)".replace(".", ","),
+        }
+
+
+def test_a_follow_up_that_never_happened_is_not_quoted(planted_table) -> None:
+    special = np.where(np.arange(len(planted_table.special)) == len(planted_table.special) - 1, 1, 2)
+    assert mf.follow_reasons(replace(planted_table, special=special), 7)["cond_de_rate"] is None
 
 
 def test_reasons_are_the_largest_positive_contributions(planted_table) -> None:
     model = mf.fit(planted_table.X[:-1], planted_table.y[:-1])
-    x = planted_table.X[-1, PLANTED[0]]
-    contrib = model.contributions(x)
-    got = mf.reasons(model, x, PLANTED[0], 34, limit=len(mf.FEATURES))
-    order = [j for j in np.argsort(-contrib) if contrib[j] > 0]
-    texts = [t for t in (mf.reason(mf.FEATURES[j], x[j], PLANTED[0], 34) for j in order) if t]
-    assert got == texts and got
-    assert mf.reasons(model, x, PLANTED[0], 34) == texts[:2]
-    assert (contrib <= 0).any()
+    number, x = PLANTED[0], planted_table.X[-1, PLANTED[0]]
+    contrib, special = model.contributions(x), int(planted_table.special[-1])
+    counted = mf.follow_reasons(planted_table, number)
+    order = [mf.FEATURES[j] for j in np.argsort(-contrib, kind="stable") if contrib[j] > 0]
+    texts = [t for t in (counted[n] if n in counted else mf.reason(n, x[mf.FEATURES.index(n)], number, special)
+                         for n in order) if t]
+    assert mf.reasons(model, planted_table, number, limit=len(mf.FEATURES)) == texts
+    assert mf.reasons(model, planted_table, number) == texts[:2] and len(texts) > 2
+    assert (contrib <= 0).any() and any(counted[n] in texts for n in counted)
 
 
 def test_the_bridge_experience_counts_every_labelled_anchor(planted_table) -> None:

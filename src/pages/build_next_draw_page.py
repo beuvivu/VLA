@@ -477,29 +477,31 @@ def conditional_reference(data_dir: Path, last: str) -> str:
     frame = pd.read_csv(path, dtype={"special_str": str, "number_str": str})
     if frame.empty:
         return ""
-    frame = frame.sort_values(["p_value", "number_str"], kind="stable").head(5)
+    frame = frame.sort_values(["p_value", "hits", "number_str"], ascending=[True, False, True],
+                              kind="stable").head(5)
     rows = "".join(
         f"<tr><td><b>{h(str(r.number_str))}</b></td><td>{ui.count(r.hits)}/{ui.count(r.trials)}"
-        f" · {ui.pct(float(r.p_raw), 1)}</td><td>{ui.pct(float(r.p_eb), 1)}</td>"
-        f"<td>{ui.p_value(float(r.q_value_fdr))}</td></tr>"
+        f" · {ui.pct(float(r.p_raw), 1)}</td><td>{ui.pct(float(r.baseline), 1)}</td>"
+        f"<td>{ui.pct(float(r.p_eb), 1)}</td><td>{ui.p_value(float(r.q_value_fdr))}</td></tr>"
         for r in frame.itertuples()
     )
     special = str(manifest.get("current_special_2d", ""))
     flagged = int(manifest.get("fdr_05_count", 0))
     verdict = (
-        "Không ô nào trong 10 000 ô của bảng có q < 0,05: tỉ lệ thô đầu bảng nằm trong dao động của kỳ quay "
-        "công bằng." if flagged == 0 else f"{flagged} ô trong bảng có q < 0,05."
+        f"Không ô nào trong {ui.count(manifest.get('rows', 0))} ô của bảng có q < 0,05: tỉ lệ thô đầu bảng nằm trong "
+        "dao động của kỳ quay công bằng." if flagged == 0 else f"{flagged} ô trong bảng có q < 0,05."
     )
-    base = float(frame["baseline"].iloc[0])
     return (
         f'<article class="app-hub-card" id="app-next-conditional" data-list="conditional">'
         f"<header><h4>LOTO hôm sau khi Đặc Biệt về {h(special)}</h4>"
         f"{ui.link('research-lab.html', 'Phòng nghiên cứu')}</header>"
         f'<p class="app-hub-rule">Các kỳ trong lịch sử ngay sau ngày Đặc Biệt có hai số cuối {h(special)}. '
-        f"Nền {ui.pct(base, 1)}; cột «Sau co» kéo tỉ lệ thô về nền theo cỡ mẫu.</p>"
+        "«Nền» là tỉ lệ có về của chính số ấy sau mọi Đặc Biệt. «Sau co» kéo tỉ lệ thô về nền; khi chưa ô nào của "
+        "cả bảng qua hiệu chỉnh đa kiểm thì nó bằng nền.</p>"
         f'<div class="app-hub-table-wrap" tabindex="0" role="region" aria-label="LOTO hôm sau">'
         f'<table class="app-hub-table"><thead><tr><th scope="col">Số</th><th scope="col">Có về / số kỳ</th>'
-        f'<th scope="col">Sau co</th><th scope="col">q</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        f'<th scope="col">Nền</th><th scope="col">Sau co</th><th scope="col">q</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
         f'<p class="app-hub-note" data-evidence-split>{h(verdict)}</p></article>'
     )
 

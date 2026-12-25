@@ -120,7 +120,7 @@ def test_regime_learns_two_different_strengths_for_two_window_lengths() -> None:
 
 def test_lag_learns_one_strength_per_lag_state_cell() -> None:
     h = _iid(500)
-    _, _, priors = nd._lag_kernel_current(h, lags=nd.LAGS, prior_strength=None)
+    _, priors = nd._lag_kernel_current(h, lags=nd.LAGS, prior_strength=None)
     assert len(priors) == 2 * len(nd.LAGS)
     assert len(set(priors)) > 1
 

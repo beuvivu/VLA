@@ -14,6 +14,7 @@ import pandas as pd
 from core.calendar_alignment import consecutive_next_pairs
 from ingest.lottery import Lottery
 from core.path_models import build_daily_targets
+from stats.conditional_matrices import cell_evidence
 
 
 @dataclass(frozen=True)
@@ -118,6 +119,8 @@ def compute_markov_for_loto(df_2d: pd.DataFrame, alpha: float = 1.0, beta: float
 
     p11 = (prev1_curr1 + alpha) / (prev1_total + alpha + beta)
     p01 = (prev0_curr1 + alpha) / (prev0_total + alpha + beta)
+    baseline = curr_hit.mean(axis=0)
+    evidence = cell_evidence(prev1_curr1, prev1_total, baseline)
 
     df = pd.DataFrame(
         {
@@ -130,10 +133,15 @@ def compute_markov_for_loto(df_2d: pd.DataFrame, alpha: float = 1.0, beta: float
             "prev0_curr1": prev0_curr1,
             "p_hit_given_miss": p01,
             "lift": p11 / np.maximum(p01, 1e-9),
+            "baseline_rate": baseline,
+            "posterior_rate": evidence.posterior,
+            "p_value": evidence.p_value,
+            "q_value_fdr": evidence.q_value,
         }
-    ).sort_values(["lift", "p_hit_given_hit"], ascending=[False, False])
-
-    return df.reset_index(drop=True)
+    )
+    return df.sort_values(
+        ["p_value", "prev1_curr1", "number"], ascending=[True, False, True], ignore_index=True, kind="stable"
+    )
 
 
 def main() -> None:

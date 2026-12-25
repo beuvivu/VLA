@@ -25,6 +25,7 @@ from ensemble.hierarchical_pooling import (
 from ensemble.ensemble_utils import normalize_distribution
 from ensemble.opinion_pool import SIGNIFICANCE_SIGMAS
 from ingest.lottery import Lottery
+from stats.conditional_matrices import TABLE_COLUMNS, evidence_table
 
 Mode = Literal["loto", "de"]
 LAGS = (1, 2, 3, 7, 14, 28)
@@ -192,16 +193,36 @@ def _gap_hazard_current(
     return _clip_prob(prob), next_gap, reliability, table, float(prior_strength)
 
 
+def lag_dependency_table(hit: np.ndarray, lags: tuple[int, ...] = LAGS) -> pd.DataFrame:
+    h = np.asarray(hit) > 0
+    labels, counts, trials, baseline = [], [], [], []
+    for lag in lags:
+        if len(h) <= lag:
+            continue
+        before, after = h[:-lag], h[lag:]
+        for state in (0, 1):
+            mask = before == bool(state)
+            labels.append(pd.DataFrame({"number": np.arange(100), "lag": lag, "state": state}))
+            counts.append((mask & after).sum(axis=0))
+            trials.append(mask.sum(axis=0))
+            baseline.append(after.mean(axis=0))
+    if not labels:
+        return pd.DataFrame(columns=["number", "lag", "state", *TABLE_COLUMNS])
+    return evidence_table(
+        pd.concat(labels, ignore_index=True),
+        np.concatenate(counts), np.concatenate(trials), np.concatenate(baseline),
+    )
+
+
 def _lag_kernel_current(
     hit: np.ndarray, *, lags: tuple[int, ...], prior_strength: float | None,
     baseline_prior: float | None = LEARN_BASELINE_PRIOR,
-) -> tuple[np.ndarray, pd.DataFrame, list[float]]:
+) -> tuple[np.ndarray, list[float]]:
     h = np.asarray(hit, dtype=np.int8)
     base = _baseline(h, prior_strength=baseline_prior)
     weighted = np.zeros(100, dtype=np.float64)
     weight_sum = np.zeros(100, dtype=np.float64)
     learned_priors: list[float] = []
-    rows: list[dict[str, float | int]] = []
 
     for lag in lags:
         if len(h) <= lag:
@@ -226,25 +247,12 @@ def _lag_kernel_current(
             weighted[active] += post[active] * lag_weight[active]
             weight_sum[active] += lag_weight[active]
 
-            for j in range(100):
-                rows.append(
-                    {
-                        "number": j,
-                        "lag": lag,
-                        "state": state,
-                        "trials": float(trials[j]),
-                        "hits": float(hits[j]),
-                        "posterior_prob": float(post[j]),
-                        "lift_vs_baseline": float(post[j] / max(base[j], 1e-9)),
-                    }
-                )
-
     prob = np.where(
         weight_sum > 0,
         weighted / np.maximum(weight_sum, 1e-12),
         base,
     )
-    return _clip_prob(prob), pd.DataFrame(rows), learned_priors
+    return _clip_prob(prob), learned_priors
 
 
 def _regime_current(
@@ -407,7 +415,7 @@ def build_dynamics_signal(
     hazard, next_gap, hazard_rel, hazard_table, hazard_prior = _gap_hazard_current(
         h, max_gap=max_gap, prior_strength=hazard_prior
     )
-    lag_prob, lag_table, lag_priors = _lag_kernel_current(
+    lag_prob, lag_priors = _lag_kernel_current(
         h, lags=LAGS, prior_strength=lag_prior
     )
     (
@@ -517,7 +525,7 @@ def build_dynamics_signal(
         transition_prob=trans_df,
         transition_lift=lift_df,
         cooccurrence_phi=phi_df,
-        lag_dependency=lag_table,
+        lag_dependency=lag_dependency_table(h),
         diagnostics=diagnostics,
     )
 

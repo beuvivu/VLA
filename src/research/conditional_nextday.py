@@ -9,15 +9,15 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
-from ensemble.hierarchical_pooling import fit_shrinkage_to_prior_rows
 from ingest.lottery import Lottery
 from core.path_models import build_daily_targets
-from stats.statistical_corrections import benjamini_hochberg as bh_fdr
+from stats.conditional_matrices import cell_evidence
+from stats.conditional_reading import FDR_LEVEL
 
 
 LEARN_CONDITIONAL_PRIOR: float | None = None
+EVIDENCE_ORDER = {"p_value": True, "hits": False, "number": True}
 
 
 def compute_loto_nextday_given_special(
@@ -73,14 +73,8 @@ def compute_loto_nextday_given_special(
         return pd.DataFrame(columns=columns)
 
     baseline = global_hits.astype(float) / float(eligible_pairs)
-    if prior_strength is None:
-        row_prior = fit_shrinkage_to_prior_rows(
-            hits.astype(float), np.maximum(trials, 1).astype(float), baseline
-        )
-    else:
-        row_prior = np.full(100, float(prior_strength))
+    evidence = cell_evidence(hits, trials[:, None], baseline[None, :], prior_strength=prior_strength)
     rows: list[dict[str, object]] = []
-    p_values: list[float] = []
     for s in range(100):
         tr = int(trials[s])
         if tr == 0:
@@ -89,15 +83,6 @@ def compute_loto_nextday_given_special(
             h = int(hits[s, x])
             p_raw = h / tr
             base = float(baseline[x])
-            k = float(row_prior[s])
-            p_eb = (h + k * base) / (tr + k)
-            if 0.0 < base < 1.0:
-                p_value = float(stats.binom.sf(h - 1, tr, base))
-            elif base <= 0.0:
-                p_value = 0.0 if h > 0 else 1.0
-            else:
-                p_value = 1.0
-            p_values.append(p_value)
             rows.append(
                 {
                     "special": s,
@@ -108,28 +93,30 @@ def compute_loto_nextday_given_special(
                     "hits": h,
                     "p": p_raw,
                     "p_raw": p_raw,
-                    "p_eb": float(p_eb),
+                    "p_eb": float(evidence.posterior[s, x]),
                     "baseline": base,
                     "effect_raw": float(p_raw - base),
                     "lift_raw": float(p_raw / base) if base > 0 else None,
-                    "prior_strength": k,
-                    "p_value": p_value,
+                    "prior_strength": evidence.prior_strength,
+                    "p_value": float(evidence.p_value[s, x]),
+                    "q_value_fdr": float(evidence.q_value[s, x]),
                 }
             )
 
     out = pd.DataFrame(rows)
     if out.empty:
         return pd.DataFrame(columns=columns)
-    out["q_value_fdr"] = bh_fdr(np.asarray(p_values, dtype=float))
-    out["fdr_05"] = out["q_value_fdr"] <= 0.05
+    out["fdr_05"] = out["q_value_fdr"] < FDR_LEVEL
     return out[columns]
 
 
+def by_evidence(rows: pd.DataFrame, *first: str) -> pd.DataFrame:
+    return rows.sort_values([*first, *EVIDENCE_ORDER], ascending=[True] * len(first) + [*EVIDENCE_ORDER.values()],
+                            kind="stable")
+
+
 def current_special_rows(long_df: pd.DataFrame, current_special: int, top: int) -> pd.DataFrame:
-    rows = long_df[long_df["special"] == current_special]
-    return rows.sort_values(["p_eb", "q_value_fdr", "hits"], ascending=[False, True, False]).head(
-        max(1, int(top))
-    )
+    return by_evidence(long_df[long_df["special"] == current_special]).head(max(1, int(top)))
 
 
 LONG_TABLE = "loto_nextday_given_special_long.csv"
@@ -152,10 +139,7 @@ def write_tables(
 
     top_n = max(1, int(top))
     top_df = (
-        long_df.sort_values(
-            ["special", "p_eb", "q_value_fdr", "hits"],
-            ascending=[True, False, True, False],
-        )
+        by_evidence(long_df, "special")
         .groupby("special", sort=True)
         .head(top_n)
         .reset_index(drop=True)
@@ -176,9 +160,7 @@ def write_tables(
         "observed_special_states": int(long_df["special"].nunique()) if not long_df.empty else 0,
         "fdr_05_count": int(long_df["fdr_05"].sum()) if not long_df.empty else 0,
         "prior_strength_learned": prior_learned,
-        "prior_strength_median": (
-            float(long_df["prior_strength"].median()) if not long_df.empty else None
-        ),
+        "prior_strength": float(long_df["prior_strength"].iloc[0]) if not long_df.empty else None,
         "note": "Conditional historical matrix only; it does not alter production prediction weights.",
     }
     manifest_path = out_dir / "manifest.json"

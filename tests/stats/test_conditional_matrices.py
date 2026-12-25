@@ -96,6 +96,54 @@ def test_a_fair_history_puts_no_cell_above_its_baseline() -> None:
         assert table["q_value_fdr"].min() > 0.05
 
 
+def _special_after_special(seed: int, plant: tuple[int, int] | None = None) -> tuple[np.ndarray, ...]:
+    rng = np.random.default_rng(seed)
+    drawn = rng.integers(0, 100, 1500)
+    if plant is not None:
+        for t in np.flatnonzero(drawn[:-1] == plant[0]):
+            drawn[t + 1] = plant[1]
+    hit = np.zeros((1500, 100))
+    hit[np.arange(1500), drawn] = 1
+    trials, base = hit[:-1].sum(axis=0)[:, None], hit[1:].mean(axis=0)[None, :]
+    return tuple(np.array(a) for a in np.broadcast_arrays(hit[:-1].T @ hit[1:], trials, base))
+
+
+def test_every_estimate_stays_at_the_base_until_a_cell_passes_fdr() -> None:
+    from ensemble.hierarchical_pooling import MAX_PRIOR_STRENGTH, fit_shrinkage_to_prior
+    from stats.conditional_matrices import cell_evidence
+
+    held_back = 0
+    for seed in range(40):
+        counts, trials, base = _special_after_special(seed)
+        evidence = cell_evidence(counts, trials, base)
+        if np.nanmin(evidence.q_value) < 0.05:
+            continue
+        held_back += fit_shrinkage_to_prior(counts, trials, base) < 10_000
+        assert evidence.prior_strength == MAX_PRIOR_STRENGTH
+        np.testing.assert_array_equal(evidence.posterior, base)
+    assert held_back >= 5
+
+
+def test_a_proven_cell_lets_the_estimates_leave_the_base() -> None:
+    from ensemble.hierarchical_pooling import fit_shrinkage_to_prior
+    from stats.conditional_matrices import cell_evidence
+
+    counts, trials, base = _special_after_special(3, plant=(42, 96))
+    evidence = cell_evidence(counts, trials, base)
+    assert np.nanargmin(evidence.p_value) == 42 * 100 + 96 and evidence.q_value[42, 96] < 0.05
+    assert evidence.prior_strength == fit_shrinkage_to_prior(counts, trials, base) < 1000
+    assert base[42, 96] * 1.5 < evidence.posterior[42, 96] < counts[42, 96] / trials[42, 96]
+
+
+def test_a_forced_strength_is_used_as_given() -> None:
+    from stats.conditional_matrices import cell_evidence
+
+    evidence = cell_evidence(np.array([3.0, 0.0]), np.array([10.0, 0.0]), np.array([0.2, 0.2]), prior_strength=5.0)
+    assert evidence.prior_strength == 5.0
+    assert evidence.posterior[0] == pytest.approx((3 + 5 * 0.2) / 15)
+    assert np.isnan([evidence.posterior[1], evidence.p_value[1], evidence.q_value[1]]).all()
+
+
 def test_a_planted_dependence_ranks_first_and_passes_fdr() -> None:
     raw, sparse = _fair_frames(plant=(42, 96))
     de_loto = build_conditional_tables(raw, sparse, top=500)[0]
@@ -147,7 +195,8 @@ def test_the_reading_note_is_derived_from_the_table() -> None:
 
     fair = build_conditional_tables(*_fair_frames(), top=500)[0]
     planted = build_conditional_tables(*_fair_frames(plant=(42, 96)), top=500)[0]
-    assert "Không ô nào lệch khỏi mức nền" in reading_note(fair)
+    assert "Không ô nào lệch khỏi mức nền" in reading_note(fair) and "sau co bằng mức nền" in reading_note(fair)
+    assert "trên 100 × 100 ô (q" in reading_note(fair) and "trên 1200 ô (q" in reading_note(fair, "1200 ô")
     assert reading_note(planted).startswith("Xếp theo p tăng dần") and " 1 ô lệch khỏi mức nền" in reading_note(planted)
     assert "ngang" not in reading_note(planted).lower()
     assert "ít nhất 1 ô" in reading_note(planted.head(1))

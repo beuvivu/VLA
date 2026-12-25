@@ -144,12 +144,15 @@ Từ 15-10-2026 năm con trên trang là DỰ BÁO KỲ SAU của mô hình Lô 
 yêu cầu "dựa trên dữ liệu và kinh nghiệm cầu kèo, không phải thống kê hôm nay": đặc trưng cầu kèo của
 `cau_keo_ml` (trừ 6 đặc trưng định danh/lịch), số cầu hai nháy (≥ 2 kỳ) và cầu LOTO (≥ 3 kỳ) đang chạy báo
 con ấy — đếm khớp `bridge_rules.find` —, và dữ liệu nhiều nháy; logistic, C chọn bằng thẩm định trong theo
-thời gian, walk-forward học lại mỗi 250 kỳ, xác suất in ra hiệu chỉnh Platt CHỈ trên lượt chọn ngoài mẫu
-của các khối trước; lý do mỗi con = đóng góp dương lớn nhất. Năm con công bố do mô hình CỦA KHỐI đang chạy
+thời gian, walk-forward học lại mỗi 250 kỳ, xác suất thô hiệu chỉnh Platt CHỈ trên lượt chọn ngoài mẫu
+của các khối trước; lý do mỗi con = đóng góp dương lớn nhất. Từ 25-12-2026 xác suất IN RA đi qua luật tin chung
+(`multi_hit_forecast.measure_trust`, `model_trust` trên 365 kỳ đã chấm, dưới 60 kỳ thì 0): số thô kém nền
+−0,00088 nat mỗi kỳ trên 3 880 kỳ (z = −2,05) mà vẫn in tới 1,24 lần nền; 323 lượt cao hơn nền từ 5% hứa 10,5 lượt trúng,
+thực tế 5 (`documentation/qa/2026-12-25-do-tin-lo-vip.md`). Năm con công bố do mô hình CỦA KHỐI đang chạy
 chọn (`WalkForward.forecast`) — đừng học lại trên mọi kỳ để công bố: phần tiến cứu sẽ chấm năm con khác năm
 con người đọc đã thấy. Kỳ được dự báo bỏ qua `known_non_draw_days` (`next_draw_date`), và đặc trưng thứ/tháng/
 năm của kỳ ấy tính theo đúng ngày quay (`build_cau_keo_feature_frame(next_date=...)`). Đo đến 15-10-2026: 2,99% so với 2,92% chọn bừa
-(z = +0,58), xác suất đã in TB 2,86%; kinh nghiệm cầu hai nháy ngang mức chung (0 cầu 2,94%, 1–4 cầu
+(z = +0,58), xác suất thô TB 2,86%; kinh nghiệm cầu hai nháy ngang mức chung (0 cầu 2,94%, 1–4 cầu
 2,82%, 5+ cầu 3,95% trên 481 lần) — trang in các số ấy TỪ phép đo, đừng viết "tỉ lệ cao"
 (`documentation/research/2026-10-15-lo-vip-cau-keo.md`, `tests/forecast/test_multi_hit_forecast.py`). Đã nghỉ: bộ
 lọc VIP (chỉ số phân tán đẩy con gan lên đầu — con 32 đứng đầu mười kỳ khi gan 10 → 19 kỳ) và luật lô rơi
@@ -157,7 +160,7 @@ lọc VIP (chỉ số phân tán đẩy con gan lên đầu — con 32 đứng �
 Thước theo KỲ (31-10-2026): kỳ "đạt" khi ít nhất một trong năm con về ≥ 2 nháy. Quay công bằng thì MỌI cách
 chọn 5 con chỉ đạt `multi_hit_vip.any_multi_chance(5)` = 14,11% số kỳ (khoảng 1 kỳ trong 7), và 2,1% số kỳ không con
 nào về ≥ 2 nháy; trang in số kỳ đạt của mô hình, của chọn bừa cùng kỳ (`random_any_hit`) và mức ấy TỪ `vip.json`
-(`MEASURE_VERSION` 10). "Đa số kỳ trượt" là bản chất phép chọn: mô hình gần như hằng số (C mạnh nhất ở 12/16 khối,
+(`MEASURE_VERSION` 11 từ 25-12-2026: thêm `trust`, `raw_probability`, `raw_predicted`). "Đa số kỳ trượt" là bản chất phép chọn: mô hình gần như hằng số (C mạnh nhất ở 12/16 khối,
 lợi log-loss ±3·10⁻⁵) và ngang chọn bừa cả theo lượt lẫn theo kỳ — đừng "sửa" bằng mô hình phức tạp hơn khi chưa qua
 `scripts/research/benchmark_probability_models.py` (`documentation/research/2026-10-31-kiem-toan-lo-vip-nhieu-nhay.md`,
 `scripts/research/audit_multi_hit_vip.py`).

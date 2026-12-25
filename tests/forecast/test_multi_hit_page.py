@@ -15,6 +15,7 @@ from forecast import multi_hit_forecast as mf
 from forecast import multi_hit_pairs as pairs
 from forecast import multi_hit_report as report
 from forecast import multi_hit_vip as m
+from ml.ml_train import model_trust
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "forecast" / "multi_hit"
@@ -496,6 +497,8 @@ def test_the_filter_status_follows_the_history_prefix() -> None:
     assert report.vip_status(vip, fixed, labels) == "invalid"
     assert report.vip_status(vip, draws[:79], labels[:79]) == "invalid"
     assert report.vip_status({**vip, "version": report.MEASURE_VERSION - 1}, draws[:80], labels[:80]) == "invalid"
+    written_before_the_trust_rule = {**vip, "version": 10}
+    assert report.vip_status(written_before_the_trust_rule, draws[:80], labels[:80]) == "invalid"
     assert report.vip_status(None, draws, labels) == "invalid"
 
 
@@ -658,6 +661,75 @@ def test_the_picks_strip_lists_the_measured_top_k(planted_vip) -> None:
     assert probs == [[page._pct(p["probability"])] for p in planted_vip["picks"]]
 
 
+def test_the_report_carries_the_trust_of_the_next_forecast(planted_vip, fair_vip) -> None:
+    for vip, planted in ((planted_vip, PLANTED), (fair_vip, ())):
+        wf = _walk(_mock(150, seed=2026, planted=planted))
+        trust, base = vip["trust"], vip["base_theory"]
+        assert trust == {"value": wf.forecast.trust.value, "draws": len(wf.rows), "window": SMALL.trust_draws,
+                         "minimum": SMALL.min_trust_draws, "logloss_skill": wf.forecast.trust.logloss_skill,
+                         "brier_skill": wf.forecast.trust.brier_skill}
+        assert trust["value"] == model_trust(trust["logloss_skill"], trust["brier_skill"])
+        for pick, raw in zip(vip["picks"], wf.forecast.raw, strict=True):
+            assert pick["raw_probability"] == float(raw)
+            assert pick["probability"] == pytest.approx(
+                trust["value"] * raw + (1 - trust["value"]) * base, abs=1e-15)
+        assert vip["backtest"]["raw_predicted"] == pytest.approx(float(wf.raw.mean()))
+    assert planted_vip["trust"]["value"] == 1.0
+
+
+def _with_trust(vip: dict, value: float, draws: int = 365, skill: float = -0.003) -> dict:
+    out = copy.deepcopy(vip)
+    out["trust"].update(value=value, draws=draws, window=365, minimum=60, logloss_skill=skill, brier_skill=skill + 0.001)
+    for pick in out["picks"]:
+        pick["probability"] = value * pick["raw_probability"] + (1 - value) * out["base_theory"]
+    return out
+
+
+@pytest.mark.parametrize(("value", "draws", "skill", "said"), [
+    (0.0, 40, -0.003, "Cả 5 con cùng in 2,97%, đúng mức nền khi chọn bừa một con: mới có 40 kỳ đã chấm, cần ít "
+                      "nhất 60 kỳ mới đo được độ tin của mô hình."),
+    (0.0, 365, -0.003, "Cả 5 con cùng in 2,97%, đúng mức nền khi chọn bừa một con. Trên 365 kỳ đã chấm gần nhất, "
+                       "xác suất thô của mô hình không sát kết quả hơn mức nền, nên độ tin của nó bằng 0."),
+    (0.35, 365, 0.0175, "Xác suất in cạnh mỗi con gồm 35,0% xác suất thô của mô hình, phần còn lại là mức nền 2,97%: "
+                        "trên 365 kỳ đã chấm gần nhất, xác suất thô sát kết quả hơn mức nền 1,8%."),
+    (0.0004, 365, 0.00002, "gồm < 0,1% xác suất thô"),
+    (1.0, 365, 0.083, "Xác suất in cạnh mỗi con là xác suất thô của mô hình: trên 365 kỳ đã chấm gần nhất, nó sát "
+                      "kết quả hơn mức nền 2,97% là 8,3%, đủ để tin hoàn toàn."),
+])
+def test_the_page_says_how_far_it_trusts_the_model(fair_vip, value, draws, skill, said) -> None:
+    changed = _with_trust(fair_vip, value, draws, skill)
+    lines = _soup(changed, None).select("#app-vip-picks .app-vip-trust")
+    assert len(lines) == 1 and said in lines[0].get_text(" ", strip=True)
+
+
+@pytest.mark.parametrize(("value", "draws"), [(0.0, 40), (0.0, 365), (0.35, 365), (1.0, 365)])
+def test_each_pick_opens_the_sum_behind_its_own_rate(fair_vip, value, draws) -> None:
+    changed = _with_trust(fair_vip, value, draws, 0.0175 if value else -0.003)
+    changed["picks"][0]["reasons"] = ["4 cầu hai nháy đang chạy"]
+    changed["picks"][1]["reasons"] = []
+    soup = _soup(changed, None)
+    entries = json.loads(soup.select_one("#app-vip-picks [data-app-evidence-values]").string)
+    items = soup.select("#app-vip-picks .app-vip-strip li")
+    assert len(items) == len(changed["picks"]) == len(entries)
+    for li, pick in zip(items, changed["picks"], strict=True):
+        ids = {el["data-evidence"] for el in li.select("b, small")}
+        assert len(ids) == 1 and len(li.select("[data-evidence]")) == 2
+        entry = entries[ids.pop()]
+        trace = entry["reasoningTrace"]
+        assert entry["title"].startswith(f"Số {pick['number']} ·") and trace["confidenceScore"] == value
+        own, flat = {0.0: ("0", "1"), 0.35: ("0,350", "0,650"), 1.0: ("1", "0")}[value]
+        assert (f"= {own} × {page._pct(pick['raw_probability'])} + {flat} × "
+                f"{page._pct(changed['base_theory'])} = {page._pct(pick['probability'])}.") in trace["steps"][2]
+        measured = trace["steps"][1]
+        assert ("dưới mức tối thiểu 60 kỳ" in measured) is (draws < 60)
+        if draws >= 60:
+            assert measured.startswith(f"Độ tin = {own}, đo trên 365 kỳ")
+            assert ("xác suất thô tốt hơn 1,75% theo log-loss và tốt hơn 1,85% theo Brier" if value else
+                    "xác suất thô kém hơn 0,30% theo log-loss và kém hơn 0,20% theo Brier") in measured
+    assert "4 cầu hai nháy đang chạy" in entries[f"vip-{changed['picks'][0]['number']}"]["reasoningTrace"]["steps"][3]
+    assert len(entries[f"vip-{changed['picks'][1]['number']}"]["reasoningTrace"]["steps"]) == 3
+
+
 def test_the_card_names_the_draw_it_forecasts(planted_vip) -> None:
     history = _mock(150, seed=2026, planted=PLANTED)
     last = m.draws_from_frame(history[1])[1][-1]
@@ -689,13 +761,16 @@ def test_the_bridge_experience_line_prints_the_counted_rates(fair_vip) -> None:
 
 def test_the_conclusion_sets_the_printed_rate_beside_the_real_one(planted_vip) -> None:
     changed = copy.deepcopy(planted_vip)
-    changed["backtest"]["predicted"] = 0.0777
+    changed["backtest"].update(predicted=0.0777, raw_predicted=0.0555)
     soup = _soup(changed, None)
-    assert "trung bình 7,77%" in soup.select_one("#app-lab-conclusion p").get_text()
-    tiles = {t.select_one(".ui-kpi-label").get_text(strip=True): t.select_one(".ui-kpi-value").get_text(strip=True)
-             for t in soup.select("#app-lab-conclusion .ui-kpi")}
-    assert tiles["Xác suất đã in · trung bình"] == "7,77%"
-    assert tiles["Lô VIP · hồi cứu"] == page._pct(changed["backtest"]["rate"])
+    text = soup.select_one("#app-lab-conclusion p").get_text()
+    assert "xác suất trung bình 7,77%, xác suất thô của mô hình trung bình 5,55%" in text
+    cards = {t.select_one(".ui-kpi-label").get_text(strip=True): t for t in soup.select("#app-lab-conclusion .ui-kpi")}
+    ours = cards["Xác suất theo luật tin · trung bình"]
+    assert ours.select_one(".ui-kpi-value").get_text(strip=True) == "7,77%"
+    assert "xác suất thô của mô hình: 5,55%" in ours.select_one(".ui-kpi-sub").get_text()
+    assert cards["Lô VIP · hồi cứu"].select_one(".ui-kpi-value").get_text(strip=True) == page._pct(
+        changed["backtest"]["rate"])
 
 
 def test_every_strategy_of_the_benchmark_has_a_reader_facing_label(bench) -> None:
@@ -724,6 +799,16 @@ def test_the_evidence_drawer_describes_the_methods_the_page_uses() -> None:
     assert "kỳ sau" in picks and "kinh nghiệm cầu kèo" in picks
     assert "số cầu hai nháy và cầu LOTO đang chạy" in picks and "Kinh nghiệm cầu hai nháy =" in picks
     assert "VIP Score" not in picks and "Nhóm = số nháy" not in picks
+    assert "Xác suất in ra = độ tin × xác suất thô + (1 − độ tin) × mức nền" in picks
+
+
+def test_the_method_states_the_trust_rule_with_its_own_numbers(fair_vip) -> None:
+    changed = _with_trust(fair_vip, 0.0)
+    changed["trust"].update(window=321, minimum=45)
+    text = _soup(changed, None).select_one("#app-vip-method").get_text(" ", strip=True)
+    assert "Xác suất in cạnh mỗi con = độ tin × xác suất thô + (1 − độ tin) × mức nền 2,97%" in text
+    assert "đo trên 321 kỳ đã chấm gần nhất" in text and "dưới 45 kỳ đã chấm thì bằng 0" in text
+    assert "xác suất chuyển" not in text
 
 
 def test_every_evidence_section_names_a_card_the_page_has(fair_vip, bench) -> None:
@@ -916,3 +1001,18 @@ def test_the_published_page_agrees_with_the_published_measurement() -> None:
     assert _strip(soup, "app-vip-picks") == [p["number"] for p in vip["picks"]]
     assert _strip(soup, "app-vip-pairs") == [" · ".join(p["pair"]) for p in vip["pairs"]["picks"]]
     assert soup.select_one(".app-vip-pair-verdict")["data-verdict"] == page.pair_verdict(vip["pairs"])
+    assert soup.select_one(".app-vip-trust").get_text(strip=True) == BeautifulSoup(
+        page.trust_line(vip), "html.parser").get_text(strip=True)
+
+
+def test_the_published_rates_follow_the_trust_rule() -> None:
+    vip = json.loads((DATA / "vip.json").read_text(encoding="utf-8"))
+    trust, base = vip["trust"], vip["base_theory"]
+    default = mf.ForecastConfig()
+    assert (trust["window"], trust["minimum"]) == (default.trust_draws, default.min_trust_draws) == (365, 60)
+    assert trust["draws"] == min(trust["window"], vip["backtest"]["draws"]) == 365
+    assert trust["value"] == model_trust(trust["logloss_skill"], trust["brier_skill"])
+    assert len(vip["picks"]) == 5
+    for pick in vip["picks"]:
+        assert pick["probability"] == pytest.approx(
+            trust["value"] * pick["raw_probability"] + (1 - trust["value"]) * base, abs=1e-12)

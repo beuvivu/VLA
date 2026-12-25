@@ -354,28 +354,33 @@ def _bong_bridge_table(df: pd.DataFrame, top: int = 10) -> str:
     return "".join(rows)
 
 
+CONDITIONAL_HEAD = ["Số", "Có về / số kỳ", "Tỉ lệ thô", "Nền", "Sau co", "p", "q"]
+
+
 def _conditional_table(df: pd.DataFrame, current_special: str, top: int = 10) -> str:
+    def empty(text: str) -> str:
+        return f'<tr><td colspan="{len(CONDITIONAL_HEAD)}">{text}</td></tr>'
+
     if df.empty:
-        return '<tr><td colspan="6">Chưa có dữ liệu</td></tr>'
+        return empty("Chưa có dữ liệu")
     try:
         state = int(current_special)
     except (TypeError, ValueError, OverflowError):
-        return '<tr><td colspan="6">Chưa có trạng thái Đặc Biệt hiện tại</td></tr>'
+        return empty("Chưa có trạng thái Đặc Biệt hiện tại")
     view = df[df["special"].astype(int) == state].copy()
     if view.empty:
-        return '<tr><td colspan="6">Chưa đủ lịch sử cho trạng thái này</td></tr>'
-    view = view.sort_values(["p_eb", "q_value_fdr", "hits"], ascending=[False, True, False]).head(
-        top
-    )
+        return empty("Chưa đủ lịch sử cho trạng thái này")
+    view = view.sort_values(["p_value", "hits", "number"], ascending=[True, False, True], kind="stable").head(top)
     rows = []
     for _, r in view.iterrows():
         rows.append(
             "<tr>"
             f"<td>{html.escape(lottery_code(r.get('number')))}</td>"
-            f"<td>{int(r.get('trials', 0))}</td>"
-            f"<td>{int(r.get('hits', 0))}</td>"
+            f"<td>{int(r.get('hits', 0))}/{int(r.get('trials', 0))}</td>"
             f"<td>{_fmt(r.get('p_raw'), 4)}</td>"
+            f"<td>{_fmt(r.get('baseline'), 4)}</td>"
             f"<td>{_fmt(r.get('p_eb'), 4)}</td>"
+            f"<td>{_fmt(r.get('p_value'), 4)}</td>"
             f"<td>{_fmt(r.get('q_value_fdr'), 4)}</td>"
             "</tr>"
         )
@@ -451,9 +456,11 @@ def build(data_dir: Path, docs_dir: Path) -> Path:
             ),
             _table(
                 f"Đặc Biệt {html.escape(current_special or chr(8212))} → LOTO ngày kế",
-                "Ma trận có điều kiện chỉ dùng cặp ngày lịch liên tiếp; pEB được co về xác suất nền biên và q là BH-FDR.",
-                ["Số", "Cỡ mẫu", "Số lần trúng", "p thô", "p EB", "q"],
-                "ui-r2 ui-r3 ui-r4 ui-r5 ui-r6",
+                "Chỉ dùng cặp ngày lịch liên tiếp, xếp theo p tăng dần. «Nền» là tỉ lệ có về của chính số ấy sau mọi "
+                "Đặc Biệt. «Sau co» kéo tỉ lệ thô về nền; khi chưa ô nào của cả bảng có q &lt; 0,05 thì nó bằng nền. "
+                "q là BH-FDR trên mọi ô của bảng.",
+                CONDITIONAL_HEAD,
+                "ui-r2 ui-r3 ui-r4 ui-r5 ui-r6 ui-r7",
                 _conditional_table(conditional, current_special),
             ),
             _table(
