@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-24T11:38:11Z",
-  "anchor_date": "2026-12-24",
+  "generated_at_utc": "2026-12-25T11:39:21Z",
+  "anchor_date": "2026-12-25",
   "modes": {
     "loto": {
       "mode": "loto",
@@ -9,7 +9,7 @@
       "hypotheses": 1458,
       "train_days": 2583,
       "validation_days": 861,
-      "holdout_days": 861,
+      "holdout_days": 862,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
       "minimum_lift_gate": 1.03,
@@ -32,7 +32,7 @@
       "hypotheses": 1458,
       "train_days": 2583,
       "validation_days": 861,
-      "holdout_days": 861,
+      "holdout_days": 862,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
       "minimum_lift_gate": 1.03,
