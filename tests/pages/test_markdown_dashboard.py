@@ -143,14 +143,16 @@ def test_the_pair_table_sets_the_top_pair_beside_what_fair_draws_give() -> None:
     import pandas as pd
 
     from core.xsmb_domain import pair_chance_maximum
+    from draw_law_helpers import BOTH
     from pages.build_markdown_dashboard_v3 import _loto_pairs
 
     mean, (low, high) = pair_chance_maximum(1000)
+    expected = 1000 * BOTH
     text = _loto_pairs(pd.DataFrame({"pair": ["12-68", "49-54", "10-13"], "count": [high, high + 1, low - 5]}), 1000)
     rows, note = _rows(text), text.splitlines()[0]
     assert [row[1] for row in rows] == ["**49-54**", "**12-68**", "**10-13**"]
     assert [row[4].split()[0] for row in rows] == ["Vượt", "Trong", "Trong"]
-    assert rows[0][2:4] == [f"{high + 1} kỳ", f"kỳ vọng 54.9 · {(high + 1) / 54.89:.2f}×"]
+    assert rows[0][2:4] == [f"{high + 1} kỳ", f"kỳ vọng {expected:.1f} · {(high + 1) / expected:.2f}×"]
     assert f"đúng 1000 kỳ thì cặp đứng đầu cùng về trung bình {mean:.0f} kỳ, 90% số lần trong khoảng {low}–{high}" in note
     assert "mỗi kỳ chỉ có một số" in note
     assert _loto_pairs(pd.DataFrame(), 1000) == _loto_pairs(pd.DataFrame({"pair": ["1"], "count": [2]}), 0) == "_Chưa có dữ liệu._"
