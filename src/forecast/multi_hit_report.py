@@ -21,7 +21,7 @@ from forecast.multi_hit_vip import (any_multi_chance, base_rate, counts_matrix, 
 OUT_DIR = "forecast/multi_hit"
 VIP_FILE = "vip.json"
 BENCHMARK_FILE = "benchmark.json"
-MEASURE_VERSION = 10
+MEASURE_VERSION = 11
 BENCHMARK_VERSION = 6
 POWER_SEEDS = tuple(range(7, 27))
 POWER_REQUIRED = 0.8
@@ -130,16 +130,15 @@ def vip_section(raw: pd.DataFrame, two: pd.DataFrame, *, cfg: forecast.ForecastC
         })
     fc = wf.forecast
     model = fc.model
-    last = len(table.anchors) - 1
-    special = int(table.special[table.anchors[last]])
     picks = []
-    for i, prob in zip(fc.picks, fc.printed, strict=True):
+    for i, prob, raw_prob in zip(fc.picks, fc.printed, fc.raw, strict=True):
         picks.append({
             "number": f"{i:02d}",
             "probability": float(prob),
+            "raw_probability": float(raw_prob),
             "x_base": float(prob) / base,
             "confidence": number_confidence(level, float(prob), base),
-            "reasons": forecast.reasons(model, table.X[last, i], int(i), special),
+            "reasons": forecast.reasons(model, table, int(i)),
         })
     return {
         "version": MEASURE_VERSION,
@@ -155,6 +154,9 @@ def vip_section(raw: pd.DataFrame, two: pd.DataFrame, *, cfg: forecast.ForecastC
         "model": {"C": model.C, "inner_gain": model.inner_gain,
                   "blocks": [{"start_date": labels[int(table.anchors[b["start"]]) + 1], "C": b["C"],
                               "inner_gain": b["inner_gain"]} for b in wf.blocks]},
+        "trust": {"value": fc.trust.value, "draws": fc.trust.draws, "window": cfg.trust_draws,
+                  "minimum": cfg.min_trust_draws, "logloss_skill": fc.trust.logloss_skill,
+                  "brier_skill": fc.trust.brier_skill},
         "experience": forecast.bridge_experience(table),
         "backtest": {
             "first_date": str(dates[0]),
@@ -171,6 +173,7 @@ def vip_section(raw: pd.DataFrame, two: pd.DataFrame, *, cfg: forecast.ForecastC
             "z": z,
             "p_value": float(norm.sf(z)),
             "predicted": float(wf.printed.mean()),
+            "raw_predicted": float(wf.raw.mean()),
             "days_hit": int(day_hit.sum()),
             "day_rate": float(day_hit.mean()),
             "day_random_rate": float(day_random.mean()),

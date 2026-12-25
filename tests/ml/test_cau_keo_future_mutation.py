@@ -64,6 +64,31 @@ def _build(
 
 
 @pytest.mark.parametrize("mode", ["loto", "de"])
+def test_the_follow_up_counts_are_plain_counts_of_the_draws_before_the_anchor(
+    monkeypatch: pytest.MonkeyPatch,
+    mode: str,
+) -> None:
+    raw, two_digits = _history()
+    two_digits["special"] = 12 + 17 * (two_digits["special"] % 4)
+    raw["special"] = two_digits["special"]
+    frame = _build(monkeypatch, raw, two_digits, mode)
+    special = two_digits["special"].astype(int).tolist()
+    fields = [field for field, _width in FIELD_WIDTHS]
+    drawn = [{s} for s in special] if mode == "de" else [
+        {int(v) for v in row} for row in two_digits[fields].to_numpy()
+    ]
+    checked = 0
+    for anchor in (25, 60, 88):
+        rows = frame[pd.to_datetime(frame["anchor_date"]) == raw["date"][anchor]].set_index("number")
+        same = [t for t in range(anchor) if special[t] == special[anchor]]
+        assert (rows["prev_special"] == special[anchor]).all() and (rows["cond_de_trials"] == len(same)).all()
+        hits = [sum(n in drawn[t + 1] for t in same) for n in range(100)]
+        assert rows["cond_de_hits"].sort_index().tolist() == hits
+        checked += sum(hits)
+    assert checked > 0
+
+
+@pytest.mark.parametrize("mode", ["loto", "de"])
 def test_future_result_mutation_cannot_change_earlier_domain_features(
     monkeypatch: pytest.MonkeyPatch,
     mode: str,

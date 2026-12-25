@@ -94,6 +94,52 @@ def test_every_number_element_on_the_landing_page_can_still_be_opened() -> None:
     )
 
 
+def test_the_panel_receives_probabilities_between_zero_and_one(tmp_path: Path) -> None:
+    import pandas as pd
+
+    from pages.build_landing_page import _load_explain_map
+
+    out = tmp_path / "data" / "ai_ml"
+    out.mkdir(parents=True)
+    for mode, percent in (("de", ["0.9999", "1.0003"]), ("loto", ["23.7866", "24.1"])):
+        pd.DataFrame({"number_str": ["07", "31"], "ai_cau_score": ["12.5", "49.8"], "ai_prob_percent": percent,
+                      "primary_reason": "r", "ai_evidence": "e", "explain_text": "s"}).to_csv(
+            out / f"cau_number_explain_{mode}.csv", index=False)
+    pd.DataFrame({"number_str": ["31"], "rule_score": ["11.0668"], "lag_days": ["13"], "current_streak": ["0"],
+                  "path_line": "L13", "reason": "Cầu bền", "p_mean": ["0.0146"], "hits": ["28"],
+                  "trials": ["1980"]}).to_csv(out / "cau_position_evidence_de.csv", index=False)
+    explain = _load_explain_map(tmp_path)
+    assert {n: row["prob"] for n, row in explain["de"].items()} == {"07": 0.009999, "31": 0.010003}
+    assert {n: row["prob"] for n, row in explain["loto"].items()} == {"07": 0.237866, "31": 0.241}
+    assert explain["de"]["31"]["lines"] == [
+        {"lag": "13", "path_line": "L13", "streak": "0", "score": "11.1", "reason": "Cầu bền"}]
+
+
+def test_a_rate_is_never_read_as_a_percentage_by_its_size() -> None:
+    from pages.build_landing_page import _pct
+
+    assert [_pct(v) for v in (0.0, 0.0101, 0.2379, 1.0, 1.5)] == ["0.0%", "1.0%", "23.8%", "100.0%", "150.0%"]
+
+
+def test_the_bridge_tables_print_the_ratio_they_can_be_checked_against(tmp_path: Path) -> None:
+    import re
+
+    from bs4 import BeautifulSoup
+
+    build_landing_page(repo_root=ROOT, docs_dir=tmp_path)
+    tables = BeautifulSoup((tmp_path / "index.html").read_text(encoding="utf-8"), "html.parser").select(
+        ".basis-merged table")
+    assert len(tables) == 2
+    for table in tables:
+        rows = table.select("tbody tr")
+        assert rows
+        for row in rows:
+            hits, trials = map(int, row.select_one("td.col-hit_ratio").get_text(strip=True).split("/"))
+            assert row.select_one("td.col-hit_rate").get_text(strip=True) == f"{100 * hits / trials:.1f}%"
+            assert row.select_one("td.col-rule_kind").get_text(strip=True) in {"Đang chạy", "Ổn định"}
+            assert re.search(r"dự báo kỳ tới \d+,\d{2}%", row.select_one("td.col-reason").get_text(strip=True))
+
+
 def test_the_conditional_tables_print_the_baseline_and_fdr_beside_the_raw_rate() -> None:
     import pandas as pd
 

@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-24T11:38:10Z",
+  "generated_at_utc": "2026-12-25T04:45:14Z",
   "anchor_date": "2026-12-24",
   "current_special_2d": "56",
   "research_only": true,
   "rows": 10000,
   "observed_special_states": 100,
   "fdr_05_count": 0,
-  "prior_strength_learned": false,
-  "prior_strength_median": 60.0,
+  "prior_strength_learned": true,
+  "prior_strength": 1000000.0,
   "note": "Conditional historical matrix only; it does not alter production prediction weights."
 }

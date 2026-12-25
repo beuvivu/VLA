@@ -590,7 +590,7 @@ def test_hits_and_trials_are_merged_into_one_column() -> None:
 def test_probability_column_is_not_eight_decimal_places() -> None:
     soup = _soup(DOCS / "index.html")
     merged = soup.find(class_="basis-merged")
-    values = [td.get_text(strip=True) for td in merged.select("td.col-p_mean")]
+    values = [td.get_text(strip=True) for td in merged.select("td.col-hit_rate")]
     assert values, "không tìm thấy ô tỷ lệ nào"
     for v in values:
         assert v.endswith("%"), f"tỷ lệ phải ở dạng phần trăm, thấy {v!r}"

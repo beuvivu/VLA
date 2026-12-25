@@ -290,12 +290,12 @@ _BO_SO = (
     "Bộ số cộng lượt của mọi số trong bộ; mức chọn bừa = số kỳ × số giải được đếm mỗi kỳ × cỡ bộ ÷ 100. Bộ chưa về là "
     "số kỳ kể từ lần gần nhất một số bất kỳ của bộ về; số gan nhất là số có quãng chưa về dài nhất trong bộ."
 )
-_SOI_PATH = (
+_SOI_PATH_CO = (
     "Xác suất kỳ tới của một đường cầu = tỉ lệ trúng chung của mọi đường cầu + phần riêng của nó, "
     "co theo mức chênh THẬT giữa các cầu (Bayes thực nghiệm trên mọi cặp vị trí × độ trễ, không chỉ "
-    "cầu được giữ). Không có phần chênh vượt dao động ngẫu nhiên thì mọi cầu co về tỉ lệ chung; "
-    "cột «Tỷ lệ lịch sử» là tỉ lệ trong mẫu, giữ để đối chiếu."
+    "cầu được giữ). Không có phần chênh vượt dao động ngẫu nhiên thì mọi cầu co về tỉ lệ chung"
 )
+_SOI_PATH = _SOI_PATH_CO + "; cột «Tỷ lệ lịch sử» là tỉ lệ trong mẫu, giữ để đối chiếu."
 _SOI_PATH_CHAY = (
     "Nhánh đang chạy cộng kinh nghiệm theo độ dài chuỗi: tỉ lệ trúng tiếp của mọi đường cầu đang "
     "chạy s kỳ, co về tỉ lệ chung theo mô hình hiệu ứng ngẫu nhiên."
@@ -358,6 +358,7 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
     sections = [
         _sec("#live", "Kết quả trực tiếp", _ev([_LIVE, _ket_qua(f)], ["Hiển thị giải đang quay theo đúng thứ tự giải.", "Khi phiên kết thúc, kết quả được lưu vào sổ."])),
         _sec("#ket-qua", "Bảng kết quả", _ev([_ket_qua(f), _LOTO], ["Lấy kỳ quay đã lưu theo ngày đang chọn.", "Bảng LOTO đầu – đuôi tách hai chữ số cuối của 27 giải."])),
+        _sec("#ket-qua .tr-day-extra", "Cầu đẹp nhất", _cau(f, "Ô cầu đẹp nhất xếp theo độ dài cầu, rồi theo số cầu cùng báo một số.")),
         _sec("#app-calendar", "Lịch vạn niên", _ev([_LICH], [
             "Ngày dương, ngày âm (kể cả tháng nhuận), can chi, tiết khí và giờ hoàng đạo do bộ tính lịch sinh ra trong trình duyệt — không đọc từ sổ kết quả.",
             "Ngày âm dựa trên điểm sóc; tháng nhuận và tiết khí dựa trên kinh độ Mặt Trời; can chi và giờ hoàng đạo là phép đếm chu kỳ 10 can, 12 chi từ số ngày và tháng, năm âm.",
@@ -404,7 +405,23 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
         _sec("#cap-lon", "Cặp lộn", _thong_ke(f, "Cặp lộn là hai số đảo chữ số (12 ↔ 21); số kép (11, 22…) xét riêng.")),
         _sec("#dau-duoi-tong", "Đầu · đuôi · tổng", _thong_ke(f, "Đầu = chữ số hàng chục, đuôi = hàng đơn vị, tổng = (đầu + đuôi) mod 10.")),
         _so_bong(f),
-        _sec("#duong-cau", "Vị trí đường cầu", _cau(f, "Ô cầu đẹp nhất xếp theo độ dài cầu, rồi theo số cầu cùng báo một số.")),
+        _sec("#duong-cau", "Vị trí đường cầu", _ev([_ket_qua(f), _CAU], [
+            "Một đường cầu ghép chữ số ở hai vị trí của kỳ cách kỳ cần báo đúng «độ trễ» ngày thành một số.",
+            "«Trúng/Mẫu» đếm trong cửa sổ đã xét số kỳ mà số được báo có về; «Tỷ lệ» là thương của hai số ấy; "
+            "«Chuỗi» là số kỳ trúng liền nhau tính tới kỳ mới nhất.",
+            "Điểm quy tắc cộng tỉ lệ trúng, chuỗi hiện tại, chuỗi dài nhất, số lần trúng và phần cộng thêm cho cầu có "
+            "vị trí ở giải Đặc Biệt, theo hệ số đặt cố định; nó chỉ để xếp hạng, không phải xác suất.",
+            _SOI_PATH_CO + ".",
+        ])),
+        _sec("#number-inspector .inspect-overview", "Căn cứ của số đang chọn", _cau_keo_ev(
+            f,
+            "Xác suất = độ tin × xác suất thô của mô hình + (1 − độ tin) × mức nền; với Đặc Biệt, cả 100 số được chia "
+            "lại cho tổng bằng 100%.",
+            "Độ tin = 20 × phần log-loss và Brier mà xác suất thô giảm được so với mức nền trên khối thẩm định, chặn "
+            "trong 0–1; không có kỹ năng thì mọi số in đúng mức nền.",
+            "Số kỳ đã về, gan và số lần về sau Đặc Biệt của kỳ mới nhất là số đếm thẳng từ sổ kết quả, in cạnh mức của "
+            "kỳ quay công bằng.",
+        )),
         _sec("#backtest", "Kiểm định AI/ML", _ev([_cham(f), _du_bao(f)], ["Chấm dự báo của từng kỳ với kết quả thật của chính kỳ ấy.", "So với dự báo hằng số trên cùng các kỳ; hiệu từng kỳ cho điểm z."])),
     ]
     return page, sections
@@ -504,11 +521,14 @@ def _lo_vip(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
         ])),
         _sec_heading("Lô VIP ≥ 2 nháy", "Năm con dự báo cho kỳ kế tiếp", _ev([loc, _ket_qua(f)], [
             "Đặc trưng của mỗi con chỉ đọc các kỳ đã quay: kinh nghiệm cầu kèo (tần suất, gan, lô rơi, "
-            "quan hệ với Đặc Biệt, đường chữ số, xác suất chuyển), số cầu hai nháy và cầu LOTO đang chạy "
-            "báo con ấy, và dữ liệu nhiều nháy.",
+            "quan hệ với Đặc Biệt, đường chữ số, tỉ lệ từng về sau các lô vừa ra), số cầu hai nháy và cầu LOTO "
+            "đang chạy báo con ấy, và dữ liệu nhiều nháy.",
             "Hồi quy logistic, nhãn là kỳ sau về ≥ 2 nháy, độ điều chuẩn chọn bằng thẩm định trong theo "
-            "thời gian; xác suất in ra hiệu chỉnh trên các lượt chọn ngoài mẫu. Lý do = tín hiệu có đóng "
+            "thời gian; xác suất thô hiệu chỉnh trên các lượt chọn ngoài mẫu. Lý do = tín hiệu có đóng "
             "góp dương lớn nhất.",
+            "Xác suất in ra = độ tin × xác suất thô + (1 − độ tin) × mức nền. Độ tin = 20 × phần log-loss và "
+            "Brier xác suất thô giảm được so với mức nền trên các kỳ đã chấm gần nhất, chặn trong 0–1; không có "
+            "kỹ năng thì mọi con in đúng mức nền.",
             "Kinh nghiệm cầu hai nháy = số lần một con có chừng ấy cầu hai nháy đang chạy báo rồi về ≥ 2 "
             "nháy ở kỳ sau / số lần như thế, đếm trên mọi kỳ.",
             "Dòng số đo: tỉ lệ trúng của top-5 trên mọi kỳ đã chấm so với chọn bừa 5 con trong cùng "
@@ -822,8 +842,9 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
             ])),
             _sec_heading("Đặc Biệt", "Đặc Biệt → LOTO ngày kế", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
                 "Chỉ dùng cặp ngày lịch liên tiếp có hai số cuối Đặc Biệt hôm trước đúng bằng số ghi ở tiêu đề.",
-                "Cỡ mẫu = số cặp ngày như vậy; số lần trúng = số lần con ấy về LOTO ngày kế; p thô = trúng / cỡ mẫu.",
-                "p EB co p thô về xác suất nền biên (Bayes thực nghiệm) để mẫu nhỏ không bị phóng đại; q là BH-FDR trên mọi ô.",
+                "Có về / số kỳ = số lần con ấy về LOTO ngày kế trên số cặp ngày như vậy; tỉ lệ thô là thương của hai số; nền là tỉ lệ có về của chính con ấy sau mọi Đặc Biệt.",
+                "p là đuôi nhị thức một phía so với nền; q là BH-FDR trên mọi ô của bảng; bảng xếp theo p tăng dần.",
+                "Sau co kéo tỉ lệ thô về nền bằng Bayes thực nghiệm với một độ co học chung trên cả bảng; khi chưa ô nào có q < 0,05 thì ước lượng bằng nền, nên ô may mắn nhất không bị in cao.",
             ])),
             _sec_heading("Cầu bóng", "Cầu bóng trên 107 ô chữ số", _ev([_ket_qua(f), _CAU], [
                 "Chọn các đường cầu có độ nâng cao nhất trên tập huấn luyện; q là BH-FDR chỉ trên tập huấn luyện.",

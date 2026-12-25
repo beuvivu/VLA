@@ -12,12 +12,14 @@ from scipy.stats import binom
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from forecast.multi_hit_report import load_history
-from forecast.multi_hit_vip import (LOTO_PER_DRAW, N_NUMBERS, any_multi_chance, counts_matrix,
+from forecast.multi_hit_forecast import ForecastConfig, build_table, measure_trust, published, walk_forward
+from forecast.multi_hit_report import load_history, load_raw
+from forecast.multi_hit_vip import (LOTO_PER_DRAW, N_NUMBERS, any_multi_chance, base_rate, counts_matrix,
                                     random_any_hit)
 
 KS = (1, 3, 5, 10, 20, 50, 100)
 LAGS = (1, 2, 3, 7)
+TRUST_WINDOWS = (180, 365, 730, None)
 
 
 def ceiling(multi: np.ndarray) -> list[dict]:
@@ -62,6 +64,32 @@ def lag_dependence(counts: np.ndarray) -> list[dict]:
     return out
 
 
+def _gain(probability: np.ndarray, hits: np.ndarray) -> dict:
+    base = base_rate()
+    per_draw = (hits * np.log(probability / base)
+                + (1 - hits) * np.log((1 - probability) / (1 - base))).sum(axis=1)
+    spread = per_draw.std(ddof=1) / math.sqrt(len(per_draw))
+    return {"nat_per_draw": float(per_draw.mean()), "z": float(per_draw.mean() / spread) if spread > 0 else 0.0,
+            "highest_over_base": float((probability / base).max())}
+
+
+def printed_rates(data_dir: Path) -> dict:
+    table = build_table(*load_raw(data_dir))
+    wf = walk_forward(table)
+    hits = table.y[wf.rows[:, None], wf.picks]
+    high = wf.raw >= 1.05 * base_rate()
+    out = {"base": base_rate(), "raw": _gain(wf.raw, hits),
+           "raw_well_above_base": {"picks": int(high.sum()), "hits": int(hits[high].sum()),
+                                   "promised": float(wf.raw[high].sum())}, "windows": []}
+    for window in TRUST_WINDOWS:
+        cfg = ForecastConfig(trust_draws=window or len(wf.raw))
+        trust = np.array([measure_trust(wf.raw[:j], hits[:j], cfg).value for j in range(len(wf.raw) + 1)])
+        out["windows"].append({"draws": window, "trusted_share": float((trust[:-1] > 0).mean()),
+                               "mean": float(trust[:-1].mean()), "highest": float(trust[:-1].max()),
+                               "next": float(trust[-1]), **_gain(published(wf.raw, trust[:-1, None]), hits)})
+    return out
+
+
 def audit(data_dir: Path) -> dict:
     draws, labels = load_history(data_dir)
     counts = counts_matrix(draws)
@@ -101,13 +129,29 @@ def _print(result: dict) -> None:
               f"{pro['draws']} kỳ, chọn bừa {pro['days_expected']:.2f}")
 
 
+def _print_rates(result: dict) -> None:
+    raw, high = result["raw"], result["raw_well_above_base"]
+    print(f"Xác suất thô so với mức nền {result['base']:.4%}: {raw['nat_per_draw']:+.5f} nat mỗi kỳ (z = {raw['z']:+.2f}), "
+          f"cao nhất gấp {raw['highest_over_base']:.3f} nền")
+    print(f"  Mục thô ≥ 1,05 lần nền: {high['picks']}, trúng {high['hits']}, lời hứa {high['promised']:.1f}")
+    print("Xác suất in ra theo luật tin, từng cửa sổ thẩm định:")
+    for row in result["windows"]:
+        print(f"  {row['draws'] or 'mọi'} kỳ: tin > 0 ở {row['trusted_share']:.1%} số kỳ, trung bình {row['mean']:.4f}, "
+              f"cao nhất {row['highest']:.4f}, kỳ tới {row['next']:.4f}; {row['nat_per_draw']:+.6f} nat mỗi kỳ "
+              f"(z = {row['z']:+.2f}), cao nhất gấp {row['highest_over_base']:.5f} nền")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--json", type=Path, default=None, help="ghi kết quả ra tệp JSON")
+    parser.add_argument("--printed", action="store_true", help="chấm thêm xác suất thô và xác suất in ra từng kỳ")
     args = parser.parse_args(argv)
     result = audit(args.data_dir)
     _print(result)
+    if args.printed:
+        result["printed_rates"] = printed_rates(args.data_dir)
+        _print_rates(result["printed_rates"])
     if args.json:
         args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0

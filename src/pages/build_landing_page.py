@@ -25,7 +25,7 @@ from web.evidence_catalog import values_block
 from pages.build_position_bridges import best_panel, bridge_css
 from pages.build_position_bridges import load as load_position_bridges
 from web.shared_results import draw_from_row, render_result_board, shared_results_css
-from web.ui_locale import COLUMN_LABELS, mode_label, value_label
+from web.ui_locale import COLUMN_LABELS, mode_label, path_kind_label, value_label
 from core.xsmb_domain import PAIR_COOCCURRENCE_RATE, pair_chance_maximum
 from stats.conditional_reading import DISPLAY_COLUMNS as CONDITIONAL_DISPLAY
 from stats.conditional_reading import reading_note as conditional_reading_note
@@ -62,7 +62,7 @@ PATH_TABLE_LABELS = {
     "lag_days": "Độ trễ",
     "current_streak": "Chuỗi",
     "hit_ratio": "Trúng/Mẫu",
-    "p_mean": "Tỷ lệ",
+    "hit_rate": "Tỷ lệ",
     "rule_score": "Điểm",
 }
 
@@ -70,7 +70,7 @@ NUMERIC_TABLE_COLUMNS = frozenset({
     "count", "freq", "days_hit", "cooccur_days", "avg_per_draw", "rank_in_period",
     "top_k", "validation_days", "hit_any_days", "avg_hits_per_day", "val_brier",
     "val_logloss", "base_count", "current_gap", "hit_count", "mean_gap", "max_gap",
-    "z_score", "lag_days", "p_mean", "hit_ratio", "current_streak", "rule_score", "q_value_fdr",
+    "z_score", "lag_days", "hit_ratio", "current_streak", "rule_score", "q_value_fdr",
 })
 TABLE_DECIMALS = {
     "avg_per_draw": 2, "avg_hits_per_day": 2, "mean_gap": 2, "z_score": 2,
@@ -141,10 +141,7 @@ def _fmt_num(value: Any, *, decimals: int = 0, percent: bool = False) -> str:
 
 
 def _pct(value: Any) -> str:
-    x = _to_float(value, default=0.0)
-    if x <= 1:
-        x *= 100
-    return f"{x:.1f}%"
+    return f"{100 * _to_float(value, default=0.0):.1f}%"
 
 
 def _pretty_col(col: str) -> str:
@@ -313,17 +310,11 @@ def _load_explain_map(repo_root: Path) -> dict[str, dict[str, Any]]:
             for _, row in explain.iterrows():
                 number = _fmt2(row.get("number_str", row.get("number", "")))
                 result[mode][number] = {
-                    "number": number,
                     "score": _to_float(row.get("ai_cau_score", 0)),
-                    "prob": _to_float(row.get("ai_prob_percent", 0)),
+                    "prob": round(_to_float(row.get("ai_prob_percent", 0)) / 100, 8),
                     "reason": str(row.get("primary_reason", "")),
                     "evidence": str(row.get("ai_evidence", "")),
                     "summary": str(row.get("explain_text", "")),
-                    "positions": [
-                        str(row.get("top_position_1", "")),
-                        str(row.get("top_position_2", "")),
-                        str(row.get("top_position_3", "")),
-                    ],
                     "lines": [],
                 }
         evidence = _read_csv(
@@ -341,26 +332,19 @@ def _load_explain_map(repo_root: Path) -> dict[str, dict[str, Any]]:
             for number, group in evidence.groupby(evidence["number_str"].map(_fmt2)):
                 if number not in result[mode]:
                     result[mode][number] = {
-                        "number": number,
                         "score": 0,
                         "prob": 0,
                         "reason": "",
                         "evidence": "",
                         "summary": "",
-                        "positions": [],
                         "lines": [],
                     }
                 lines: list[dict[str, str]] = []
                 for _, row in group.head(6).iterrows():
                     lines.append(
                         {
-                            "kind": str(row.get("rule_kind", "")),
                             "lag": str(row.get("lag_days", "")),
-                            "base_date": str(row.get("base_date", "")),
                             "path_line": str(row.get("path_line", "")),
-                            "p_mean": _fmt_num(row.get("p_mean", ""), decimals=3),
-                            "hits": str(row.get("hits", "")),
-                            "trials": str(row.get("trials", "")),
                             "streak": str(row.get("current_streak", "")),
                             "score": _fmt_num(row.get("rule_score", ""), decimals=1),
                             "reason": str(row.get("reason", "")),
@@ -645,7 +629,7 @@ def _render_table(
                 value = row.get(c, "")
                 s = str(value)
                 cls = f' class="{column_classes[c]}"'
-                if c.endswith("rate") or c in {"hit_any_rate", "prob", "p_mean"}:
+                if c.endswith("rate") or c == "prob":
                     s = _pct(value)
                 elif c in {"number", "number_str", "next_loto", "prev_loto", "prev_special_2d"}:
                     s = _fmt2(value)
@@ -656,6 +640,8 @@ def _render_table(
                     s = _fmt_num(value, decimals=TABLE_DECIMALS[c])
                 elif c == "mode":
                     s = mode_label(value)
+                elif c == "rule_kind":
+                    s = path_kind_label(value)
                 elif c in {"score_band", "period_kind", "stage", "status"}:
                     s = str(value_label(value))
                 cells.append(f"<td{cls}>{html.escape(s)}</td>")
@@ -1591,7 +1577,7 @@ _LANDING_CSS = """\
     .basis-merged .col-rule_kind { width: 9%; }
     .basis-merged .col-number_str { width: 7%; }
     .basis-merged .col-lag_days { width: 6%; }
-    .basis-merged .col-p_mean { width: 7%; }
+    .basis-merged .col-hit_rate { width: 7%; }
     .basis-merged .col-hit_ratio { width: 10%; }
     .basis-merged .col-current_streak { width: 7%; }
     .basis-merged .col-rule_score { width: 8%; }
@@ -1605,12 +1591,12 @@ _LANDING_CSS = """\
        đề xuống hai dòng là chuyện bình thường ở bảng dày; số bị ngắt dòng mới
        là lỗi. */
     .basis-merged th.col-lag_days,
-    .basis-merged th.col-p_mean,
+    .basis-merged th.col-hit_rate,
     .basis-merged th.col-hit_ratio,
     .basis-merged th.col-current_streak,
     .basis-merged th.col-rule_score { text-align: right; }
     .basis-merged td.col-lag_days,
-    .basis-merged td.col-p_mean,
+    .basis-merged td.col-hit_rate,
     .basis-merged td.col-hit_ratio,
     .basis-merged td.col-current_streak,
     .basis-merged td.col-rule_score {
@@ -2018,10 +2004,8 @@ _LANDING_SCRIPT = """\
     })();
 
 
-    function fmtPercent(value) {
-      const n = Number(value || 0);
-      if (!Number.isFinite(n)) return '—';
-      return (n > 1 ? n : n * 100).toFixed(1) + '%';
+    function fmtPercent(probability) {
+      return (100 * probability).toFixed(2).replace('.', ',') + '%';
     }
 
     let appSelectedNumbers = [];
@@ -2041,7 +2025,7 @@ _LANDING_SCRIPT = """\
       document.getElementById('inspect-num').textContent = n;
       document.getElementById('inspect-mode').textContent = m === 'de' ? 'Đặc Biệt' : 'Loto';
       document.getElementById('inspect-title').textContent = data ? 'Căn cứ thống kê cho số ' + n : 'Chưa có căn cứ cho số ' + n;
-      document.getElementById('inspect-score').textContent = data && data.score ? Number(data.score).toFixed(1) : '—';
+      document.getElementById('inspect-score').textContent = data && data.score ? Number(data.score).toFixed(1).replace('.', ',') : '—';
       document.getElementById('inspect-prob').textContent = data && data.prob ? fmtPercent(data.prob) : '—';
       document.getElementById('inspect-reason').textContent = data && data.reason ? data.reason : 'Chưa có lý do AI/ML nổi bật.';
       document.getElementById('inspect-evidence').textContent = data && data.evidence ? data.evidence : 'Chưa có bằng chứng định lượng.';
@@ -2059,12 +2043,9 @@ _LANDING_SCRIPT = """\
           const title = document.createElement('b');
           title.textContent = line.path_line || 'Đường cầu';
           const metrics = document.createElement('span');
-          metrics.textContent = 'Loại: ' + (line.kind || '—') +
-            ' · Lag: ' + (line.lag || '—') +
-            ' · P: ' + (line.p_mean || '—') +
-            ' · Trúng/Mẫu: ' + (line.hits || '—') + '/' + (line.trials || '—') +
-            ' · Nhịp: ' + (line.streak || '—') +
-            ' · Điểm: ' + (line.score || '—');
+          metrics.textContent = 'Độ trễ ' + (line.lag || '—') + ' ngày' +
+            ' · chuỗi hiện tại ' + (line.streak || '—') + ' kỳ' +
+            ' · điểm quy tắc ' + (line.score || '—').replace('.', ',');
           const reason = document.createElement('span');
           reason.textContent = line.reason || '';
           li.append(title, document.createElement('br'), metrics, document.createElement('br'), reason);
@@ -2515,10 +2496,10 @@ def _render_html(
           <div class="basis-cell">
             <div class="basis-merged">
             <section>
-              {_render_table(title="Vị trí cầu Đặc Biệt nổi bật", subtitle="Các đường cầu Đặc Biệt có điểm quy tắc cao nhất hiện tại. Cuộn ngang trong bảng để xem đủ cột.", df=_hit_ratio_column(evidence_de), columns=["number_str", "rule_kind", "lag_days", "path_line", "p_mean", "hit_ratio", "current_streak", "rule_score", "reason"], limit=10, dense=False, searchable=True, number_mode="de", labels=PATH_TABLE_LABELS, framed=False)}
+              {_render_table(title="Vị trí cầu Đặc Biệt nổi bật", subtitle="Các đường cầu Đặc Biệt có điểm quy tắc cao nhất hiện tại. Cuộn ngang trong bảng để xem đủ cột.", df=_hit_ratio_column(evidence_de), columns=["number_str", "rule_kind", "lag_days", "path_line", "hit_rate", "hit_ratio", "current_streak", "rule_score", "reason"], limit=10, dense=False, searchable=True, number_mode="de", labels=PATH_TABLE_LABELS, framed=False)}
             </section>
             <section>
-              {_render_table(title="Vị trí cầu LOTO nổi bật", subtitle="Các đường cầu LOTO có điểm quy tắc cao nhất hiện tại. Cuộn ngang trong bảng để xem đủ cột.", df=_hit_ratio_column(evidence_loto), columns=["number_str", "rule_kind", "lag_days", "path_line", "p_mean", "hit_ratio", "current_streak", "rule_score", "reason"], limit=10, dense=False, searchable=True, labels=PATH_TABLE_LABELS, framed=False)}
+              {_render_table(title="Vị trí cầu LOTO nổi bật", subtitle="Các đường cầu LOTO có điểm quy tắc cao nhất hiện tại. Cuộn ngang trong bảng để xem đủ cột.", df=_hit_ratio_column(evidence_loto), columns=["number_str", "rule_kind", "lag_days", "path_line", "hit_rate", "hit_ratio", "current_streak", "rule_score", "reason"], limit=10, dense=False, searchable=True, labels=PATH_TABLE_LABELS, framed=False)}
             </section>
             </div>
           </div>

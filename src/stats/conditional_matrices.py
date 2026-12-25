@@ -12,8 +12,9 @@ from scipy.stats import binom
 
 from core.calendar_alignment import consecutive_next_pairs, normalize_dates
 from core.lottery_codes import write_code_csv
-from ensemble.hierarchical_pooling import fit_shrinkage_to_prior
+from ensemble.hierarchical_pooling import MAX_PRIOR_STRENGTH, fit_shrinkage_to_prior
 from ingest.lottery import Lottery, RepoPaths
+from stats.conditional_reading import FDR_LEVEL
 from stats.statistical_corrections import benjamini_hochberg
 
 NUMBER_COLS = list(range(100))
@@ -172,6 +173,61 @@ TABLE_COLUMNS = ("count", "base_count", "conditional_rate", "baseline_rate", "po
                  "p_value", "q_value_fdr")
 
 
+@dataclass(frozen=True)
+class CellEvidence:
+
+    prior_strength: float
+    posterior: np.ndarray
+    p_value: np.ndarray
+    q_value: np.ndarray
+
+
+def cell_evidence(
+    counts: np.ndarray, trials: np.ndarray, baseline: np.ndarray, *, prior_strength: float | None = None
+) -> CellEvidence:
+    hits, n, base = np.broadcast_arrays(
+        np.asarray(counts, dtype=float),
+        np.asarray(trials, dtype=float),
+        np.clip(np.asarray(baseline, dtype=float), 0.0, 1.0),
+    )
+    tested = n > 0
+    if not tested.any():
+        raise ValueError("cần ít nhất một ô có quan sát")
+    posterior, p_value, q_value = (np.full(hits.shape, np.nan) for _ in range(3))
+    p_value[tested] = binom.sf(hits[tested] - 1.0, n[tested], base[tested])
+    q_value[tested] = benjamini_hochberg(p_value[tested])
+    if prior_strength is not None:
+        kappa = float(prior_strength)
+    elif q_value[tested].min() < FDR_LEVEL:
+        kappa = fit_shrinkage_to_prior(hits[tested], n[tested], base[tested])
+    else:
+        kappa = MAX_PRIOR_STRENGTH
+    if kappa >= MAX_PRIOR_STRENGTH:
+        posterior[tested] = base[tested]
+    else:
+        posterior[tested] = (hits[tested] + kappa * base[tested]) / (n[tested] + kappa)
+    return CellEvidence(kappa, posterior, p_value, q_value)
+
+
+def evidence_table(
+    labels: pd.DataFrame, counts: np.ndarray, trials: np.ndarray, baseline: np.ndarray
+) -> pd.DataFrame:
+    hits, n = np.asarray(counts, dtype=np.int64), np.asarray(trials, dtype=np.int64)
+    base = np.asarray(baseline, dtype=float)
+    evidence = cell_evidence(hits, n, base)
+    nothing = np.full(hits.shape, np.nan)
+    return labels.assign(
+        count=hits,
+        base_count=n,
+        conditional_rate=np.divide(hits, n, out=nothing.copy(), where=n > 0),
+        baseline_rate=base,
+        posterior_rate=evidence.posterior,
+        lift=np.divide(evidence.posterior, base, out=nothing.copy(), where=base > 0),
+        p_value=evidence.p_value,
+        q_value_fdr=evidence.q_value,
+    )
+
+
 def _top_matrix(
     mat_counts: np.ndarray,
     row_counts: np.ndarray,
@@ -189,13 +245,7 @@ def _top_matrix(
     if not tested.any():
         return pd.DataFrame(columns=columns)
 
-    n_cell = np.broadcast_to(trials[:, None], counts.shape)
-    base_cell = np.broadcast_to(base[None, :], counts.shape)
-    kappa = fit_shrinkage_to_prior(counts[tested], n_cell[tested], base_cell[tested])
-    posterior = (counts + kappa * base_cell) / (n_cell + kappa)
-    p_values = binom.sf(counts - 1.0, n_cell, base_cell)
-    q_values = np.full(counts.shape, np.nan)
-    q_values[tested] = benjamini_hochberg(p_values[tested].ravel()).reshape(p_values[tested].shape)
+    evidence = cell_evidence(counts, trials[:, None], base[None, :])
 
     rows: list[dict[str, object]] = []
     for i in np.flatnonzero(tested):
@@ -203,7 +253,7 @@ def _top_matrix(
         for j in np.flatnonzero(counts[i] > 0):
             count = int(counts[i, j])
             b = float(base[j])
-            post = float(posterior[i, j])
+            post = float(evidence.posterior[i, j])
             rows.append(
                 {
                     row_name: _fmt2(int(i)),
@@ -214,8 +264,8 @@ def _top_matrix(
                     "baseline_rate": b,
                     "posterior_rate": post,
                     "lift": post / b if b > 0 else float("nan"),
-                    "p_value": float(p_values[i, j]),
-                    "q_value_fdr": float(q_values[i, j]),
+                    "p_value": float(evidence.p_value[i, j]),
+                    "q_value_fdr": float(evidence.q_value[i, j]),
                 }
             )
     if not rows:
@@ -297,7 +347,8 @@ def build_conditional_tables(
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
         "contract": "only exact +1 calendar-day transitions are counted",
-        "ranking": "p_value ascending; posterior_rate shrinks to baseline with one kappa per table",
+        "ranking": "p_value ascending; posterior_rate equals baseline until a cell passes FDR, "
+                   "then shrinks with one kappa per table",
     }
 
     return (

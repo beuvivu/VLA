@@ -143,7 +143,7 @@ nó cho 3,26% (z = +1,31) và không đạt ngưỡng.
 
 - `multi_hit_vip.any_multi_chance` (trần theo kỳ, chính xác) và `random_any_hit` (mốc chọn bừa
   theo kỳ, siêu bội).
-- `vip.json` lên phiên bản 10. Phần `backtest` có thêm `days_hit`, `day_rate`, `day_random_rate`,
+- `vip.json` lên phiên bản 10 (bản 11 từ 25-12-2026, thêm độ tin: [ghi chú](../qa/2026-12-25-do-tin-lo-vip.md)). Phần `backtest` có thêm `days_hit`, `day_rate`, `day_random_rate`,
   `day_z`, `day_fair`; phần `prospective` có thêm `days_hit`, `days_expected`.
 - Trang `docs/lo-vip-nhieu-nhay.html` có thêm dòng «Kỳ có ít nhất một trong 5 con về ≥ 2 nháy».
 - Phép kiểm:

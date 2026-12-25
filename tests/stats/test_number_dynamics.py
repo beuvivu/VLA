@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from stats.number_dynamics import build_dynamics_signal, transition_posterior
+from stats.number_dynamics import build_dynamics_signal, lag_dependency_table, transition_posterior
 
 
 def _synthetic_loto(days: int = 240) -> np.ndarray:
@@ -28,6 +28,32 @@ def test_transition_matrix_recovers_injected_relationship() -> None:
     assert lift.shape == (100, 100)
     assert trials[12] > 20
     assert lift[12, 34] > 1.15
+
+
+def test_the_lag_table_counts_each_state_against_the_numbers_own_rate() -> None:
+    hit = _synthetic_loto(90)
+    table = lag_dependency_table(hit, (1, 7))
+    assert len(table) == 100 * 2 * 2
+    for row in table.sample(80, random_state=1).to_dict("records"):
+        number, lag = int(row["number"]), int(row["lag"])
+        pairs = [(hit[t, number], hit[t + lag, number]) for t in range(90 - lag)]
+        after = [later for earlier, later in pairs if earlier == row["state"]]
+        assert (row["count"], row["base_count"]) == (sum(after), len(after))
+        assert row["baseline_rate"] == pytest.approx(sum(later for _, later in pairs) / len(pairs))
+        if after:
+            assert row["conditional_rate"] == pytest.approx(sum(after) / len(after))
+
+
+def test_a_planted_repeat_is_the_strongest_row_and_noise_reads_the_base() -> None:
+    hit = (np.random.default_rng(11).random((600, 100)) < 0.24).astype(np.int8)
+    fair = lag_dependency_table(hit)
+    assert fair["q_value_fdr"].min() > 0.05
+    np.testing.assert_allclose(fair["lift"], 1.0, atol=2e-3)
+    for t in range(7, 600):
+        hit[t, 58] = hit[t - 7, 58] if t % 10 else hit[t, 58]
+    top = lag_dependency_table(hit).sort_values("p_value", kind="stable").iloc[0]
+    assert (int(top["number"]), int(top["lag"]), int(top["state"])) == (58, 7, 1)
+    assert top["q_value_fdr"] < 0.01 and top["conditional_rate"] > 2 * top["baseline_rate"]
 
 
 def test_loto_dynamics_outputs_are_finite_and_bounded() -> None:

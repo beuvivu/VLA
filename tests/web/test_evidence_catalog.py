@@ -54,6 +54,39 @@ def test_the_published_script_is_the_source_script() -> None:
     assert (ROOT / "docs/assets/app-evidence.js").read_bytes() == (ROOT / "src/web/assets/app-evidence.js").read_bytes()
 
 
+def _deepest_entry(soup: BeautifulSoup, element) -> dict:
+    best, best_depth = None, -1
+    for entry in registry("index.html")["sections"]:
+        if not entry.get("match"):
+            continue
+        anchors = [a for a in soup.select(entry["match"]) if a is element or a in element.parents]
+        for anchor in anchors:
+            depth = len(list(anchor.parents))
+            if depth > best_depth:
+                best, best_depth = entry, depth
+    assert best is not None
+    return best
+
+
+def test_the_home_page_explains_each_bridge_number_by_its_own_calculation() -> None:
+    soup = BeautifulSoup((ROOT / "docs/index.html").read_text(encoding="utf-8"), "html.parser")
+    expected = {
+        "#inspect-prob": ("Căn cứ của số đang chọn", "Xác suất = độ tin × xác suất thô của mô hình"),
+        "#inspect-score": ("Căn cứ của số đang chọn", "Trọng số các tín hiệu đặt cố định"),
+        ".basis-merged td.col-hit_rate": ("Vị trí đường cầu", "«Tỷ lệ» là thương của hai số ấy"),
+        "#inspect-lines li": ("Vị trí đường cầu", "Điểm quy tắc cộng tỉ lệ trúng"),
+        ".tr-day-extra h3": ("Cầu đẹp nhất", "Ô cầu đẹp nhất xếp theo độ dài cầu"),
+    }
+    for selector, (title, phrase) in expected.items():
+        element = soup.select_one(selector)
+        assert element is not None, selector
+        entry = _deepest_entry(soup, element)
+        assert entry["title"] == title, (selector, entry["title"])
+        assert any(phrase in step for step in entry["reasoningTrace"]["steps"]), selector
+    path_steps = [s for s in _deepest_entry(soup, soup.select_one("#inspect-lines li"))["reasoningTrace"]["steps"]]
+    assert not any("cầu đẹp nhất" in s or "Tỷ lệ lịch sử" in s for s in path_steps)
+
+
 @pytest.mark.parametrize("name", sorted(covered_pages()))
 def test_no_catalog_entry_spells_out_where_the_data_lives(name: str) -> None:
     text = json.dumps(registry(name), ensure_ascii=False)

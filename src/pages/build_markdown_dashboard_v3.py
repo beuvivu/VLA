@@ -8,7 +8,7 @@ from calendar import monthrange
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 
 import numpy as np
 import pandas as pd
@@ -425,28 +425,33 @@ def _wide_top_pairs(path: Path, *, top_n: int = 20, metric_name: str) -> str:
     max_v=max((abs(v) for _,_,v in chosen),default=1.0)
     rows=[]
     for i,(src,dst,v) in enumerate(chosen,1):
-        metric_kind = path.name.lower()
-        meaning = "Quan hệ dương mạnh" if v>1 and "lift" in metric_kind else "Quan hệ nổi bật tương đối"
-        if "phi" in metric_kind:
-            meaning = "Đồng xuất hiện dương mạnh hơn các cặp khác" if v>0 else "Đồng xuất hiện âm"
+        meaning = "Đồng xuất hiện dương mạnh hơn các cặp khác" if v>0 else "Đồng xuất hiện âm"
         rows.append([i,f"`{src}` → **`{dst}`**",_fmt_num(v,4),metric_name,meaning,_bar(v,max_v)])
     return _md_table(["#","Quan hệ","Giá trị","Chỉ số","Ý nghĩa","Thanh so sánh"],rows)
 
 
-def _lag_dependency(path: Path, top_n: int=20) -> str:
-    df=_read_csv(path)
-    if df.empty or "lift_vs_baseline" not in df.columns:
+def _evidence_table(df: pd.DataFrame, label: Callable[[pd.Series], str], scope: str, top_n: int=15) -> str:
+    if df.empty or "p_value" not in df.columns:
         return "_Chưa có dữ liệu._"
-    df["__lift"]=pd.to_numeric(df["lift_vs_baseline"],errors="coerce").fillna(0)
-    df=df.sort_values("__lift",ascending=False, kind="stable").head(top_n)
-    max_v=float(df["__lift"].abs().max()) if not df.empty else 1.0
+    ranked=df.assign(__p=pd.to_numeric(df["p_value"],errors="coerce")).sort_values("__p",kind="stable").head(top_n)
     rows=[]
-    for i,(_,r) in enumerate(df.iterrows(),1):
-        lift=_safe_float(r.get("lift_vs_baseline"))
-        state="trúng" if str(r.get("state"))=="1" else "trượt"
-        meaning="Tín hiệu tăng so với nền" if lift>1 else "Không cao hơn nền"
-        rows.append([i,f"**{_fmt2(r.get('number'))}**",_fmt_num(lift,3),f"trễ {r.get('lag')} · trước={state} · mẫu={_fmt_num(r.get('trials'),0)}",meaning,_bar(lift,max_v)])
-    return _md_table(["#","Số","Độ nâng so với nền","Điều kiện","Ý nghĩa","Thanh so sánh"],rows)
+    for i,(_,r) in enumerate(ranked.iterrows(),1):
+        q=_safe_float(r.get("q_value_fdr"),math.nan)
+        meaning="Qua FDR 5%" if q<FDR_LEVEL else "Chưa có bằng chứng lệch khỏi mức nền" if math.isfinite(q) else "—"
+        rows.append([i,label(r),_fmt_pct(r.get("conditional_rate"),2),
+                     f"{int(_safe_float(r.get('count')))}/{int(_safe_float(r.get('base_count')))}",
+                     _fmt_pct(r.get("baseline_rate"),2),_fmt_pct(r.get("posterior_rate"),2),
+                     _fmt_num(q,2) if math.isfinite(q) else "—",meaning])
+    table=_md_table(["#","Điều kiện → kết quả","Tỷ lệ thô","Về/mẫu","Mức nền","Sau co về nền","q (FDR)","Ý nghĩa"],rows)
+    return f"> {reading_note(df,scope)}\n\n{table}"
+
+
+def _lag_dependency(path: Path) -> str:
+    def label(r: pd.Series) -> str:
+        before="có về" if int(_safe_float(r["state"])) else "không về"
+        return f"{int(_safe_float(r['lag']))} kỳ trước {before} → **`{_fmt2(r['number'])}`**"
+    df=_read_csv(path)
+    return _evidence_table(df,label,f"{len(df)} ô")
 
 
 def _month_calendar(path: Path, months: int=4) -> str:
@@ -483,25 +488,11 @@ def _week_board(path: Path, tail: int=10) -> str:
     return _md_table(["Tuần","T2","T3","T4","T5","T6","T7","CN"],[[r.get("week_key",""),*[r.get(c,"") for c in ["T2","T3","T4","T5","T6","T7","CN"]]] for _,r in view.iterrows()])
 
 
-def _conditional(path: Path, top_n: int=15) -> str:
+def _conditional(path: Path) -> str:
     df=_read_csv(path)
-    if df.empty:
-        return "_Chưa có dữ liệu._"
-    if "p_value" in df.columns:
-        df=df.assign(__p=pd.to_numeric(df["p_value"],errors="coerce")).sort_values("__p",kind="stable")
-    df=df.head(top_n)
-    prev=next((c for c in ["prev_special_2d","prev_loto","prev_special"] if c in df.columns),None)
-    nxt=next((c for c in ["next_loto","next_special_2d","next_special"] if c in df.columns),None)
-    rows=[]
-    for i,(_,r) in enumerate(df.iterrows(),1):
-        q=_safe_float(r.get("q_value_fdr"),math.nan)
-        meaning="Qua FDR 5%" if q<FDR_LEVEL else "Chưa có bằng chứng lệch khỏi mức nền" if math.isfinite(q) else "—"
-        rows.append([i,f"`{_fmt2(r.get(prev))}` → **`{_fmt2(r.get(nxt))}`**" if prev and nxt else "—",
-                     _fmt_pct(r.get("conditional_rate"),2),f"{_fmt_num(r.get('count'),0)}/{_fmt_num(r.get('base_count'),0)}",
-                     _fmt_pct(r.get("baseline_rate"),2),_fmt_pct(r.get("posterior_rate"),2),
-                     _fmt_num(q,2) if math.isfinite(q) else "—",meaning])
-    table=_md_table(["#","Điều kiện → kết quả","Tỷ lệ thô","Về/mẫu","Mức nền","Sau co về nền","q (FDR)","Ý nghĩa"],rows)
-    return f"> {reading_note(_read_csv(path))}\n\n{table}"
+    prev=next((c for c in ["prev_special_2d","prev_loto"] if c in df.columns),None)
+    nxt=next((c for c in ["next_loto","next_special_2d"] if c in df.columns),None)
+    return _evidence_table(df,lambda r: f"`{_fmt2(r.get(prev))}` → **`{_fmt2(r.get(nxt))}`**","100 × 100 ô")
 
 
 def _significance(path: Path, top_n: int=15) -> str:
@@ -538,29 +529,42 @@ def _strategy(path: Path, top_n: int=15) -> str:
     return _md_table(["#","Chiến lược","Độ nâng ngoài mẫu","Tập giữ lại","Ý nghĩa","Thanh so sánh"],rows)
 
 
-def _dynamics(df: pd.DataFrame, top_n: int=15) -> str:
-    if df.empty or "prob" not in df.columns:
-        return "_Chưa có dữ liệu._"
-    df=df.copy(); df["__p"]=pd.to_numeric(df["prob"],errors="coerce").fillna(0); df=df.sort_values("__p",ascending=False, kind="stable").head(top_n)
-    max_v=float(df["__p"].max()) if not df.empty else 1.0
-    rows=[]
-    for i,(_,r) in enumerate(df.iterrows(),1):
-        p=_safe_float(r.get("prob")); base=_safe_float(r.get("baseline_prob")); delta=p-base
-        meaning="Động lực cao hơn nền" if delta>0 else "Động lực không cao hơn nền"
-        rows.append([i,f"**{_fmt2(r.get('number_str',r.get('number')))}**",_fmt_pct(p,2),f"nền {_fmt_pct(base,2)} · Δ {_fmt_pct(delta,2)}",meaning,_bar(p,max_v)])
-    return _md_table(["#","Số","Xác suất động lực","So với nền","Ý nghĩa","Thanh so sánh"],rows)
+DYNAMICS_NOTE = (
+    "> Điểm nội bộ của thành phần thống kê (tần suất, Markov bậc 2, gan, chuyển tiếp, độ trễ, chế độ), viết theo mức nền: "
+    "1.000 là ngang nền. Điểm này chưa qua luật tin nên không phải xác suất; xác suất đã công bố nằm ở "
+    "[Khu vực xác suất](#probability-arena)."
+)
 
 
-def _markov(df: pd.DataFrame, top_n: int=15) -> str:
-    if df.empty or "lift" not in df.columns:
+def _dynamics_score(df: pd.DataFrame) -> pd.DataFrame:
+    if df.empty or not {"prob","baseline_prob"} <= set(df.columns):
+        return pd.DataFrame()
+    prob,base=(pd.to_numeric(df[c],errors="coerce") for c in ("prob","baseline_prob"))
+    return df.assign(score=prob/base)
+
+
+def _dynamics(df: pd.DataFrame, metric: str, top_n: int=15) -> str:
+    scored=_dynamics_score(df)
+    if scored.empty:
         return "_Chưa có dữ liệu._"
-    df=df.copy(); df["__l"]=pd.to_numeric(df["lift"],errors="coerce").fillna(0); df=df.sort_values("__l",ascending=False, kind="stable").head(top_n)
-    max_v=float(df["__l"].max()) if not df.empty else 1.0
-    rows=[]
-    for i,(_,r) in enumerate(df.iterrows(),1):
-        lift=_safe_float(r.get("lift")); meaning="Có tính duy trì dương" if lift>1 else "Không có tính duy trì dương"
-        rows.append([i,f"**{_fmt2(r.get('number'))}**",_fmt_num(lift,3),f"P1 {_fmt_pct(r.get('p_hit_given_hit'),2)} · P0 {_fmt_pct(r.get('p_hit_given_miss'),2)}",meaning,_bar(lift,max_v)])
-    return _md_table(["#","Số","Độ nâng","P(trúng|trúng) / P(trúng|trượt)","Ý nghĩa","Thanh so sánh"],rows)
+    top=scored.sort_values("score",ascending=False,kind="stable").head(top_n)
+    max_v=float(top["score"].max())
+    rows=[[i,f"**{_fmt2(r.get('number_str',r.get('number')))}**",_fmt_num(r["score"],3),
+           "Điểm cao hơn nền" if r["score"]>1 else "Điểm không cao hơn nền",_bar(r["score"],max_v)]
+          for i,(_,r) in enumerate(top.iterrows(),1)]
+    table=_md_table(["#","Số","Điểm động lực","Ý nghĩa","Thanh so sánh"],rows)
+    return f"{DYNAMICS_NOTE}\n\n{_number_matrix(scored,'score',decimals=3,metric=metric)}\n\n{table}"
+
+
+def _markov(df: pd.DataFrame) -> str:
+    if df.empty or not {"prev1_curr1","prev1_total"} <= set(df.columns):
+        return "_Chưa có dữ liệu._"
+    count,total=(pd.to_numeric(df[c],errors="coerce") for c in ("prev1_curr1","prev1_total"))
+    return _evidence_table(df.assign(count=count,base_count=total,conditional_rate=count/total),
+                           lambda r: f"có về → **`{_fmt2(r['number'])}`** về lại kỳ sau","100 số")
+
+
+DYNAMICS_WEIGHT = "Hệ số trộn theo độ dài sổ và độ dịch chuyển chế độ; không đo khả năng dự báo"
 
 
 def _diagnostics() -> str:
@@ -569,8 +573,8 @@ def _diagnostics() -> str:
     dd=_read_json(DATA/"stats" / "number_dynamics"/"diagnostics_de.json")
     return _md_table(["Lớp","Giá trị","So sánh","Ý nghĩa"],[
         ["Sức khỏe dữ liệu","✅ ĐẠT" if health.get("ok") else "⚠️ CẦN KIỂM TRA",f"số dòng {health.get('row_count','—')} · thiếu {health.get('missing_count','—')}","Tính toàn vẹn dữ liệu chuẩn"],
-        ["Động lực LOTO",_fmt_num(dl.get("global_dynamics_reliability"),3),f"JS 30/180 {_fmt_num(dl.get('regime_js_divergence_30_vs_180'),4)}","Độ tin cậy + dịch chuyển chế độ"],
-        ["Động lực Đặc Biệt",_fmt_num(dd.get("global_dynamics_reliability"),3),f"JS 30/180 {_fmt_num(dd.get('regime_js_divergence_30_vs_180'),4)}","Độ tin cậy + dịch chuyển chế độ"],
+        ["Động lực LOTO",_fmt_num(dl.get("global_dynamics_reliability"),3),f"JS 30/180 {_fmt_num(dl.get('regime_js_divergence_30_vs_180'),4)}",DYNAMICS_WEIGHT],
+        ["Động lực Đặc Biệt",_fmt_num(dd.get("global_dynamics_reliability"),3),f"JS 30/180 {_fmt_num(dd.get('regime_js_divergence_30_vs_180'),4)}",DYNAMICS_WEIGHT],
     ])
 
 
@@ -747,30 +751,20 @@ def main(argv: Sequence[str] | None = None) -> None:
 {_number_matrix(sig_d,'ai_ml_signal_score',decimals=1,metric='AI/ML tổng hợp Đặc Biệt')}
 
 ### Động lực bậc cao · LOTO
-{_number_matrix(dyn_l,'prob',percent=True,decimals=2,metric='Xác suất động lực LOTO')}
-
-{_dynamics(dyn_l)}
+{_dynamics(dyn_l,'Điểm động lực LOTO')}
 
 ### Động lực bậc cao · Đặc Biệt
-{_number_matrix(dyn_d,'prob',percent=True,decimals=3,metric='Xác suất động lực Đặc Biệt')}
-
-{_dynamics(dyn_d)}
+{_dynamics(dyn_d,'Điểm động lực Đặc Biệt')}
 
 ---
 
 <a id="markov--transition--dependency"></a>
 ## 🧬 Markov · chuyển tiếp · phụ thuộc
 
+> Quan hệ chuyển tiếp giữa hai số khác nhau (số này về → số kia về kỳ sau) nằm ở mục [Bảng Đặc Biệt và quan hệ có điều kiện](#special-boards--conditional).
+
 ### Markov bậc 1 · LOTO
-{_bar_legend()}
-
 {_markov(markov)}
-
-### Độ nâng chuyển tiếp LOTO · bỏ cặp tự thân
-{_wide_top_pairs(DATA/'stats' / 'number_dynamics'/'transition_lift_lag1_loto.csv',top_n=20,metric_name='Độ nâng chuyển tiếp')}
-
-### Độ nâng chuyển tiếp Đặc Biệt · bỏ cặp tự thân
-{_wide_top_pairs(DATA/'stats' / 'number_dynamics'/'transition_lift_lag1_de.csv',top_n=20,metric_name='Độ nâng chuyển tiếp')}
 
 ### Đồng xuất hiện Phi LOTO · bỏ đường chéo tự thân
 {_wide_top_pairs(DATA/'stats' / 'number_dynamics'/'cooccurrence_phi_loto.csv',top_n=20,metric_name='Đồng xuất hiện Phi')}
