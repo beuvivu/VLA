@@ -17,7 +17,7 @@ PR này sửa đồng bộ mọi chỗ ghim, kể cả `pyproject.toml`.
 | --- | --- | --- | --- | --- |
 | scikit-learn | 1.9.1 | 1.10.0 | 09-12-2026 | `requirements.txt` |
 | tzdata | 2026.4 | 2026.6 | 28-10-2026 | `requirements.txt`, `requirements-live.txt` |
-| PyYAML (dev) | 6.0.3 | 6.0.5 | 15-12-2026 | `requirements-dev.txt` |
+| PyYAML (dev) | 6.0.3 | 6.0.5 | 15-12-2026 | `requirements-dev.txt`, lệnh pip trong `overdue-alarm.yml` |
 | pyyaml (engine, dev) | `>=6` | `>=6.0.5` | | `vietlott/requirements-dev.txt`, `vietlott/pyproject.toml` |
 | pydantic-settings (engine) | `>=2.16.0` | `>=2.16.4` | 03-12-2026 | `vietlott/requirements.txt`, `vietlott/pyproject.toml` |
 
