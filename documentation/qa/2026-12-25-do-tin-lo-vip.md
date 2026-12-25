@@ -131,5 +131,7 @@ chỉ khung của trang chủ lưu xác suất theo phần trăm. Ba độ co đ
 - p của hai bảng kiểm định trùng `scipy.stats.binom.sf` (lệch không quá 2,3·10⁻¹⁶).
 - Đột biến: 106/106 làm phép kiểm đỏ; cùng các phép kiểm ấy xanh hết trên bản sao chưa đột biến.
 - Bảng Phòng nghiên cứu và bảng trang chủ in cùng một con số cho cùng một ô, trên sổ công bằng lẫn sổ cài sẵn.
+- Chạy riêng từng tệp trong 277 tệp kiểm, mỗi tệp một tiến trình: mọi tệp xanh. Trước đó `test_repo_layout.py` và
+  `test_vietlott_update_summary.py` đỏ khi chạy một mình, vì dựa vào đường dẫn mà tệp kiểm khác đã thêm vào `sys.path`.
 - Tái lập: `scripts/research/audit_multi_hit_vip.py --printed` (khoảng 27 giây), `scripts/research/benchmark_table_estimates.py`
   và cùng lệnh với `--repeat 0.3` (dưới 10 giây).
