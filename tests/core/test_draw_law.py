@@ -103,3 +103,11 @@ def test_the_share_of_a_ball_and_the_chance_of_a_number_undo_each_other() -> Non
     assert d.appear_rate(share) == pytest.approx(law.appears(share), rel=1e-10)
     assert d.appear_share(d.appear_rate(share)) == pytest.approx(share, rel=1e-10)
     assert (np.diff(d.appear_rate(share)) > 0).all()
+
+
+@pytest.mark.parametrize(("spread", "worst"), [(0.0, 1e-12), (0.1, 5e-6), (0.4, 1e-4)])
+def test_unequal_shares_move_a_rate_by_less_than_any_printed_digit(spread: float, worst: float) -> None:
+    share = (1 + spread * np.linspace(-1, 1, 100)) / 100
+    exact = law.weighted_rates(share)
+    assert exact[[0, 50, 99]] == pytest.approx(1 - (1 - share[[0, 50, 99]]) ** 27, abs=2e-3)
+    assert np.abs(d.appear_rate(share) - exact).max() < worst

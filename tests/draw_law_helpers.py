@@ -49,6 +49,28 @@ def appears(share: np.ndarray) -> np.ndarray:
     return 1 - np.prod(1 - np.asarray(share, dtype=float)[..., None] / left, axis=-1)
 
 
+def weighted_rates(share: np.ndarray) -> np.ndarray:
+    first, second, third = np.ix_(share, share, share)
+    i, j, k = np.ogrid[:100, :100, :100]
+    gone = first + second + third
+    chain = np.where((i != j) & (j != k) & (i != k), first * second * third / ((1 - first) * (1 - first - second)), 0)
+    worn = 0.1 * (first + second)[..., 0]
+    pair = (first * second)[..., 0] * (1 - 0.1 * np.eye(100)) / (1 - 0.1 * share[:, None])
+
+    def clear(table: np.ndarray) -> np.ndarray:
+        if table.ndim == 2:
+            return table.sum() - table.sum(1) - table.sum(0) + np.diag(table)
+        return table.sum() - table.sum((1, 2)) - table.sum((0, 2)) - table.sum((0, 1))
+
+    absent_rates = (clear(chain) - share * clear(chain / (1 - gone))) * (clear(pair) - share * clear(pair / (1 - worn)))
+    typical = ((share**2).sum() - share**2) / (1 - share)
+    for count, width in PRIZES:
+        if width > 3:
+            for drawn in range(count):
+                absent_rates = absent_rates * (1 - share / (1 - 10.0 ** (2 - width) * drawn * typical))
+    return 1 - absent_rates
+
+
 ONE = 1 - float(absent(1))
 BOTH = float(1 - 2 * absent(1) + absent(2))
 EITHER = 1 - float(absent(2))

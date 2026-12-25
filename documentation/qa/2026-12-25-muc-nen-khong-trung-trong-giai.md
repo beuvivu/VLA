@@ -72,6 +72,9 @@ Bốn số giải bảy khác nhau thì mỗi số dễ có mặt hơn một ch�
 
 - Mọi hàm của luật được so với phân số chính xác tính bằng một cài đặt khác (`tests/draw_law_helpers.py`), và bộ mô phỏng được so với
   chính các phân số ấy.
+- `appear_rate` đúng tuyệt đối khi mọi số có phần bằng nhau. Với một dự báo không đều, nó dùng lượng bị loại TRUNG BÌNH sau mỗi lần
+  quay thay vì lượng tuỳ số đã ra: lệch nhiều nhất 7·10⁻⁸ trên 47 dự báo LOTO đã công bố, 4·10⁻⁵ khi xác suất dao động ±40%. Một phép
+  kiểm ghim cận ấy theo xác suất chính xác của bộ lấy mẫu.
 - `tests/repo/test_loto_rate_has_one_source.py` đỏ khi mã Python, JS hay trang xuất bản tự viết lại công thức độc lập, tự mô phỏng 27 lần
   rút độc lập, hoặc giữ con số cũ.
 - Đột biến: 40/40 làm phép kiểm đỏ; bản chưa đột biến xanh.
