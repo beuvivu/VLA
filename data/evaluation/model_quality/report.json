@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-25T11:42:42Z",
+  "generated_at_utc": "2026-12-25T12:02:47Z",
   "covers_through": "2026-12-25",
   "brier_rows_rescaled": 217,
   "coverage": {
@@ -10,7 +10,7 @@
         "rows": 330,
         "exact_artifact_rows": 116,
         "exact_share": 0.3515151515151515,
-        "exact_mean_skill": -1.5254066921715299e-05,
+        "exact_mean_skill": -1.4895910381755955e-05,
         "reconstructed_mean_skill": -0.07436650522220072
       },
       {
@@ -156,17 +156,17 @@
         "mce": 0.04076751426049974,
         "bins": 10,
         "observations": 4600,
-        "ece_expected": 0.01539882567674896,
-        "ece_upper95": 0.02118106122706453,
-        "p_value": 0.7465069860279441,
+        "ece_expected": 0.015094094513320066,
+        "ece_upper95": 0.02094055883839755,
+        "p_value": 0.7085828343313373,
         "simulations": 500
       },
       "sharpness": {
-        "base_rate": 0.23765728565289646,
+        "base_rate": 0.23817080988752193,
         "min": 0.23525953808245112,
         "max": 0.24021901378264593,
         "std": 0.0006271203398427165,
-        "spread_vs_base": 0.00263875916162166,
+        "spread_vs_base": 0.0026330696869984994,
         "histogram": [
           {
             "lo": 0.23525953808245112,

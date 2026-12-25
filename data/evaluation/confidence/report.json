@@ -5,9 +5,9 @@
  "first_draw": "2015-01-01",
  "null": {
   "sims": 10000,
-  "draws": 4303,
+  "draws": 4306,
   "seed": 20260928,
-  "version": 2
+  "version": 3
  },
  "p_floor": 0.000999000999000999,
  "thresholds": {
@@ -19,142 +19,142 @@
    "key": "freq_z_max",
    "label": "Tần suất LOTO — con về nhiều nhất (z)",
    "size": 100,
-   "observed": 2.62795251153351,
-   "null_median": 2.4841459033052185,
-   "null_p95": 3.3078883959769243,
-   "p": 0.35664335664335667
+   "observed": 2.546884498322748,
+   "null_median": 2.484149287551554,
+   "null_p95": 3.3069937523894195,
+   "p": 0.45254745254745254
   },
   {
    "key": "freq_chi2",
    "label": "Tần suất LOTO — χ² toàn bảng",
    "size": 1,
-   "observed": 67.27872912464879,
-   "null_median": 75.77530201304658,
-   "null_p95": 94.69624787256342,
-   "p": 0.7952047952047951
+   "observed": 66.40309106943516,
+   "null_median": 75.7148463099061,
+   "null_p95": 95.21542186362792,
+   "p": 0.8131868131868132
   },
   {
    "key": "bayes_post_max",
    "label": "Bayes LOTO — hậu nghiệm cao nhất",
    "size": 100,
-   "observed": 0.9949439248796048,
-   "null_median": 0.9924892853308299,
-   "null_p95": 0.9993868415383699,
-   "p": 0.35664335664335667
+   "observed": 0.9936681356730492,
+   "null_median": 0.9924912538726534,
+   "null_p95": 0.9993852745429799,
+   "p": 0.45254745254745254
   },
   {
    "key": "bayes60_post_max",
    "label": "Bayes LOTO 60 kỳ gần nhất — hậu nghiệm cao nhất",
    "size": 100,
-   "observed": 0.9587163681838918,
-   "null_median": 0.9404248773301563,
-   "null_p95": 0.9816425644694535,
-   "p": 0.32167832167832167
+   "observed": 0.9581353172560519,
+   "null_median": 0.9396562673923785,
+   "null_p95": 0.981339439722281,
+   "p": 0.33466533466533466
   },
   {
    "key": "markov_z_max",
    "label": "Markov LOTO — về rồi về lại (z)",
    "size": 100,
    "observed": 3.0075804421889494,
-   "null_median": 2.460865726776992,
-   "null_p95": 3.298910609598567,
-   "p": 0.12487512487512487
+   "null_median": 2.471303334568299,
+   "null_p95": 3.3085176971447496,
+   "p": 0.12887112887112884
   },
   {
    "key": "pair_z_max",
    "label": "Bạc nhớ i hôm nay → j ngày mai (z)",
    "size": 10000,
    "observed": 3.2108874278012256,
-   "null_median": 3.3682324940684216,
-   "null_p95": 3.910178725980476,
-   "p": 0.7472527472527473
+   "null_median": 3.374681504195272,
+   "null_p95": 3.917777255128071,
+   "p": 0.7572427572427572
   },
   {
    "key": "cau_loto_max",
    "label": "Cầu vị trí → LOTO — tỉ lệ trúng cao nhất",
    "size": 2916,
    "observed": 0.26033441709242916,
-   "null_median": 0.2605764760576476,
-   "null_p95": 0.26476057647605766,
-   "p": 0.5484515484515484
+   "null_median": 0.2610917537746806,
+   "null_p95": 0.26550522648083624,
+   "p": 0.6453546453546454
   },
   {
    "key": "cau_de_max",
    "label": "Cầu vị trí → Đặc Biệt — tỉ lệ trúng cao nhất",
    "size": 2916,
    "observed": 0.015559684161634928,
-   "null_median": 0.015574151557415155,
-   "null_p95": 0.016736401673640166,
-   "p": 0.6673326673326674
+   "null_median": 0.015795586527293844,
+   "null_p95": 0.016957026713124275,
+   "p": 0.6743256743256743
   },
   {
    "key": "de_chi2",
    "label": "Tần suất Đặc Biệt — χ²",
    "size": 1,
    "observed": 84.71116786626423,
-   "null_median": 98.18521961422262,
-   "null_p95": 123.09807111317687,
-   "p": 0.8381618381618382
+   "null_median": 98.31955411054344,
+   "null_p95": 123.26149558755225,
+   "p": 0.8441558441558441
   },
   {
    "key": "de_bayes_post_max",
    "label": "Bayes Đặc Biệt — hậu nghiệm cao nhất",
    "size": 100,
    "observed": 0.9823751539181446,
-   "null_median": 0.9914765001555718,
-   "null_p95": 0.9992872752092067,
-   "p": 0.8321678321678322
+   "null_median": 0.9913642617223954,
+   "null_p95": 0.999275088929328,
+   "p": 0.8401598401598401
   },
   {
    "key": "de_markov_z_max",
    "label": "Đầu Đặc Biệt hôm qua → Đặc Biệt hôm nay (z)",
    "size": 1000,
    "observed": 3.7689342733693607,
-   "null_median": 3.853684331911427,
-   "null_p95": 4.870338503686063,
-   "p": 0.5814185814185815
+   "null_median": 3.8477918117770384,
+   "null_p95": 4.8595335502401555,
+   "p": 0.5764235764235764
   },
   {
    "key": "de_to_loto",
    "label": "Đặc Biệt hôm nay → về LOTO ngày mai",
    "size": 1,
    "observed": 0.24547143520668835,
-   "null_median": 0.23756392375639238,
-   "null_p95": 0.2482566248256625,
-   "p": 0.10989010989010994
+   "null_median": 0.23809523809523808,
+   "null_p95": 0.24901277584204415,
+   "p": 0.13786213786213786
   },
   {
    "key": "cusum_max",
    "label": "Xu hướng dài hạn / đứt gãy từng con (CUSUM)",
    "size": 100,
-   "observed": 2.77471470322747,
-   "null_median": 2.922273745282921,
-   "null_p95": 3.657431920525734,
-   "p": 0.6663336663336663
+   "observed": 2.6993425919632323,
+   "null_median": 2.919332706145239,
+   "null_p95": 3.658662345261907,
+   "p": 0.7522477522477522
   },
   {
    "key": "year_persist",
    "label": "Số nóng năm trước còn nóng năm sau",
    "size": 1,
    "observed": -0.013675249820806562,
-   "null_median": -0.00039615428964771273,
-   "null_p95": 0.05351750054031046,
-   "p": 0.6583416583416584
+   "null_median": -1.925706112042586e-05,
+   "null_p95": 0.05329311625414359,
+   "p": 0.6703296703296704
   },
   {
    "key": "distinct_cusum",
    "label": "Đứt gãy cấu trúc: số con khác nhau mỗi kỳ",
    "size": 1,
-   "observed": 2.880193006878797,
-   "null_median": 1.144236053535403,
-   "null_p95": 2.2480538850397873,
-   "p": 0.006993006993006978
+   "observed": 1.518953047093437,
+   "null_median": 1.1465447193812321,
+   "null_p95": 2.2423727715407926,
+   "p": 0.25574425574425574
   }
  ],
  "naive_false_alarm": {
-  "bayes_99": 0.6263736263736264,
+  "bayes_99": 0.6323676323676324,
   "bayes_95": 0.995004995004995,
-  "bayes60_85": 0.974025974025974
+  "bayes60_85": 0.978021978021978
  },
  "out_of_sample": [
   {
@@ -163,8 +163,8 @@
    "hits": 2523,
    "n": 10780,
    "rate": 0.23404452690166977,
-   "base": 0.23765728565289646,
-   "z": -0.915045979932871,
+   "base": 0.23817080988752193,
+   "z": -1.0449887495980459,
    "in_sample": 0.2500774233508826
   },
   {
@@ -173,8 +173,8 @@
    "hits": 578,
    "n": 2583,
    "rate": 0.2237708091366628,
-   "base": 0.23765728565289646,
-   "z": -1.627552893822004,
+   "base": 0.23817080988752193,
+   "z": -1.6874903321348724,
    "in_sample": 0.26374723462990407
   },
   {
@@ -183,8 +183,8 @@
    "hits": 3062,
    "n": 12927,
    "rate": 0.2368685696604007,
-   "base": 0.23765728565289646,
-   "z": -0.2188245873733379,
+   "base": 0.23817080988752193,
+   "z": -0.36127671319816396,
    "in_sample": null
   },
   {
@@ -193,8 +193,8 @@
    "hits": 5096,
    "n": 21560,
    "rate": 0.23636363636363636,
-   "base": 0.23765728565289646,
-   "z": -0.41418913410539526,
+   "base": 0.23817080988752193,
+   "z": -0.5785609591754356,
    "in_sample": 0.26013011152416354
   },
   {
@@ -232,21 +232,21 @@
  },
  "max_component": {
   "loto": {
-   "bayes": 0.6433566433566433,
-   "markov": 0.8791208791208791,
-   "cau": 0.4515484515484515
+   "bayes": 0.5474525474525475,
+   "markov": 0.8851148851148851,
+   "cau": 0.3546453546453546
   },
   "de": {
-   "bayes": 0.16783216783216784,
+   "bayes": 0.15984015984015984,
    "markov": 0.0,
-   "cau": 0.33266733266733267
+   "cau": 0.3256743256743257
   }
  },
  "matrix": [
   {
    "mode": "loto",
    "number": "00",
-   "naive_bayes": 0.31280187509353635,
+   "naive_bayes": 0.2856876204161264,
    "markov_signal": 0.33119930464411357,
    "cau_rate": 0.2505805852299118,
    "c_bayes": 0.0,
@@ -259,11 +259,11 @@
   {
    "mode": "loto",
    "number": "01",
-   "naive_bayes": 0.6145546185859497,
+   "naive_bayes": 0.5842993152961111,
    "markov_signal": 2.601300023560208,
    "cau_rate": 0.24988388295401764,
    "c_bayes": 0.0,
-   "c_markov": 0.6363636363636364,
+   "c_markov": 0.6273726273726273,
    "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
@@ -272,7 +272,7 @@
   {
    "mode": "loto",
    "number": "02",
-   "naive_bayes": 0.4750923541901665,
+   "naive_bayes": 0.44405789735711315,
    "markov_signal": 0.6368747935027659,
    "cau_rate": 0.25081281932187643,
    "c_bayes": 0.0,
@@ -285,7 +285,7 @@
   {
    "mode": "loto",
    "number": "03",
-   "naive_bayes": 0.3383622015235695,
+   "naive_bayes": 0.31027923579467065,
    "markov_signal": 0.11818916459459702,
    "cau_rate": 0.25104505341384115,
    "c_bayes": 0.0,
@@ -298,7 +298,7 @@
   {
    "mode": "loto",
    "number": "04",
-   "naive_bayes": 0.7939785705505281,
+   "naive_bayes": 0.7709148023353037,
    "markov_signal": -1.111543069575089,
    "cau_rate": 0.24941941477008825,
    "c_bayes": 0.0,
@@ -311,7 +311,7 @@
   {
    "mode": "loto",
    "number": "05",
-   "naive_bayes": 0.40531705631958903,
+   "naive_bayes": 0.37532739654119246,
    "markov_signal": 0.016655584440405845,
    "cau_rate": 0.2505805852299118,
    "c_bayes": 0.0,
@@ -324,7 +324,7 @@
   {
    "mode": "loto",
    "number": "06",
-   "naive_bayes": 0.35143261584633856,
+   "naive_bayes": 0.3229064539131261,
    "markov_signal": -1.4983134806799798,
    "cau_rate": 0.2538318625174176,
    "c_bayes": 0.0,
@@ -337,7 +337,7 @@
   {
    "mode": "loto",
    "number": "07",
-   "naive_bayes": 0.4191119690237821,
+   "naive_bayes": 0.3888402498126758,
    "markov_signal": -0.9655000153277644,
    "cau_rate": 0.24779377612633535,
    "c_bayes": 0.0,
@@ -350,7 +350,7 @@
   {
    "mode": "loto",
    "number": "08",
-   "naive_bayes": 0.5455650217455349,
+   "naive_bayes": 0.5144402677966058,
    "markov_signal": -0.3949597064130119,
    "cau_rate": 0.24663260566651185,
    "c_bayes": 0.0,
@@ -363,7 +363,7 @@
   {
    "mode": "loto",
    "number": "09",
-   "naive_bayes": 0.40531705631958903,
+   "naive_bayes": 0.37532739654119246,
    "markov_signal": 0.4390286504026457,
    "cau_rate": 0.24686483975847653,
    "c_bayes": 0.0,
@@ -376,10 +376,10 @@
   {
    "mode": "loto",
    "number": "10",
-   "naive_bayes": 0.9166388432178678,
+   "naive_bayes": 0.9039221827432667,
    "markov_signal": 0.4440334512482999,
    "cau_rate": 0.25336739433348815,
-   "c_bayes": 0.000999000999000999,
+   "c_bayes": 0.0,
    "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
@@ -389,7 +389,7 @@
   {
    "mode": "loto",
    "number": "11",
-   "naive_bayes": 0.6009767547516072,
+   "naive_bayes": 0.5704735434457616,
    "markov_signal": 1.0570302229949944,
    "cau_rate": 0.25336739433348815,
    "c_bayes": 0.0,
@@ -402,10 +402,10 @@
   {
    "mode": "loto",
    "number": "12",
-   "naive_bayes": 0.931634177524461,
+   "naive_bayes": 0.9206507521542238,
    "markov_signal": 0.31911018358548005,
    "cau_rate": 0.24941941477008825,
-   "c_bayes": 0.000999000999000999,
+   "c_bayes": 0.0,
    "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
@@ -415,7 +415,7 @@
   {
    "mode": "loto",
    "number": "13",
-   "naive_bayes": 0.8647246880526656,
+   "naive_bayes": 0.8469128923266708,
    "markov_signal": -0.34920012846816156,
    "cau_rate": 0.25313516024152344,
    "c_bayes": 0.0,
@@ -428,7 +428,7 @@
   {
    "mode": "loto",
    "number": "14",
-   "naive_bayes": 0.740253946055101,
+   "naive_bayes": 0.7142121917584824,
    "markov_signal": -0.23665849810751086,
    "cau_rate": 0.24547143520668835,
    "c_bayes": 0.0,
@@ -441,7 +441,7 @@
   {
    "mode": "loto",
    "number": "15",
-   "naive_bayes": 0.07872980424746354,
+   "naive_bayes": 0.0679115411484495,
    "markov_signal": 0.07451612348782713,
    "cau_rate": 0.24872271249419414,
    "c_bayes": 0.0,
@@ -454,7 +454,7 @@
   {
    "mode": "loto",
    "number": "16",
-   "naive_bayes": 0.7939785705505281,
+   "naive_bayes": 0.7709148023353037,
    "markov_signal": -0.2761724158720523,
    "cau_rate": 0.24756154203437064,
    "c_bayes": 0.0,
@@ -467,7 +467,7 @@
   {
    "mode": "loto",
    "number": "17",
-   "naive_bayes": 0.12960912563700408,
+   "naive_bayes": 0.11387476761388297,
    "markov_signal": -1.177690303276663,
    "cau_rate": 0.24965164886205296,
    "c_bayes": 0.0,
@@ -480,7 +480,7 @@
   {
    "mode": "loto",
    "number": "18",
-   "naive_bayes": 0.37808425653749234,
+   "naive_bayes": 0.3487617312058375,
    "markov_signal": -0.9090536514807201,
    "cau_rate": 0.24732930794240596,
    "c_bayes": 0.0,
@@ -493,7 +493,7 @@
   {
    "mode": "loto",
    "number": "19",
-   "naive_bayes": 0.8647246880526656,
+   "naive_bayes": 0.8469128923266708,
    "markov_signal": -0.8045420914471456,
    "cau_rate": 0.24779377612633535,
    "c_bayes": 0.0,
@@ -506,12 +506,12 @@
   {
    "mode": "loto",
    "number": "20",
-   "naive_bayes": 0.4892013331131263,
+   "naive_bayes": 0.4580709879880041,
    "markov_signal": -1.0265840800237336,
    "cau_rate": 0.2552252670692058,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.000999000999000999,
+   "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -519,12 +519,12 @@
   {
    "mode": "loto",
    "number": "21",
-   "naive_bayes": 0.30033782321756786,
+   "naive_bayes": 0.27374576152909486,
    "markov_signal": -0.21802538867718915,
    "cau_rate": 0.2552252670692058,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.000999000999000999,
+   "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -532,11 +532,11 @@
   {
    "mode": "loto",
    "number": "22",
-   "naive_bayes": 0.8134607201557894,
+   "naive_bayes": 0.7916795091201663,
    "markov_signal": 1.877370065919405,
    "cau_rate": 0.25150952159777057,
    "c_bayes": 0.0,
-   "c_markov": 0.04395604395604396,
+   "c_markov": 0.04195804195804196,
    "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
@@ -545,7 +545,7 @@
   {
    "mode": "loto",
    "number": "23",
-   "naive_bayes": 0.7286949625662664,
+   "naive_bayes": 0.7021117545997165,
    "markov_signal": 0.30490723734310865,
    "cau_rate": 0.2538318625174176,
    "c_bayes": 0.0,
@@ -558,7 +558,7 @@
   {
    "mode": "loto",
    "number": "24",
-   "naive_bayes": 0.4892013331131263,
+   "naive_bayes": 0.4580709879880041,
    "markov_signal": -0.3331894858770551,
    "cau_rate": 0.23920111472364142,
    "c_bayes": 0.0,
@@ -571,12 +571,12 @@
   {
    "mode": "loto",
    "number": "25",
-   "naive_bayes": 0.43300397853573497,
+   "naive_bayes": 0.4024859299760549,
    "markov_signal": -0.5784721414986533,
    "cau_rate": 0.26033441709242916,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.4515484515484515,
+   "c_cau": 0.3546453546453546,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -584,20 +584,20 @@
   {
    "mode": "loto",
    "number": "26",
-   "naive_bayes": 0.5315201743904463,
+   "naive_bayes": 0.500335566463436,
    "markov_signal": 1.4926145642588906,
    "cau_rate": 0.25545750116117044,
    "c_bayes": 0.0,
    "c_markov": 0.000999000999000999,
-   "c_cau": 0.000999000999000999,
+   "c_cau": 0.0,
    "tier": "Low/Noise",
-   "score": 0.000999000999000999,
+   "score": 0.0,
    "published": false
   },
   {
    "mode": "loto",
    "number": "27",
-   "naive_bayes": 0.2306744482768464,
+   "naive_bayes": 0.20763179016647001,
    "markov_signal": 1.0771859185672368,
    "cau_rate": 0.25150952159777057,
    "c_bayes": 0.0,
@@ -610,7 +610,7 @@
   {
    "mode": "loto",
    "number": "28",
-   "naive_bayes": 0.005223023461440936,
+   "naive_bayes": 0.0041666694778199195,
    "markov_signal": 0.9269409413744644,
    "cau_rate": 0.24779377612633535,
    "c_bayes": 0.0,
@@ -623,11 +623,11 @@
   {
    "mode": "loto",
    "number": "29",
-   "naive_bayes": 0.31280187509353635,
+   "naive_bayes": 0.2856876204161264,
    "markov_signal": 1.6699349121604714,
    "cau_rate": 0.24872271249419414,
    "c_bayes": 0.0,
-   "c_markov": 0.008991008991008992,
+   "c_markov": 0.005994005994005994,
    "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
@@ -636,7 +636,7 @@
   {
    "mode": "loto",
    "number": "30",
-   "naive_bayes": 0.4750923541901665,
+   "naive_bayes": 0.44405789735711315,
    "markov_signal": -1.404124071857746,
    "cau_rate": 0.25034835113794707,
    "c_bayes": 0.0,
@@ -649,7 +649,7 @@
   {
    "mode": "loto",
    "number": "31",
-   "naive_bayes": 0.4750923541901665,
+   "naive_bayes": 0.44405789735711315,
    "markov_signal": -0.22507605052009835,
    "cau_rate": 0.24779377612633535,
    "c_bayes": 0.0,
@@ -662,7 +662,7 @@
   {
    "mode": "loto",
    "number": "32",
-   "naive_bayes": 0.762578446460625,
+   "naive_bayes": 0.7376793227668886,
    "markov_signal": -0.55092372052048,
    "cau_rate": 0.25220622387366465,
    "c_bayes": 0.0,
@@ -675,7 +675,7 @@
   {
    "mode": "loto",
    "number": "33",
-   "naive_bayes": 0.627990605000695,
+   "naive_bayes": 0.5980185460372042,
    "markov_signal": 1.4888022179470761,
    "cau_rate": 0.25104505341384115,
    "c_bayes": 0.0,
@@ -688,7 +688,7 @@
   {
    "mode": "loto",
    "number": "34",
-   "naive_bayes": 0.07872980424746354,
+   "naive_bayes": 0.0679115411484495,
    "markov_signal": -0.5305660408898791,
    "cau_rate": 0.24454249883882953,
    "c_bayes": 0.0,
@@ -701,7 +701,7 @@
   {
    "mode": "loto",
    "number": "35",
-   "naive_bayes": 0.773329381553087,
+   "naive_bayes": 0.7490277335349069,
    "markov_signal": 0.46757640554923063,
    "cau_rate": 0.25127728750580586,
    "c_bayes": 0.0,
@@ -714,7 +714,7 @@
   {
    "mode": "loto",
    "number": "36",
-   "naive_bayes": 0.6800234220915292,
+   "naive_bayes": 0.6515148769424041,
    "markov_signal": 0.8116295311281175,
    "cau_rate": 0.2540640966093823,
    "c_bayes": 0.0,
@@ -727,7 +727,7 @@
   {
    "mode": "loto",
    "number": "37",
-   "naive_bayes": 0.08410776913024463,
+   "naive_bayes": 0.07271982809130398,
    "markov_signal": 0.6991016244142859,
    "cau_rate": 0.2540640966093823,
    "c_bayes": 0.0,
@@ -740,7 +740,7 @@
   {
    "mode": "loto",
    "number": "38",
-   "naive_bayes": 0.6925362509156603,
+   "naive_bayes": 0.6644695755799587,
    "markov_signal": 0.021893033454312167,
    "cau_rate": 0.25150952159777057,
    "c_bayes": 0.0,
@@ -753,12 +753,12 @@
   {
    "mode": "loto",
    "number": "39",
-   "naive_bayes": 0.7168826225154175,
+   "naive_bayes": 0.689780282350052,
    "markov_signal": 0.33761584197064015,
    "cau_rate": 0.2563864375290293,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.004995004995004995,
+   "c_cau": 0.001998001998001998,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -766,7 +766,7 @@
   {
    "mode": "loto",
    "number": "40",
-   "naive_bayes": 0.5315201743904463,
+   "naive_bayes": 0.500335566463436,
    "markov_signal": 0.039232301371231244,
    "cau_rate": 0.24477473293079424,
    "c_bayes": 0.0,
@@ -779,7 +779,7 @@
   {
    "mode": "loto",
    "number": "41",
-   "naive_bayes": 0.5595500796927899,
+   "naive_bayes": 0.5285238559995147,
    "markov_signal": -0.6354849328847308,
    "cau_rate": 0.2540640966093823,
    "c_bayes": 0.0,
@@ -792,7 +792,7 @@
   {
    "mode": "loto",
    "number": "42",
-   "naive_bayes": 0.5595500796927899,
+   "naive_bayes": 0.5285238559995147,
    "markov_signal": 0.2868776132640137,
    "cau_rate": 0.25336739433348815,
    "c_bayes": 0.0,
@@ -805,7 +805,7 @@
   {
    "mode": "loto",
    "number": "43",
-   "naive_bayes": 0.8317513931273696,
+   "naive_bayes": 0.8112825303092133,
    "markov_signal": 1.014761615772989,
    "cau_rate": 0.24407803065490014,
    "c_bayes": 0.0,
@@ -818,7 +818,7 @@
   {
    "mode": "loto",
    "number": "44",
-   "naive_bayes": 0.31280187509353635,
+   "naive_bayes": 0.2856876204161264,
    "markov_signal": 0.41607873600928286,
    "cau_rate": 0.24454249883882953,
    "c_bayes": 0.0,
@@ -831,7 +831,7 @@
   {
    "mode": "loto",
    "number": "45",
-   "naive_bayes": 0.07361539387869202,
+   "naive_bayes": 0.06335152236546006,
    "markov_signal": -0.5038861870396076,
    "cau_rate": 0.24941941477008825,
    "c_bayes": 0.0,
@@ -844,7 +844,7 @@
   {
    "mode": "loto",
    "number": "46",
-   "naive_bayes": 0.46101145697292095,
+   "naive_bayes": 0.43011135374437337,
    "markov_signal": 1.1028103107572012,
    "cau_rate": 0.24965164886205296,
    "c_bayes": 0.0,
@@ -857,7 +857,7 @@
   {
    "mode": "loto",
    "number": "47",
-   "naive_bayes": 0.20961510105834988,
+   "naive_bayes": 0.18786879166008869,
    "markov_signal": -0.7291097203017055,
    "cau_rate": 0.25267069205759407,
    "c_bayes": 0.0,
@@ -870,7 +870,7 @@
   {
    "mode": "loto",
    "number": "48",
-   "naive_bayes": 0.3646781565322676,
+   "naive_bayes": 0.33573832348605503,
    "markov_signal": 0.6311191849912147,
    "cau_rate": 0.24779377612633535,
    "c_bayes": 0.0,
@@ -883,10 +883,10 @@
   {
    "mode": "loto",
    "number": "49",
-   "naive_bayes": 0.9949439248796048,
+   "naive_bayes": 0.9936681356730492,
    "markov_signal": 0.4045208682856368,
    "cau_rate": 0.24802601021830004,
-   "c_bayes": 0.6433566433566433,
+   "c_bayes": 0.5474525474525475,
    "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
@@ -896,7 +896,7 @@
   {
    "mode": "loto",
    "number": "50",
-   "naive_bayes": 0.12960912563700408,
+   "naive_bayes": 0.11387476761388297,
    "markov_signal": -1.0715230659304413,
    "cau_rate": 0.24965164886205296,
    "c_bayes": 0.0,
@@ -909,7 +909,7 @@
   {
    "mode": "loto",
    "number": "51",
-   "naive_bayes": 0.025572191982195413,
+   "naive_bayes": 0.0212809544481124,
    "markov_signal": 0.8789725136551134,
    "cau_rate": 0.25243845796562936,
    "c_bayes": 0.0,
@@ -922,25 +922,25 @@
   {
    "mode": "loto",
    "number": "52",
-   "naive_bayes": 0.951879917382359,
+   "naive_bayes": 0.9434834599169558,
    "markov_signal": 3.0075804421889494,
    "cau_rate": 0.25197398978169994,
-   "c_bayes": 0.006993006993006993,
-   "c_markov": 0.8791208791208791,
+   "c_bayes": 0.002997002997002997,
+   "c_markov": 0.8851148851148851,
    "c_cau": 0.0,
    "tier": "Low/Noise",
-   "score": 0.006993006993006993,
+   "score": 0.002997002997002997,
    "published": true
   },
   {
    "mode": "loto",
    "number": "53",
-   "naive_bayes": 0.25285593046830646,
+   "naive_bayes": 0.2285633305024669,
    "markov_signal": 0.3034048187680145,
    "cau_rate": 0.25545750116117044,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.000999000999000999,
+   "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -948,7 +948,7 @@
   {
    "mode": "loto",
    "number": "54",
-   "naive_bayes": 0.740253946055101,
+   "naive_bayes": 0.7142121917584824,
    "markov_signal": -0.007527066062165546,
    "cau_rate": 0.24709707385044125,
    "c_bayes": 0.0,
@@ -961,7 +961,7 @@
   {
    "mode": "loto",
    "number": "55",
-   "naive_bayes": 0.25285593046830646,
+   "naive_bayes": 0.2285633305024669,
    "markov_signal": -1.2297003832054678,
    "cau_rate": 0.25127728750580586,
    "c_bayes": 0.0,
@@ -974,12 +974,12 @@
   {
    "mode": "loto",
    "number": "56",
-   "naive_bayes": 0.27610109401522803,
+   "naive_bayes": 0.2506203081557577,
    "markov_signal": -1.6389685000425387,
    "cau_rate": 0.25545750116117044,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.000999000999000999,
+   "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -987,7 +987,7 @@
   {
    "mode": "loto",
    "number": "57",
-   "naive_bayes": 0.4191119690237821,
+   "naive_bayes": 0.3888402498126758,
    "markov_signal": 0.30979148989777183,
    "cau_rate": 0.25011611704598236,
    "c_bayes": 0.0,
@@ -1000,7 +1000,7 @@
   {
    "mode": "loto",
    "number": "58",
-   "naive_bayes": 0.10188413893904363,
+   "naive_bayes": 0.08870278118861978,
    "markov_signal": -1.4916829738358655,
    "cau_rate": 0.25243845796562936,
    "c_bayes": 0.0,
@@ -1013,7 +1013,7 @@
   {
    "mode": "loto",
    "number": "59",
-   "naive_bayes": 0.2643497437679022,
+   "naive_bayes": 0.23945437593471908,
    "markov_signal": -0.49345804790285713,
    "cau_rate": 0.25034835113794707,
    "c_bayes": 0.0,
@@ -1026,7 +1026,7 @@
   {
    "mode": "loto",
    "number": "60",
-   "naive_bayes": 0.4892013331131263,
+   "naive_bayes": 0.4580709879880041,
    "markov_signal": 1.3494633332006416,
    "cau_rate": 0.2538318625174176,
    "c_bayes": 0.0,
@@ -1039,7 +1039,7 @@
   {
    "mode": "loto",
    "number": "61",
-   "naive_bayes": 0.5455650217455349,
+   "naive_bayes": 0.5144402677966058,
    "markov_signal": -0.25641772305093863,
    "cau_rate": 0.2529029261495588,
    "c_bayes": 0.0,
@@ -1052,20 +1052,20 @@
   {
    "mode": "loto",
    "number": "62",
-   "naive_bayes": 0.9482712669122397,
+   "naive_bayes": 0.939389871460277,
    "markov_signal": -0.2968362619225823,
    "cau_rate": 0.25708313980492337,
-   "c_bayes": 0.004995004995004995,
+   "c_bayes": 0.001998001998001998,
    "c_markov": 0.0,
-   "c_cau": 0.01998001998001998,
+   "c_cau": 0.008991008991008992,
    "tier": "Low/Noise",
-   "score": 0.004995004995004995,
+   "score": 0.001998001998001998,
    "published": false
   },
   {
    "mode": "loto",
    "number": "63",
-   "naive_bayes": 0.5033207423122451,
+   "naive_bayes": 0.47213330793131203,
    "markov_signal": -0.8815297951439398,
    "cau_rate": 0.2549930329772411,
    "c_bayes": 0.0,
@@ -1078,7 +1078,7 @@
   {
    "mode": "loto",
    "number": "64",
-   "naive_bayes": 0.8488391137859933,
+   "naive_bayes": 0.8296979629430034,
    "markov_signal": 1.4438342220793088,
    "cau_rate": 0.24988388295401764,
    "c_bayes": 0.0,
@@ -1091,12 +1091,12 @@
   {
    "mode": "loto",
    "number": "65",
-   "naive_bayes": 0.22000139635934074,
+   "naive_bayes": 0.19760207009880787,
    "markov_signal": -0.4127560119674374,
    "cau_rate": 0.2596377148165351,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.3116883116883117,
+   "c_cau": 0.22777222777222778,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1104,12 +1104,12 @@
   {
    "mode": "loto",
    "number": "66",
-   "naive_bayes": 0.773329381553087,
+   "naive_bayes": 0.7490277335349069,
    "markov_signal": -0.2789200936126255,
    "cau_rate": 0.2575476079888528,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.04195804195804196,
+   "c_cau": 0.01898101898101898,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1117,7 +1117,7 @@
   {
    "mode": "loto",
    "number": "67",
-   "naive_bayes": 0.6672995948998467,
+   "naive_bayes": 0.6383781486912986,
    "markov_signal": -2.5043205822648935,
    "cau_rate": 0.2517417556897353,
    "c_bayes": 0.0,
@@ -1130,10 +1130,10 @@
   {
    "mode": "loto",
    "number": "68",
-   "naive_bayes": 0.9643420992732947,
+   "naive_bayes": 0.9577156410170967,
    "markov_signal": -1.454539103797634,
    "cau_rate": 0.25359962842545286,
-   "c_bayes": 0.028971028971028972,
+   "c_bayes": 0.00999000999000999,
    "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
@@ -1143,7 +1143,7 @@
   {
    "mode": "loto",
    "number": "69",
-   "naive_bayes": 0.03826441448779139,
+   "naive_bayes": 0.032232021243260404,
    "markov_signal": 0.02741780937706458,
    "cau_rate": 0.2549930329772411,
    "c_bayes": 0.0,
@@ -1156,7 +1156,7 @@
   {
    "mode": "loto",
    "number": "70",
-   "naive_bayes": 0.6412696514807533,
+   "naive_bayes": 0.6116151166015475,
    "markov_signal": -0.3929936110107058,
    "cau_rate": 0.25127728750580586,
    "c_bayes": 0.0,
@@ -1169,7 +1169,7 @@
   {
    "mode": "loto",
    "number": "71",
-   "naive_bayes": 0.6800234220915292,
+   "naive_bayes": 0.6515148769424041,
    "markov_signal": -1.3754749680357596,
    "cau_rate": 0.24732930794240596,
    "c_bayes": 0.0,
@@ -1182,7 +1182,7 @@
   {
    "mode": "loto",
    "number": "72",
-   "naive_bayes": 0.46101145697292095,
+   "naive_bayes": 0.43011135374437337,
    "markov_signal": 0.6815796972669939,
    "cau_rate": 0.2517417556897353,
    "c_bayes": 0.0,
@@ -1195,12 +1195,12 @@
   {
    "mode": "loto",
    "number": "73",
-   "naive_bayes": 0.4191119690237821,
+   "naive_bayes": 0.3888402498126758,
    "markov_signal": -2.3071447726319,
    "cau_rate": 0.2584765443567116,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.1258741258741259,
+   "c_cau": 0.07492507492507493,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1208,7 +1208,7 @@
   {
    "mode": "loto",
    "number": "74",
-   "naive_bayes": 0.1802237721501405,
+   "naive_bayes": 0.1604757779760877,
    "markov_signal": 0.11178570820689095,
    "cau_rate": 0.25197398978169994,
    "c_bayes": 0.0,
@@ -1221,10 +1221,10 @@
   {
    "mode": "loto",
    "number": "75",
-   "naive_bayes": 0.9444499231608972,
+   "naive_bayes": 0.9350669978092531,
    "markov_signal": -0.4582509854916845,
    "cau_rate": 0.24732930794240596,
-   "c_bayes": 0.003996003996003996,
+   "c_bayes": 0.001998001998001998,
    "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
@@ -1234,7 +1234,7 @@
   {
    "mode": "loto",
    "number": "76",
-   "naive_bayes": 0.9111243652447167,
+   "naive_bayes": 0.8978037409300946,
    "markov_signal": 0.38373265217546654,
    "cau_rate": 0.2538318625174176,
    "c_bayes": 0.0,
@@ -1247,12 +1247,12 @@
   {
    "mode": "loto",
    "number": "77",
-   "naive_bayes": 0.5315201743904463,
+   "naive_bayes": 0.500335566463436,
    "markov_signal": -1.7239983565785402,
    "cau_rate": 0.25708313980492337,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.01998001998001998,
+   "c_cau": 0.008991008991008992,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1260,7 +1260,7 @@
   {
    "mode": "loto",
    "number": "78",
-   "naive_bayes": 0.15354662407967704,
+   "naive_bayes": 0.1358177605627261,
    "markov_signal": 0.07869765306141925,
    "cau_rate": 0.25081281932187643,
    "c_bayes": 0.0,
@@ -1273,10 +1273,10 @@
   {
    "mode": "loto",
    "number": "79",
-   "naive_bayes": 0.9268872240816544,
+   "naive_bayes": 0.9153399530382665,
    "markov_signal": -0.13051154037709933,
    "cau_rate": 0.24779377612633535,
-   "c_bayes": 0.000999000999000999,
+   "c_bayes": 0.0,
    "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
@@ -1286,7 +1286,7 @@
   {
    "mode": "loto",
    "number": "80",
-   "naive_bayes": 0.573458217413981,
+   "naive_bayes": 0.5425688069033772,
    "markov_signal": -1.4534930473116838,
    "cau_rate": 0.24872271249419414,
    "c_bayes": 0.0,
@@ -1299,7 +1299,7 @@
   {
    "mode": "loto",
    "number": "81",
-   "naive_bayes": 0.9111243652447167,
+   "naive_bayes": 0.8978037409300946,
    "markov_signal": -0.6623862026859969,
    "cau_rate": 0.25476079888527636,
    "c_bayes": 0.0,
@@ -1312,12 +1312,12 @@
   {
    "mode": "loto",
    "number": "82",
-   "naive_bayes": 0.4750923541901665,
+   "naive_bayes": 0.44405789735711315,
    "markov_signal": -1.6362368060004726,
    "cau_rate": 0.2561542034370646,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.002997002997002997,
+   "c_cau": 0.001998001998001998,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1325,7 +1325,7 @@
   {
    "mode": "loto",
    "number": "83",
-   "naive_bayes": 0.4191119690237821,
+   "naive_bayes": 0.3888402498126758,
    "markov_signal": 0.39420878868904985,
    "cau_rate": 0.2538318625174176,
    "c_bayes": 0.0,
@@ -1338,7 +1338,7 @@
   {
    "mode": "loto",
    "number": "84",
-   "naive_bayes": 0.740253946055101,
+   "naive_bayes": 0.7142121917584824,
    "markov_signal": -0.23665849810751086,
    "cau_rate": 0.24779377612633535,
    "c_bayes": 0.0,
@@ -1351,7 +1351,7 @@
   {
    "mode": "loto",
    "number": "85",
-   "naive_bayes": 0.27610109401522803,
+   "naive_bayes": 0.2506203081557577,
    "markov_signal": -1.72405275197974,
    "cau_rate": 0.25476079888527636,
    "c_bayes": 0.0,
@@ -1364,7 +1364,7 @@
   {
    "mode": "loto",
    "number": "86",
-   "naive_bayes": 0.1995206967675606,
+   "naive_bayes": 0.17843519103393907,
    "markov_signal": -0.4073369871052421,
    "cau_rate": 0.25104505341384115,
    "c_bayes": 0.0,
@@ -1377,7 +1377,7 @@
   {
    "mode": "loto",
    "number": "87",
-   "naive_bayes": 0.32548086044484875,
+   "naive_bayes": 0.297869072143098,
    "markov_signal": 0.9645310147642047,
    "cau_rate": 0.25127728750580586,
    "c_bayes": 0.0,
@@ -1390,7 +1390,7 @@
   {
    "mode": "loto",
    "number": "88",
-   "naive_bayes": 0.7939785705505281,
+   "naive_bayes": 0.7709148023353037,
    "markov_signal": 0.8758841693419844,
    "cau_rate": 0.25243845796562936,
    "c_bayes": 0.0,
@@ -1403,7 +1403,7 @@
   {
    "mode": "loto",
    "number": "89",
-   "naive_bayes": 0.5872726011084244,
+   "naive_bayes": 0.5565577521556573,
    "markov_signal": 0.1990609957422972,
    "cau_rate": 0.25476079888527636,
    "c_bayes": 0.0,
@@ -1416,7 +1416,7 @@
   {
    "mode": "loto",
    "number": "90",
-   "naive_bayes": 0.8863286264682245,
+   "naive_bayes": 0.870486241992307,
    "markov_signal": 0.8185175972988328,
    "cau_rate": 0.24732930794240596,
    "c_bayes": 0.0,
@@ -1429,7 +1429,7 @@
   {
    "mode": "loto",
    "number": "91",
-   "naive_bayes": 0.8227560052676332,
+   "naive_bayes": 0.8016281599767925,
    "markov_signal": -1.5051728164077962,
    "cau_rate": 0.24872271249419414,
    "c_bayes": 0.0,
@@ -1442,7 +1442,7 @@
   {
    "mode": "loto",
    "number": "92",
-   "naive_bayes": 0.8569316616980881,
+   "naive_bayes": 0.8384558068438593,
    "markov_signal": -0.9074148484934699,
    "cau_rate": 0.2505805852299118,
    "c_bayes": 0.0,
@@ -1455,12 +1455,12 @@
   {
    "mode": "loto",
    "number": "93",
-   "naive_bayes": 0.8794203352177201,
+   "naive_bayes": 0.8629267383382118,
    "markov_signal": -0.8669432419999253,
    "cau_rate": 0.2552252670692058,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.000999000999000999,
+   "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1468,7 +1468,7 @@
   {
    "mode": "loto",
    "number": "94",
-   "naive_bayes": 0.8569316616980881,
+   "naive_bayes": 0.8384558068438593,
    "markov_signal": -0.6805018647497946,
    "cau_rate": 0.24825824431026475,
    "c_bayes": 0.0,
@@ -1481,20 +1481,20 @@
   {
    "mode": "loto",
    "number": "95",
-   "naive_bayes": 0.931634177524461,
+   "naive_bayes": 0.9206507521542238,
    "markov_signal": 0.05344251677586779,
    "cau_rate": 0.25777984208081745,
-   "c_bayes": 0.000999000999000999,
+   "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.056943056943056944,
+   "c_cau": 0.027972027972027972,
    "tier": "Low/Noise",
-   "score": 0.000999000999000999,
+   "score": 0.0,
    "published": false
   },
   {
    "mode": "loto",
    "number": "96",
-   "naive_bayes": 0.6009767547516072,
+   "naive_bayes": 0.5704735434457616,
    "markov_signal": -0.6815385488083084,
    "cau_rate": 0.25104505341384115,
    "c_bayes": 0.0,
@@ -1507,12 +1507,12 @@
   {
    "mode": "loto",
    "number": "97",
-   "naive_bayes": 0.6925362509156603,
+   "naive_bayes": 0.6644695755799587,
    "markov_signal": -0.5850928760017688,
    "cau_rate": 0.2561542034370646,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.002997002997002997,
+   "c_cau": 0.001998001998001998,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": true
@@ -1520,7 +1520,7 @@
   {
    "mode": "loto",
    "number": "98",
-   "naive_bayes": 0.04460117483199054,
+   "naive_bayes": 0.037750846257719094,
    "markov_signal": -0.17341683155714036,
    "cau_rate": 0.2505805852299118,
    "c_bayes": 0.0,
@@ -1533,11 +1533,11 @@
   {
    "mode": "loto",
    "number": "99",
-   "naive_bayes": 0.20961510105834988,
+   "naive_bayes": 0.18786879166008869,
    "markov_signal": 1.3214295202920858,
    "cau_rate": 0.24732930794240596,
    "c_bayes": 0.0,
-   "c_markov": 0.000999000999000999,
+   "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
    "score": 0.0,
@@ -1759,7 +1759,7 @@
    "cau_rate": 0.014630747793776126,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.002997002997002997,
+   "c_cau": 0.001998001998001998,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1798,7 +1798,7 @@
    "cau_rate": 0.014630747793776126,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.002997002997002997,
+   "c_cau": 0.001998001998001998,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1850,7 +1850,7 @@
    "cau_rate": 0.014630747793776126,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.002997002997002997,
+   "c_cau": 0.001998001998001998,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1889,7 +1889,7 @@
    "cau_rate": 0.015559684161634928,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.33266733266733267,
+   "c_cau": 0.3256743256743257,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -1980,7 +1980,7 @@
    "cau_rate": 0.015327450069670227,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.1798201798201798,
+   "c_cau": 0.17382617382617382,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -2253,7 +2253,7 @@
    "cau_rate": 0.015095215977705528,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.06793206793206794,
+   "c_cau": 0.06593406593406594,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": true
@@ -2279,7 +2279,7 @@
    "cau_rate": 0.014862981885740827,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.017982017982017984,
+   "c_cau": 0.016983016983016984,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -2305,7 +2305,7 @@
    "cau_rate": 0.015095215977705528,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.06793206793206794,
+   "c_cau": 0.06593406593406594,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -2394,7 +2394,7 @@
    "naive_bayes": 0.9823751539181446,
    "markov_signal": 0.3869621132043699,
    "cau_rate": 0.013934045517882025,
-   "c_bayes": 0.16783216783216784,
+   "c_bayes": 0.15984015984015984,
    "c_markov": 0.0,
    "c_cau": 0.0,
    "tier": "Low/Noise",
@@ -2695,7 +2695,7 @@
    "cau_rate": 0.014862981885740827,
    "c_bayes": 0.0,
    "c_markov": 0.0,
-   "c_cau": 0.017982017982017984,
+   "c_cau": 0.016983016983016984,
    "tier": "Low/Noise",
    "score": 0.0,
    "published": false
@@ -2860,19 +2860,19 @@
   "picks_source": "trang 10 số LOTO / 10 số Đặc Biệt",
   "scenarios": 10000,
   "numbers_hit": [
-   578,
-   2050,
-   2996,
-   2563,
-   1301,
-   401,
+   577,
+   2042,
+   2992,
+   2565,
+   1308,
+   405,
    88,
    20,
    3,
    0,
    0
   ],
-  "mean_occurrences": 2.6877,
+  "mean_occurrences": 2.6867,
   "breakeven_loto": 3.7037037037037037,
   "breakeven_de": 100.0,
   "de_hit_share": 0.1013
@@ -2890,15 +2890,15 @@
     "key": "special_repeat",
     "label": "Đặc Biệt né con đã ra trong 7 kỳ trước",
     "detail": "303/4300 kỳ lặp lại (7.05%), lịch sử công bằng trung bình 6.80%",
-    "p": 0.5128487151284872,
+    "p": 0.5078492150784921,
     "p_holm": 1.0
    },
    {
     "key": "special_avoids_hot",
     "label": "Đặc Biệt né con vừa về LOTO hôm trước",
-    "detail": "1067/4306 kỳ (24.78%), lịch sử công bằng trung bình 23.76%",
-    "p": 0.11968803119688032,
-    "p_holm": 0.47875212478752127
+    "detail": "1067/4306 kỳ (24.78%), lịch sử công bằng trung bình 23.82%",
+    "p": 0.13488651134886512,
+    "p_holm": 0.5395460453954605
    },
    {
     "key": "weekday",
@@ -2947,9 +2947,9 @@
     "logloss_model": 0.5505923927617388,
     "brier_model": 0.18217886618812007,
     "mae_model": 0.36335477313719344,
-    "logloss_base": 0.5505882722831477,
-    "brier_base": 0.18217736421107986,
-    "mae_base": 0.3633536644400739
+    "logloss_base": 0.5505835955193771,
+    "brier_base": 0.18217566837984805,
+    "mae_base": 0.3636211435848918
    },
    "de": {
     "days": 46,

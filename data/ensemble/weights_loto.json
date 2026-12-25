@@ -1,7 +1,7 @@
 {
   "schema_version": 8,
   "mode": "loto",
-  "learned_at_utc": "2026-12-25T11:42:20Z",
+  "learned_at_utc": "2026-12-25T12:02:23Z",
   "window_days": 180,
   "half_life_days": 45,
   "days_used": [
@@ -90,8 +90,8 @@
   ],
   "component_availability_required": true,
   "metric": {
-    "logloss": 0.5509197590520262,
-    "brier": 0.18232675710784488
+    "logloss": 0.5509142714198085,
+    "brier": 0.1823247666335705
   },
   "promotion": {
     "promoted": false,
@@ -102,9 +102,9 @@
     "train_last_day": "2026-11-02",
     "validation_first_day": "2026-11-03",
     "validation_logloss": {
-      "mac_dinh": 0.5434717377991936,
-      "dang_hieu_luc": 0.5434717377991936,
-      "ung_vien": 0.5434717377991936
+      "mac_dinh": 0.5434842085704026,
+      "dang_hieu_luc": 0.5434842085704026,
+      "ung_vien": 0.5434842085704026
     },
     "relative_gain": 0.0,
     "delta_ci95_low": 0.0,
