@@ -236,7 +236,7 @@ phát `0,8·nền + 0,2·tần suất dài hạn` — một mô hình khác, kh�
 
 ## 5. Chỉ số, và vì sao không dùng độ chính xác
 
-Ở nền 23.77%, mô hình luôn nói "không về" đạt **76.23% độ chính xác** mà không
+Ở nền 23.82%, mô hình luôn nói "không về" đạt **76.18% độ chính xác** mà không
 mang một bit thông tin nào.
 
 | Nhóm | Chỉ số | Dùng để |

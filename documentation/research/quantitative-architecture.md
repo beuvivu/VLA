@@ -209,6 +209,11 @@ lại*, thì xác suất một con bất kỳ về ít nhất một lần là
 p₀ = 1 − (1 − 1/100)²⁷ = 0.23765728…
 ```
 
+> **Cập nhật 25-12-2026.** Kỳ quay thật không rút độc lập: trong một giải không có hai số trùng nhau, nên mức
+> nền đúng là 23,817%. `src/core/xsmb_domain.py` nay tính theo luật ấy
+> ([số đo](../qa/2026-12-25-muc-nen-khong-trung-trong-giai.md)). Những con số khác trong báo cáo giữ nguyên như
+> lúc đo.
+
 Đây không phải "mô hình ngây thơ" mà là **giả thuyết rỗng đúng của miền**. Điểm
 kỹ năng của mọi mô hình khác đều đo tương đối với nó:
 
@@ -1003,7 +1008,7 @@ không đạt — khác hẳn "làm mô hình tốt hơn".
 │   Mỗi mô hình khai báo rõ giả thuyết miền mà nó kiểm         │
 ├──────────────────────────────────────────────────────────────┤
 │ Tầng 0 · NỀN MIỀN + CỔNG DỮ LIỆU                             │
-│   p₀ = 1 − 0.99²⁷, định nghĩa một lần tại xsmb_domain.py     │
+│   p₀ theo đúng luật quay, một nơi tính: xsmb_domain.py       │
 │   Kiểm tra ngày liên tục, đối chiếu nhiều nguồn              │
 └──────────────────────────────────────────────────────────────┘
 ```
