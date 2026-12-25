@@ -355,7 +355,7 @@ class VIPMultiHitModel:
     def calibrator(self, bt: Backtest):
         if bt.oos_labels.sum() < 5 or bt.oos_labels.all():
             return lambda s: np.full(np.shape(s), self.base)
-        model = LogisticRegression(C=self.cfg.calibration_c)
+        model = LogisticRegression(alpha=1 / self.cfg.calibration_c)
         model.fit(bt.oos_scores.reshape(-1, 1), bt.oos_labels)
         return lambda s: model.predict_proba(np.asarray(s, dtype=float).reshape(-1, 1))[:, 1]
 

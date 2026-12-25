@@ -12,10 +12,10 @@ from core.model_io import dump_pack_unless_equivalent
 STAMPS = frozenset({"trained_at_utc"})
 
 
-def _model(c: float = 1.0) -> LogisticRegression:
+def _model(alpha: float = 1.0) -> LogisticRegression:
     rng = np.random.default_rng(0)
     x = rng.normal(size=(200, 3))
-    return LogisticRegression(C=c).fit(x, (x[:, 0] > 0).astype(int))
+    return LogisticRegression(alpha=alpha).fit(x, (x[:, 0] > 0).astype(int))
 
 
 def _pack(model: LogisticRegression, when: str, **extra: object) -> dict[str, object]:
@@ -45,9 +45,9 @@ def test_shared_and_unshared_strings_are_the_same_pack(tmp_path: Path) -> None:
 def test_a_different_model_or_field_is_written(tmp_path: Path) -> None:
     path = tmp_path / "meta_de.joblib"
     joblib.dump(_pack(_model(), "a"), path)
-    assert dump_pack_unless_equivalent(_pack(_model(c=0.01), "a"), path, stamp_keys=STAMPS) is True
-    assert joblib.load(path)["model"].C == 0.01
-    assert dump_pack_unless_equivalent(_pack(_model(c=0.01), "a", quality_pass=True), path, stamp_keys=STAMPS)
+    assert dump_pack_unless_equivalent(_pack(_model(alpha=100.0), "a"), path, stamp_keys=STAMPS) is True
+    assert joblib.load(path)["model"].alpha == 100.0
+    assert dump_pack_unless_equivalent(_pack(_model(alpha=100.0), "a", quality_pass=True), path, stamp_keys=STAMPS)
     assert joblib.load(path)["quality_pass"] is True
 
 

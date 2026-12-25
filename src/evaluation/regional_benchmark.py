@@ -211,7 +211,7 @@ def logistic(states: list[StationState], mode: str) -> list[np.ndarray]:
             if rows:
                 y = np.concatenate(labels)
                 if len(y) >= MIN_TRAIN_ROWS and 0 < y.sum() < len(y):
-                    model = LogisticRegression(C=1.0, max_iter=300).fit(np.concatenate(rows), y)
+                    model = LogisticRegression(alpha=1.0, max_iter=300).fit(np.concatenate(rows), y)
         if model is None:
             continue
         for state, x, p in zip(states, features, out, strict=True):

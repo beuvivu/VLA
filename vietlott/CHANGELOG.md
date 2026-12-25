@@ -9,6 +9,13 @@
 - `target_draw_time`, `latest_completed_slot`, `poll_interval` và báo cáo khoảng hở cùng hỏi `draws_on`
   (`tests/test_tet_closure.py`; `documentation/qa/2026-12-23-san-sang-tet-2027.md` ở gốc kho).
 
+## Chưa phát hành — pydantic-settings 2.16.4, PyYAML 6.0.5 (22-12-2026)
+
+- **Phụ thuộc:** `pydantic-settings>=2.16.4`, `pyyaml>=6.0.5` (dev), sửa cùng lúc ở `requirements*.txt` và `pyproject.toml`;
+  thay hai PR Dependabot chỉ sửa tệp txt. Cận `scikit-learn>=1.4` GIỮ NGUYÊN: scikit-learn 1.10 cần Python ≥ 3.12 mà sàn
+  `requires-python` của engine là 3.11, nên `ml_models.gcn` vẫn dùng `C=0.1` (1.10 báo `FutureWarning`, `C` bị gỡ ở 1.14).
+  Bộ kiểm trên scikit-learn 1.10: 1 024 qua, 3 bỏ qua (`documentation/qa/2026-12-22-nang-scikit-learn-1-10.md` ở gốc kho).
+
 ## Chưa phát hành — giấy phép SPDX, phép kiểm Parquet chạy trên CI (16-12-2026)
 
 - **Đóng gói.** `license = "MIT"` (biểu thức SPDX) kèm `license-files = ["LICENSE"]`, bỏ phân loại

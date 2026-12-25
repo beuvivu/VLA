@@ -138,7 +138,7 @@ def _learned(features: np.ndarray, labels: np.ndarray, start: int, kind: str) ->
         y_train = labels[WARMUP:fit_at].ravel()
         if kind == "logit":
             scaler = StandardScaler().fit(x_train)
-            model = LogisticRegression(C=0.01, max_iter=500).fit(scaler.transform(x_train), y_train)
+            model = LogisticRegression(alpha=100.0, max_iter=500).fit(scaler.transform(x_train), y_train)
             predict = lambda x, m=model, s=scaler: m.predict_proba(s.transform(x))[:, 1]
         else:
             model = HistGradientBoostingClassifier(max_iter=150, learning_rate=0.05, max_leaf_nodes=15,

@@ -157,13 +157,13 @@ def fit(X: np.ndarray, y: np.ndarray) -> Model:
         fit_x, val_x = inner.transform(flat(X[:cut])), inner.transform(flat(X[cut:]))
         base = log_loss(flat(y[cut:]), np.full(flat(y[cut:]).size, flat(y[:cut]).mean()), labels=[0, 1])
         for c in C_GRID:
-            model = LogisticRegression(C=c, max_iter=2000).fit(fit_x, flat(y[:cut]))
+            model = LogisticRegression(alpha=1 / c, max_iter=2000).fit(fit_x, flat(y[:cut]))
             loss = log_loss(flat(y[cut:]), model.predict_proba(val_x)[:, 1], labels=[0, 1])
             if best is None or loss < best[1]:
                 best = (c, loss, base - loss)
     c, gain = (best[0], best[2]) if best else (C_GRID[0], 0.0)
     scaler = StandardScaler().fit(flat(X))
-    model = LogisticRegression(C=c, max_iter=2000).fit(scaler.transform(flat(X)), flat(y))
+    model = LogisticRegression(alpha=1 / c, max_iter=2000).fit(scaler.transform(flat(X)), flat(y))
     return Model(scaler, model, c, float(gain))
 
 
@@ -172,7 +172,7 @@ class Calibrator:
     def __init__(self, scores: np.ndarray, hits: np.ndarray) -> None:
         self.model = None
         if scores.size >= MIN_CALIBRATION and 0 < hits.sum() < hits.size:
-            self.model = LogisticRegression(C=1.0).fit(scores.reshape(-1, 1), hits)
+            self.model = LogisticRegression(alpha=1.0).fit(scores.reshape(-1, 1), hits)
 
     def __call__(self, scores: np.ndarray) -> np.ndarray:
         scores = np.asarray(scores, dtype=float)

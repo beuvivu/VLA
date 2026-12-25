@@ -69,7 +69,7 @@ def brier_objective(y_true: np.ndarray, raw: np.ndarray) -> tuple[np.ndarray, np
 
 def fit_platt(p_val: np.ndarray, y_val: np.ndarray):
     z = np.log(np.clip(p_val, 1e-9, 1 - 1e-9) / np.clip(1 - p_val, 1e-9, 1 - 1e-9))
-    model = LogisticRegression(C=1e6, solver="lbfgs")
+    model = LogisticRegression(alpha=1e-6, solver="lbfgs")
     model.fit(z.reshape(-1, 1), y_val)
     def apply(p: np.ndarray) -> np.ndarray:
         zz = np.log(np.clip(p, 1e-9, 1 - 1e-9) / np.clip(1 - p, 1e-9, 1 - 1e-9))
