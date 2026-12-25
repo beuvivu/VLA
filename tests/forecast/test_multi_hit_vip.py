@@ -5,6 +5,7 @@ import json
 import numpy as np
 import pytest
 
+import draw_law_helpers as law
 from forecast import multi_hit_vip as m
 
 
@@ -13,23 +14,20 @@ def _model(frame, **cfg) -> m.VIPMultiHitModel:
     return m.VIPMultiHitModel(draws, labels, m.VIPConfig(**cfg))
 
 
-def test_the_base_rate_is_the_binomial_tail() -> None:
-    expected = 1 - 0.99**27 - 27 * 0.01 * 0.99**26
-    assert m.base_rate() == pytest.approx(expected, rel=1e-12)
-    assert m.base_rate() == pytest.approx(0.02975, abs=5e-5)
+def test_the_base_rate_is_two_or_more_landings_of_one_number() -> None:
+    assert m.base_rate() == pytest.approx(law.TWICE, rel=1e-12)
+    assert m.base_rate() == pytest.approx(0.02936, abs=5e-5)
 
 
-def test_the_any_multi_chance_counts_every_fair_draw_exactly() -> None:
-    from itertools import product
-
-    for n, per_draw, k in ((5, 3, 2), (6, 4, 3), (4, 5, 1), (4, 5, 4)):
-        draws = list(product(range(n), repeat=per_draw))
-        good = sum(any(d.count(x) >= 2 for x in range(k)) for d in draws)
-        assert m.any_multi_chance(k, per_draw, n) == pytest.approx(good / len(draws), rel=1e-12)
+def test_the_any_multi_chance_is_the_exact_chance_of_the_whole_set() -> None:
+    for k in (1, 2, 5, 40, 100):
+        assert m.any_multi_chance(k) == pytest.approx(law.some_repeat(k), rel=1e-12)
+    assert m.any_multi_chance(0) == 0.0
     assert m.any_multi_chance(1) == pytest.approx(m.base_rate(), rel=1e-12)
-    birthday = np.prod([1 - i / 100 for i in range(m.LOTO_PER_DRAW)])
-    assert m.any_multi_chance(100) == pytest.approx(1 - birthday, rel=1e-12)
-    assert m.any_multi_chance(5) == pytest.approx(0.1411, abs=1e-4)
+    assert m.any_multi_chance(5) == pytest.approx(0.1394, abs=1e-4)
+    for k in (-1, 101):
+        with pytest.raises(ValueError):
+            m.any_multi_chance(k)
 
 
 def test_random_any_hit_is_the_hypergeometric_zero_complement() -> None:

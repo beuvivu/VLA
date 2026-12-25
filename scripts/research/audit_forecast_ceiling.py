@@ -9,12 +9,12 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from core.xsmb_domain import FIELD_WIDTHS
+from core.xsmb_domain import FIELD_WIDTHS, LOTO_BASELINE_RATE, appear_rate
 from stats.statistical_corrections import benjamini_hochberg
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "research" / "model_overhaul" / "forecast_ceiling.json"
-LOTO_BASE = 1.0 - 0.99**27
+LOTO_BASE = LOTO_BASELINE_RATE
 WINDOWS = (60, 120, 180, 365, 730)
 STRENGTHS = (0, 500, 2000, 5000)
 WARMUP = 400
@@ -104,7 +104,7 @@ def recency_digit_models(last_two: np.ndarray, hit: np.ndarray) -> list[dict]:
                 ft, fu = cum_t[t] - cum_t[lo], cum_u[t] - cum_u[lo]
                 pt = (ft + strength * 0.1) / (ft.sum() + strength)
                 pu = (fu + strength * 0.1) / (fu.sum() + strength)
-                p = 1.0 - (1.0 - np.outer(pt, pu).ravel()) ** 27
+                p = appear_rate(np.outer(pt, pu).ravel())
                 p *= 100 * LOTO_BASE / p.sum()
                 skill.append(_logloss(flat, hit[t]) - _logloss(p, hit[t]))
             d = np.array(skill)

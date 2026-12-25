@@ -27,9 +27,7 @@ from pages.build_position_bridges import best_panel, bridge_css
 from pages.build_position_bridges import load as load_position_bridges
 from web.shared_results import draw_from_row, render_result_board, shared_results_css
 from web.ui_locale import COLUMN_LABELS, mode_label, path_kind_label, value_label
-from core.xsmb_domain import (
-    LOTO_DRAWS_PER_DAY, PAIR_COOCCURRENCE_RATE, UNIFORM_TWO_DIGIT_RATE, baseline_rate, pair_chance_maximum,
-)
+from core.xsmb_domain import PAIR_COOCCURRENCE_RATE, absent_rate, baseline_rate, pair_chance_maximum
 from stats.conditional_reading import DISPLAY_COLUMNS as CONDITIONAL_DISPLAY
 from stats.conditional_reading import reading_note as conditional_reading_note
 from stats.statistical_corrections import holm
@@ -534,8 +532,7 @@ def _beside_chance(reports: Mapping[str, pd.DataFrame]) -> dict[str, pd.DataFram
     filled = {mode: frame for mode, frame in out.items() if not frame.empty}
     for mode, frame in filled.items():
         sizes, days, hits = ([_to_int(v) for v in frame[c]] for c in ("top_k", "validation_days", "hit_any_days"))
-        draws = 1 if mode == "de" else LOTO_DRAWS_PER_DAY
-        rates = [1.0 - (1.0 - k * UNIFORM_TWO_DIGIT_RATE) ** draws for k in sizes]
+        rates = [k / 100 if mode == "de" else 1.0 - absent_rate(k) for k in sizes]
         frame["hit_ratio"] = [f"{h}/{n}" for h, n in zip(hits, days, strict=True)]
         frame["fair_any_rate"] = rates
         frame["fair_hits_per_day"] = [k * baseline_rate(mode) for k in sizes]

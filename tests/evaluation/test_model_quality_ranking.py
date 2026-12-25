@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+import draw_law_helpers as law
 from core.xsmb_domain import LOTO_BASELINE_RATE
 from evaluation import model_quality as mq
 from pages import build_model_quality as page
@@ -36,6 +37,14 @@ def test_simulated_outcomes_follow_the_forecast_and_keep_the_draw_structure() ->
     special[:, 7] = 0.505
     one_hot = mq.simulate_calibrated_outcomes(special, "de", rng)
     assert (one_hot.sum(axis=1) == 1).all() and one_hot[:, 7].mean() == pytest.approx(0.505, abs=0.03)
+
+
+def test_outcomes_of_a_flat_forecast_come_from_draws_without_repeats() -> None:
+    flat = np.full((20_000, 100), LOTO_BASELINE_RATE)
+    seen = mq.simulate_calibrated_outcomes(flat, "loto", np.random.default_rng(1)).sum(axis=1)
+    error = seen.std(ddof=1) / np.sqrt(len(seen))
+    assert abs(seen.mean() - 100 * law.ONE) < 3 * error
+    assert seen.mean() - 100 * (1 - 0.99**27) > 3 * error
 
 
 def test_ece_of_a_calibrated_forecast_sits_inside_its_own_null() -> None:

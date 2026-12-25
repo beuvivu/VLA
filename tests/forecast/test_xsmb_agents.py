@@ -382,7 +382,7 @@ def test_pattern_without_validation_skill_publishes_exactly_the_base_rate(mode):
     from forecast.xsmb_agents import AlgorithmEnsemble, KnowledgeBaseManager
     from forecast.xsmb_agents.algorithms import AGENT_POLICY, feasible
     p, _, info = AlgorithmEnsemble(KnowledgeBaseManager(history(100))).pattern(mode)
-    assert info['status'] == 'fitted' and info['policy'] == AGENT_POLICY == 3
+    assert info['status'] == 'fitted' and info['policy'] == AGENT_POLICY == 4
     assert min(info['validation_skill'].values()) <= 0
     assert info['trust'] == 0.0
     np.testing.assert_array_equal(p, feasible(mode, np.full(100, baseline_rate(mode))))

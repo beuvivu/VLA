@@ -83,10 +83,15 @@ dtype  : int8
 Tỉ lệ nền: một số bất kỳ về trong một kỳ với xác suất
 
 ```
-P = 1 − (1 − 1/100)^27 ≈ 0.2377
+P = 1 − ∏ (1 − 1/L) ≈ 0.2382
 ```
 
-Con số **0,2377** là mốc so sánh bắt buộc cho mọi mô hình lô tô. Mô hình nào
+Tích lấy trên 27 lần quay. `L` là số «đuôi» còn trong lồng ở lần quay ấy, tính bằng đơn vị 1% số vé: 100 ở lần đầu của mỗi giải,
+rồi giảm dần vì trong một giải không có hai số trùng nhau. Giải bảy (bốn số hai chữ số) có `L` = 100, 99, 98, 97; các giải khác
+giảm rất ít. Hằng số là `core.xsmb_domain.LOTO_BASELINE_RATE`
+([số đo](../qa/2026-12-25-muc-nen-khong-trung-trong-giai.md)).
+
+Con số **0,2382** là mốc so sánh bắt buộc cho mọi mô hình lô tô. Mô hình nào
 báo "độ chính xác 24%" mà không nói tới mốc này thì đang mô tả sự ngẫu nhiên.
 
 ## 3. Bất biến dữ liệu

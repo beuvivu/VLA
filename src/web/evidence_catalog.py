@@ -9,10 +9,13 @@ from typing import NotRequired, TypedDict
 import pandas as pd
 
 from core.paths import REPO_ROOT
+from core.xsmb_domain import LOTO_BASELINE_RATE, PAIR_COOCCURRENCE_RATE
 from web.web_security import json_for_html_script
 
 ROOT = REPO_ROOT
 SCHEMA_VERSION = 1
+LOTO_BASE = f"{100 * LOTO_BASELINE_RATE:.2f}".replace(".", ",")
+PAIR_BASE = f"{100 * PAIR_COOCCURRENCE_RATE:.2f}".replace(".", ",")
 
 
 class Source(TypedDict):
@@ -267,7 +270,7 @@ def _theo_thu(f: dict[str, str]) -> Evidence:
         "Mỗi kỳ trong sổ kết quả được xếp vào thứ của chính ngày quay, từ Thứ Hai tới Chủ Nhật.",
         "Với từng thứ và từng số 00–99: đếm số kỳ số ấy có mặt ít nhất một lần trong 27 giải; "
         "tỉ lệ = số kỳ có về ÷ số kỳ của thứ ấy.",
-        "Mức nền khi quay công bằng là 1 − 0,99²⁷ ≈ 23,8% cho mọi số và mọi thứ.",
+        f"Mức nền khi quay công bằng là {LOTO_BASE}% cho mọi số và mọi thứ: 27 giải, trong một giải không có hai số trùng nhau.",
         "Con đầu bảng là con cao nhất trong 100 con nên thường vượt nền ngay cả khi quay công bằng; "
         "mốc so sánh lấy từ các lịch sử giả lập công bằng có cùng số kỳ mỗi thứ.",
         "p của con đầu mỗi thứ hiệu chỉnh Holm cho 7 thứ; q hiệu chỉnh Benjamini–Hochberg trên 700 ô; "
@@ -430,9 +433,9 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
         )),
         _sec("#backtest", "Kiểm định AI/ML", _ev([_CAU_KEO, _ket_qua(f)], [
             "Mô hình cầu-kèo học rồi hiệu chỉnh trên các ngày cũ; khối ngày cuối chỉ để chấm. Mỗi ngày xếp 100 số theo xác suất của mô hình và lấy K số đầu.",
-            "Tỷ lệ = số ngày có ít nhất một trong K số về ÷ số ngày chấm. «Chọn bừa» là xác suất ấy của K số bất kỳ khi kỳ quay công bằng: 1 − (1 − K/100)^27 với LOTO, K/100 với Đặc Biệt.",
+            "Tỷ lệ = số ngày có ít nhất một trong K số về ÷ số ngày chấm. «Chọn bừa» là xác suất ấy của K số bất kỳ khi kỳ quay công bằng: với LOTO tính trên 27 giải, trong một giải không có hai số trùng nhau; với Đặc Biệt là K/100.",
             "p là đuôi nhị thức một phía của số ngày trúng so với chọn bừa, hiệu chỉnh Holm trên mọi nhóm K của hai bảng.",
-            "Số trúng mỗi ngày đếm số con khác nhau trong K số có về; K số bất kỳ trúng trung bình K × 23,77% với LOTO, K × 1% với Đặc Biệt.",
+            f"Số trúng mỗi ngày đếm số con khác nhau trong K số có về; K số bất kỳ trúng trung bình K × {LOTO_BASE}% với LOTO, K × 1% với Đặc Biệt.",
         ])),
         _sec(".app-next-day", "Hôm trước → hôm sau", _ev([_ket_qua(f), _LOTO, _DAC_BIET], [
             "Chỉ dùng cặp ngày lịch liên tiếp: số của hôm trước (hai số cuối Đặc Biệt, hoặc một số LOTO) và số LOTO của hôm sau.",
@@ -563,7 +566,7 @@ def _lo_vip(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
         _sec_heading("Xiên 2", "Năm cặp xiên 2 cho kỳ kế tiếp", _ev([loc, _ket_qua(f)], [
             "Điểm của một cặp = số kỳ trong 100 kỳ gần nhất mà cả hai con cùng về; hoà điểm thì cặp "
             "cùng về gần đây hơn đứng trước. Mỗi con nằm trong tối đa hai cặp.",
-            "Hai con định trước cùng về với xác suất 1 − 2·0,99²⁷ + 0,98²⁷ ≈ 5,49%. Mốc so là chọn bừa "
+            f"Quay công bằng thì hai con định trước cùng về với xác suất {PAIR_BASE}%. Mốc so là chọn bừa "
             "cùng số cặp trong cùng kỳ: kỳ có d con khác nhau về thì C(d, 2) trong 4 950 cặp cùng về.",
             "Kết luận chỉ suy từ p luôn hợp lệ trên các kỳ sau ngày chốt luật; chưa đạt thì trang ghi "
             "«chưa có bằng chứng», không ghi «không hơn».",
@@ -622,7 +625,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                     "Đặc Biệt so hai số cuối, cầu Đặc Biệt chạm so hàng chục hoặc hàng đơn vị, dàn cần hai số cuối Đặc "
                     "Biệt nằm trong dàn.",
                     "Hàng trước giờ quay in xác suất đã công bố; mục chỉ xếp hạng in xác suất chọn bừa "
-                    "chính xác của đúng sự kiện ấy (27 giải đều trên 00–99).",
+                    "chính xác của đúng sự kiện ấy (27 giải đều trên 00–99, trong một giải không có hai số trùng nhau).",
                     "Hàng sau giờ quay chấm dần theo giải đã về; một mục chỉ trượt khi phần kết quả "
                     "liên quan đã đủ.",
                     "Mọi số trước giờ quay mở được vị trí đường cầu, tính lại từ kết quả đã lưu và chỉ gắn khi "
@@ -725,7 +728,7 @@ def _catalog(f: dict[str, str]) -> dict[str, tuple[Evidence, list[Section]]]:
                 "Cách học trọng số và luật của cổng nằm ở khối «Trọng số».",
             ])),
             _sec_heading("Hiệu chỉnh", "Hiệu chỉnh xác suất", _ev([_trong_so(f), _cham(f)], [
-                "Trước hiệu chỉnh, vector trộn được chốt mức. LOTO: nhân mọi số với cùng một hệ số để tổng xác suất bằng số con khác nhau kỳ vọng mỗi kỳ, 100·(1 − 0,99²⁷) ≈ 23,77 — thứ hạng giữ nguyên. Đặc Biệt: chuẩn hoá về tổng 1 và dành 5% cho phân phối đều.",
+                f"Trước hiệu chỉnh, vector trộn được chốt mức. LOTO: nhân mọi số với cùng một hệ số để tổng xác suất bằng số con khác nhau kỳ vọng mỗi kỳ, {LOTO_BASE} — thứ hạng giữ nguyên. Đặc Biệt: chuẩn hoá về tổng 1 và dành 5% cho phân phối đều.",
                 "Sau khi trộn, xác suất được hiệu chỉnh bằng tham số học trên một khối ngày RIÊNG, nằm sau khối dùng để học trọng số (hai khối không chồng nhau).",
                 "Các số trong khối là tham số hiệu chỉnh hoặc logloss/Brier trên khối hiệu chỉnh.",
             ])),

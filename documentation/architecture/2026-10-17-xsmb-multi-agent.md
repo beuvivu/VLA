@@ -41,8 +41,10 @@ flowchart TD
   `trust = ml_train.model_trust(s)`, s là kỹ năng thẩm định so với nền: tần suất và
   Markov trên 365 kỳ gần nhất, mỗi kỳ chỉ đọc kỳ trước nó (`walk`); mạng trên 30 kỳ
   cuối. Markov lấy tần suất THÔ làm tiên nghiệm. Định nghĩa 1 trộn cố định 20% mạng;
-  định nghĩa 2 chỉ co mạng ([lý do đổi](../qa/2026-12-25-do-tin-ba-tac-tu.md)). Mỗi
-  định nghĩa có sổ riêng (họ `xsmb_three_agents_v3`); sổ cũ được cất nguyên thành
+  định nghĩa 2 chỉ co mạng ([lý do đổi](../qa/2026-12-25-do-tin-ba-tac-tu.md)); định nghĩa 4,
+  cùng ngày, chỉ đổi mức nền LOTO theo
+  [đúng luật quay](../qa/2026-12-25-muc-nen-khong-trung-trong-giai.md). Mỗi
+  định nghĩa có sổ riêng (họ `xsmb_three_agents_v4`); sổ cũ được cất nguyên thành
   `agents_<mode>.<họ>.json`, và báo cáo tóm tắt chúng ở `retired_definitions`.
   Năm số của hệ (`agent_picks`, bảng `candidate_top5`) xếp theo phần đóng góp của ba
   tác tử, hoà thì theo điểm thô; vector đang công bố không tham gia xếp hạng.

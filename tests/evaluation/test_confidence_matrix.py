@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from core.xsmb_domain import fair_endings
 from evaluation import confidence_matrix as cm
 
 PICKS = (7, 11, 22, 33, 44, 55, 66, 77, 88, 99)
@@ -255,6 +256,13 @@ def test_the_avoidance_checks_use_their_own_fair_distribution(tmp_path: Path) ->
         cm.mc_two_sided_p(int(cm.repeat_counts(draws[:, 0])[0]), null["repeat"]))
     assert tests["special_avoids_hot"]["p"] == pytest.approx(
         cm.mc_two_sided_p(int(cm.hot_counts(draws)[0]), null["hot"]))
+
+
+def test_the_fair_share_of_hot_specials_is_the_one_whole_histories_give() -> None:
+    whole = cm.hot_counts(fair_endings(np.random.default_rng(12), 1500, 300))
+    null = cm.intervention_null(300, 20_000)["hot"]
+    assert abs(whole.mean() - null.mean()) < 4 * null.std() / np.sqrt(len(whole))
+    assert whole.std() == pytest.approx(null.std(), rel=0.08)
 
 
 def test_special_feedback_is_scored_as_one_outcome_in_a_hundred(tmp_path: Path) -> None:

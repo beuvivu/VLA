@@ -20,7 +20,7 @@ def test_a_station_draw_has_eighteen_prizes_and_eighty_two_digits() -> None:
 def test_the_station_baseline_is_not_the_xsmb_baseline() -> None:
     assert rd.LOTO_BASELINE_RATE == pytest.approx(1 - 0.99**18)
     assert rd.baseline_rate("loto") == rd.LOTO_BASELINE_RATE and rd.baseline_rate("de") == 0.01
-    assert xsmb_domain.LOTO_BASELINE_RATE - rd.LOTO_BASELINE_RATE == pytest.approx(0.0722, abs=1e-4)
+    assert xsmb_domain.LOTO_BASELINE_RATE - rd.LOTO_BASELINE_RATE == pytest.approx(0.0727, abs=1e-4)
     with pytest.raises(ValueError):
         rd.baseline_rate("xien")
 
@@ -46,7 +46,7 @@ def test_distinct_count_distribution_matches_exhaustive_enumeration() -> None:
     assert rd.distinct_count_distribution(slots=3, size=4) == pytest.approx(exact)
 
 
-@pytest.mark.parametrize(("slots", "baseline"), [(18, rd.LOTO_BASELINE_RATE), (27, xsmb_domain.LOTO_BASELINE_RATE)])
+@pytest.mark.parametrize(("slots", "baseline"), [(18, rd.LOTO_BASELINE_RATE), (5, 1 - 0.99**5)])
 def test_distinct_count_distribution_sums_to_one_with_the_right_mean(slots: int, baseline: float) -> None:
     pmf = np.array(rd.distinct_count_distribution(slots=slots))
     assert pmf.sum() == pytest.approx(1.0)

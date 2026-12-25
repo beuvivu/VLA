@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import draw_law_helpers as law
 from soi_cau.bridges import DigitTensor, BridgeScanner, default_lag_pairs
 from soi_cau.bridges.firewall import FirewallGate
 from soi_cau.bridges.scanner import baseline_rate_table, target_baseline_rate
@@ -82,14 +83,14 @@ def test_default_lag_pairs_grow_the_family_one_span_at_a_time() -> None:
 def test_baseline_rate_grows_with_the_number_of_bets() -> None:
     rates = [target_baseline_rate("loto", m) for m in (1, 2, 4, 8)]
     assert rates == sorted(rates)
-    assert rates[0] == pytest.approx(0.2374, abs=1e-3)
-    assert rates[-1] == pytest.approx(0.8947, abs=1e-3)
+    assert rates == pytest.approx([1 - float(law.absent(m)) for m in (1, 2, 4, 8)], abs=1e-12)
     assert target_baseline_rate("de", 8) == pytest.approx(0.08)
 
 
 def test_two_nhay_baseline_is_below_the_single_hit_baseline() -> None:
     for m in (1, 2, 4, 8):
         assert target_baseline_rate("loto_2_nhay", m) < target_baseline_rate("loto", m)
+        assert target_baseline_rate("loto_2_nhay", m) == pytest.approx(law.some_repeat(m), abs=1e-12)
 
 
 def test_baseline_table_is_indexed_by_bet_count() -> None:

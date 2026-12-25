@@ -9,6 +9,7 @@ import pytest
 from bs4 import BeautifulSoup
 from scipy.stats import chisquare
 
+import draw_law_helpers as law
 from pages import build_stats_overview as page
 from pages.build_stat_pages import PAGES as STAT_PAGES, render_page
 from web.ui_theme import SITE_NAV_SECTIONS
@@ -106,19 +107,11 @@ def test_chi_square_p_is_the_uniform_goodness_of_fit_test() -> None:
     assert page.chi_square_p([0] * 10) == 1.0
 
 
-def test_the_chance_a_reversed_pair_both_land_matches_a_prize_by_prize_count() -> None:
-    state = {(False, False): 1.0}
-    for _ in range(27):
-        step: dict[tuple[bool, bool], float] = {}
-        for (a, b), weight in state.items():
-            for nxt, chance in (((True, b), 0.01), ((a, True), 0.01), ((a, b), 0.98)):
-                step[nxt] = step.get(nxt, 0.0) + weight * chance
-        state = step
-    assert page.reverse_pair_chance() == pytest.approx(state[(True, True)], rel=1e-12)
-    rng = random.Random(7)
-    trials = 20_000
-    both = sum(1 for _ in range(trials) if {12, 21} <= {rng.randrange(100) for _ in range(27)})
-    assert page.reverse_pair_chance() == pytest.approx(both / trials, abs=0.006)
+def test_the_reversed_pairs_card_prints_how_often_a_fair_pair_lands_together() -> None:
+    published = BeautifulSoup((ROOT / "docs" / page.PAGE).read_text(encoding="utf-8"), "html.parser")
+    text = published.select_one("#app-stat-loto").get_text(" ", strip=True)
+    expected = f"{page.LOTO_DRAWS * law.BOTH:.1f}".replace(".", ",")
+    assert f"một cặp lộn cùng về trung bình {expected} kỳ" in text
 
 
 def test_heat_levels_follow_the_z_score_of_each_number() -> None:

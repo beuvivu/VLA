@@ -8,6 +8,7 @@ from typing import Final, Literal
 import numpy as np
 import pandas as pd
 
+from core.xsmb_domain import LOTO_BASELINE_RATE
 from ensemble.ensemble_utils import EnsembleWeights, normalize_distribution
 
 Mode = Literal["loto", "de"]
@@ -84,9 +85,7 @@ def _artifact_date_reason(
 
 LOTO_PRIZE_SLOTS: Final[int] = 27
 
-LOTO_EXPECTED_MARGINAL_SUM: Final[float] = 100.0 * (
-    1.0 - (99.0 / 100.0) ** LOTO_PRIZE_SLOTS
-)
+LOTO_EXPECTED_MARGINAL_SUM: Final[float] = 100.0 * LOTO_BASELINE_RATE
 
 
 def loto_marginal_sum_is_plausible(total: float) -> bool:

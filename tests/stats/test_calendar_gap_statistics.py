@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import draw_law_helpers as law
 from stats.cycle_stats import _gap_series_calendar
 from stats.hazard_stats import _calendar_ordinals, hazard_curve_de, hazard_curve_loto
 
@@ -34,7 +35,7 @@ def test_hazard_calendar_ordinals_do_not_collapse_missing_dates():
     assert _calendar_ordinals(df).tolist() == [0, 1, 4]
 
 
-@pytest.mark.parametrize(("curve", "width", "base"), [(hazard_curve_loto, 27, 1 - 0.99**27), (hazard_curve_de, 1, 0.01)])
+@pytest.mark.parametrize(("curve", "width", "base"), [(hazard_curve_loto, 27, law.ONE), (hazard_curve_de, 1, 0.01)])
 def test_the_gap_tables_match_a_plain_count_and_carry_the_fair_base(curve, width: int, base: float) -> None:
     dates = pd.date_range("2026-01-01", periods=400, freq="D").delete([50, 51, 52, 200])
     values = np.random.default_rng(3).integers(0, 100, size=(len(dates), 27))

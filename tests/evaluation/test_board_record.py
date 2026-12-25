@@ -129,7 +129,8 @@ def test_the_record_of_the_real_boards_adds_up_and_is_deterministic() -> None:
     expected = {}
     for board in boards:
         for entry in board["lists"]:
-            expected[entry["id"]] = expected.get(entry["id"], 0.0) + sum(item["base"] for item in entry["items"])
+            expected[entry["id"]] = expected.get(entry["id"], 0.0) + sum(
+                base_probability(item["rule"]) for item in entry["items"])
     rows = {row["id"]: row for row in first["lists"]}
     assert set(rows) == {key for key, total in expected.items() if total > 0}
     for key, row in rows.items():

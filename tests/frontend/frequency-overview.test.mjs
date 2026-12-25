@@ -90,6 +90,14 @@ test('tổng 50 họ cặp cộng đủ nháy; lọc họ cặp chỉ đổi b�
   assert.equal(totals(dom, '#bf-pair-totals').find(([label]) => label === '00–55')[1], 29);
 });
 
+test('kỳ vọng của một cặp LOTO nhân từ mức cùng về do trang nhúng', t => {
+  const dom = setup(t, 'tan-suat-cap-loto'), d = dom.window.document, rate = dom.window.__D_PAIR_RATE__;
+  assert.ok(Math.abs(rate - 0.0551205509) < 1e-9);
+  const cells = [...d.querySelector('#sp-grid tbody tr').cells].map(cell => cell.textContent);
+  assert.equal(cells[3], (3 * rate).toFixed(1));
+  assert.equal(cells[4], (Number(cells[2]) / (3 * rate)).toFixed(2) + '×');
+});
+
 test('chọn họ cặp giữ tiêu điểm bàn phím trên nút vừa thao tác', t => {
   const dom = setup(t, 'tan-suat-cap-loto'), d = dom.window.document;
   const button = d.querySelector('[data-bf-pair="12-21"]');
@@ -174,7 +182,7 @@ test('dải LOTO rỗng xóa tổng 00–99 và bảng xếp hạng rồi phục
   assert.equal(d.querySelector('#sp-grid tbody tr').cells[1].textContent, '01');
 });
 
-test('bảng xếp hạng LOTO so số nháy với 27/100 nháy mỗi kỳ, không với tỉ lệ có mặt 1 − 0,99²⁷', t => {
+test('bảng xếp hạng LOTO so số nháy với 27/100 nháy mỗi kỳ, không với tỉ lệ có mặt', t => {
   const dom = setup(t, 'tan-suat-loto'), d = dom.window.document;
   const top = () => d.querySelector('#sp-grid tbody tr').cells;
   assert.deepEqual([...top()].map(cell => cell.textContent), ['1', '55', '29', '0.8', '35.80×']);

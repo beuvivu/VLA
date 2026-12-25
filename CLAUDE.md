@@ -411,7 +411,7 @@ Số đo (z của từng thay đổi) và lịch sử: `documentation/architectu
 ## Neo mức LOTO của tổ hợp — một phép chốt cho mọi nơi
 
 `ensemble_utils.finalize_blend(p, mode)` là phép chốt của tổ hợp tuyến tính TRƯỚC hiệu chỉnh:
-Đặc Biệt = `floor_distribution`; LOTO = `anchor_loto_level`, tức `Σp = 100·(1 − 0,99²⁷) ≈ 23,77`
+Đặc Biệt = `floor_distribution`; LOTO = `anchor_loto_level`, tức `Σp = 100·LOTO_BASELINE_RATE ≈ 23,82`
 (số con khác nhau kỳ vọng mỗi kỳ), nhân cùng một hệ số nên giữ thứ hạng. Hai nhánh cầu vị trí
 thổi tổng lên 24,5 và 26,5 (lời nguyền người thắng khi chọn top quy tắc), nên trước đó tổ hợp LOTO
 kém hằng số chỉ vì SAI MỨC. Mọi nơi chấm vector tổ hợp — `predict_nextday_2d`,
@@ -421,6 +421,13 @@ kém hằng số chỉ vì SAI MỨC. Mọi nơi chấm vector tổ hợp — `p
 `policy_blend`, và trang Chất lượng chốt dòng cũ (không có cột) bằng `anchor_loto=False`.
 Số đo: `scripts/research/benchmark_component_trust.py`,
 `documentation/research/2026-10-04-ra-soat-thanh-phan-to-hop.md`.
+
+Mức nền LOTO lấy CHỈ từ `core.xsmb_domain` (25-12-2026). Trong MỘT giải không có hai số trùng nhau: 0 lần trong 4 306 kỳ, còn
+27 lần rút độc lập thì phải có 281. Vì thế một số có về ở 23,817% số kỳ (không phải 23,766%), hai số cùng về 5,512%, một số về
+≥ 2 nháy 2,936%. Số nháy kỳ vọng vẫn 0,27 và Đặc Biệt vẫn 1%. Đừng viết `1 − 0,99²⁷` hay `Nhị thức(27; 1/100)`, đừng dựng kỳ quay
+công bằng bằng `integers(0, 100, size=27)`: dùng `absent_rate`, `present_law`, `nhay_law`, `repeat_rate`, `appear_rate`,
+`fair_endings`. `tests/repo/test_loto_rate_has_one_source.py` canh; số đo ở
+`documentation/qa/2026-12-25-muc-nen-khong-trung-trong-giai.md`.
 
 ## Chất lượng mô hình — chấm thứ đã CÔNG BỐ
 

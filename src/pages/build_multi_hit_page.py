@@ -227,7 +227,7 @@ def conclusion_card(vip: dict, bench: dict | None) -> str:
          "của các con được chọn, so với tỉ lệ trúng thật ngay bên cạnh; xác suất thô của mô hình: "
          f"{_pct(bt['raw_predicted'])}"),
         ("Chọn bừa cùng kỳ", _pct(bt["random_rate"]),
-         f"Lý thuyết P(X ≥ 2), X ~ Nhị thức(27; 1/100): {_pct(vip['base_theory'], 3)}"),
+         f"Mức nền khi quay công bằng: {_pct(vip['base_theory'], 3)}"),
         ("So với chọn bừa · hồi cứu", f"×{_num(bt['lift'], 3)}",
          f"z = {_num(bt['z'], 2, sign=True)} · p một phía = {_p(bt['p_value'])} (mô tả)"),
         (f"Tiến cứu sau {_date(pro['after'])}", f"{_count(pro['draws'])} kỳ",
@@ -537,9 +537,8 @@ def power_card(bench: dict | None) -> str:
 def method_card(vip: dict) -> str:
     cfg = vip["config"]
     items = [
-        "Một kỳ có 27 lô (hai số cuối của 27 giải). Quay công bằng thì số nháy của một con định "
-        "trước là X ~ Nhị thức(27; 1/100), nên chọn bừa một con trúng ≥ 2 nháy với xác suất "
-        f"P(X ≥ 2) = {_pct(vip['base_theory'], 3)}.",
+        "Một kỳ có 27 lô (hai số cuối của 27 giải), và trong một giải không có hai số trùng nhau. Quay công "
+        f"bằng theo luật ấy thì chọn bừa một con trúng ≥ 2 nháy với xác suất {_pct(vip['base_theory'], 3)}.",
         "Mô hình Lô VIP dự báo cho kỳ kế tiếp từ ba nhóm tín hiệu, chỉ đọc các kỳ đã quay: kinh nghiệm "
         "cầu kèo (tần suất 3 → 365 kỳ, gan, lô rơi, quan hệ với Đặc Biệt: trùng, lộn, bóng, cùng đầu, "
         "đuôi, tổng, chạm; đường chữ số; tỉ lệ từng về sau Đặc Biệt và sau lô hôm nay; đầu/đuôi nóng), "
@@ -590,8 +589,8 @@ def method_card(vip: dict) -> str:
             "về; hoà điểm thì cặp cùng về gần đây hơn đứng trước. Lấy "
             f"{pc['top_k']} cặp, mỗi con nằm trong tối đa {pc['max_per_number']} cặp. Luật chốt trước khi "
             "kiểm chứng.",
-            "Hai con định trước cùng về với xác suất 1 − 2·0,99²⁷ + 0,98²⁷ = "
-            f"{_pct(pairs['base_theory'], 2)}. Mốc so là chọn bừa cùng số cặp trong CÙNG kỳ: kỳ có d con "
+            f"Quay công bằng thì hai con định trước cùng về với xác suất {_pct(pairs['base_theory'], 2)}. "
+            "Mốc so là chọn bừa cùng số cặp trong CÙNG kỳ: kỳ có d con "
             "khác nhau về thì C(d, 2) trong 4 950 cặp cùng về. Sai số lấy từ hiệu từng kỳ vì các cặp chung "
             f"một con trúng hay trượt cùng nhau. Mức tin tính như năm con, trên các kỳ sau ngày "
             f"{_date(pairs['prospective']['after'])}.",

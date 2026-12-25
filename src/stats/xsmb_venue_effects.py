@@ -14,7 +14,7 @@ from scipy.stats import chi2
 
 from core.atomic_io import atomic_to_csv, atomic_write_text
 from core.paths import REPO_ROOT
-from core.xsmb_domain import FIELD_WIDTHS, LOTO_BASELINE_RATE, LOTO_DRAWS_PER_DAY, TOTAL_DIGITS, raw_digit_matrix
+from core.xsmb_domain import FIELD_WIDTHS, LOTO_BASELINE_RATE, TOTAL_DIGITS, appear_rate, raw_digit_matrix
 from core.xsmb_schedule import ERAS, WEEKDAY_NAMES, era_for, venue_for
 from stats.statistical_corrections import holm
 
@@ -298,10 +298,6 @@ def fit_kappa(group_counts: np.ndarray) -> float:
     return float(KAPPA_GRID[int(np.argmax(scores))])
 
 
-def _appear_prob(theta: np.ndarray) -> np.ndarray:
-    return 1.0 - (1.0 - theta) ** LOTO_DRAWS_PER_DAY
-
-
 def _bernoulli_loss(prob: np.ndarray, outcome: np.ndarray) -> np.ndarray:
     prob = np.clip(prob, 1e-12, 1 - 1e-12)
     return -(outcome * np.log(prob) + (1 - outcome) * np.log1p(-prob)).mean(axis=-1)
@@ -316,7 +312,7 @@ def _paired(diff: np.ndarray) -> dict:
 def _score(mode: str, theta: np.ndarray, counts: np.ndarray, outcome: np.ndarray,
            constant: float | None = None) -> float:
     if mode == "loto":
-        prob = np.full(100, constant) if constant is not None else _appear_prob(theta)
+        prob = np.full(100, constant) if constant is not None else appear_rate(theta)
         return float(_bernoulli_loss(prob, outcome))
     winner = int(np.argmax(counts))
     return float(-math.log(max(theta[winner] / theta.sum(), 1e-12)))
@@ -403,7 +399,7 @@ def adaptive_cage_benchmark(draws: Draws, monitor: list[dict], *, warmup: int = 
     losses: dict[str, list[float]] = {"constant": [], "always": [], "gated": []}
     for t in range(draws.n):
         q = (counts + 0.5) / (counts.sum(axis=1, keepdims=True) + 5.0)
-        adaptive = _appear_prob(np.outer(q[1], q[0]).ravel())
+        adaptive = appear_rate(np.outer(q[1], q[0]).ravel())
         alarm = t > 0 and log10_r[t - 1] >= thresholds[t - 1]
         if t >= warmup:
             losses["constant"].append(float(_bernoulli_loss(constant, outcome[t])))
@@ -441,7 +437,7 @@ def venue_profile(draws: Draws, kappas: dict[str, float]) -> pd.DataFrame:
         pooled_theta = (pooled + 0.5) / (pooled.sum() + 50.0)
         kappa = kappas[mode]
         theta = (counts + kappa * pooled_theta) / (counts.sum(axis=1, keepdims=True) + kappa)
-        shrunk = _appear_prob(theta) if mode == "loto" else theta / theta.sum(axis=1, keepdims=True)
+        shrunk = appear_rate(theta) if mode == "loto" else theta / theta.sum(axis=1, keepdims=True)
         sizes = member.sum(axis=1)
         for g, venue in enumerate(names):
             n = sizes[g]

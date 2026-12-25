@@ -13,13 +13,13 @@ from core.atomic_io import atomic_to_csv, atomic_write_text
 from core.calendar_alignment import known_non_draw_days
 from core.paths import REPO_ROOT
 from core.time_policy import next_draw_day
-from core.xsmb_domain import LOTO_BASELINE_RATE
+from core.xsmb_domain import LOTO_BASELINE_RATE, fair_endings
 from core.xsmb_schedule import WEEKDAY_NAMES
 from ensemble.hierarchical_pooling import fit_shrinkage_to_prior
 from stats.statistical_corrections import benjamini_hochberg, holm
 
 SCHEMA_VERSION = 1
-STAT_VERSION = 1
+STAT_VERSION = 2
 SEED = 20261129
 SIMULATIONS = 2000
 TOP = 5
@@ -105,7 +105,7 @@ def fair_top_rates(draws: np.ndarray, *, simulations: int = SIMULATIONS, seed: i
     family = np.zeros(simulations)
     safe = np.where(draws > 0, draws, 1)
     for s in range(simulations):
-        values = np.sort(rng.integers(0, 100, size=(weekdays.size, 27)), axis=1)
+        values = np.sort(fair_endings(rng, weekdays.size), axis=1)
         first = np.ones(values.shape, dtype=bool)
         first[:, 1:] = values[:, 1:] != values[:, :-1]
         cells = (weekdays[:, None] * 100 + values)[first]
@@ -148,7 +148,7 @@ def note(dates: list[date], posterior_range: tuple[float, float], simulations: i
     return (
         "Tỉ lệ = số kỳ con ấy có mặt ít nhất một lần ÷ số kỳ quay rơi vào thứ ấy, đếm trên "
         f"{_count(len(dates))} kỳ từ {_day(dates[0])} đến {_day(dates[-1])}; thứ lấy theo ngày quay. "
-        f"Mức nền khi quay công bằng: {_pct(LOTO_BASELINE_RATE)} (1 − 0,99²⁷). "
+        f"Mức nền khi quay công bằng: {_pct(LOTO_BASELINE_RATE)}. "
         "Chọn con cao nhất trong 100 con thì con ấy thường cao hơn nền ngay cả khi quay công bằng: "
         f"cột «Con đầu khi quay công bằng» là trung vị và mức 95% trên {_count(simulations)} lịch sử giả lập. "
         "Cột p là xác suất con đầu cao như thế nếu quay công bằng, đã hiệu chỉnh Holm cho 7 thứ. "

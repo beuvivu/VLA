@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from scipy.stats import binom
 
 
 @pytest.fixture(scope="module")
@@ -91,7 +92,7 @@ def test_a_fair_history_does_not_pass(bench) -> None:
 def test_positional_model_starts_at_the_binomial_base(bench) -> None:
     draws, _ = _fair(10, seed=7)
     prob = bench._positional_multi_prob(draws, None)
-    assert np.allclose(prob[0], bench.base_rate(), atol=1e-12)
+    assert np.allclose(prob[0], binom.sf(1, 27, 0.01), atol=1e-12)
 
 
 def test_holm_adjustment(bench) -> None:

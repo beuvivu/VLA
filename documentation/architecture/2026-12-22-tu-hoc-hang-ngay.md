@@ -35,7 +35,7 @@ mỗi kỳ, và trang in cả bốn:
 | `cage_bayes` | chữ số lồng chục, đơn vị | một câu hỏi duy nhất |
 | `knowledge_base` | luật «a về → b về kỳ sau» | mỗi luật chỉ nói về một cặp số nên học rất chậm |
 
-Lấy một luật «a về → b về» đưa tỉ lệ của b từ 23,77% lên 25%. Mỗi lần a về, luật ấy cho 0,0004 nat bằng chứng, tức khoảng
+Lấy một luật «a về → b về» đưa tỉ lệ của b từ 23,82% lên 25%. Mỗi lần a về, luật ấy cho 0,0004 nat bằng chứng, tức khoảng
 0,036 nat một năm. Ngưỡng thấp nhất của kho tri thức là 3 290 (8,1 nat), nên luật cần hơn 200 năm mới được xác nhận. Một căn cứ
 như «số vừa về kỳ trước» xếp hạng cả 100 số ở mọi kỳ. Cùng cỡ hiệu ứng ấy (số vừa về có tỉ lệ 25%), nó cho khoảng 5,4 nat một
 năm, nên chạm ngưỡng 21 000 (10 nat) sau khoảng hai năm.

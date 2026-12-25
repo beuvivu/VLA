@@ -554,7 +554,7 @@ PAGES: tuple[StatPage, ...] = (
 CHANCE_NOTES: dict[str, str] = {
     "tan-suat-loto": (
         "Kỳ vọng tổng số nháy mỗi con là <b>27/100 = 0,27 nháy/kỳ</b>. "
-        "Xác suất về ít nhất một lần là 1 − (0,99)²⁷ ≈ 23,77% mỗi kỳ. Con dẫn đầu "
+        "Xác suất về ít nhất một lần là {loto_rate}% mỗi kỳ. Con dẫn đầu "
         "trong 100 con luôn cao hơn kỳ vọng kể cả khi dữ liệu hoàn toàn ngẫu "
         "nhiên — cột “So kỳ vọng” là để so, không phải để chọn."
     ),
@@ -613,6 +613,7 @@ def chance_note_context(n_draws: int) -> dict[str, str]:
         "low": str(low),
         "high": str(high),
         "pair_expected": f"{PAIR_BASELINE * n_draws:.1f}".replace(".", ","),
+        "loto_rate": f"{100 * LOTO_BASELINE:.2f}".replace(".", ","),
     }
 
 
@@ -767,6 +768,7 @@ def render_page(page: StatPage, draws: list[dict[str, object]], *, generated: st
 {app_shell_close(f"{page.slug}.html")}
 <script>window.__D_DRAWS__={json_for_html_script(draws)};
 window.__D_CLOSED__={json_for_html_script(sorted(closed_days()))};
+window.__D_PAIR_RATE__={json_for_html_script(PAIR_BASELINE)};
 window.__D_PAIR_CHANCE__={json_for_html_script(pair_chance_grid())};
 window.__D_BO__={json_for_html_script(bo_lookup())};
 window.__D_CAP50__={json_for_html_script(cap_loto_50())};</script>

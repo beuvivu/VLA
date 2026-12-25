@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from core.xsmb_domain import PAIR_COOCCURRENCE_RATE
+
 N_NUMBERS = 100
 N_PAIRS = N_NUMBERS * (N_NUMBERS - 1) // 2
 WINDOW = 100
@@ -13,8 +15,8 @@ FROZEN_AT = "2026-10-12"
 PAIR_A, PAIR_B = np.triu_indices(N_NUMBERS, k=1)
 
 
-def base_rate(per_draw: int = 27) -> float:
-    return float(1 - 2 * 0.99 ** per_draw + 0.98 ** per_draw)
+def base_rate() -> float:
+    return PAIR_COOCCURRENCE_RATE
 
 
 def tie_keys(t: int) -> np.ndarray:

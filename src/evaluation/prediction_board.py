@@ -6,7 +6,7 @@ import logging
 import subprocess
 from collections.abc import Callable
 from datetime import UTC, datetime
-from math import comb
+from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
@@ -16,7 +16,7 @@ import pandas as pd
 from core.atomic_io import atomic_write_text
 from core.calendar_alignment import known_non_draw_days, next_draw_date
 from evaluation.fun_draw_ledger import VN, cutoff_utc, show_data_at
-from core.xsmb_domain import LOTO_DRAWS_PER_DAY
+from core.xsmb_domain import nhay_law, present_law
 from forecast import special_methods
 from soi_cau import bridge_rules
 from soi_cau.position_bridges import WIDTHS
@@ -29,8 +29,9 @@ BRIDGES_PER_ITEM = 12
 PATH_DRAWS = 8
 
 
-def _binomial_tail(trials: int, p: float, need: int) -> float:
-    return float(sum(comb(trials, k) * p**k * (1 - p) ** (trials - k) for k in range(need, trials + 1)))
+@lru_cache(maxsize=None)
+def _loto_base(size: int, need: int | None) -> float:
+    return float(present_law(size)[size] if need is None else 1.0 - nhay_law(size)[:need].sum())
 
 
 def base_probability(rule: dict) -> float:
@@ -38,11 +39,7 @@ def base_probability(rule: dict) -> float:
         return len(set(rule["numbers"])) / 100
     if rule["on"] == "special_digit":
         return 1 - (1 - len(set(rule["digits"])) / 10) ** 2
-    size = len(set(rule["numbers"]))
-    if rule.get("all"):
-        return float(sum((-1) ** j * comb(size, j) * (1 - j / 100) ** LOTO_DRAWS_PER_DAY
-                         for j in range(size + 1)))
-    return _binomial_tail(LOTO_DRAWS_PER_DAY, size / 100, int(rule["need"]))
+    return _loto_base(len(set(rule["numbers"])), None if rule.get("all") else int(rule["need"]))
 
 
 def _item(label: str, rule: dict, prob: float | None = None) -> dict:

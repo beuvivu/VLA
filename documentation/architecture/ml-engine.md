@@ -258,7 +258,7 @@ cải thiện tương đối cần để hòa vốn   = +6.48%
 
 Tiền thưởng tính theo số nháy thực, kể cả một con về nhiều lần; Hit-Rate,
 precision, recall, Brier và log-loss vẫn chấm việc con đó có về hay không.
-Nền **23,77%** là xác suất về ít nhất một lần, không phải số nháy kỳ vọng.
+Nền **23,82%** là xác suất về ít nhất một lần, không phải số nháy kỳ vọng.
 Phép tính công suất cho biến nhị phân không trực tiếp xác định công suất cho
 ROI; muốn kết luận có lãi cần đánh giá riêng doanh thu theo số nháy ngoài mẫu.
 

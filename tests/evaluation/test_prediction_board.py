@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+import draw_law_helpers as law
 from evaluation import prediction_board as pb
 from evaluation.fun_draw_ledger import cutoff_utc
 from core.paths import DATA_MOVES
@@ -141,7 +142,7 @@ def test_fair_draw_baselines_match_the_repository_constants() -> None:
     assert pb.base_probability({"on": "loto", "numbers": ["18"], "need": 2}) == pytest.approx(vip["base_theory"])
     assert pb.base_probability({"on": "loto", "numbers": ["34", "35"], "all": True}) == pytest.approx(
         vip["pairs"]["base_theory"])
-    assert pb.base_probability({"on": "loto", "numbers": ["29", "92"], "need": 1}) == pytest.approx(1 - 0.98**27)
+    assert pb.base_probability({"on": "loto", "numbers": ["29", "92"], "need": 1}) == pytest.approx(law.EITHER)
     assert pb.base_probability({"on": "special", "numbers": ["49", "94"]}) == pytest.approx(0.02)
     assert pb.base_probability({"on": "special_digit", "digits": [4, 6]}) == pytest.approx(1 - 0.8**2)
 

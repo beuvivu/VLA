@@ -159,13 +159,25 @@ test('Chưa có sổ: báo rõ và không gọi lại trong khoảng chờ', asy
 });
 
 test('Xác suất toàn bảng 100 số chấm bằng Brier và xác suất của số Đặc Biệt về', async (t) => {
-  const flat = Array(100).fill(1 - Math.pow(0.99, 27));
+  const absent = [[1, 1e5], [1, 1e5], [2, 1e5], [6, 1e5], [4, 1e4], [6, 1e4], [3, 1e3], [4, 100]]
+    .flatMap(([count, size]) => Array.from({ length: count }, (_, k) => 1 - size / 100 / (size - k)))
+    .reduce((a, b) => a * b, 1);
+  assert.ok(Math.abs(absent - 0.7618291901) < 1e-9);
+  const flat = Array(100).fill(1 - absent);
   const de = Array(100).fill(0.0099); de[63] = 0.0199;
   const { api, d } = setup(t, async () => ok(board('2026-10-22', { vectors: { loto: flat, de } })));
   await api.update({ draw_date: '2026-10-22', prizes: prizes(FULL) });
   const text = d.getElementById('live-scorecard-summary').textContent;
   assert.match(text, /kỹ năng \+0,00%/, 'vector hằng số đúng bằng chọn bừa');
   assert.match(text, /cho số 63 là 1,99%/);
+});
+
+test('Mức chọn bừa của bảng 100 số theo luật quay không trùng số trong một giải', async (t) => {
+  const { api, d } = setup(t, async () => ok(board('2026-10-22', { vectors: { loto: Array(100).fill(0.5) } })));
+  await api.update({ draw_date: '2026-10-22', prizes: prizes(Array(27).fill('12')) });
+  const base = 0.2381708099;
+  assert.equal((0.01 * (1 - base) ** 2 + 0.99 * base ** 2).toFixed(4), '0.0620');
+  assert.match(d.getElementById('live-scorecard-summary').textContent, /Brier 0,2500 so với chọn bừa 0,0620/);
 });
 
 const WIDTHS = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 2, 2, 2, 2];

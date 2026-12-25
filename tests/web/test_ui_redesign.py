@@ -11,6 +11,7 @@ import pytest
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader
 
+import draw_law_helpers as law
 from web.page_output import strip_css
 from web.ui_theme import SITE_NAV, STYLESHEET_NAME, TAILWIND_LITE_CSS, nav_targets
 
@@ -711,8 +712,8 @@ def test_pair_chance_maximum_scales_with_history_length() -> None:
     short_max, short_band = pair_chance_maximum(393)
     long_max, long_band = pair_chance_maximum(2200)
 
-    assert short_max == pytest.approx(39.9, abs=0.2)
-    assert long_max == pytest.approx(161.8, abs=0.5)
+    assert short_max == pytest.approx(40.0, abs=0.1)
+    assert long_max == pytest.approx(162.4, abs=0.1)
     assert long_max > 4 * short_max, "mốc phải tăng theo độ dài lịch sử"
 
     for chance_max, (low, high) in ((short_max, short_band), (long_max, long_band)):
@@ -736,13 +737,11 @@ def test_pair_chance_maximum_stays_above_the_per_pair_expectation() -> None:
 def test_pair_cooccurrence_rate_uses_inclusion_exclusion() -> None:
     from pages.build_landing_page import PAIR_COOCCURRENCE_RATE
 
-    single = 1.0 - 0.99**27
-    exact = 1.0 - 2.0 * (0.99**27) + (0.98**27)
-    assert PAIR_COOCCURRENCE_RATE == pytest.approx(exact, abs=1e-12)
-    assert PAIR_COOCCURRENCE_RATE != pytest.approx(single**2, abs=1e-6), (
+    assert PAIR_COOCCURRENCE_RATE == pytest.approx(law.BOTH, abs=1e-12)
+    assert PAIR_COOCCURRENCE_RATE != pytest.approx(law.ONE**2, abs=1e-6), (
         "dùng bình phương là bỏ qua tính không độc lập"
     )
-    assert PAIR_COOCCURRENCE_RATE == pytest.approx(0.0549, abs=5e-4)
+    assert PAIR_COOCCURRENCE_RATE == pytest.approx(0.05512, abs=5e-6)
 
 
 def test_the_home_page_has_one_layout_and_no_desktop_copy() -> None:

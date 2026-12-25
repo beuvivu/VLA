@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 import pandas as pd
 
 from core.paths import TEMPLATES
+from core.xsmb_domain import LOTO_BASELINE_RATE
 from web import hub_ui as ui
 from web.evidence_catalog import values_block
 from web.page_output import write_page
@@ -40,7 +41,7 @@ SECTIONS: tuple[tuple[str, str, str, tuple[tuple[str, str, tuple[str, ...]], ...
     )),
     ("loto", "LOTO", "Hai số cuối của 27 giải kỳ tới.", (
         ("Mô hình xác suất",
-         "Xác suất về ít nhất một nháy; nền khi quay công bằng là 1 − 0,99²⁷ ≈ 23,77%.",
+         f"Xác suất về ít nhất một nháy; nền khi quay công bằng là {ui.pct(LOTO_BASELINE_RATE)}.",
          ("ensemble-loto", "cau-keo-loto", "ml-loto", "agents-loto")),
         ("Nhiều nháy và xiên",
          "Con về từ hai nháy và cặp cùng về; xác suất chọn bừa của chính sự kiện ấy nhỏ hơn nhiều.",

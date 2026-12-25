@@ -21,7 +21,7 @@ from forecast.multi_hit_vip import (any_multi_chance, base_rate, counts_matrix, 
 OUT_DIR = "forecast/multi_hit"
 VIP_FILE = "vip.json"
 BENCHMARK_FILE = "benchmark.json"
-MEASURE_VERSION = 11
+MEASURE_VERSION = 12
 BENCHMARK_VERSION = 6
 POWER_SEEDS = tuple(range(7, 27))
 POWER_REQUIRED = 0.8

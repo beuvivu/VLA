@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 from bs4 import BeautifulSoup
 
+import draw_law_helpers as law
 from pages import build_multi_hit_page as page
 from forecast import multi_hit_forecast as mf
 from forecast import multi_hit_pairs as pairs
@@ -686,15 +687,15 @@ def _with_trust(vip: dict, value: float, draws: int = 365, skill: float = -0.003
 
 
 @pytest.mark.parametrize(("value", "draws", "skill", "said"), [
-    (0.0, 40, -0.003, "Cả 5 con cùng in 2,97%, đúng mức nền khi chọn bừa một con: mới có 40 kỳ đã chấm, cần ít "
+    (0.0, 40, -0.003, "Cả 5 con cùng in 2,94%, đúng mức nền khi chọn bừa một con: mới có 40 kỳ đã chấm, cần ít "
                       "nhất 60 kỳ mới đo được độ tin của mô hình."),
-    (0.0, 365, -0.003, "Cả 5 con cùng in 2,97%, đúng mức nền khi chọn bừa một con. Trên 365 kỳ đã chấm gần nhất, "
+    (0.0, 365, -0.003, "Cả 5 con cùng in 2,94%, đúng mức nền khi chọn bừa một con. Trên 365 kỳ đã chấm gần nhất, "
                        "xác suất thô của mô hình không sát kết quả hơn mức nền, nên độ tin của nó bằng 0."),
-    (0.35, 365, 0.0175, "Xác suất in cạnh mỗi con gồm 35,0% xác suất thô của mô hình, phần còn lại là mức nền 2,97%: "
+    (0.35, 365, 0.0175, "Xác suất in cạnh mỗi con gồm 35,0% xác suất thô của mô hình, phần còn lại là mức nền 2,94%: "
                         "trên 365 kỳ đã chấm gần nhất, xác suất thô sát kết quả hơn mức nền 1,8%."),
     (0.0004, 365, 0.00002, "gồm < 0,1% xác suất thô"),
     (1.0, 365, 0.083, "Xác suất in cạnh mỗi con là xác suất thô của mô hình: trên 365 kỳ đã chấm gần nhất, nó sát "
-                      "kết quả hơn mức nền 2,97% là 8,3%, đủ để tin hoàn toàn."),
+                      "kết quả hơn mức nền 2,94% là 8,3%, đủ để tin hoàn toàn."),
 ])
 def test_the_page_says_how_far_it_trusts_the_model(fair_vip, value, draws, skill, said) -> None:
     changed = _with_trust(fair_vip, value, draws, skill)
@@ -806,7 +807,7 @@ def test_the_method_states_the_trust_rule_with_its_own_numbers(fair_vip) -> None
     changed = _with_trust(fair_vip, 0.0)
     changed["trust"].update(window=321, minimum=45)
     text = _soup(changed, None).select_one("#app-vip-method").get_text(" ", strip=True)
-    assert "Xác suất in cạnh mỗi con = độ tin × xác suất thô + (1 − độ tin) × mức nền 2,97%" in text
+    assert "Xác suất in cạnh mỗi con = độ tin × xác suất thô + (1 − độ tin) × mức nền 2,94%" in text
     assert "đo trên 321 kỳ đã chấm gần nhất" in text and "dưới 45 kỳ đã chấm thì bằng 0" in text
     assert "xác suất chuyển" not in text
 
@@ -855,7 +856,7 @@ def _present(frame) -> np.ndarray:
 
 
 def test_the_pair_baseline_is_two_fixed_numbers_both_coming() -> None:
-    assert pairs.base_rate() == pytest.approx(1 - 2 * 0.99 ** 27 + 0.98 ** 27)
+    assert pairs.base_rate() == pytest.approx(law.BOTH)
     present = _present(m.mock_history(4000, seed=3))
     assert (present[:, 12] & present[:, 34]).mean() == pytest.approx(pairs.base_rate(), abs=0.012)
 

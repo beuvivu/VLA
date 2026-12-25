@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from core.xsmb_domain import absent_rate
 from ingest.lottery import Lottery
 from stats.statistical_corrections import benjamini_hochberg as bh_fdr
 
@@ -143,7 +144,7 @@ def rolling_coverage(
             [int(hit[start : start + window].any(axis=0).sum()) for start in range(n - window + 1)],
             dtype=float,
         )
-        legacy_expected = 100.0 * (1.0 - (99.0 / 100.0) ** (27 * window))
+        legacy_expected = 100.0 * (1.0 - absent_rate() ** window)
         empirical_expected = float(np.sum(1.0 - np.power(1.0 - empirical_p, window)))
         rows.append(
             {

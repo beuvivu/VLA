@@ -10,14 +10,14 @@ import pandas as pd
 
 from core.atomic_io import atomic_write_text
 from core.calendar_alignment import next_draw_date
-from core.xsmb_domain import LOTO_BASELINE_RATE, PRIZE_FIELDS, PRIZE_GROUP_WIDTHS
+from core.xsmb_domain import LOTO_BASELINE_RATE, PRIZE_FIELDS, PRIZE_GROUP_WIDTHS, fair_endings
 
 BASE = LOTO_BASELINE_RATE
 PRIOR_N = 100.0
 SPLIT = "2024-01-01"
 DEFAULT_SIMS = 10_000
 SEED = 20260928
-STAT_VERSION = 2
+STAT_VERSION = 3
 REFRESH_DRIFT = 0.02
 QUANTILES = 1001
 HIGH, MEDIUM = 0.85, 0.60
@@ -163,7 +163,7 @@ def summarize(values: dict) -> np.ndarray:
 def _worker(args: tuple[np.random.SeedSequence, int, int]) -> np.ndarray:
     seed, count, rows = args
     rng = np.random.default_rng(seed)
-    return np.stack([summarize(stats(rng.integers(0, 100, size=(rows, 27)))) for _ in range(count)])
+    return np.stack([summarize(stats(fair_endings(rng, rows))) for _ in range(count)])
 
 
 def simulate_null(rows: int, sims: int = DEFAULT_SIMS, *, workers: int = 4, seed: int = SEED) -> np.ndarray:
@@ -273,13 +273,11 @@ def intervention_null(rows: int, sims: int = INTERVENTION_SIMS, *, seed: int = S
     if sims < 1:
         raise ValueError(f"cần ít nhất 1 lịch sử mô phỏng, nhận {sims}")
     rng = np.random.default_rng(seed)
-    repeat, hot = [], []
+    repeat = []
     for start in range(0, sims, 500):
-        size = min(500, sims - start)
-        batch = rng.integers(0, 100, size=(size, rows, 27), dtype=np.int8)
-        repeat.append(repeat_counts(batch[:, :, 0]))
-        hot.append(hot_counts(batch))
-    return {"repeat": np.concatenate(repeat), "hot": np.concatenate(hot)}
+        special = rng.integers(0, 100, size=(min(500, sims - start), rows), dtype=np.int8)
+        repeat.append(repeat_counts(special))
+    return {"repeat": np.concatenate(repeat), "hot": rng.binomial(rows - 1, BASE, size=sims)}
 
 
 def mc_two_sided_p(observed: float, simulated: np.ndarray) -> float:
@@ -561,7 +559,7 @@ def build_report(data_dir: Path, null: dict) -> dict:
         counts[row["mode"]][row["tier"]] += 1
 
     rng = np.random.default_rng(int(target.replace("-", "")))
-    sim = rng.integers(0, 100, size=(10_000, 27))
+    sim = fair_endings(rng, 10_000)
     picks = np.array([int(x) for x in lo_picks] or [
         int(r["number"]) for r in sorted(
             (r for r in matrix if r["mode"] == "loto"), key=lambda r: -r["score"])[:10]

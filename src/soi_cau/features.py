@@ -14,7 +14,7 @@ from core.number_reference import (
     normalize_two_digit,
     tail,
 )
-from core.xsmb_domain import FIELD_WIDTHS, LOTO_DRAWS_PER_DAY, UNIFORM_TWO_DIGIT_RATE, baseline_rate
+from core.xsmb_domain import FIELD_WIDTHS, baseline_rate, repeat_rate
 from soi_cau.bridges.scanner import NUMBER_SPACE, DigitTensor
 
 
@@ -169,13 +169,7 @@ class FeatureRegistry:
         )
 
 
-_TWO_NHAY_BASELINE: float = float(
-    1.0
-    - (1.0 - UNIFORM_TWO_DIGIT_RATE) ** LOTO_DRAWS_PER_DAY
-    - LOTO_DRAWS_PER_DAY
-    * UNIFORM_TWO_DIGIT_RATE
-    * (1.0 - UNIFORM_TWO_DIGIT_RATE) ** (LOTO_DRAWS_PER_DAY - 1)
-)
+_TWO_NHAY_BASELINE: float = repeat_rate()
 
 
 @dataclass

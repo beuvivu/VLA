@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 from scipy.stats import chi2
 
-from core.xsmb_domain import LOTO_BASELINE_RATE
+from core.xsmb_domain import LOTO_BASELINE_RATE, PAIR_COOCCURRENCE_RATE
 from stats.special_trend import POSITIONS
 from pages.build_stat_pages import load_draws
 from web import hub_ui as ui
@@ -139,12 +139,6 @@ def reverse_pairs(draws: list[dict]) -> list[tuple[str, int]]:
             both = sum(1 for r in rows if x in r["n"] and y in r["n"])
             out.append((f"{x} · {y}", both))
     return sorted(out, key=lambda kv: (-kv[1], kv[0]))
-
-
-def reverse_pair_chance() -> float:
-    p_one = 1 - (1 - 1 / 100) ** 27
-    p_none_either = (1 - 2 / 100) ** 27
-    return 1 - 2 * (1 - p_one) + p_none_either
 
 
 def bars(counts: list[int], expected: float, *, label: str, width: int = 300, height: int = 110) -> str:
@@ -490,7 +484,7 @@ def render(draws: list[dict], data_dir: Path) -> str:
                                                          wide=True) + "</div>")
     )
     grid, evidence = heat_grid(tables.get(("loto", 30)))
-    expected_pair = reverse_pair_chance() * LOTO_DRAWS
+    expected_pair = PAIR_COOCCURRENCE_RATE * LOTO_DRAWS
     pairs = reverse_pairs(draws)[:TOP]
     pair_rows = "".join(f"<tr><td><b>{h(p)}</b></td><td>{c}</td></tr>" for p, c in pairs)
     pair_body = (

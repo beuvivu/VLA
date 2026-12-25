@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
+import draw_law_helpers as law
 from research.legacy_advanced_diagnostics import (
     aggregate_transition_independence,
     full_special_acf,
@@ -64,5 +66,6 @@ def test_rolling_coverage_preserves_legacy_and_empirical_benchmarks():
     assert out["window_days"].astype(int).tolist() == [3, 7, 14]
     assert out["observed_min_distinct"].between(0, 100).all()
     assert out["observed_max_distinct"].between(0, 100).all()
-    assert out["legacy_uniform_expected"].between(0, 100).all()
+    never = float(law.absent(1))
+    assert list(out["legacy_uniform_expected"]) == pytest.approx([100 * (1 - never**days) for days in (3, 7, 14)], abs=1e-9)
     assert out["empirical_marginal_expected"].between(0, 100).all()

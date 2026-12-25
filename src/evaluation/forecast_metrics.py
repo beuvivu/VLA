@@ -93,12 +93,6 @@ def chance_reciprocal_rank(size: int) -> float:
     return float(_harmonic(size)[-1] / size)
 
 
-def chance_presence(slots: int, size: int = 100, picks: int = 1) -> float:
-    if slots < 0 or size < 1 or not 0 <= picks <= size:
-        raise ValueError("slots ≥ 0, size ≥ 1 và 0 ≤ picks ≤ size")
-    return float(1.0 - (1.0 - picks / size) ** slots)
-
-
 def calibration_error(rows: Sequence[dict]) -> dict:
     total = sum(int(row["count"]) for row in rows)
     if total <= 0:

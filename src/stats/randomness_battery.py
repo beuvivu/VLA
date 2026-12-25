@@ -9,7 +9,7 @@ from typing import Final
 import numpy as np
 from scipy import stats
 
-from core.xsmb_domain import LOTO_DRAWS_PER_DAY, UNIFORM_TWO_DIGIT_RATE
+from core.xsmb_domain import LOTO_BASELINE_RATE, fair_endings
 
 NUMBER_SPACE: Final[int] = 100
 DEFAULT_SIMULATIONS: Final[int] = 2000
@@ -44,9 +44,9 @@ class TestResult:
 
 
 def simulate_draws(n_days: int, rng: np.random.Generator) -> np.ndarray:
-    draws = rng.integers(0, NUMBER_SPACE, size=(n_days, LOTO_DRAWS_PER_DAY))
+    draws = fair_endings(rng, n_days)
     counts = np.zeros((n_days, NUMBER_SPACE), dtype=np.int16)
-    rows = np.repeat(np.arange(n_days), LOTO_DRAWS_PER_DAY)
+    rows = np.repeat(np.arange(n_days), draws.shape[1])
     np.add.at(counts, (rows, draws.ravel()), 1)
     return counts
 
@@ -144,10 +144,9 @@ def gap_distribution_distance(counts: np.ndarray) -> float:
     if len(gaps) < 30:
         return 0.0
     observed = np.sort(np.asarray(gaps, dtype=np.int64))
-    rate = 1.0 - (1.0 - UNIFORM_TWO_DIGIT_RATE) ** LOTO_DRAWS_PER_DAY
     support = np.arange(1, int(observed[-1]) + 1)
     empirical = np.searchsorted(observed, support, side="right") / observed.size
-    theoretical = stats.geom(rate).cdf(support)
+    theoretical = stats.geom(LOTO_BASELINE_RATE).cdf(support)
     return float(np.max(np.abs(empirical - theoretical)))
 
 
