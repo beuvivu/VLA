@@ -10,6 +10,7 @@ from typing import NamedTuple
 from web.lab_ui import lab_card as card, lab_footer, lab_hero, lab_styles
 from forecast.multi_hit_report import SECOND_ROUND_UNTIL, benchmark_is_valid, load_history, vip_status
 from forecast.multi_hit_vip import CONFIDENCE_P
+from web.evidence_catalog import values_block
 from web.page_output import write_page
 from web.ui_theme import app_shell_close, app_shell_open, stylesheet_link, write_stylesheet
 from web.web_security import security_meta_tags
@@ -61,6 +62,10 @@ def _num(value: float | None, digits: int = 2, *, sign: bool = False) -> str:
 
 def _count(value: float) -> str:
     return f"{int(round(value)):,}".replace(",", ".")
+
+
+def _share(value: float) -> str:
+    return "< 0,1%" if 0 < value < 0.001 else _pct(value, 1)
 
 
 def _p(value: float) -> str:
@@ -174,8 +179,9 @@ def verdict_text(vip: dict, bench: dict | None) -> tuple[str, str]:
         f"Trên {_count(bt['draws'])} kỳ ({_date(bt['first_date'])} → {_date(bt['last_date'])}), "
         f"mỗi kỳ dự báo bằng mô hình học trên các kỳ trước nó, top-{vip['config']['top_k']} của Lô VIP "
         "trúng ≥ 2 nháy "
-        f"{_count(bt['hits'])}/{_count(bt['picks'])} lượt ({_pct(bt['rate'])}; xác suất đã in cho các "
-        f"con ấy trung bình {_pct(bt['predicted'])}); chọn bừa trên chính các kỳ ấy kỳ vọng "
+        f"{_count(bt['hits'])}/{_count(bt['picks'])} lượt ({_pct(bt['rate'])}; luật tin hiện hành cho các "
+        f"con ấy xác suất trung bình {_pct(bt['predicted'])}, xác suất thô của mô hình trung bình "
+        f"{_pct(bt['raw_predicted'])}); chọn bừa trên chính các kỳ ấy kỳ vọng "
         f"{_num(bt['expected'], 1)} lượt ({_pct(bt['random_rate'])}). "
         f"z = {_num(bt['z'], 2, sign=True)}, p một phía = {_p(bt['p_value'])}. Đây là mô tả HỒI CỨU: "
         f"mô hình được thiết kế sau khi đã xem lịch sử ấy, nên mức tin chỉ tính trên các kỳ quay sau ngày "
@@ -217,8 +223,9 @@ def conclusion_card(vip: dict, bench: dict | None) -> str:
         ("Lô VIP · hồi cứu", _pct(bt["rate"]),
          f"KTC 95% {_pct(lo)} – {_pct(hi)} (theo cụm kỳ, deff {_num(bt['design_effect'], 2)}) · "
          f"{_count(bt['hits'])}/{_count(bt['picks'])} lượt"),
-        ("Xác suất đã in · trung bình", _pct(bt["predicted"]),
-         "của các con được chọn, so với tỉ lệ trúng thật ngay bên cạnh"),
+        ("Xác suất theo luật tin · trung bình", _pct(bt["predicted"]),
+         "của các con được chọn, so với tỉ lệ trúng thật ngay bên cạnh; xác suất thô của mô hình: "
+         f"{_pct(bt['raw_predicted'])}"),
         ("Chọn bừa cùng kỳ", _pct(bt["random_rate"]),
          f"Lý thuyết P(X ≥ 2), X ~ Nhị thức(27; 1/100): {_pct(vip['base_theory'], 3)}"),
         ("So với chọn bừa · hồi cứu", f"×{_num(bt['lift'], 3)}",
@@ -269,10 +276,11 @@ def day_line(vip: dict) -> str:
     return f'<p class="app-vip-line app-vip-days" data-evidence-split>{html.escape(text)}</p>'
 
 
-def _strip(items: list[tuple[str, ...]], label: str, extra: str = "") -> str:
-    lis = "".join(f"<li><b>{html.escape(big)}</b>"
-                  + "".join(f"<small>{html.escape(line)}</small>" for line in lines) + "</li>"
-                  for big, *lines in items)
+def _strip(items: list[tuple[str, ...]], label: str, extra: str = "", evidence: list[str] | None = None) -> str:
+    marks = [f' data-evidence="{html.escape(ident)}"' for ident in evidence] if evidence else [""] * len(items)
+    lis = "".join(f"<li><b{mark}>{html.escape(big)}</b>"
+                  + "".join(f"<small{mark}>{html.escape(line)}</small>" for line in lines) + "</li>"
+                  for (big, *lines), mark in zip(items, marks, strict=True))
     return (f'<ol class="app-lab-number-strip app-vip-strip{extra}" aria-label="{html.escape(label)}">'
             f"{lis}</ol>")
 
@@ -282,6 +290,74 @@ def reasons_list(vip: dict) -> str:
         f'<li><b>{html.escape(p["number"])}</b> {html.escape(" · ".join(p["reasons"]) or "không có tín hiệu nổi bật")}</li>'
         for p in vip["picks"])
     return f'<ul class="app-vip-reasons" aria-label="Lý do từng con">{items}</ul>'
+
+
+def _gain(trust: dict) -> float:
+    return min(trust["logloss_skill"], trust["brier_skill"])
+
+
+def _weight(value: float) -> str:
+    return f"{value:.0f}" if value in (0.0, 1.0) else _num(value, 3)
+
+
+def _versus(skill: float) -> str:
+    return f"{'tốt' if skill > 0 else 'kém'} hơn {_pct(abs(skill))}"
+
+
+def trust_line(vip: dict) -> str:
+    trust, base = vip["trust"], _pct(vip["base_theory"])
+    value, seen = trust["value"], f"{_count(trust['draws'])} kỳ đã chấm gần nhất"
+    if trust["draws"] < trust["minimum"]:
+        text = (f"Cả {len(vip['picks'])} con cùng in {base}, đúng mức nền khi chọn bừa một con: mới có "
+                f"{_count(trust['draws'])} kỳ đã chấm, cần ít nhất {_count(trust['minimum'])} kỳ mới đo được độ "
+                "tin của mô hình.")
+    elif value <= 0:
+        text = (f"Cả {len(vip['picks'])} con cùng in {base}, đúng mức nền khi chọn bừa một con. Trên {seen}, "
+                "xác suất thô của mô hình không sát kết quả hơn mức nền, nên độ tin của nó bằng 0. Thứ tự các con "
+                "vẫn theo điểm của mô hình.")
+    elif value >= 1:
+        text = (f"Xác suất in cạnh mỗi con là xác suất thô của mô hình: trên {seen}, nó sát kết quả hơn mức nền "
+                f"{base} là {_share(_gain(trust))}, đủ để tin hoàn toàn.")
+    else:
+        text = (f"Xác suất in cạnh mỗi con gồm {_share(value)} xác suất thô của mô hình, phần còn lại là mức nền "
+                f"{base}: trên {seen}, xác suất thô sát kết quả hơn mức nền {_share(_gain(trust))}.")
+    return f'<p class="app-vip-line app-vip-trust" data-evidence-split>{html.escape(text)}</p>'
+
+
+def pick_evidence(vip: dict) -> list[tuple[str, dict]]:
+    trust, base, target = vip["trust"], vip["base_theory"], _date(vip["target_date"])
+    value = trust["value"]
+    if trust["draws"] < trust["minimum"]:
+        measured = (f"Độ tin = 0: mới có {_count(trust['draws'])} kỳ đã chấm, dưới mức tối thiểu "
+                    f"{_count(trust['minimum'])} kỳ.")
+    else:
+        measured = (f"Độ tin = {_weight(value)}, đo trên {_count(trust['draws'])} kỳ đã chấm gần nhất: so với việc "
+                    f"cho mọi con mức nền, xác suất thô {_versus(trust['logloss_skill'])} theo log-loss và "
+                    f"{_versus(trust['brier_skill'])} theo Brier. Lấy số đo kém hơn trong hai, nhân 20, chặn trong 0–1.")
+    out = []
+    for pick in vip["picks"]:
+        n, raw, p = pick["number"], pick["raw_probability"], pick["probability"]
+        steps = [
+            f"Mô hình cho số {n} xác suất thô {_pct(raw)}: điểm của mô hình, hiệu chỉnh trên các lượt chọn ngoài "
+            "mẫu trước đó.",
+            measured,
+            f"p = độ tin × thô + (1 − độ tin) × nền = {_weight(value)} × {_pct(raw)} + {_weight(1 - value)} × "
+            f"{_pct(base)} = {_pct(p)}.",
+        ]
+        if pick["reasons"]:
+            steps.append(f"Vì sao số {n} được xếp cao: {' · '.join(pick['reasons'])}. Đây là lý do xếp hạng, không "
+                         "phải bằng chứng số này dễ về hơn.")
+        out.append((f"vip-{n}", {
+            "title": f"Số {n} · Lô VIP kỳ {target}",
+            "sources": [{
+                "title": "Mô hình Lô VIP, chấm ngoài mẫu",
+                "snippet": f"{_count(vip['backtest']['draws'])} kỳ đã chấm, mỗi kỳ bằng mô hình học trên các kỳ "
+                           "trước nó.",
+                "url": PAGE,
+            }],
+            "reasoningTrace": {"steps": steps, "confidenceScore": value},
+        }))
+    return out
 
 
 def experience_line(vip: dict) -> str:
@@ -296,9 +372,11 @@ def picks_card(vip: dict, bench: dict | None = None, *, picks: bool = True) -> s
     v = verdict(vip, bench)
     head = ""
     if picks:
+        evidence = pick_evidence(vip)
         head = (_strip([(p["number"], _pct(p["probability"])) for p in vip["picks"]],
-                       f"Năm con dự báo về từ hai nháy ở kỳ {_date(vip['target_date'])}")
-                + reasons_list(vip) + experience_line(vip))
+                       f"Năm con dự báo về từ hai nháy ở kỳ {_date(vip['target_date'])}",
+                       evidence=[ident for ident, _ in evidence])
+                + trust_line(vip) + reasons_list(vip) + experience_line(vip) + values_block(evidence))
     return (
         head
         + f'<p class="app-vip-verdict" data-verdict="{v["state"]}">'
@@ -464,7 +542,7 @@ def method_card(vip: dict) -> str:
         f"P(X ≥ 2) = {_pct(vip['base_theory'], 3)}.",
         "Mô hình Lô VIP dự báo cho kỳ kế tiếp từ ba nhóm tín hiệu, chỉ đọc các kỳ đã quay: kinh nghiệm "
         "cầu kèo (tần suất 3 → 365 kỳ, gan, lô rơi, quan hệ với Đặc Biệt: trùng, lộn, bóng, cùng đầu, "
-        "đuôi, tổng, chạm; đường chữ số; xác suất chuyển sau Đặc Biệt và sau lô hôm nay; đầu/đuôi nóng), "
+        "đuôi, tổng, chạm; đường chữ số; tỉ lệ từng về sau Đặc Biệt và sau lô hôm nay; đầu/đuôi nóng), "
         "cầu vị trí (số cầu hai nháy đang chạy ≥ 2 kỳ và số cầu LOTO ≥ 3 kỳ báo con ấy, cùng cầu dài "
         "nhất), và dữ liệu nhiều nháy (số nháy hôm nay, tỉ lệ kỳ ≥ 2 nháy, số kỳ ≥ 2 nháy trong 30 và "
         f"100 kỳ) — {cfg['features']} đặc trưng.",
@@ -475,12 +553,12 @@ def method_card(vip: dict) -> str:
         f"Walk-forward: học lại mỗi {cfg['refit']} kỳ trên mọi kỳ trước đó (khởi động {cfg['warmup']} kỳ), "
         "nên mỗi kỳ được chấm bằng mô hình chưa thấy kỳ ấy. Năm con của kỳ tới do chính mô hình của khối "
         "đang chạy chọn, nên khi kỳ ấy có kết quả, phần kiểm chứng chấm đúng năm con đã in hôm nay. "
-        "Xác suất in cạnh mỗi con là hiệu chỉnh "
-        "Platt trên các lượt chọn NGOÀI MẪU của những khối trước, rồi co về mức chọn bừa theo độ tin "
-        "p = độ tin·thô + (1 − độ tin)·nền, độ tin = clip(20·s, 0, 1) với s là kỹ năng log-loss và Brier "
-        "của chính các xác suất thô đã in ngoài mẫu so với mức nền; khối đang chạy có độ tin "
-        f"{_num(vip['model']['trust'], 3)}. «Xác suất đã in» trong phần kết luận "
-        "là chính các số đã in ấy, đặt cạnh tỉ lệ trúng thật.",
+        "Xác suất thô của mỗi con là hiệu chỉnh Platt trên các lượt chọn NGOÀI MẪU của những khối trước.",
+        f"Xác suất in cạnh mỗi con = độ tin × xác suất thô + (1 − độ tin) × mức nền {_pct(vip['base_theory'])}. "
+        f"Độ tin đo trên {_count(vip['trust']['window'])} kỳ đã chấm gần nhất: phần log-loss và phần Brier mà xác "
+        "suất thô giảm được so với việc cho mọi con mức nền, lấy phần nhỏ hơn nhân 20 rồi chặn trong khoảng 0–1; "
+        f"dưới {_count(vip['trust']['minimum'])} kỳ đã chấm thì bằng 0. Không có kỹ năng thì mọi con in đúng mức "
+        "nền; năm con vẫn chọn và xếp theo điểm của mô hình. Phần kết luận tính lại mọi kỳ cũ theo đúng luật này.",
         "Lý do của từng con là các tín hiệu đẩy con ấy lên nhiều nhất: hệ số của mô hình × giá trị đã "
         "chuẩn hoá của con ấy.",
         "Đã nghỉ: bộ lọc VIP cũ (đẩy con gan lên đầu — con 32 đứng đầu mười kỳ liền khi gan 10 → 19 kỳ) "

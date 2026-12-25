@@ -498,6 +498,9 @@ def build_cau_keo_feature_frame(
                     | (ones == prev_tail)
                 ).astype(np.int16),
                 "cond_de_rate": cond_de_rate,
+                "cond_de_hits": cond_de_counts[prev_special].copy(),
+                "cond_de_trials": [int(cond_de_trials[prev_special])] * 100,
+                "prev_special": [prev_special] * 100,
                 "cond_loto_mean_rate": cond_loto_mean,
                 "cond_loto_max_rate": cond_loto_max,
                 "head_freq_7d": head_freq_7,
@@ -763,7 +766,7 @@ def _reason_candidates(
 ) -> list[str]:
     reasons: list[str] = []
     if float(row.get("ml_prob_raw", 0.0)) >= quantiles.get("ml_prob_raw", 1.0):
-        reasons.append("ML xác suất cao")
+        reasons.append("điểm mô hình cao")
     if float(row.get("path_support", 0.0)) >= quantiles.get("path_support", 1.0):
         reasons.append(PATH_SUPPORT_REASON)
     if float(row.get("cond_de_rate", 0.0)) >= quantiles.get("cond_de_rate", 1.0):
@@ -789,6 +792,28 @@ def _reason_candidates(
     if float(row.get("freq_30d", 0.0)) >= quantiles.get("freq_30d", 1.0):
         reasons.append("tần suất 30 ngày cao")
     return reasons
+
+
+def _dec(value: float, digits: int) -> str:
+    return f"{value:.{digits}f}".replace(".", ",")
+
+
+def _evidence_line(row: pd.Series, *, mode: Mode, trust: float, base_rate: float, mean_paths: float) -> str:
+    came, base = "ra" if mode == "de" else "về", _dec(100 * base_rate, 2)
+    parts = [
+        f"{came} {int(row['freq_30d'])}/30 kỳ gần nhất, quay công bằng khoảng {_dec(30 * base_rate, 1)}",
+        f"gan {int(row['gap'])} kỳ",
+        f"{int(row['path_support'])} cặp vị trí ghép ra số, trung bình mỗi số {mean_paths:.0f}",
+    ]
+    seen = int(row.get("cond_de_trials", 0))
+    if seen:
+        parts.append(f"{came} {int(row['cond_de_hits'])}/{seen} lần sau Đặc Biệt {_fmt2(row['prev_special'])}, "
+                     f"mức chung {base}%")
+    formula = (f"Xác suất = {_dec(trust, 3)} × {_dec(100 * float(row['ml_prob_raw']), 2)}% (số thô của mô hình) "
+               f"+ {_dec(1 - trust, 3)} × {base}% (mức nền)")
+    if mode == "de":
+        formula += ", rồi chia lại cho tổng 100 số bằng 100%"
+    return "; ".join(parts) + ". " + formula + "."
 
 
 def _add_ai_judgement(
@@ -862,14 +887,9 @@ def _add_ai_judgement(
         reason_2.append(reasons[1])
         reason_3.append(reasons[2])
         primary.append(" + ".join(reasons[:2]))
-        evidence.append(
-            f"ML={float(row['ml_prob_raw']):.4f}; "
-            f"cầu={int(float(row['path_support']))}; "
-            f"Đặc Biệt→x={float(row['cond_de_rate']):.3f}; "
-            f"loto→x={float(row['cond_loto_max_rate']):.3f}; "
-            f"gap={int(float(row['gap']))}; "
-            f"f30={int(float(row['freq_30d']))}"
-        )
+        evidence.append(_evidence_line(
+            row, mode=mode, trust=trust, base_rate=base_rate, mean_paths=float(out["path_support"].mean())
+        ))
 
     out["primary_reason"] = primary
     out["reason_1"] = reason_1

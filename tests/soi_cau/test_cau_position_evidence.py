@@ -24,9 +24,9 @@ def test_rule_score_and_summary_text_are_explainable() -> None:
         }
     )
     assert _rule_score(row) > 0
-    text = _summary_text("00", 42.0, 12.3, "ML xác suất cao", ["L1: Giải Đặc Biệt · số 1(0) + Giải nhất · số 2(0) → 00"], 1)
-    assert "Số 00" in text
-    assert "đường cầu" in text
+    text = _summary_text("00", 42.0, 12.3, "gan/nhịp cao", ["L1: Giải Đặc Biệt · số 1(0) + Giải nhất · số 2(0) → 00"], 1)
+    assert text == ("Số 00: điểm AI 42,0, xác suất 12,30%. Lý do chính: gan/nhịp cao. "
+                    "Có 1 đường cầu vị trí; mạnh nhất: L1: Giải Đặc Biệt · số 1(0) + Giải nhất · số 2(0) → 00.")
 
 
 def test_reason_prints_the_shrunk_next_draw_probability_not_the_in_sample_rate() -> None:

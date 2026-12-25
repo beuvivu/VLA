@@ -1,6 +1,6 @@
 {
   "version": 11,
-  "generated_at": "2026-12-25T05:04:09Z",
+  "generated_at": "2026-12-25T05:01:22Z",
   "source_date": "2026-12-24",
   "target_date": "2026-12-25",
   "draws": 4306,
@@ -21,106 +21,97 @@
   },
   "model": {
     "C": 0.001,
-    "inner_gain": 2.9446532602589448e-05,
-    "trust": 0.0,
+    "inner_gain": 2.9446532602617204e-05,
     "blocks": [
       {
         "start_date": "2016-03-10",
         "C": 0.0001,
-        "inner_gain": -2.101403882448505e-05,
-        "trust": 0.0
+        "inner_gain": -2.101403882448505e-05
       },
       {
         "start_date": "2016-11-15",
         "C": 0.001,
-        "inner_gain": 3.1118662538437425e-05,
-        "trust": 0.0
+        "inner_gain": 3.1118662538437425e-05
       },
       {
         "start_date": "2017-07-27",
         "C": 0.001,
-        "inner_gain": 2.5023799286566506e-05,
-        "trust": 0.009487192298167635
+        "inner_gain": 2.5023799286566506e-05
       },
       {
         "start_date": "2018-04-07",
         "C": 0.0001,
-        "inner_gain": -4.711659507453114e-05,
-        "trust": 0.0
+        "inner_gain": -4.711659507453114e-05
       },
       {
         "start_date": "2018-12-13",
         "C": 0.0001,
-        "inner_gain": -3.146400036660446e-05,
-        "trust": 0.0
+        "inner_gain": -3.146400036660446e-05
       },
       {
         "start_date": "2019-08-24",
         "C": 0.0001,
-        "inner_gain": -1.3557662509239288e-05,
-        "trust": 0.0
+        "inner_gain": -1.3557662509239288e-05
       },
       {
         "start_date": "2020-05-26",
         "C": 0.0001,
-        "inner_gain": 1.1242847219650187e-05,
-        "trust": 0.0
+        "inner_gain": 1.1242847219650187e-05
       },
       {
         "start_date": "2021-01-31",
         "C": 0.0001,
-        "inner_gain": 3.199861952046801e-06,
-        "trust": 0.0
+        "inner_gain": 3.199861952046801e-06
       },
       {
         "start_date": "2021-10-12",
         "C": 0.0001,
-        "inner_gain": -2.7135374880637997e-05,
-        "trust": 0.0
+        "inner_gain": -2.7135374880637997e-05
       },
       {
         "start_date": "2022-06-23",
         "C": 0.0001,
-        "inner_gain": -3.2690302466525933e-05,
-        "trust": 0.0
+        "inner_gain": -3.269030246655369e-05
       },
       {
         "start_date": "2023-03-04",
         "C": 0.0001,
-        "inner_gain": -2.9808259663421932e-05,
-        "trust": 0.0
+        "inner_gain": -2.98082596635052e-05
       },
       {
         "start_date": "2023-11-09",
         "C": 0.0001,
-        "inner_gain": -3.716686937063618e-05,
-        "trust": 0.0
+        "inner_gain": -3.716686937063618e-05
       },
       {
         "start_date": "2024-07-20",
         "C": 0.0001,
-        "inner_gain": -1.3274242946309522e-05,
-        "trust": 0.0
+        "inner_gain": -1.3274242946309522e-05
       },
       {
         "start_date": "2025-03-31",
         "C": 0.0001,
-        "inner_gain": -1.3593714048382166e-05,
-        "trust": 0.0
+        "inner_gain": -1.3593714048382166e-05
       },
       {
         "start_date": "2025-12-06",
         "C": 0.0001,
-        "inner_gain": 5.878081804133739e-06,
-        "trust": 0.0
+        "inner_gain": 5.878081804133739e-06
       },
       {
         "start_date": "2026-08-17",
         "C": 0.001,
-        "inner_gain": 2.9446532602589448e-05,
-        "trust": 0.0
+        "inner_gain": 2.9446532602617204e-05
       }
     ]
+  },
+  "trust": {
+    "value": 0.0,
+    "draws": 365,
+    "window": 365,
+    "minimum": 60,
+    "logloss_skill": -0.002966018932494707,
+    "brier_skill": -0.0007663767667952638
   },
   "experience": [
     {
@@ -159,8 +150,8 @@
     "lift": 1.0202457784457608,
     "z": 0.5004397092151661,
     "p_value": 0.30838274937865545,
-    "predicted": 0.029742580494446547,
-    "predicted_raw": 0.02859542134894992,
+    "predicted": 0.02974224132790188,
+    "raw_predicted": 0.02859542134894997,
     "days_hit": 551,
     "day_rate": 0.1420103092783505,
     "day_random_rate": 0.13844583211641778,
@@ -184,7 +175,7 @@
     {
       "number": "01",
       "probability": 0.02974563628550431,
-      "raw_probability": 0.03481359330445807,
+      "raw_probability": 0.034813593304459274,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
@@ -195,7 +186,7 @@
     {
       "number": "59",
       "probability": 0.02974563628550431,
-      "raw_probability": 0.030024264240321986,
+      "raw_probability": 0.0300242642403224,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
@@ -206,18 +197,18 @@
     {
       "number": "99",
       "probability": 0.02974563628550431,
-      "raw_probability": 0.029527730464645,
+      "raw_probability": 0.029527730464645144,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
         "về ở kỳ trước nữa",
-        "xác suất chuyển cao nhất 25.1%"
+        "từng về 25,2% số lần sau lô có lợi nhất của kỳ mới nhất (mức chung 23,8%)"
       ]
     },
     {
       "number": "50",
       "probability": 0.02974563628550431,
-      "raw_probability": 0.029428631305741318,
+      "raw_probability": 0.02942863130574147,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
@@ -228,12 +219,12 @@
     {
       "number": "29",
       "probability": 0.02974563628550431,
-      "raw_probability": 0.029422310441170316,
+      "raw_probability": 0.02942231044116999,
       "x_base": 1.0,
       "confidence": "Low",
       "reasons": [
         "cùng tổng với Đặc Biệt 56",
-        "xác suất chuyển cao nhất 25.2%"
+        "từng về 25,3% số lần sau lô có lợi nhất của kỳ mới nhất (mức chung 23,8%)"
       ]
     }
   ],

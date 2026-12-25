@@ -89,6 +89,36 @@ def _judgement_frame(raw: list[float]) -> pd.DataFrame:
     )
 
 
+def test_the_evidence_text_quotes_counts_and_the_formula_behind_the_probability() -> None:
+    frame = _judgement_frame([0.30, 0.20, 0.10]).assign(
+        cond_de_hits=[17, 0, 4], cond_de_trials=39, prev_special=6
+    )
+    loto = _add_ai_judgement(frame, mode="loto", trust=0.25, base_rate=0.24).set_index("number")
+    assert loto.loc[0, "evidence"] == (
+        "về 5/30 kỳ gần nhất, quay công bằng khoảng 7,2; gan 3 kỳ; 10 cặp vị trí ghép ra số, trung bình mỗi số 20; "
+        "về 17/39 lần sau Đặc Biệt 06, mức chung 24,00%. "
+        "Xác suất = 0,250 × 30,00% (số thô của mô hình) + 0,750 × 24,00% (mức nền)."
+    )
+    assert float(loto.loc[0, "prob"]) == pytest.approx(0.25 * 0.30 + 0.75 * 0.24)
+    de = _add_ai_judgement(frame, mode="de", trust=0.0, base_rate=0.01).set_index("number")
+    assert de.loc[1, "evidence"] == (
+        "ra 5/30 kỳ gần nhất, quay công bằng khoảng 0,3; gan 3 kỳ; 20 cặp vị trí ghép ra số, trung bình mỗi số 20; "
+        "ra 0/39 lần sau Đặc Biệt 06, mức chung 1,00%. "
+        "Xác suất = 0,000 × 20,00% (số thô của mô hình) + 1,000 × 1,00% (mức nền), "
+        "rồi chia lại cho tổng 100 số bằng 100%."
+    )
+    unseen = _add_ai_judgement(frame.assign(cond_de_trials=0), mode="loto", trust=0.0, base_rate=0.24)
+    assert not unseen["evidence"].str.contains("sau Đặc Biệt").any()
+
+
+def test_a_high_raw_score_is_not_called_a_high_probability() -> None:
+    out = _add_ai_judgement(_judgement_frame([0.30, 0.10, 0.20]), mode="loto", trust=0.0, base_rate=0.237)
+    top = out.set_index("number").loc[0]
+    assert top["reason_1"] == "điểm mô hình cao" and float(top["prob"]) == 0.237
+    assert not out[["primary_reason", "reason_1", "reason_2", "reason_3"]].apply(
+        lambda c: c.str.contains("xác suất")).any().any()
+
+
 def test_trusted_probability_shrinks_toward_the_base_rate_by_trust() -> None:
     raw = np.array([0.30, 0.20, 0.10])
     np.testing.assert_allclose(

@@ -361,7 +361,8 @@ def _build_summary_for_mode(
 
 
 def _summary_text(number_str: str, ai_score: float, ai_prob: float, primary_reason: str, top_lines: list[str], count: int) -> str:
-    parts = [f"Số {number_str}: AI score {ai_score:.1f}, xác suất hiển thị {ai_prob:.2f}%."]
+    score, prob = f"{ai_score:.1f}".replace(".", ","), f"{ai_prob:.2f}".replace(".", ",")
+    parts = [f"Số {number_str}: điểm AI {score}, xác suất {prob}%."]
     if primary_reason:
         parts.append(f"Lý do chính: {primary_reason}.")
     if top_lines:

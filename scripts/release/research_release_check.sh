@@ -38,7 +38,7 @@ printf '%s\n' "== Bảo toàn thống kê mô tả kế thừa =="
 python src/stats/descriptive_extensions.py --head-windows 30,90,365 --pair-top 300
 python src/research/research_legacy_extensions.py
 python src/research/legacy_advanced_diagnostics.py --max-lag 15 --coverage-windows 3,7,14,30
-python src/research/conditional_nextday.py --top 20 --prior-strength 60
+python src/research/conditional_nextday.py --top 20
 
 printf '%s\n' "== Họ nghiên cứu vị trí chéo độ trễ =="
 python src/research/crosslag_positional_lab.py \

@@ -283,7 +283,9 @@ https://hainhay.net/cau-dac-biet
 
 **Định nghĩa toán học:** `count(i,j)=Σ_t 1[i_t và j_(t+1)]`;
 `confidence=count/source_count`; `support=count/N`; `lift=confidence/P(j)`;
-làm trơn Beta đa nhãn `(count+alpha)/(source_count+2alpha)`.
+làm trơn Beta đa nhãn `(count+alpha)/(source_count+2alpha)`. Bảng in ra trang không
+dùng tỷ lệ làm trơn này mà đi qua `conditional_matrices.cell_evidence`: mức nền của số
+đích, p chính xác, q trên mọi ô, và một độ co chung chỉ được học khi có ô q < 0,05.
 
 **Tham số:** ngày chốt nghiêm ngặt, `alpha`.
 

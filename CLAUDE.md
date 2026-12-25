@@ -390,6 +390,13 @@ xác suất công bố = `trust·thô + (1 − trust)·nền`. Đừng khôi ph�
   thì tăng `AGENT_POLICY`, đổi họ và thêm họ cũ vào `RETIRED_AGENT_FAMILIES` — `retire_superseded_ledgers` cất nguyên sổ cũ,
   không chấm lại. Năm số của hệ (`EnsembleResult.picks`) xếp theo phần của ba tác tử, hoà thì theo điểm thô; đừng xếp theo hỗn
   hợp ứng viên: mọi độ tin bằng 0 thì đó là bản sao của tổ hợp đang công bố.
+- Lô VIP (`multi_hit_forecast.measure_trust`, 25-12-2026): cùng luật trên 365 kỳ đã chấm, dưới 60 kỳ thì 0. Trước đó trang in
+  thẳng số thô, cao tới 1,24 lần nền trong khi kém nền (z = −2,05). `raw` là số thô, `printed` là số in; năm con xếp theo điểm
+  của mô hình nên độ tin không đổi chúng.
+- Con số in ra là số ĐẾM ĐƯỢC hoặc số đã qua luật tin. Xác suất lưu và nhúng chỉ theo đơn vị 0–1, hàm in luôn nhân 100; đừng đoán
+  đơn vị theo độ lớn (đến 25-12-2026 khung căn cứ của trang chủ in 100,0% cho 98/100 số Đặc Biệt vì thế). Đặc trưng làm trơn như
+  `cond_de_rate` = (c + 1)/(n + 10) là đầu vào của mô hình, không in như tỉ lệ: trích số đếm (`cau_keo_ml._evidence_line`,
+  `multi_hit_forecast.follow_reasons`). Tỉ lệ trúng của mô hình luôn in cạnh mức chọn bừa và p (`build_landing_page._beside_chance`).
 - `ml_engine`: trọng số mũ trên log-loss (`aggregation.ExponentialWeights`) rồi cổng `fallback.SafeModeController`; đo
   kỹ năng trên phép trộn TRƯỚC cổng (đo trên dự báo đã qua cổng thì trust = 0 và cổng không bao giờ mở lại).
 
@@ -780,7 +787,10 @@ lưu ĐỦ độ chính xác: làm tròn 7 chữ số từng thổi tin cậy c�
 gọi lại nó. Mỗi bảng 100 × 100 ô, hàng Đặc Biệt chỉ ~42 kỳ, nên tỉ lệ thô ở đầu bảng là ô may mắn nhất
 (dữ liệu thật 21/40 = 52,5%, nền 23,8%; lịch sử công bằng giả lập 53,4%). Mỗi ô mang `baseline_rate`, `posterior_rate`
 (Bayes thực nghiệm, MỘT κ chung cho cả bảng — κ riêng từng hàng vẫn để ô 30,6% trên lịch sử không có gì), p một phía
-và q BH trên MỌI ô đã kiểm; bảng xếp theo p. Trang in tỉ lệ thô CẠNH mức nền, ước lượng sau co và q, câu đọc bảng
+và q BH trên MỌI ô đã kiểm; bảng xếp theo p. Từ 25-12-2026 MỌI bảng «A → B» (ba bảng này, `research.conditional_nextday`, độ trễ
+`number_dynamics.lag_dependency_table`, `markov_stats`) đi qua một hàm, `cell_evidence`: κ chỉ được HỌC khi bảng có ô q < 0,05,
+chưa có thì mọi ô bằng ĐÚNG mức nền. Đừng truyền độ co đặt tay: pipeline từng truyền 60 nên trang Dự đoán kỳ tới in 31,4% cho một
+ô ngang nền 23,4% (`documentation/qa/2026-12-25-do-tin-lo-vip.md`). Trang in tỉ lệ thô CẠNH mức nền, ước lượng sau co và q, câu đọc bảng
 từ `reading_note` (`DISPLAY_COLUMNS`) — cả hai ở `stats.conditional_reading`, mô-đun chỉ cần pandas, để
 workflow chỉ dựng trang không phải cài `ingest`/scipy (`test_every_workflow_installs_what_its_python_scripts_import`). Đừng xếp lại theo `conditional_rate` và đừng gọi một ô "đáng tin" vì cỡ mẫu
 ≥ 10. q mới là công cụ phát hiện; `posterior_rate` là ước lượng thận trọng
@@ -988,7 +998,8 @@ Khối `run:` của workflow là MÃ, không phải văn bản:
 `tests/repo/test_workflow_shell_behaviour.py` chạy nguyên khối lấy từ YAML bằng
 đúng lệnh shell của GitHub, chỉ thay đồng hồ, lệnh ngủ, nguồn và lệnh đẩy.
 Soi chuỗi trong YAML không thấy được lỗi hệ bát phân của `$(date +%H)` hay
-một vòng thử lại tự kẹt giữa rebase — cả hai đã xảy ra thật. Khối `run:` không chứa
+một vòng thử lại tự kẹt giữa rebase — cả hai đã xảy ra thật. Khối lệnh soi nội dung tệp sinh ra thì chạy trên đầu ra của trình
+dựng thật, không trên bản giả chép tay các chuỗi nó đòi (25-12-2026: `dashboard-refresh.yml` đỏ ngay sau khi gộp). Khối `run:` không chứa
 `${{ }}` nào (25-11-2026): đầu vào dispatch, đầu ra bước khác, tên sự kiện đi qua `env:` rồi
 đọc là `"$BIEN"`, vì runner thay biểu thức vào văn bản lệnh trước khi shell đọc
 (`test_no_workflow_substitutes_an_expression_into_a_run_block`).

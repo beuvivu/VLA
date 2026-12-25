@@ -13,6 +13,7 @@ from ml import cau_keo_ml as ck
 from ml.ml_train import model_trust
 from soi_cau.bridge_rules import step_matrix
 from core.calendar_alignment import next_draw_date
+from core.xsmb_domain import LOTO_BASELINE_RATE
 from forecast.multi_hit_vip import N_NUMBERS, base_rate, counts_matrix, draws_from_frame, tie_keys
 from soi_cau.position_bridges import COLUMNS, WIDTHS, load_draws, pair_index, run_lengths
 
@@ -36,10 +37,14 @@ class ForecastConfig:
     refit: int = 250
     top_k: int = TOP_K
     min_history_days: int = 60
+    trust_draws: int = 365
+    min_trust_draws: int = 60
 
     def __post_init__(self) -> None:
         if self.warmup < 2 or self.refit < 1 or not 1 <= self.top_k <= N_NUMBERS:
             raise ValueError("cần warmup ≥ 2, refit ≥ 1 và 1 ≤ top_k ≤ 100")
+        if not 1 <= self.min_trust_draws <= self.trust_draws:
+            raise ValueError("cần 1 ≤ min_trust_draws ≤ trust_draws")
 
 
 def bridge_features(digits: np.ndarray, values: np.ndarray) -> dict[str, np.ndarray]:
@@ -182,25 +187,36 @@ class Calibrator:
         return self.model.predict_proba(scores.reshape(-1, 1))[:, 1].reshape(scores.shape)
 
 
-def trust_from_history(raw: np.ndarray, hits: np.ndarray, base: float) -> float:
-    raw = np.clip(np.asarray(raw, dtype=float).ravel(), 1e-12, 1 - 1e-12)
-    hits = np.asarray(hits, dtype=float).ravel()
-    if raw.size < MIN_CALIBRATION or not 0 < hits.sum() < hits.size:
-        return 0.0
-    flat = np.full(raw.size, base)
-    ll_model = log_loss(hits, raw, labels=[0, 1])
-    ll_base = log_loss(hits, flat, labels=[0, 1])
-    brier_model = float(np.mean((raw - hits) ** 2))
-    brier_base = float(np.mean((flat - hits) ** 2))
-    return model_trust(1 - ll_model / ll_base, 1 - brier_model / brier_base)
-
-
-def shrink(raw: np.ndarray, trust: float, base: float) -> np.ndarray:
-    return trust * np.asarray(raw, dtype=float) + (1 - trust) * base
-
-
 def rank(scores: np.ndarray, t: int) -> np.ndarray:
     return np.lexsort((tie_keys(t), -scores))
+
+
+@dataclass(frozen=True)
+class Trust:
+
+    value: float
+    draws: int
+    logloss_skill: float | None = None
+    brier_skill: float | None = None
+
+
+def _losses(probability: np.ndarray, outcome: np.ndarray) -> tuple[float, float]:
+    p = np.clip(probability, 1e-12, 1 - 1e-12)
+    return (float(-np.mean(outcome * np.log(p) + (1 - outcome) * np.log1p(-p))),
+            float(np.mean((p - outcome) ** 2)))
+
+
+def measure_trust(raw: np.ndarray, outcomes: np.ndarray, cfg: ForecastConfig) -> Trust:
+    raw, outcomes = raw[-cfg.trust_draws:], outcomes[-cfg.trust_draws:]
+    if len(raw) < cfg.min_trust_draws:
+        return Trust(0.0, len(raw))
+    skills = [(flat - own) / flat for own, flat in zip(
+        _losses(raw, outcomes), _losses(np.full_like(raw, base_rate()), outcomes), strict=True)]
+    return Trust(model_trust(*skills), len(raw), *skills)
+
+
+def published(raw: np.ndarray, trust: float | np.ndarray) -> np.ndarray:
+    return trust * raw + (1.0 - trust) * base_rate()
 
 
 @dataclass
@@ -208,10 +224,13 @@ class Forecast:
 
     picks: np.ndarray
     scores: np.ndarray
-    printed: np.ndarray
-    model: Model
     raw: np.ndarray
-    trust: float
+    model: Model
+    trust: Trust = Trust(0.0, 0)
+
+    @property
+    def printed(self) -> np.ndarray:
+        return published(self.raw, self.trust.value)
 
 
 @dataclass
@@ -219,50 +238,58 @@ class WalkForward:
     rows: np.ndarray
     picks: np.ndarray
     hits: np.ndarray
-    printed: np.ndarray
+    raw: np.ndarray
+    trust: np.ndarray
     scores: np.ndarray
     blocks: list[dict] = field(default_factory=list)
     forecast: Forecast | None = None
-    raw: np.ndarray | None = None
+
+    @property
+    def printed(self) -> np.ndarray:
+        return published(self.raw, self.trust[:, None])
 
 
 def walk_forward(table: Table, cfg: ForecastConfig | None = None) -> WalkForward:
     cfg = cfg or ForecastConfig()
     last = len(table.anchors) - 1
-    base = base_rate()
-    rows, picks, hits, printed, scores, raws, blocks = [], [], [], [], [], [], []
+    rows, picks, hits, raw, scores, blocks = [], [], [], [], [], []
     forecast = None
     for start in range(cfg.warmup, last + 1, cfg.refit):
         model = fit(table.X[:start], table.y[:start])
-        past_hits = (np.concatenate([table.y[r, p] for r, p in zip(rows, picks, strict=True)]).ravel()
-                     if rows else np.empty(0))
-        calibrate = Calibrator(np.concatenate(scores).ravel() if scores else np.empty(0), past_hits)
-        trust = trust_from_history(np.concatenate(raws).ravel() if raws else np.empty(0), past_hits, base)
+        calibrate = Calibrator(np.concatenate(scores).ravel() if scores else np.empty(0),
+                               np.concatenate([table.y[r, p] for r, p in zip(rows, picks, strict=True)]).ravel()
+                               if rows else np.empty(0))
         stop = min(start + cfg.refit, last + 1)
         block_scores = model.score(table.X[start:stop])
         for j, r in enumerate(range(start, stop)):
             top = rank(block_scores[j], int(table.anchors[r]) + 1)[: cfg.top_k]
-            raw = calibrate(block_scores[j, top])
             if r == last:
-                forecast = Forecast(top, block_scores[j, top], shrink(raw, trust, base), model, raw, trust)
+                forecast = Forecast(top, block_scores[j, top], calibrate(block_scores[j, top]), model)
                 continue
             rows.append(r)
             picks.append(top)
             hits.append(int(table.y[r, top].sum()))
             scores.append(block_scores[j, top])
-            raws.append(raw)
-            printed.append(shrink(raw, trust, base))
-        blocks.append({"start": int(start), "C": model.C, "inner_gain": model.inner_gain, "trust": trust,
-                       "base": base})
+            raw.append(calibrate(block_scores[j, top]))
+        blocks.append({"start": int(start), "C": model.C, "inner_gain": model.inner_gain})
     k = cfg.top_k
-    return WalkForward(np.array(rows, dtype=int), np.array(picks, dtype=int).reshape(-1, k),
-                       np.array(hits, dtype=int), np.array(printed, dtype=float).reshape(-1, k),
-                       np.array(scores, dtype=float).reshape(-1, k), blocks, forecast,
-                       np.array(raws, dtype=float).reshape(-1, k))
+    rows, picks = np.array(rows, dtype=int), np.array(picks, dtype=int).reshape(-1, k)
+    raw = np.array(raw, dtype=float).reshape(-1, k)
+    outcomes = table.y[rows[:, None], picks]
+    trust = [measure_trust(raw[:j], outcomes[:j], cfg) for j in range(len(rows) + 1)]
+    if forecast is not None:
+        forecast.trust = trust[-1]
+    return WalkForward(rows, picks, np.array(hits, dtype=int), raw,
+                       np.array([t.value for t in trust[:-1]], dtype=float),
+                       np.array(scores, dtype=float).reshape(-1, k), blocks, forecast)
 
 
 def _ab(n: int) -> str:
     return f"{n:02d}"
+
+
+def _dec(value: float, sign: bool = False) -> str:
+    return f"{value:{'+' if sign else ''}.1f}".replace(".", ",")
 
 
 def reason(name: str, value: float, number: int, special: int) -> str | None:
@@ -292,17 +319,15 @@ def reason(name: str, value: float, number: int, special: int) -> str | None:
         "path_support": lambda: f"{v:.0f} đường chữ số nối tới",
         "path_support_log": lambda: f"{math.expm1(v):.0f} đường chữ số nối tới",
         "reverse_freq_7d": lambda: f"số lộn về {v:.0f}/7 kỳ",
-        "cond_de_rate": lambda: f"sau Đặc Biệt {db} từng về {100 * v:.0f}%",
-        "cond_loto_mean_rate": lambda: f"xác suất chuyển từ lô kỳ mới nhất {100 * v:.1f}%",
-        "cond_loto_max_rate": lambda: f"xác suất chuyển cao nhất {100 * v:.1f}%",
         "head_freq_7d": lambda: f"đầu {head} về {v:.0f} lần/7 kỳ",
         "tail_freq_7d": lambda: f"đuôi {tail} về {v:.0f} lần/7 kỳ",
-        "trend_7_vs_30": lambda: f"đà 7 kỳ so với 30 kỳ {v:+.1f}",
+        "trend_7_vs_30": lambda: f"đà 7 kỳ so với 30 kỳ {_dec(v, sign=True)}",
         "cau_hai_nhay": lambda: f"{v:.0f} cầu hai nháy đang chạy",
         "cau_hai_nhay_dai": lambda: f"cầu hai nháy dài {v:.0f} kỳ",
         "cau_loto": lambda: f"{v:.0f} cầu LOTO đang chạy", "cau_loto_dai": lambda: f"cầu LOTO dài {v:.0f} kỳ",
         "nhay_hom_nay": lambda: f"{v:.0f} nháy ở kỳ mới nhất",
-        "ti_le_nhieu_nhay": lambda: f"về ≥ 2 nháy {100 * v:.1f}% số kỳ",
+        "ti_le_nhieu_nhay": lambda: (f"về ≥ 2 nháy {_dec(100 * v)}% số kỳ "
+                                     f"(mức chung {_dec(100 * base_rate())}%)"),
         "nhieu_nhay_30": lambda: f"{v:.0f} kỳ ≥ 2 nháy trong 30 kỳ",
         "nhieu_nhay_100": lambda: f"{v:.0f} kỳ ≥ 2 nháy trong 100 kỳ",
     }
@@ -312,12 +337,34 @@ def reason(name: str, value: float, number: int, special: int) -> str | None:
     return None if zero_means_absent and not v else text[name]()
 
 
-def reasons(model: Model, x: np.ndarray, number: int, special: int, limit: int = 2) -> list[str]:
+def follow_reasons(table: Table, number: int) -> dict[str, str | None]:
+    last = int(table.anchors[-1])
+    hit = table.counts[: last + 1] > 0
+    before, came = hit[:-1], hit[1:, number]
+    usual = f"(mức chung {_dec(100 * LOTO_BASELINE_RATE)}%)"
+    same = table.special[:last] == table.special[last]
+    drawn = before[:, hit[last]]
+    seen = drawn.sum(axis=0)
+    rates = (drawn & came[:, None]).sum(axis=0)[seen > 0] / seen[seen > 0]
+    return {
+        "cond_de_rate": (f"về {int(came[same].sum())}/{int(same.sum())} lần sau Đặc Biệt "
+                         f"{_ab(int(table.special[last]))} {usual}") if same.any() else None,
+        "cond_loto_mean_rate": (f"từng về trung bình {_dec(100 * rates.mean())}% số lần sau các lô của kỳ mới nhất "
+                                f"{usual}") if rates.size else None,
+        "cond_loto_max_rate": (f"từng về {_dec(100 * rates.max())}% số lần sau lô có lợi nhất của kỳ mới nhất "
+                               f"{usual}") if rates.size else None,
+    }
+
+
+def reasons(model: Model, table: Table, number: int, limit: int = 2) -> list[str]:
+    x, special = table.X[-1, number], int(table.special[table.anchors[-1]])
+    counted, contributions = follow_reasons(table, number), model.contributions(x)
     out = []
-    for j in np.argsort(-model.contributions(x), kind="stable"):
-        if model.contributions(x)[j] <= 0 or len(out) >= limit:
+    for j in np.argsort(-contributions, kind="stable"):
+        if contributions[j] <= 0 or len(out) >= limit:
             break
-        text = reason(FEATURES[j], x[j], number, special)
+        name = FEATURES[j]
+        text = counted[name] if name in counted else reason(name, x[j], number, special)
         if text:
             out.append(text)
     return out

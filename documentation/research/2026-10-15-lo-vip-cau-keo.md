@@ -56,7 +56,8 @@ Có 42 đặc trưng, mọi đặc trưng của kỳ t chỉ đọc các kỳ �
   phần huấn luyện.
 - **Walk-forward:** học lại mỗi 250 kỳ trên mọi kỳ trước đó, khởi động 365 kỳ.
 - **Xác suất in ra:** hiệu chỉnh Platt chỉ trên các lượt chọn ngoài mẫu của những khối TRƯỚC, nên
-  "xác suất đã in" so được với tỉ lệ trúng thật.
+  "xác suất đã in" so được với tỉ lệ trúng thật. Từ 25-12-2026 đó là xác suất THÔ. Số in ra còn đi qua luật
+  tin của kho và bằng mức nền khi mô hình chưa có kỹ năng ([ghi chú](../qa/2026-12-25-do-tin-lo-vip.md)).
 - **Lý do mỗi con:** các tín hiệu có đóng góp dương lớn nhất, tức hệ số × giá trị đã chuẩn hoá.
 - **Năm con công bố:** do chính mô hình và hiệu chỉnh của khối walk-forward đang chạy chọn, không phải
   một mô hình học lại trên mọi kỳ. Nhờ vậy khi kỳ ấy có kết quả, phần kiểm chứng (và e-process tiến
