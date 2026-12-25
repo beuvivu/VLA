@@ -400,6 +400,9 @@ xác suất công bố = `trust·thô + (1 − trust)·nền`. Đừng khôi ph�
 - Phòng chiến lược (`research.strategy_lab`, 25-12-2026): 20 luật chọn số cố định không học gì từ sổ, nên cổng xét CẢ SỔ bằng p chính
   xác (`fair_tail`), BH ≤ 1%. Đừng quay lại cổng trên 25% kỳ cuối: khoảng ấy trượt và được xét lại mỗi tối, nên 536/2 806 ngày của sổ
   thật có luật «ĐẠT» mà sau đó không luật nào hơn chọn bừa (`documentation/qa/2026-12-25-cong-phong-chien-luoc.md`).
+- Bảng dò nhiều quy tắc xếp theo tiêu chí ĐÃ CHỌN chúng (p huấn luyện) và in cả huấn luyện, kiểm định, giữ lại. Đừng xếp theo số đo của
+  tập giữ lại (25-12-2026: bảng vị trí chéo in 1,43 cho quy tắc may nhất trong 5 832), đừng in cặp hay số mạnh nhất mà không kèm cặp may
+  nhất của kỳ quay công bằng (`core.xsmb_domain.pair_chance_maximum`; `documentation/qa/2026-12-25-bang-xep-theo-tap-giu-lai.md`).
 - `ml_engine`: trọng số mũ trên log-loss (`aggregation.ExponentialWeights`) rồi cổng `fallback.SafeModeController`; đo
   kỹ năng trên phép trộn TRƯỚC cổng (đo trên dự báo đã qua cổng thì trust = 0 và cổng không bao giờ mở lại).
 

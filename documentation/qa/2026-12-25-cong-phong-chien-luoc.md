@@ -64,7 +64,13 @@ và ghi dòng nào lệch quá ba sai số chuẩn. Hiện không dòng nào l�
 ## Đã xem và giữ nguyên
 
 Ba bảng khác của trang có cổng riêng: tường lửa nghiên cứu, họ vị trí chéo độ trễ và cầu bóng. Chúng dò hàng nghìn đường cầu rồi kiểm FDR trên
-phần huấn luyện, nên phần giữ lại chỉ dùng để xác nhận. Hiện không đường nào qua.
+phần huấn luyện, nên phần giữ lại chỉ dùng để xác nhận. Hiện không đường nào qua. Cổng thì đúng, nhưng bảng vị trí chéo lại xếp hạng theo tập
+giữ lại; lỗi ấy được [sửa riêng cùng ngày](2026-12-25-bang-xep-theo-tap-giu-lai.md).
+
+`fair_tail` coi cỡ dàn là cho trước. Bốn luật («Lô rơi», «Lô lộn», «Bộ Đặc Biệt», «Ghép Đặc Biệt × Giải nhất») có cỡ dàn đổi theo kỳ trước nên
+đã đo riêng trên 4 125 kỳ công bằng. Với «Bộ» và «Ghép», tính chính xác cả hai cách: chênh lớn nhất ở mọi ngưỡng là 0,05% (ví dụ «Bộ» ở bảng Đặc
+Biệt có p ≤ 0,01 với xác suất 0,9265%, cách tính của `fair_tail` cho 0,9266%). Với «Lô rơi» và «Lô lộn» ở bảng LOTO, mô phỏng 240 000 sổ cho p ≤ 0,01 ở
+1,015% ± 0,020% số sổ. Sai khác ấy không đổi kết luận nào.
 
 ## Kiểm chứng
 
