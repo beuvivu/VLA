@@ -10,9 +10,10 @@ from sklearn.metrics import log_loss
 from sklearn.preprocessing import StandardScaler
 
 from ml import cau_keo_ml as ck
+from ml.ml_train import model_trust
 from soi_cau.bridge_rules import step_matrix
 from core.calendar_alignment import next_draw_date
-from forecast.multi_hit_vip import N_NUMBERS, counts_matrix, draws_from_frame, tie_keys
+from forecast.multi_hit_vip import N_NUMBERS, base_rate, counts_matrix, draws_from_frame, tie_keys
 from soi_cau.position_bridges import COLUMNS, WIDTHS, load_draws, pair_index, run_lengths
 
 RULE = "lo-vip-cau-keo-v1"
@@ -181,6 +182,23 @@ class Calibrator:
         return self.model.predict_proba(scores.reshape(-1, 1))[:, 1].reshape(scores.shape)
 
 
+def trust_from_history(raw: np.ndarray, hits: np.ndarray, base: float) -> float:
+    raw = np.clip(np.asarray(raw, dtype=float).ravel(), 1e-12, 1 - 1e-12)
+    hits = np.asarray(hits, dtype=float).ravel()
+    if raw.size < MIN_CALIBRATION or not 0 < hits.sum() < hits.size:
+        return 0.0
+    flat = np.full(raw.size, base)
+    ll_model = log_loss(hits, raw, labels=[0, 1])
+    ll_base = log_loss(hits, flat, labels=[0, 1])
+    brier_model = float(np.mean((raw - hits) ** 2))
+    brier_base = float(np.mean((flat - hits) ** 2))
+    return model_trust(1 - ll_model / ll_base, 1 - brier_model / brier_base)
+
+
+def shrink(raw: np.ndarray, trust: float, base: float) -> np.ndarray:
+    return trust * np.asarray(raw, dtype=float) + (1 - trust) * base
+
+
 def rank(scores: np.ndarray, t: int) -> np.ndarray:
     return np.lexsort((tie_keys(t), -scores))
 
@@ -192,6 +210,8 @@ class Forecast:
     scores: np.ndarray
     printed: np.ndarray
     model: Model
+    raw: np.ndarray
+    trust: float
 
 
 @dataclass
@@ -203,35 +223,42 @@ class WalkForward:
     scores: np.ndarray
     blocks: list[dict] = field(default_factory=list)
     forecast: Forecast | None = None
+    raw: np.ndarray | None = None
 
 
 def walk_forward(table: Table, cfg: ForecastConfig | None = None) -> WalkForward:
     cfg = cfg or ForecastConfig()
     last = len(table.anchors) - 1
-    rows, picks, hits, printed, scores, blocks = [], [], [], [], [], []
+    base = base_rate()
+    rows, picks, hits, printed, scores, raws, blocks = [], [], [], [], [], [], []
     forecast = None
     for start in range(cfg.warmup, last + 1, cfg.refit):
         model = fit(table.X[:start], table.y[:start])
-        calibrate = Calibrator(np.concatenate(scores).ravel() if scores else np.empty(0),
-                               np.concatenate([table.y[r, p] for r, p in zip(rows, picks, strict=True)]).ravel()
-                               if rows else np.empty(0))
+        past_hits = (np.concatenate([table.y[r, p] for r, p in zip(rows, picks, strict=True)]).ravel()
+                     if rows else np.empty(0))
+        calibrate = Calibrator(np.concatenate(scores).ravel() if scores else np.empty(0), past_hits)
+        trust = trust_from_history(np.concatenate(raws).ravel() if raws else np.empty(0), past_hits, base)
         stop = min(start + cfg.refit, last + 1)
         block_scores = model.score(table.X[start:stop])
         for j, r in enumerate(range(start, stop)):
             top = rank(block_scores[j], int(table.anchors[r]) + 1)[: cfg.top_k]
+            raw = calibrate(block_scores[j, top])
             if r == last:
-                forecast = Forecast(top, block_scores[j, top], calibrate(block_scores[j, top]), model)
+                forecast = Forecast(top, block_scores[j, top], shrink(raw, trust, base), model, raw, trust)
                 continue
             rows.append(r)
             picks.append(top)
             hits.append(int(table.y[r, top].sum()))
             scores.append(block_scores[j, top])
-            printed.append(calibrate(block_scores[j, top]))
-        blocks.append({"start": int(start), "C": model.C, "inner_gain": model.inner_gain})
+            raws.append(raw)
+            printed.append(shrink(raw, trust, base))
+        blocks.append({"start": int(start), "C": model.C, "inner_gain": model.inner_gain, "trust": trust,
+                       "base": base})
     k = cfg.top_k
     return WalkForward(np.array(rows, dtype=int), np.array(picks, dtype=int).reshape(-1, k),
                        np.array(hits, dtype=int), np.array(printed, dtype=float).reshape(-1, k),
-                       np.array(scores, dtype=float).reshape(-1, k), blocks, forecast)
+                       np.array(scores, dtype=float).reshape(-1, k), blocks, forecast,
+                       np.array(raws, dtype=float).reshape(-1, k))
 
 
 def _ab(n: int) -> str:

@@ -146,14 +146,56 @@ def test_the_printed_rate_is_calibrated_only_on_earlier_blocks(planted_table, mo
     blocks = [b["start"] for b in wf.blocks]
     assert sizes == [k * (s - blocks[0]) for s in blocks]
     first = wf.rows < blocks[1]
-    assert np.allclose(wf.printed[first], 1 / (1 + np.exp(-wf.scores[first])))
+    assert np.allclose(wf.raw[first], 1 / (1 + np.exp(-wf.scores[first])))
+    assert wf.blocks[0]["trust"] == 0.0
+    assert np.allclose(wf.printed[first], m.base_rate())
+
+
+def test_the_trust_is_measured_only_on_probabilities_printed_before_the_block(planted_table, monkeypatch) -> None:
+    sizes, bases = [], []
+    real = mf.trust_from_history
+
+    def spy(raw, hits, base):
+        sizes.append(np.asarray(raw).size)
+        bases.append(base)
+        return real(raw, hits, base)
+
+    monkeypatch.setattr(mf, "trust_from_history", spy)
+    wf = mf.walk_forward(planted_table, SMALL)
+    blocks = [b["start"] for b in wf.blocks]
+    assert sizes == [SMALL.top_k * (s - blocks[0]) for s in blocks]
+    assert bases == [m.base_rate()] * len(blocks)
+    for b, block in zip(blocks, wf.blocks, strict=True):
+        rows = (wf.rows >= b) & (wf.rows < b + SMALL.refit)
+        expected = block["trust"] * wf.raw[rows] + (1 - block["trust"]) * block["base"]
+        assert np.allclose(wf.printed[rows], expected)
+
+
+def test_probabilities_without_out_of_sample_skill_are_printed_at_the_fair_rate() -> None:
+    rng = np.random.default_rng(11)
+    base = 0.0297
+    n = 20_000
+    hits = (rng.random(n) < base).astype(float)
+    noisy = np.clip(base * np.exp(rng.normal(0, 0.3, n)), 1e-4, 0.5)
+    assert mf.trust_from_history(noisy, hits, base) == 0.0
+    inverted = np.where(hits == 1, base * 0.5, base * 1.5)
+    assert mf.trust_from_history(inverted, hits, base) == 0.0
+    assert mf.trust_from_history(np.full(n, base), hits, base) == 0.0
+    assert mf.trust_from_history(noisy[: mf.MIN_CALIBRATION - 1], hits[: mf.MIN_CALIBRATION - 1], base) == 0.0
+    informative = np.where(rng.random(n) < 0.5, 0.005, 0.2)
+    signal_hits = (rng.random(n) < informative).astype(float)
+    assert mf.trust_from_history(informative, signal_hits, float(informative.mean())) == 1.0
+    assert np.allclose(mf.shrink(np.array([0.05, 0.01]), 0.0, base), base)
 
 
 def test_a_planted_signal_is_found_and_the_printed_rate_matches_the_real_one(planted_table) -> None:
     wf = mf.walk_forward(planted_table, SMALL)
     realised = wf.hits.sum() / wf.picks.size
     assert realised > 0.15
-    late = wf.rows >= wf.blocks[2]["start"]
+    trusted = next(b for b in wf.blocks if b["trust"] > 0)
+    assert trusted["start"] - wf.blocks[0]["start"] >= mf.MIN_CALIBRATION / SMALL.top_k
+    assert trusted["trust"] == 1.0
+    late = wf.rows >= trusted["start"]
     n, rate = wf.picks[late].size, wf.hits[late].sum() / wf.picks[late].size
     assert abs(wf.printed[late].mean() - rate) <= 3 * np.sqrt(rate * (1 - rate) / n)
     assert set(PLANTED) <= set(wf.picks[-1]) | set(wf.picks[-2]) | set(wf.picks[-3])

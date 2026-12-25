@@ -476,7 +476,10 @@ def method_card(vip: dict) -> str:
         "nên mỗi kỳ được chấm bằng mô hình chưa thấy kỳ ấy. Năm con của kỳ tới do chính mô hình của khối "
         "đang chạy chọn, nên khi kỳ ấy có kết quả, phần kiểm chứng chấm đúng năm con đã in hôm nay. "
         "Xác suất in cạnh mỗi con là hiệu chỉnh "
-        "Platt trên các lượt chọn NGOÀI MẪU của những khối trước; «xác suất đã in» trong phần kết luận "
+        "Platt trên các lượt chọn NGOÀI MẪU của những khối trước, rồi co về mức chọn bừa theo độ tin "
+        "p = độ tin·thô + (1 − độ tin)·nền, độ tin = clip(20·s, 0, 1) với s là kỹ năng log-loss và Brier "
+        "của chính các xác suất thô đã in ngoài mẫu so với mức nền; khối đang chạy có độ tin "
+        f"{_num(vip['model']['trust'], 3)}. «Xác suất đã in» trong phần kết luận "
         "là chính các số đã in ấy, đặt cạnh tỉ lệ trúng thật.",
         "Lý do của từng con là các tín hiệu đẩy con ấy lên nhiều nhất: hệ số của mô hình × giá trị đã "
         "chuẩn hoá của con ấy.",
