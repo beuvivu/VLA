@@ -146,3 +146,13 @@ def test_summary_names_a_mirror_that_lost_the_draw_order(tmp_path, monkeypatch):
     (tmp_path / 'results-status.json').write_text(json.dumps(data))
     row = next(line for line in run_summary(tmp_path).splitlines() if line.startswith('| bingo18 |'))
     assert row.endswith('| có | bản sao mất thứ tự quay |')
+
+
+def test_summary_names_a_live_archive_without_a_track_record(tmp_path):
+    message = ('nhanaz_live: unverified live archive: no source has a clean track record against verified draws; '
+               f'{SECRET}')
+    data = {'products': {'keno': {'last_draw_id': 307871, 'last_draw_date': '2026-12-25',
+                                  'freshness': {'status': 'behind_schedule'}, 'error': message}}}
+    (tmp_path / 'results-status.json').write_text(json.dumps(data))
+    row = next(line for line in run_summary(tmp_path).splitlines() if line.startswith('| keno |'))
+    assert row.endswith('| có | nguồn trực tiếp chưa đủ tin |')

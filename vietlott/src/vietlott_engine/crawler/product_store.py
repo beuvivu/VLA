@@ -43,6 +43,9 @@ MIRROR_TRACK_RECORD_MIN = 10_000
 MIRROR_CROSS_CHECK_MIN = 50
 MIRROR_CROSS_CHECK_DAYS = 31
 MIRROR_ORDER_WINDOW = 30
+SECONDARY_SOURCE = "nhanaz_live"
+SECONDARY_PRODUCTS = {ProductCode.KENO}
+SECONDARY_TRACK_RECORD_MIN = 2_000
 OFFICIAL_SEED_SOURCES = frozenset({'vietlott.vn/list', 'nhanaz:official_vietlott'})
 
 
@@ -245,7 +248,41 @@ class ProductSyncPipeline:
             if s == "xskt":
                 continue
             out.append(s)
+        if product in SECONDARY_PRODUCTS and "mirror" in out and SECONDARY_SOURCE not in out:
+            out.insert(out.index("mirror") + 1, SECONDARY_SOURCE)
         return out
+
+    def _vet_secondary(self, product: ProductCode, mirror_rows: list[dict], secondary_rows: list[dict]) -> list[dict]:
+        trusted = self._official_seed_identities(product)
+        mirror = identities(parse_fast_rows(product, mirror_rows, 'mirror')[0])
+        trusted.update({did: value for did, value in mirror.items() if did not in trusted})
+        dates = [value[0] for value in mirror.values()]
+        recent_from = (date.fromisoformat(max(dates)) - timedelta(days=MIRROR_CROSS_CHECK_DAYS)).isoformat() if dates else ''
+        groups: dict[str, list[dict]] = {}
+        for row in secondary_rows:
+            groups.setdefault(str(row.get('data_source') or 'unknown'), []).append(row)
+        accepted, audit = [], {}
+        for name, rows in sorted(groups.items()):
+            parsed, rejected, duplicates = parse_fast_rows(product, rows, name)
+            values = identities(parsed)
+            overlap = [did for did in values if did in trusted]
+            bad = [did for did in overlap if values[did] != trusted[did]]
+            recent = [did for did in overlap if values[did][0] >= recent_from]
+            ok = (not bad and not duplicates and not rejected and len(overlap) >= SECONDARY_TRACK_RECORD_MIN
+                  and len(recent) >= MIRROR_CROSS_CHECK_MIN)
+            audit[name] = {'rows': len(rows), 'overlap': len(overlap), 'mismatches': len(bad),
+                           'recent_overlap': len(recent), 'duplicates_conflicting': len(duplicates),
+                           'rejected': len(rejected), 'accepted': ok}
+            if ok:
+                accepted += [{'id': did, 'date': day, 'result': list(result)} for did, (day, result) in values.items()]
+        self._source_audit = {'rule': 'fast-secondary-track-record-v1', 'track_record_min': SECONDARY_TRACK_RECORD_MIN,
+                              'sources': audit}
+        ids = [row['id'] for row in accepted]
+        if len(ids) != len(set(ids)):
+            raise SourceError('unverified live archive: accepted sources overlap on the same draws; not imported')
+        if not accepted:
+            raise SourceError('unverified live archive: no source has a clean track record against verified draws')
+        return accepted
 
     async def fetch(self, product: ProductCode, source: str, max_pages: int, full: bool) -> list[dict]:
         source = SOURCE_ALIASES.get(source, source)
@@ -287,6 +324,13 @@ class ProductSyncPipeline:
                 got = await self._archive().draws(product, since=since, verified_only=True)
                 await asyncio.to_thread(self._vet_fast_mirror, product, rows, got.secondary)
             return rows
+        if source == SECONDARY_SOURCE:
+            if product not in SECONDARY_PRODUCTS:
+                raise SourceError(f"no vetted live archive for {product.value}")
+            rows = await self._jsonl(f"{self.mirror_base_url}/{MIRROR_FILES[product]}")
+            got = await self._archive().draws(product, since=None, verified_only=True)
+            await asyncio.to_thread(self._vet_fast_mirror, product, rows, got.secondary)
+            return await asyncio.to_thread(self._vet_secondary, product, rows, got.secondary)
         if source == "canonical":
             if product not in CANONICAL_FILES:
                 raise SourceError(f"no canonical records for {product.value}; use --source nhanaz, mirror or vietlott")
@@ -381,7 +425,7 @@ class ProductSyncPipeline:
         validation_errors = []
         today = datetime.now(VN).date().isoformat()
         for s in self.chain(product) if source == 'auto' else [source]:
-            budget = self.archive_timeout_s if s in ('nhanaz', 'mirror') else self.source_timeout_s
+            budget = self.archive_timeout_s if s in ('nhanaz', 'mirror', SECONDARY_SOURCE) else self.source_timeout_s
             started = time.perf_counter()
             self._fetch_rejected = []
             self._rejected_exclusions = []
@@ -444,7 +488,8 @@ class ProductSyncPipeline:
                 attempt['stale'] = not advanced
                 if not incoming and not attempt['error']:
                     attempt['error'] = 'unverified or invalid archive rows' if attempt['rejected'] else 'no verified results'
-                if source != 'auto' or (attempt['ok'] and advanced and not continuity['missing_ranges']
+                lagging = s == 'mirror' and product in SECONDARY_PRODUCTS
+                if source != 'auto' or (attempt['ok'] and advanced and not lagging and not continuity['missing_ranges']
                                          and not continuity['historical_missing_ranges']):
                     break
             except (SourceError, OSError, ValueError, OverflowError, TimeoutError) as exc:

@@ -642,7 +642,9 @@ Luật phải giữ:
   workflow đỏ 27 lượt. Bản sao Bingo18 phải giữ THỨ TỰ QUAY (26-12-2026): từ kỳ 202547 bản sao xếp ba mặt tăng dần, nên 30 kỳ
   mới nhất có ba mặt khác nhau cùng một thứ tự sắp xếp là bản sao bị từ chối (`product_store.draw_order_lost`; thứ tự thật
   dài nhất 8 kỳ). Đừng nhập số đã sắp xếp: `bingo18_tests` kiểm từng vị trí
-  (`documentation/qa/2026-12-26-bingo18-mat-thu-tu-quay.md`). `vlm.updates.runner` ghi thông điệp của báo cáo đồng bộ (`SourceResultError`), chỉ ngoại lệ khác
+  (`documentation/qa/2026-12-26-bingo18-mat-thu-tu-quay.md`). Keno có thêm nguồn trực tiếp `nhanaz_live` (chủ dự án duyệt nới luật 26-12-2026):
+  sau bản sao, từng nhãn nguồn của kho thứ hai được nhận khi trùng ≥ `SECONDARY_TRACK_RECORD_MIN` = 2 000 kỳ đã xác minh
+  (sổ chính thức + bản sao đã qua cổng), ≥ 50 kỳ trong 31 ngày gần nhất, không lệch, không trùng mâu thuẫn. Chỉ Keno. `vlm.updates.runner` ghi thông điệp của báo cáo đồng bộ (`SourceResultError`), chỉ ngoại lệ khác
   mới ghi tên lớp: bảng tóm tắt workflow phân loại lỗi theo chuỗi ấy (`documentation/qa/2026-12-17-khoang-ho-keno-bingo18.md`).
 - Nguồn KHÔNG được sửa kỳ đã lưu, ở cả ba đường đồng bộ (Mega/Power/Lotto, Keno/Bingo18, Max 3D/3D Pro/4D): chỉ
   `--full` từ vietlott.vn chính thức được sửa; `auto` bỏ nguồn mâu thuẫn (Mega/Power/Lotto bỏ KỲ mâu thuẫn, vì `auto`

@@ -44,3 +44,26 @@ Keno đang thiếu kỳ.
   gỡ dòng nhãn khỏi workflow thì đỏ.
 - Chạy đồng bộ thật trên sổ hạt giống với bản sao hôm nay: Bingo18 bị từ chối với lỗi mới; Keno nhập 10 398 kỳ tới 307871,
   không đổi.
+
+## Bổ sung 26-12-2026: nguồn trực tiếp cho Keno (chủ dự án duyệt nới luật)
+
+Kho thứ hai có Keno gần thời gian thực dưới nhãn `xosovnm_net_api` (từ 06-08-2026). Nó mới trùng 5 kỳ với sổ chính thức,
+nên không qua được ngưỡng 10 000 kỳ của bản sao. Nhưng nó trùng 4 459/4 459 kỳ với bản sao đã qua cổng. Chủ dự án chọn nới
+luật cho riêng Keno.
+
+Luật `fast-secondary-track-record-v1` (nguồn `nhanaz_live`, đứng ngay sau `mirror` trong chuỗi của Keno):
+
+- Bản sao phải qua cổng của chính nó trong cùng lượt. Tập kỳ đã xác minh là sổ chính thức cộng bản sao ấy.
+- Mỗi nhãn nguồn của kho thứ hai được xét riêng. Nhãn được nhận khi trùng ≥ 2 000 kỳ đã xác minh, trong đó ≥ 50 kỳ thuộc 31
+  ngày gần nhất. Nhãn ấy cũng phải không lệch kỳ nào, không có hai kết quả khác nhau cho một mã kỳ, và không có dòng hỏng.
+  Điều kiện 31 ngày bắt được một nguồn vừa đổi cách ghi, như bản sao Bingo18 ngày 24-12.
+- Một nguồn lệch kỳ nào với bản sao thì phép đối chiếu cũng làm bản sao bị từ chối, như trước.
+- Bản sao của Keno không còn kết thúc chuỗi: nó trễ cả ngày, nên lượt nào cũng hỏi thêm nguồn trực tiếp.
+
+Kỳ đến từ nguồn trực tiếp có `last_advance_source` = `nhanaz_live`. Vì thế trong giờ bán vé, Keno vẫn thành `not_advancing`
+nếu 20 phút không có kỳ mới, không được chờ 13 giờ như bản sao.
+
+Chạy thật trên sổ hạt giống: chỉ `xosovnm_net_api` được nhận (4 459 kỳ trùng, 3 040 kỳ trong 31 ngày, 0 lệch). Keno lên tới
+kỳ 307985, tức hết ngày 26-12, không thiếu khoảng nào. Phép kiểm trong `vietlott/tests/test_fast_mirror_gate.py` có bốn đột
+biến, mỗi đột biến bỏ một điều kiện (đủ kỳ, không trùng mâu thuẫn, kỳ gần đây, không dừng ở bản sao), và cả bốn đều làm phép
+kiểm đỏ.

@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import gzip
 import json
+from pathlib import Path
 
 import httpx
 import pytest
@@ -284,3 +285,92 @@ def test_draw_order_is_judged_on_the_newest_draws_with_distinct_dice(monkeypatch
         values = {did: v for did, v in values.items() if did >= 4}
     draws = {did: (day(did), v) for did, v in values.items()}
     assert product_store.draw_order_lost(draws) is lost
+
+
+def keno(did: int) -> list[int]:
+    import random
+    return sorted(random.Random(did).sample(range(1, 81), 20))
+
+
+class FakeArchive:
+    def __init__(self, secondary):
+        self.secondary = secondary
+        self.rejected_exclusions = []
+
+    async def draws(self, product, since=None, *, verified_only=False):
+        from vietlott_engine.crawler.sources.nhanaz import ArchiveDraws
+        return ArchiveDraws(product, secondary=list(self.secondary))
+
+    async def exclusions(self, *, verified_only=False):
+        return []
+
+
+KENO_SEED = range(1, 13)
+KENO_MIRROR = range(1, 21)
+KENO_LIVE = range(13, 31)
+
+
+def keno_sync(tmp_path, monkeypatch, *, live_override=None, live_ids=KENO_LIVE, extra_live=()):
+    monkeypatch.setattr(product_store, 'SECONDARY_TRACK_RECORD_MIN', 8)
+    seed = tmp_path / 'seed'
+    seed.mkdir(parents=True, exist_ok=True)
+    with gzip.open(seed / 'keno.jsonl.gz', 'wt', encoding='utf-8') as fh:
+        for did in KENO_SEED:
+            fh.write(json.dumps({'id': did, 'date': day(did), 'result': keno(did), 'src': OFFICIAL}) + '\n')
+    store = ProductStore(tmp_path / 'data', seed_dir=seed)
+    text = '\n'.join(json.dumps({'date': day(d), 'id': f'{d:07d}', 'result': keno(d)}) for d in KENO_MIRROR) + '\n'
+    secondary = [{'id': d, 'date': day(d), 'result': (live_override or {}).get(d, keno(d)), 'data_source': 'live_api'}
+                 for d in live_ids] + list(extra_live)
+
+    class Pipe(ProductSyncPipeline):
+        def _archive(self):
+            return FakeArchive(secondary)
+
+    async def run():
+        handler = lambda request: httpx.Response(200, text=text)
+        async with AsyncHttpClient(transport=httpx.MockTransport(handler), rate_limit_per_s=10000, burst=1000) as client:
+            pipe = Pipe(client, store, vietlott_base_url='https://official.test', mirror_base_url='https://mirror.test',
+                        canonical_base_url='https://canonical.test', fallback_order=['mirror'])
+            return await pipe.run(ProductCode.KENO, 'auto')
+    return store, asyncio.run(run())
+
+
+def live_attempt(report):
+    return next(a for a in report.attempts if a['source'] == product_store.SECONDARY_SOURCE)
+
+
+def test_keno_takes_the_newest_draws_from_a_live_source_with_a_clean_track_record(tmp_path, monkeypatch):
+    store, report = keno_sync(tmp_path, monkeypatch)
+    assert [a['source'] for a in report.attempts] == ['mirror', product_store.SECONDARY_SOURCE]
+    assert store.max_draw_id(ProductCode.KENO) == 30 and report.error is None
+    assert store.load(ProductCode.KENO).values[-1].tolist() == keno(30)
+    audit = live_attempt(report)['audit']['sources']['live_api']
+    assert (audit['overlap'], audit['mismatches'], audit['accepted']) == (8, 0, True)
+
+
+@pytest.mark.parametrize('fault, kept', [('mismatch', 12), ('short_track', 20), ('conflicting_duplicate', 20),
+                                         ('no_recent_overlap', 20)])
+def test_a_live_source_is_refused_when_its_track_record_fails(tmp_path, monkeypatch, fault, kept):
+    kwargs = {}
+    if fault == 'mismatch':
+        kwargs['live_override'] = {15: keno(99)}
+    elif fault == 'short_track':
+        kwargs['live_ids'] = range(14, 31)
+    elif fault == 'no_recent_overlap':
+        monkeypatch.setattr(product_store, 'MIRROR_CROSS_CHECK_DAYS', 0)
+    else:
+        kwargs['extra_live'] = [{'id': 25, 'date': day(25), 'result': keno(98), 'data_source': 'live_api'}]
+    store, report = keno_sync(tmp_path, monkeypatch, **kwargs)
+    assert store.max_draw_id(ProductCode.KENO) == kept
+    attempt = live_attempt(report)
+    assert not attempt['ok'] and 'unverified' in attempt['error']
+    if fault != 'mismatch':
+        assert 'unverified live archive' in attempt['error']
+        assert attempt['audit']['sources']['live_api']['accepted'] is False
+
+
+def test_only_keno_gets_the_live_source():
+    pipe = ProductSyncPipeline(None, ProductStore(Path('/nonexistent')), vietlott_base_url='https://o.test',
+                               mirror_base_url='https://m.test', canonical_base_url='https://c.test')
+    assert pipe.chain(ProductCode.KENO) == ['vietlott', 'nhanaz', 'mirror', product_store.SECONDARY_SOURCE]
+    assert product_store.SECONDARY_SOURCE not in pipe.chain(ProductCode.BINGO18)
