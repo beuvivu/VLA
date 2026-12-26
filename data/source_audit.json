@@ -1,26 +1,4 @@
 {
-  "2026-08-28": {
-    "checked_at_utc": "2026-08-30T22:57:28Z",
-    "accepted": true,
-    "required_agreement": 2,
-    "agreement": 4,
-    "source_agreement": 5,
-    "independent_groups": [
-      "G2",
-      "G4",
-      "G5",
-      "G6"
-    ],
-    "sources": [
-      "P2",
-      "F2",
-      "F3",
-      "F4",
-      "F5"
-    ],
-    "candidates": 5,
-    "distinct_results": 1
-  },
   "2026-08-29": {
     "checked_at_utc": "2026-08-30T22:57:33Z",
     "accepted": true,
@@ -2249,6 +2227,22 @@
   },
   "2026-12-25": {
     "checked_at_utc": "2026-12-25T11:34:06Z",
+    "accepted": true,
+    "required_agreement": 1,
+    "agreement": 1,
+    "runner_up_agreement": 0,
+    "ambiguous_tie": false,
+    "sources": [
+      "P1"
+    ],
+    "source_agreement": 1,
+    "independent_groups": [
+      "G1"
+    ],
+    "candidates": 1
+  },
+  "2026-12-26": {
+    "checked_at_utc": "2026-12-26T11:34:43Z",
     "accepted": true,
     "required_agreement": 1,
     "agreement": 1,
