@@ -42,7 +42,17 @@ KNOWN_GAPS_FILE = "known_gaps.json"
 MIRROR_TRACK_RECORD_MIN = 10_000
 MIRROR_CROSS_CHECK_MIN = 50
 MIRROR_CROSS_CHECK_DAYS = 31
+MIRROR_ORDER_WINDOW = 30
 OFFICIAL_SEED_SOURCES = frozenset({'vietlott.vn/list', 'nhanaz:official_vietlott'})
+
+
+def draw_order_lost(draws: dict[int, tuple]) -> bool:
+    newest = [values for _, (_, values) in sorted(draws.items(), reverse=True) if len(set(values)) > 1]
+    newest = newest[:MIRROR_ORDER_WINDOW]
+    if len(newest) < MIRROR_ORDER_WINDOW:
+        return False
+    return (all(list(v) == sorted(v) for v in newest)
+            or all(list(v) == sorted(v, reverse=True) for v in newest))
 
 
 class ProductStore:
@@ -198,6 +208,10 @@ class ProductSyncPipeline:
     def _vet_fast_mirror(self, product: ProductCode, rows: list[dict], secondary_rows: list[dict]) -> None:
         parsed, _, duplicates = parse_fast_rows(product, rows, 'mirror')
         mirror = identities(parsed)
+        if product == ProductCode.BINGO18 and draw_order_lost(mirror):
+            self._source_audit = {'rule': 'fast-mirror-draw-order-v1', 'window': MIRROR_ORDER_WINDOW}
+            raise SourceError(f'fast-game mirror lost the draw order: its newest {MIRROR_ORDER_WINDOW} draws with '
+                              f'distinct dice all list them in one sorted order; not imported')
         official = self._official_seed_identities(product)
         secondary_rows, _, _ = parse_fast_rows(product, secondary_rows, 'nhanaz')
         secondary = identities(secondary_rows)

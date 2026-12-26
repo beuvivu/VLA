@@ -156,6 +156,7 @@ jobs:
                    ('conflicting source results', 'nguồn mâu thuẫn'),
                    ('remain unverified', 'kỳ chưa xác minh'),
                    ('unverified fast-game mirror', 'bản sao chưa đủ tin'),
+                   ('lost the draw order', 'bản sao mất thứ tự quay'),
                    ('failed validation', 'dòng sai cấu trúc'))
           data, source = None, None
           for filename, label in (('results-status.json', 'lượt cập nhật'),

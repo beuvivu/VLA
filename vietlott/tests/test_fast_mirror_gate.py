@@ -260,3 +260,27 @@ def test_the_report_names_the_source_of_the_newest_draw_not_every_contributor(tm
     assert store.max_draw_id(ProductCode.BINGO18) == 22
     assert set(report.source_used.split('+')) == {'nhanaz', 'mirror'}
     assert report.latest_source == 'nhanaz'
+
+
+def test_a_mirror_that_sorts_the_dice_is_refused_because_the_draw_order_is_lost(tmp_path, monkeypatch):
+    monkeypatch.setattr(product_store, 'MIRROR_ORDER_WINDOW', 5)
+    store, report = sync(tmp_path, mirror_override={did: sorted(digits(did)) for did in NEW_IDS})
+    assert store.max_draw_id(ProductCode.BINGO18) == 12
+    attempt = mirror_attempt(report)
+    assert not attempt['ok'] and 'lost the draw order' in attempt['error']
+    assert attempt['audit']['rule'] == 'fast-mirror-draw-order-v1'
+
+
+@pytest.mark.parametrize('order, lost', [('ascending', True), ('descending', True), ('one_kept', False),
+                                         ('short', False)])
+def test_draw_order_is_judged_on_the_newest_draws_with_distinct_dice(monkeypatch, order, lost):
+    monkeypatch.setattr(product_store, 'MIRROR_ORDER_WINDOW', 4)
+    values = {1: (3, 1, 2), 2: (2, 5, 1), 3: (1, 2, 6), 4: (2, 3, 4), 5: (4, 4, 4), 6: (1, 1, 5), 7: (2, 6, 6)}
+    if order == 'descending':
+        values = {did: tuple(sorted(v, reverse=True)) for did, v in values.items()}
+    elif order == 'one_kept':
+        values[6] = (1, 5, 1)
+    elif order == 'short':
+        values = {did: v for did, v in values.items() if did >= 4}
+    draws = {did: (day(did), v) for did, v in values.items()}
+    assert product_store.draw_order_lost(draws) is lost
