@@ -123,3 +123,26 @@ def test_summary_shows_every_freshness_status_the_engine_can_report(tmp_path):
         for i, product in enumerate(products):
             status = rows[(start + i) % len(rows)]
             assert re.search(rf'\| {product} \| 1 \| 2026-10-07 \| {status} \|', text), status
+
+
+def test_summary_names_a_mirror_that_lost_the_draw_order(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(WORKFLOW.parents[2] / 'vietlott/src')
+    from vietlott_engine.core.products import ProductCode
+    from vietlott_engine.crawler import product_store
+    from vietlott_engine.crawler.product_store import ProductStore, ProductSyncPipeline
+
+    rows = [{'id': did, 'date': '2026-12-25', 'result': [1 + did % 4, 5, 6]}
+            for did in range(1, product_store.MIRROR_ORDER_WINDOW + 1)]
+    pipe = ProductSyncPipeline(None, ProductStore(tmp_path / 'data'), vietlott_base_url='https://o.test',
+                               mirror_base_url='https://m.test', canonical_base_url='https://c.test')
+    try:
+        pipe._vet_fast_mirror(ProductCode.BINGO18, rows, [])
+    except product_store.SourceError as exc:
+        message = f'mirror: {exc}'
+    else:
+        raise AssertionError('a mirror that sorts every draw was accepted')
+    data = {'products': {'bingo18': {'last_draw_id': 202546, 'last_draw_date': '2026-12-24',
+                                     'freshness': {'status': 'behind_schedule'}, 'error': message}}}
+    (tmp_path / 'results-status.json').write_text(json.dumps(data))
+    row = next(line for line in run_summary(tmp_path).splitlines() if line.startswith('| bingo18 |'))
+    assert row.endswith('| có | bản sao mất thứ tự quay |')

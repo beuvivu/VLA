@@ -639,7 +639,10 @@ Luật phải giữ:
   mọi nguồn engine đọc thì đăng ký vào `vietlott/data/seed/known_gaps.json` (mục `additions` ghi ngày và tệp đã kiểm):
   khoảng nằm TRỌN trong đó được vượt cả ở biên (`crossed_known_gaps`) lẫn trong lịch sử, chỉ trùng một phần thì vẫn chặn.
   Đến 17-12-2026 tệp ấy chỉ được đọc cho khoảng hở lịch sử, nên 48 phút thiếu đầu ngày 17-12 kẹt Keno/Bingo18 ở 16-12 và
-  workflow đỏ 27 lượt. `vlm.updates.runner` ghi thông điệp của báo cáo đồng bộ (`SourceResultError`), chỉ ngoại lệ khác
+  workflow đỏ 27 lượt. Bản sao Bingo18 phải giữ THỨ TỰ QUAY (26-12-2026): từ kỳ 202547 bản sao xếp ba mặt tăng dần, nên 30 kỳ
+  mới nhất có ba mặt khác nhau cùng một thứ tự sắp xếp là bản sao bị từ chối (`product_store.draw_order_lost`; thứ tự thật
+  dài nhất 8 kỳ). Đừng nhập số đã sắp xếp: `bingo18_tests` kiểm từng vị trí
+  (`documentation/qa/2026-12-26-bingo18-mat-thu-tu-quay.md`). `vlm.updates.runner` ghi thông điệp của báo cáo đồng bộ (`SourceResultError`), chỉ ngoại lệ khác
   mới ghi tên lớp: bảng tóm tắt workflow phân loại lỗi theo chuỗi ấy (`documentation/qa/2026-12-17-khoang-ho-keno-bingo18.md`).
 - Nguồn KHÔNG được sửa kỳ đã lưu, ở cả ba đường đồng bộ (Mega/Power/Lotto, Keno/Bingo18, Max 3D/3D Pro/4D): chỉ
   `--full` từ vietlott.vn chính thức được sửa; `auto` bỏ nguồn mâu thuẫn (Mega/Power/Lotto bỏ KỲ mâu thuẫn, vì `auto`
