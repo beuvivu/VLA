@@ -24,7 +24,7 @@ TEST_GROUPS = {
     "core": "gói src/core", "ingest": "gói src/ingest", "ensemble": "gói src/ensemble",
     "stats": "gói src/stats", "soi_cau": "gói src/soi_cau", "ml": "gói src/ml",
     "forecast": "gói src/forecast", "evaluation": "gói src/evaluation", "research": "gói src/research",
-    "web": "gói src/web", "pages": "gói src/pages",
+    "web": "gói src/web", "pages": "gói src/pages", "chatbot": "gói src/chatbot",
     "pipeline": "thứ tự bước của src/pipeline.py",
     "site": "bất biến trên trang đã xuất bản trong docs/",
     "worker": "Worker Cloudflare (worker/) và phép so bản Python ↔ JS",

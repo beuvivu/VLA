@@ -997,6 +997,17 @@ chung nên cho đáp án đúng 1,007% khi cài một cầu trúng 11% số kỳ
 - Sửa phép đếm thì chạy `scripts/research/benchmark_special_rules.py` (tám quy luật cài sẵn phải được tìm ra, bốn sổ công bằng
   phải im lặng). Phép kiểm chính là đẳng thức ở trên, quanh ranh giới đoạn.
 
+## Bot thống kê Telegram `src/chatbot/` — 27-12-2026
+
+Theo yêu cầu chủ dự án: bot trả lời câu hỏi thống kê bằng số TÍNH từ sổ, không để LLM tự sinh số. Phase 2 (read model +
+công cụ) đã có; Telegram (Phase 3) và LLM (Phase 4) chưa. Thiết kế: `documentation/architecture/2026-12-27-bot-thong-ke-telegram.md`.
+
+- Read model SQLite (`chatbot.read_model`) dựng lại từ sổ chuẩn, không bao giờ là nguồn và không vào git; bot mở `mode=ro`.
+  Kỳ Vietlott gộp theo luật của trang Vietlott (chính thức thắng bản sao, `exclusions.json`, `corrections.json`).
+- Mọi số bot nói ra đến từ `chatbot.tools.dispatch`; không thêm công cụ SQL tự do. Tham số qua Pydantic `extra="forbid"`.
+- Tần suất luôn in kèm kỳ vọng, khoảng 95% và p Holm; gan đếm theo kỳ quay. Đừng thêm «điểm nóng/lạnh» không đơn vị.
+- Token Telegram và khoá LLM chỉ ở biến môi trường của máy chạy bot, do chủ dự án tự đặt.
+
 ## Kỷ luật kiểm thử
 
 Phép kiểm phải ĐỎ khi hành vi nó đặt tên bị đảo. Mỗi phép kiểm mới phải được
