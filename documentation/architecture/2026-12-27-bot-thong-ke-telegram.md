@@ -53,5 +53,6 @@ cặp, kỳ so với nháy, số đặc biệt Power, ghi mặc định, cấm k
 
 ## Việc tiếp theo
 
+Cửa sổ hỏi đáp trên trang home (chủ dự án chọn thay Telegram, 27-12-2026): `2026-12-27-cua-so-hoi-dap-trang-home.md`.
 Phase 3: Telegram không LLM (lệnh, bộ hiểu câu theo mẫu, xuất CSV/Excel, danh sách người dùng, giới hạn tốc độ, nhật ký).
 Phase 4: vòng tool-use với LLM và bộ kiểm mọi con số trong câu trả lời phải có trong kết quả công cụ.

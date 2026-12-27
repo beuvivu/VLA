@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sqlite3
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -18,6 +19,7 @@ GAMES = ("mega645", "power655", "lotto535")
 MAX_WINDOW_DRAWS = 5000
 MAX_WINDOW_DAYS = 4500
 MAX_ITEMS = 100
+FISHER_TOLERANCE = 1e-7
 
 
 class AnalyticsError(ValueError):
@@ -390,8 +392,7 @@ class Analytics:
             raise AnalyticsError("hai giai đoạn chồng lên nhau; chọn hai khoảng rời nhau")
         n_a, n_b = int(mask_a.sum()), int(mask_b.sum())
         hit_a, hit_b = series.present[mask_a].sum(axis=0), series.present[mask_b].sum(axis=0)
-        p_values = [float(stats.fisher_exact([[hit_a[x], n_a - hit_a[x]], [hit_b[x], n_b - hit_b[x]]]).pvalue)
-                    for x in range(100)]
+        p_values = [fisher_two_sided(int(hit_a[x]), n_a, int(hit_b[x]), n_b) for x in range(100)]
         adjusted = holm(p_values)
         change = hit_b / n_b - hit_a / n_a
         order = sorted(range(100), key=lambda x: (-abs(change[x]), x))[:k]
@@ -540,6 +541,21 @@ class Analytics:
                 "tiers": [{"tier": name, "probability": float(p), "one_in": _round(1.0 / p, 1) if p > 0 else None}
                           for name, p in tiers.items()],
                 "any_prize": float(spec.p_any_prize)}
+
+
+def _log_choose(n: int, k: int) -> float:
+    return math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+
+
+def fisher_two_sided(a: int, n_a: int, b: int, n_b: int) -> float:
+    total, hits = n_a + n_b, a + b
+    if hits in (0, total):
+        return 1.0
+    low, high = max(0, hits - n_b), min(hits, n_a)
+    whole = _log_choose(total, hits)
+    logs = [_log_choose(n_a, x) + _log_choose(n_b, hits - x) - whole for x in range(low, high + 1)]
+    limit = logs[a - low] + FISHER_TOLERANCE
+    return min(1.0, sum(math.exp(v) for v in logs if v <= limit))
 
 
 def _check_k(k: int) -> int:

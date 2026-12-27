@@ -240,6 +240,7 @@ def write_page(path: Path, html: str) -> None:
     refined = attach_crafto_design(path, refined)
     refined = _attach_theme_bootstrap(path, refined)
     refined = _attach_evidence(path, refined)
+    refined = attach_chat(path, refined)
     write_text_unless_only_stamps(path, rewrite_assets(path, strip_comments(refined)), PAGE_BUILD_STAMPS)
 
 
@@ -318,6 +319,30 @@ def _attach_evidence(path: Path, html: str) -> str:
         + '\n<script src="assets/app-evidence.js" defer data-app-evidence></script>\n'
     )
     return html[:head_match.start(1)] + head + tags + html[head_match.end(1):]
+
+
+CHAT_PAGES = ("index.html",)
+CHAT_SCRIPTS = ("chat-engine", "chat-parser", "home-chat")
+_CHAT_CU = re.compile(r'<(?:link|script)\b[^>]*\bdata-app-chat\b[^>]*>(?:\s*</script>)?\s*', re.I)
+
+
+def attach_chat(path: Path, html: str) -> str:
+    head_match = re.search(r"<head\b[^>]*>(.*?)</head\s*>", html, re.I | re.S)
+    if not head_match:
+        return html
+    if path.name not in CHAT_PAGES and not _CHAT_CU.search(head_match.group(1)):
+        return html
+    head = _CHAT_CU.sub("", head_match.group(1)).rstrip()
+    if path.name in CHAT_PAGES:
+        assets = path.parent / "assets"
+        assets.mkdir(parents=True, exist_ok=True)
+        write_stylesheet_text(assets / "home-chat.css", (TEMPLATES / "home_chat.css").read_text(encoding="utf-8"))
+        for name in CHAT_SCRIPTS:
+            (assets / f"{name}.js").write_text((ASSETS / f"{name}.js").read_text(encoding="utf-8"), encoding="utf-8")
+        head += '\n<link rel="stylesheet" href="assets/home-chat.css" data-app-chat>' + "".join(
+            f'\n<script src="assets/{name}.js" defer data-app-chat></script>' for name in CHAT_SCRIPTS
+        ) + "\n"
+    return html[:head_match.start(1)] + head + html[head_match.end(1):]
 
 
 _SHELL_CSS_NGUON = TEMPLATES / "app_shell.css"

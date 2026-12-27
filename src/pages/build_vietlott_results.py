@@ -11,6 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from chatbot.web_vietlott import write_vietlott
 from web.css_links import stylesheet_link
 from web.page_output import write_page
 from web.ui_theme import app_shell_close, app_shell_open
@@ -890,6 +891,8 @@ def build(root: Path = ROOT, *, dashboard: dict | None = None, cache_states: Pat
         target = docs / file
         write_page(target, page(code, by_code.get(code), analysis.get(code), dashboard.get("generated_at")))
         out.append(target)
+    if (root / "vietlott" / "data").is_dir():
+        out.append(write_vietlott(docs, root))
     return out
 
 

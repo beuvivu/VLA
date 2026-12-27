@@ -1007,6 +1007,10 @@ công cụ) đã có; Telegram (Phase 3) và LLM (Phase 4) chưa. Thiết kế: 
 - Mọi số bot nói ra đến từ `chatbot.tools.dispatch`; không thêm công cụ SQL tự do. Tham số qua Pydantic `extra="forbid"`.
 - Tần suất luôn in kèm kỳ vọng, khoảng 95% và p Holm; gan đếm theo kỳ quay. Đừng thêm «điểm nóng/lạnh» không đơn vị.
 - Token Telegram và khoá LLM chỉ ở biến môi trường của máy chạy bot, do chủ dự án tự đặt.
+- Cửa sổ hỏi đáp trang home (27-12-2026, chủ dự án chọn «chat trên home, chưa dùng LLM»): `chatbot.web_data` ghi
+  `docs/assets/chat-*.json`, `web/assets/chat-engine.js` là bản JS của 12 phép tính và phải khớp `chatbot.tools.dispatch` từng
+  số (`tests/frontend/chat-engine.test.mjs`, cả sổ thật). Đổi một phép tính thì đổi CẢ HAI bản. Tệp dữ liệu không mang nhãn
+  nguồn hay dấu giờ. Câu xin dự đoán không nhận số. `documentation/architecture/2026-12-27-cua-so-hoi-dap-trang-home.md`.
 
 ## Kỷ luật kiểm thử
 
