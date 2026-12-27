@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-26T11:39:05Z",
-  "anchor_date": "2026-12-26",
+  "generated_at_utc": "2026-12-27T11:37:44Z",
+  "anchor_date": "2026-12-27",
   "modes": {
     "loto": {
       "mode": "loto",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
       "train_days": 2584,
-      "validation_days": 861,
+      "validation_days": 862,
       "holdout_days": 862,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
@@ -31,7 +31,7 @@
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
       "train_days": 2584,
-      "validation_days": 861,
+      "validation_days": 862,
       "holdout_days": 862,
       "fdr_significant_train": 0,
       "production_eligible_count": 0,
