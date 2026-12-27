@@ -642,6 +642,7 @@ LANDING_SECTIONS: list[tuple[str, str, str]] = [
     ("ket-qua", "Kết quả ngày", "Bảng kết quả đầy đủ theo giải"),
     ("chuc-don-vi", "Chục × đơn vị", "Ma trận đầu/chục và đuôi/đơn vị"),
     ("db-tuan-thang", "Lịch vạn niên", "Lịch âm dương và Đặc Biệt theo ngày"),
+    ("hoi-dap", "Hỏi số liệu", "Hỏi đáp thống kê tính từ sổ kết quả"),
     ("ai-ml", "Dự Đoán Vui", "Bảng mô phỏng và xếp hạng tham khảo"),
     ("tan-suat-loto", "Tần suất loto", "Ma trận ngày, tuần, tháng, năm"),
     ("theo-thu", "LOTO theo thứ", "Con về nhiều nhất từng thứ so với mức chọn bừa"),

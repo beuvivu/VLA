@@ -41,6 +41,7 @@ def test_landing_page_contains_navigation_and_sections(tmp_path: Path) -> None:
         "cap-lon",
         "dau-duoi-tong",
         "db-tuan-thang",
+        "hoi-dap",
         "duong-cau",
         "backtest",
     ]:

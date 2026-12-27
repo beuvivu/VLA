@@ -19,6 +19,7 @@ from core.time_policy import closed_days
 
 from web.app_icons import icon_svg
 from web.calendar_widget import render_calendar
+from web.home_chat import render_chat_section
 from ml.cau_keo_daily_top import top_by_cau_score
 from web.draw_metadata import load_draw_metadata, station_for_date
 from forecast.daily_forecast import load_daily_forecast
@@ -33,6 +34,7 @@ from stats.conditional_reading import reading_note as conditional_reading_note
 from stats.statistical_corrections import holm
 from web.ui_theme import readable_ink, stylesheet_link, write_stylesheet
 from web.web_security import json_for_html_script, security_meta_tags
+from chatbot.web_data import write_traditional
 from web.page_output import write_page
 
 
@@ -2394,7 +2396,7 @@ def _render_html(
         </div>
         {render_calendar(repo_root)}
       </section>
-
+{render_chat_section()}
       <!-- Ba bảng dự đoán trên MỘT hàng. Khối mô phỏng trước đây là một
            section rời phía trên, còn Đặc Biệt và LOTO nằm trong section khác, nên
            ba thứ cùng nói về kỳ tới bị tách làm hai vùng cuộn. -->
@@ -2615,9 +2617,11 @@ def build_landing_page(*, repo_root: Path, docs_dir: Path | None = None) -> list
         )
         + "\n"
     )
-    out_index = docs_dir / "index.html"
-    write_page(out_index, html_doc)
-    return [out_index]
+    outputs = [docs_dir / "index.html"]
+    if (repo_root / "data" / "xsmb.csv").is_file():
+        outputs.append(write_traditional(docs_dir, repo_root))
+    write_page(outputs[0], html_doc)
+    return outputs
 
 
 def main() -> None:
