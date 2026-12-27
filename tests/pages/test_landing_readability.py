@@ -9,11 +9,12 @@ from pages.build_landing_page import _render_group_bars, _render_html, _render_p
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_calendar_immediately_follows_daily_matrix_then_predictions() -> None:
+def test_calendar_immediately_follows_daily_matrix_then_the_chat_then_predictions() -> None:
     soup = BeautifulSoup(_render_html(ROOT, generated_at="2026-09-26"), "html.parser")
     matrix = soup.find(id="ma-tran-ngay")
     assert matrix.find_next_sibling("section").get("id") == "db-tuan-thang"
-    assert soup.find(id="db-tuan-thang").find_next_sibling("section").get("id") == "ai-ml"
+    assert soup.find(id="db-tuan-thang").find_next_sibling("section").get("id") == "hoi-dap"
+    assert soup.find(id="hoi-dap").find_next_sibling("section").get("id") == "ai-ml"
 
 
 def test_pair_frequency_headers_share_numeric_columns_with_data(tmp_path: Path) -> None:

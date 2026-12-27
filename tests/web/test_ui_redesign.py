@@ -385,6 +385,7 @@ def test_landing_section_order_matches_the_agreed_flow() -> None:
         "ket-qua",
         "ma-tran-ngay",
         "db-tuan-thang",
+        "hoi-dap",
         "ai-ml",
         "tan-suat-loto",
     ]

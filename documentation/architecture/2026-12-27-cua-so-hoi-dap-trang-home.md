@@ -15,9 +15,16 @@ của bot (`2026-12-27-bot-thong-ke-telegram.md`): 12 phép tính của `chatbot
 `build_landing_page` ghi tệp truyền thống mỗi lần dựng trang home (pipeline và chặng `publish-results`).
 `build_vietlott_results` ghi tệp Vietlott trong `vietlott-results.yml`, nơi engine đã được cài. Kết quả miền vào tệp ở lượt
 pipeline XSMB kế tiếp. `page_output.attach_chat` gắn một stylesheet và ba script `defer` vào `<head>` của `index.html`, chỉ trang
-ấy; gắn lại không đổi gì. Giao diện tự dựng nút mở và khung chat ở cuối `body`, ngoài `#app-main`, nên khung dùng chung và
-module bằng chứng không bị ảnh hưởng. Dữ liệu chỉ tải khi mở cửa sổ (khoảng 340 kB nén); tệp Vietlott (khoảng 130 kB nén) chỉ
-tải ở câu hỏi Vietlott đầu tiên.
+ấy; gắn lại không đổi gì.
+
+Từ 27-12-2026 (yêu cầu của chủ dự án: «cửa sổ chat ngay tại trang home bên dưới mục Lịch Vạn Niên, UI/UX tương tự style hiện
+có») khung là mục `#hoi-dap` của trang home, ngay sau `#db-tuan-thang`, chứ không còn là nút nổi ở góc màn hình. Bộ khung HTML
+dựng bằng Python (`src/web/home_chat.py`, gọi từ `build_landing_page`), cùng hình học với thẻ Lịch vạn niên: thanh tiêu đề,
+vùng hỏi đáp bên trái, cột câu hỏi mẫu 304 px bên phải trên nền `--ui-surface-2`. Trên màn hẹp, câu hỏi mẫu thành một dải cuộn
+ngang phía trên khung. Script chỉ gắn hành vi vào khung có sẵn (`[data-app-chat-box]`, khác thuộc tính `data-app-chat` của các
+thẻ trong `<head>`). Nút nổi bị bỏ: nó từng che mục cuối của menu bên, và mục `#hoi-dap` đã có trong tìm kiếm toàn ứng dụng
+(`LANDING_SECTIONS`). Dữ liệu (khoảng 340 kB nén) tải khi khung sắp vào màn hình hoặc khi ô hỏi nhận tiêu điểm, đúng một lần;
+tệp Vietlott (khoảng 130 kB nén) chỉ tải ở câu hỏi Vietlott đầu tiên.
 
 ## Hiểu câu
 
@@ -42,8 +49,9 @@ nhất của kỳ quay công bằng.
   tương đối 10⁻⁷ cho bảng hoà), khớp `scipy.stats.fisher_exact` tới 10⁻¹², vì cách SciPy cắt bảng hoà phụ thuộc nhiễu dấu phẩy
   động.
 - `tests/frontend/chat-parser.test.mjs`: các câu mẫu của yêu cầu, chuỗi hỏi tiếp, câu xin dự đoán, câu lạ.
-- `tests/frontend/home-chat.test.mjs`: tải dữ liệu đúng một lần khi mở, bảng trùng thứ hạng của bộ tính, ngày chưa có thì hiện
-  kỳ mới nhất, chữ người dùng gõ là chữ, Esc trả tiêu điểm, tải hỏng thì báo và tải lại.
+- `tests/frontend/home-chat.test.mjs`: khung lấy từ trình dựng Python; tải dữ liệu đúng một lần, bảng trùng thứ hạng của bộ tính,
+  mọi câu hỏi mẫu ra câu trả lời có số trên sổ đã xuất bản, «Cuộc hỏi mới» quên ngữ cảnh, ngày chưa có thì hiện kỳ mới nhất,
+  chữ người dùng gõ là chữ, tải hỏng thì báo và tải lại.
 - `tests/chatbot/test_chatbot_web_data.py`: từng ô của tệp trình duyệt trùng read model, tệp không mang tên nguồn, ghi hai lần
   ra cùng byte, chỉ trang home có cửa sổ.
 - Thử đột biến 23 chỗ (Holm, gan dài nhất, thứ tự hoà, cửa sổ ngày, làm tròn nửa chẵn, biên Fisher, tổ hợp trùng trên toàn sổ,

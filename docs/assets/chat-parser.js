@@ -197,7 +197,7 @@
     var day = readDate(state, text, today);
     var k = readK(state);
 
-    var traditionalHint = /\blo\b|\blo to\b|\bloto\b|\bdac biet\b|\bgiai db\b/.test(text) || raw.indexOf(' đề ') >= 0;
+    var traditionalHint = /\blo\b|\blo to\b|\bloto\b|\bdac biet\b|\bgiai db\b|\bbao cao\b|\bdau duoi\b|\bcap so\b/.test(text) || raw.indexOf(' đề ') >= 0;
     if (game) {
       next.game = game;
       next.scope = 'vietlott';

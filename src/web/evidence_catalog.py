@@ -372,6 +372,11 @@ def _trang_chu(f: dict[str, str]) -> tuple[Evidence, list[Section]]:
             "Ngày âm dựa trên điểm sóc; tháng nhuận và tiết khí dựa trên kinh độ Mặt Trời; can chi và giờ hoàng đạo là phép đếm chu kỳ 10 can, 12 chi từ số ngày và tháng, năm âm.",
             "Năm hiển thị giới hạn 1900–2099, tức phạm vi của bộ tính lịch.",
         ])),
+        _sec("#app-chat", "Hỏi số liệu", _ev([_ket_qua(f)], [
+            "Câu hỏi được đọc thành một trong 12 phép tính thống kê; mọi con số do phép tính ấy sinh ra từ sổ kết quả đã lưu, ngay trong trình duyệt.",
+            "Lần về luôn in cạnh kỳ vọng và khoảng 95% của kỳ quay công bằng; kết luận «khác ngẫu nhiên» dùng p sau hiệu chỉnh Holm.",
+            "Khung không dự đoán: câu xin số cho kỳ tới được chỉ sang trang Dự đoán kỳ tới.",
+        ])),
         _sec("#app-calendar .app-calendar-result, #app-calendar .app-calendar-special", "Đặc Biệt theo ngày", _ev([_ket_qua(f), _DAC_BIET], [
             "Giải Đặc Biệt đã quay của đúng ngày ấy, lấy nguyên từ sổ kết quả đã lưu; chỉ nhận ngày hợp lệ và giải đủ 5 chữ số.",
             "«Hai số cuối» là 2 chữ số cuối của giải; ngày chưa có trong sổ thì không có số.",

@@ -294,43 +294,24 @@
     },
   };
 
-  function ChatApp() {
+  function ChatApp(box) {
+    this.box = box;
     this.engine = null;
     this.context = {};
     this.loading = null;
     this.vietlottLoading = null;
-    this.build();
+    this.attach();
   }
 
-  ChatApp.prototype.build = function () {
+  ChatApp.prototype.attach = function () {
     var self = this;
-    this.launcher = mk('button', { type: 'button', class: 'app-chat-launcher', 'aria-expanded': 'false', 'aria-controls': 'app-chat' }, [
-      mk('span', { class: 'app-chat-launcher-dot', 'aria-hidden': 'true' }), 'Hỏi số liệu',
-    ]);
-    this.log = mk('div', { class: 'app-chat-log', role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions' });
-    this.input = mk('input', { type: 'text', class: 'app-chat-input', id: 'app-chat-input', name: 'q', autocomplete: 'off', maxlength: '300',
-      placeholder: 'Ví dụ: số 27 về bao nhiêu lần trong 6 tháng?', 'aria-label': 'Câu hỏi' });
-    this.form = mk('form', { class: 'app-chat-form', novalidate: true }, [this.input, mk('button', { type: 'submit', class: 'app-chat-send' }, ['Gửi'])]);
-    this.status = mk('p', { class: 'app-chat-status' }, ['Mọi con số được tính từ sổ kết quả ngay trên máy bạn.']);
-    this.close = mk('button', { type: 'button', class: 'app-chat-close', 'aria-label': 'Đóng cửa sổ hỏi đáp' }, ['×']);
-    this.panel = mk('section', { id: 'app-chat', class: 'app-chat', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'app-chat-heading', hidden: true }, [
-      mk('header', { class: 'app-chat-head' }, [
-        mk('div', {}, [mk('h2', { id: 'app-chat-heading' }, ['Hỏi đáp thống kê']), this.status]),
-        this.close,
-      ]),
-      this.log,
-      this.form,
-    ]);
-    doc.body.appendChild(this.launcher);
-    doc.body.appendChild(this.panel);
-    this.launcher.addEventListener('click', function () { self.toggle(); });
-    this.close.addEventListener('click', function () { self.hide(); });
-    this.panel.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        self.hide();
-      }
-    });
+    var box = this.box;
+    this.log = box.querySelector('#app-chat-log');
+    this.input = box.querySelector('#app-chat-input');
+    this.form = box.querySelector('#app-chat-form');
+    this.status = box.querySelector('#app-chat-status');
+    this.greeting = this.log.querySelector('.app-chat-greeting');
+    box.classList.add('is-ready');
     this.form.addEventListener('submit', function (event) {
       event.preventDefault();
       var text = self.input.value.trim();
@@ -338,26 +319,36 @@
       self.input.value = '';
       self.ask(text);
     });
+    this.input.addEventListener('focus', function () { self.warm(); });
+    box.addEventListener('click', function (event) {
+      var chip = event.target.closest ? event.target.closest('[data-app-chat-ask]') : null;
+      if (chip && box.contains(chip)) self.ask(chip.getAttribute('data-app-chat-ask'));
+    });
+    var reset = box.querySelector('#app-chat-reset');
+    if (reset) reset.addEventListener('click', function () { self.reset(); });
+    if (root.IntersectionObserver) {
+      var watcher = new root.IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          watcher.disconnect();
+          self.warm();
+        }
+      }, { rootMargin: '400px 0px' });
+      watcher.observe(box);
+    }
   };
 
-  ChatApp.prototype.toggle = function () {
-    if (this.panel.hidden) this.show(); else this.hide();
+  ChatApp.prototype.warm = function () {
+    this.ready().catch(function () {});
   };
 
-  ChatApp.prototype.show = function () {
-    this.panel.hidden = false;
-    this.launcher.setAttribute('aria-expanded', 'true');
-    doc.documentElement.classList.add('app-chat-open');
+  ChatApp.prototype.reset = function () {
+    this.context = {};
+    var keep = this.greeting;
+    while (this.log.lastChild && this.log.lastChild !== keep) this.log.removeChild(this.log.lastChild);
+    while (this.log.firstChild && this.log.firstChild !== keep) this.log.removeChild(this.log.firstChild);
+    this.log.scrollTop = 0;
+    this.input.value = '';
     this.input.focus();
-    if (!this.log.childNodes.length) this.greet();
-    this.ready();
-  };
-
-  ChatApp.prototype.hide = function () {
-    this.panel.hidden = true;
-    this.launcher.setAttribute('aria-expanded', 'false');
-    doc.documentElement.classList.remove('app-chat-open');
-    this.launcher.focus();
   };
 
   ChatApp.prototype.fetchJson = function (url) {
@@ -402,26 +393,19 @@
   ChatApp.prototype.bubble = function (who, kids) {
     var node = mk('div', { class: 'app-chat-msg is-' + who }, kids);
     this.log.appendChild(node);
-    node.scrollIntoView({ block: 'nearest' });
-    this.log.scrollTop = this.log.scrollHeight;
+    this.reveal(node);
     return node;
   };
 
-  ChatApp.prototype.chips = function (list) {
-    var self = this;
-    return mk('div', { class: 'app-chat-chips' }, list.map(function (text) {
-      var chip = mk('button', { type: 'button', class: 'app-chat-chip' }, [text]);
-      chip.addEventListener('click', function () { self.ask(text); });
-      return chip;
-    }));
+  ChatApp.prototype.reveal = function (node) {
+    var top = node.offsetTop - this.log.offsetTop - 8;
+    this.log.scrollTop = Math.max(0, Math.min(top, this.log.scrollHeight));
   };
 
-  ChatApp.prototype.greet = function () {
-    this.bubble('bot', [
-      p('Hỏi bằng tiếng Việt về kết quả và thống kê XSMB, XSMT, XSMN, Mega 6/45, Power 6/55, Lotto 5/35. Cửa sổ nhớ câu trước: hỏi tiếp «còn 90 ngày thì sao?» là đổi khoảng thời gian, giữ nguyên loại xổ số.'),
-      p('Đây là thống kê các kỳ đã quay, không phải dự đoán: tần suất quá khứ không phải xác suất kỳ tới.', 'app-chat-note'),
-      this.chips(EXAMPLES.slice(0, 6)),
-    ]);
+  ChatApp.prototype.chips = function (list) {
+    return mk('div', { class: 'app-chat-chips' }, list.map(function (text) {
+      return mk('button', { type: 'button', class: 'app-chat-chip', 'data-app-chat-ask': text }, [text]);
+    }));
   };
 
   ChatApp.prototype.catalog = function () {
@@ -442,6 +426,7 @@
       waiting.removeAttribute('aria-busy');
       while (waiting.firstChild) waiting.removeChild(waiting.firstChild);
       self.answer(waiting, parsed);
+      self.reveal(waiting);
     }).catch(function (error) {
       if (root.console) root.console.error(error);
       waiting.removeAttribute('aria-busy');
@@ -536,8 +521,9 @@
   };
 
   function start() {
-    if (!root.ChatEngine || !root.ChatParser || doc.getElementById('app-chat')) return;
-    root.appChat = new ChatApp();
+    var box = doc.querySelector('[data-app-chat-box]');
+    if (!root.ChatEngine || !root.ChatParser || !box) return;
+    root.appChat = new ChatApp(box);
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start);

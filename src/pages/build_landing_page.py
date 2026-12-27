@@ -19,6 +19,7 @@ from core.time_policy import closed_days
 
 from web.app_icons import icon_svg
 from web.calendar_widget import render_calendar
+from web.home_chat import render_chat_section
 from ml.cau_keo_daily_top import top_by_cau_score
 from web.draw_metadata import load_draw_metadata, station_for_date
 from forecast.daily_forecast import load_daily_forecast
@@ -2395,7 +2396,7 @@ def _render_html(
         </div>
         {render_calendar(repo_root)}
       </section>
-
+{render_chat_section()}
       <!-- Ba bảng dự đoán trên MỘT hàng. Khối mô phỏng trước đây là một
            section rời phía trên, còn Đặc Biệt và LOTO nằm trong section khác, nên
            ba thứ cùng nói về kỳ tới bị tách làm hai vùng cuộn. -->

@@ -60,6 +60,10 @@ test('Hỏi tiếp giữ loại xổ số và khoảng thời gian, chỉ đổi
   assert.deepEqual(step('Thống kê XSMB 30 ngày gần nhất'), [['frequency_rank', { lottery: 'xsmb', window: { days: 30 }, order: 'most', k: 10 }]]);
   assert.deepEqual(step('Còn 90 ngày thì sao?'), [['frequency_rank', { lottery: 'xsmb', window: { days: 90 }, order: 'most', k: 10 }]]);
   assert.deepEqual(step('Phân tích riêng số 27 và 72'), [['number_profile', { lottery: 'xsmb', numbers: [27, 72], window: { days: 90 } }]]);
+  assert.equal(step('xác suất trúng power')[0][0], 'vietlott_odds');
+  assert.equal(step('báo cáo hôm nay')[0][0], 'get_results');
+  assert.equal(step('xác suất trúng power')[0][0], 'vietlott_odds');
+  assert.equal(step('đầu đuôi 30 kỳ')[0][0], 'head_tail');
   assert.deepEqual(step('lô gan miền nam'), [['absence_rank', { lottery: 'xsmn', k: 10 }]]);
   assert.deepEqual(step('còn Long An?'), [['absence_rank', { lottery: 'xsmn', k: 10, province: 'Long An' }]]);
   assert.deepEqual(step('xs đề 30 kỳ'), [['special_stats', { lottery: 'xsmn', province: 'Long An', window: { draws: 30 }, k: 10 }]]);
