@@ -1,8 +1,8 @@
-.app-chat-launcher{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:50px;font:inherit;font-size:15px;font-weight:700;color:var(--ui-surface);background:var(--ui-brand-ink);box-shadow:0 20px 60px rgba(0,0,0,.08),0 0 10px rgba(0,0,0,.08);cursor:pointer;transition:transform .3s cubic-bezier(.37,0,.63,1)}
+.app-chat-launcher{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:50px;font:inherit;font-size:15px;font-weight:700;color:var(--ui-surface);background:var(--ui-brand-ink);box-shadow:0 20px 60px rgba(0,0,0,.08),0 0 10px rgba(0,0,0,.08);cursor:pointer;transition:transform .3s cubic-bezier(.37,0,.63,1)}
 .app-chat-launcher:hover{transform:translateY(-2px)}
 .app-chat-launcher:focus-visible,.app-chat-close:focus-visible,.app-chat-send:focus-visible,.app-chat-chip:focus-visible,.app-chat-download:focus-visible,.app-chat-input:focus-visible{outline:3px solid var(--ui-brand-border);outline-offset:2px}
 .app-chat-launcher-dot{width:10px;height:10px;border-radius:50%;background:var(--ui-surface)}
-.app-chat-open .app-chat-launcher{display:none}
+.app-chat-open .app-chat-launcher,body.app-panel-open .app-chat-launcher,body.app-nav-open .app-chat-launcher{display:none}
 .app-chat{position:fixed;right:20px;bottom:20px;z-index:61;display:flex;flex-direction:column;width:min(440px,calc(100vw - 40px));height:min(680px,calc(100vh - 40px));border:1px solid var(--ui-border);border-radius:16px;background:var(--ui-surface);color:var(--ui-ink);box-shadow:0 20px 60px rgba(0,0,0,.08),0 0 25px rgba(0,0,0,.08);overflow:hidden}
 .app-chat[hidden]{display:none}
 .app-chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--ui-border);background:var(--ui-surface-2)}
