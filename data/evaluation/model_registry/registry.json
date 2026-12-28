@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "data_through": "2026-12-27",
+  "data_through": "2026-12-28",
   "summary": {
-    "gated": 4,
-    "production": 10,
+    "gated": 5,
+    "production": 9,
     "shadow": 8
   },
   "models": [
@@ -13,7 +13,7 @@
       "mode": "de",
       "role": "Hệ ba tác tử",
       "artifact": "data/forecast/online/agents_de.json",
-      "artifact_sha256": "0f52c9379fea6141c65978443cf190849dad522bf0e52e6fc9ae2bdab6da7814",
+      "artifact_sha256": "e523234271be19682e17b9e39d4fb44e691e921080949749a1bd9889433a4a68",
       "definition": {
         "schema_version": 1,
         "recipe": {
@@ -31,24 +31,24 @@
       },
       "fingerprint": "b300ea7a472539a70792e6ea8a362c85cd527e7fa84cfb407c3cf51206d24f04",
       "training": {
-        "settled_draws": 2,
-        "history_through": "2026-12-27",
-        "records": 3
+        "settled_draws": 3,
+        "history_through": "2026-12-28",
+        "records": 4
       },
       "validation": {
         "fast_loss": [
-          0.974953759391,
-          0.97515,
-          0.97515,
-          0.97515,
-          0.975150990875
+          1.440756427596,
+          1.4408955,
+          1.4408955,
+          1.4408955,
+          1.440903814305
         ],
         "slow_loss": [
-          0.989801802275,
-          0.99,
-          0.99,
-          0.99,
-          0.990001141142
+          1.484853083262,
+          1.485,
+          1.485,
+          1.485,
+          1.485008494299
         ],
         "gate_active": false
       },
@@ -62,7 +62,7 @@
       "mode": "loto",
       "role": "Hệ ba tác tử",
       "artifact": "data/forecast/online/agents_loto.json",
-      "artifact_sha256": "a7cef6ad1cb7e211c6ee47fa97781c090da2d147b4a8fed6a3ab3b314b46a69a",
+      "artifact_sha256": "c7285fa97fc67fd0d0db0787e4bc730ac19e6ab6cad1cf706daf9d09b48450bf",
       "definition": {
         "schema_version": 1,
         "recipe": {
@@ -80,24 +80,24 @@
       },
       "fingerprint": "b300ea7a472539a70792e6ea8a362c85cd527e7fa84cfb407c3cf51206d24f04",
       "training": {
-        "settled_draws": 2,
-        "history_through": "2026-12-27",
-        "records": 3
+        "settled_draws": 3,
+        "history_through": "2026-12-28",
+        "records": 4
       },
       "validation": {
         "fast_loss": [
-          0.369705115799,
-          0.369650661585,
-          0.369650661585,
-          0.369650661585,
-          0.369650661585
+          0.546227809341,
+          0.546201071476,
+          0.546201071476,
+          0.546201071476,
+          0.546201071476
         ],
         "slow_loss": [
-          0.3753341359,
-          0.375279859477,
-          0.375279859477,
-          0.375279859477,
-          0.375279859477
+          0.562947982916,
+          0.562919789216,
+          0.562919789216,
+          0.562919789216,
+          0.562919789216
         ],
         "gate_active": false
       },
@@ -111,7 +111,7 @@
       "mode": null,
       "role": "Bộ máy Bayes theo đoạn (lồng chục, đơn vị)",
       "artifact": "data/forecast/cage_bayes/summary.json",
-      "artifact_sha256": "b6c0df143c1664dd08c6e6eaa684a62c1febc933c278af9f2447c3a6e5c5b11c",
+      "artifact_sha256": "358f1a4ee52bc0cb434e5e9c18d7b4f928ddcf1594bb919ad9ad48d7a70cbd62",
       "definition": {
         "version": 1,
         "config": {
@@ -132,18 +132,18 @@
       },
       "fingerprint": "17f7f39e5cef54a2e99be101d2d68ceb337b7dcd2f217ca12ca1a325d8612059",
       "training": {
-        "data_through": "2026-12-27",
-        "draws": 4309,
+        "data_through": "2026-12-28",
+        "draws": 4310,
         "registered_on": "2026-11-23"
       },
       "validation": {
-        "walk_forward_draws": 3944,
-        "loto_gain_nats": 8.3091197524,
-        "loto_z": 1.1891091487,
-        "de_gain_nats": 2.5311193831,
-        "de_z": 1.811546266,
-        "prospective_draws": 34,
-        "prospective_log10_e": 0.023746527,
+        "walk_forward_draws": 3945,
+        "loto_gain_nats": 8.3356058426,
+        "loto_z": 1.1928923226,
+        "de_gain_nats": 2.5305992487,
+        "de_z": 1.8111734328,
+        "prospective_draws": 35,
+        "prospective_log10_e": 0.0379568331,
         "prospective_evidence": false,
         "eligible": false
       },
@@ -157,7 +157,7 @@
       "mode": "de",
       "role": "Hiệu chỉnh xác suất",
       "artifact": "data/ensemble/calibration_de.json",
-      "artifact_sha256": "1c05d68d00c3c5c48090a7254d35a4cc950832f35a4c44568236f6d4a6c96314",
+      "artifact_sha256": "36721d210ffd4f8dbe7087ebbed0fb4bac63be23018e02b70b00f3dbcd56cf66",
       "definition": {
         "schema_version": 8,
         "window_days": 180,
@@ -172,12 +172,12 @@
           "temperature": 1.0
         },
         "chronological_split": {
-          "weight_days": 50,
+          "weight_days": 51,
           "calibration_days": 34,
           "weight_first_day": "2026-10-05",
-          "weight_last_day": "2026-11-23",
-          "calibration_first_day": "2026-11-24",
-          "calibration_last_day": "2026-12-27",
+          "weight_last_day": "2026-11-24",
+          "calibration_first_day": "2026-11-25",
+          "calibration_last_day": "2026-12-28",
           "disjoint": true
         }
       },
@@ -198,7 +198,7 @@
       "mode": "loto",
       "role": "Hiệu chỉnh xác suất",
       "artifact": "data/ensemble/calibration_loto.json",
-      "artifact_sha256": "15728dea32e600e9833b76a2a3eb5c48014641868b4fd5a79504a13b99b6ec43",
+      "artifact_sha256": "8fb42849cf77e4beae53355d9748f4a5c009bb5198d199bb84bbf8bf5be0aea3",
       "definition": {
         "schema_version": 8,
         "window_days": 180,
@@ -213,12 +213,12 @@
           "temperature": 1.0
         },
         "chronological_split": {
-          "weight_days": 50,
+          "weight_days": 51,
           "calibration_days": 34,
           "weight_first_day": "2026-10-05",
-          "weight_last_day": "2026-11-23",
-          "calibration_first_day": "2026-11-24",
-          "calibration_last_day": "2026-12-27",
+          "weight_last_day": "2026-11-24",
+          "calibration_first_day": "2026-11-25",
+          "calibration_last_day": "2026-12-28",
           "disjoint": true
         }
       },
@@ -239,7 +239,7 @@
       "mode": "de",
       "role": "Thành phần Cầu Kèo",
       "artifact": "models/cau_keo_de.joblib",
-      "artifact_sha256": "26aff72d66755078ced0192b49d2617c7632ff0a14aa9db7cd7ee58dbf83d18e",
+      "artifact_sha256": "4716790d522f40d65ab13a3d1580ef14ac25456624a22b3d9b98ab448187ab09",
       "definition": {
         "model_type": "cau_keo_platt_hgb",
         "neg_ratio": 22,
@@ -254,21 +254,21 @@
       },
       "fingerprint": "e20aeaca332096d4c3aef56b7c6ebc5b77fcf865fba1448e83673483fd589195",
       "training": {
-        "trained_through_date": "2026-12-26",
-        "trained_at": "2026-12-27T11:38:51Z",
-        "calib_start": "2026-09-28 00:00:00",
-        "val_start": "2026-10-28 00:00:00"
+        "trained_through_date": "2026-12-27",
+        "trained_at": "2026-12-28T11:38:58Z",
+        "calib_start": "2026-09-29 00:00:00",
+        "val_start": "2026-10-29 00:00:00"
       },
       "validation": {
-        "val_logloss": 0.055986020134,
-        "val_brier": 0.0098996985,
-        "logloss_skill": 0.000277032064,
-        "brier_skill": 3.0454506e-05,
-        "model_trust": 0.000609090113,
+        "val_logloss": 0.056031083275,
+        "val_brier": 0.009900583767,
+        "logloss_skill": -0.000527644828,
+        "brier_skill": -5.8966383e-05,
+        "model_trust": 0.0,
         "base_rate": 0.01
       },
-      "deployment": "production",
-      "deployment_reason": "trust 0,0609%: xác suất công bố của Cầu Kèo là 0,0609% xác suất thô cộng phần còn lại ở mức nền",
+      "deployment": "gated",
+      "deployment_reason": "trust 0: kỹ năng thẩm định không dương, xác suất công bố của Cầu Kèo bằng mức nền",
       "continuous_trust": true
     },
     {
@@ -277,7 +277,7 @@
       "mode": "loto",
       "role": "Thành phần Cầu Kèo",
       "artifact": "models/cau_keo_loto.joblib",
-      "artifact_sha256": "0e6d904eec4184f7edbea386ec31fca4f7ae554ca3447f76dac8bf924c7b6168",
+      "artifact_sha256": "c8bd0e59de9306f2534e3efb7dbd5185f290f6c286612100c646458b07a52eff",
       "definition": {
         "model_type": "cau_keo_platt_hgb",
         "neg_ratio": 8,
@@ -292,21 +292,21 @@
       },
       "fingerprint": "df1b003af3656d8aef3966c02b2a9da29f9fe7cc3c5461882d615bec59d29db0",
       "training": {
-        "trained_through_date": "2026-12-26",
-        "trained_at": "2026-12-27T11:38:49Z",
-        "calib_start": "2026-09-28 00:00:00",
-        "val_start": "2026-10-28 00:00:00"
+        "trained_through_date": "2026-12-27",
+        "trained_at": "2026-12-28T11:38:56Z",
+        "calib_start": "2026-09-29 00:00:00",
+        "val_start": "2026-10-29 00:00:00"
       },
       "validation": {
-        "val_logloss": 0.550745269445,
-        "val_brier": 0.182260394369,
-        "logloss_skill": 0.000278157119,
-        "brier_skill": 0.000311667432,
-        "model_trust": 0.005563142389,
-        "base_rate": 0.237855670103
+        "val_logloss": 0.550752474985,
+        "val_brier": 0.182264962591,
+        "logloss_skill": 0.00026487394,
+        "brier_skill": 0.000286387972,
+        "model_trust": 0.005297478798,
+        "base_rate": 0.237865979381
       },
       "deployment": "production",
-      "deployment_reason": "trust 0,556%: xác suất công bố của Cầu Kèo là 0,556% xác suất thô cộng phần còn lại ở mức nền",
+      "deployment_reason": "trust 0,53%: xác suất công bố của Cầu Kèo là 0,53% xác suất thô cộng phần còn lại ở mức nền",
       "continuous_trust": true
     },
     {
@@ -315,7 +315,7 @@
       "mode": "de",
       "role": "Trọng số tổ hợp",
       "artifact": "data/ensemble/weights_de.json",
-      "artifact_sha256": "bf2e24bfe9a811a1befa3b74964edcfbb2c16a59162b23ae39cf948be103c97d",
+      "artifact_sha256": "ff5a0ea76a7e762725a65ba5a1d53387b2ddacfc313f27b486782176284a8bfb",
       "definition": {
         "window_days": 180,
         "half_life_days": 45,
@@ -339,19 +339,19 @@
           "w_active": 0.125,
           "w_stable": 0.125
         },
-        "days_used": 84
+        "days_used": 85
       },
       "validation": {
         "origin": "bi_tu_choi",
-        "gate_reason": "biên thắng -0.0016% chưa đạt sàn 0.20%",
-        "so_ky_khop": 30,
+        "gate_reason": "biên thắng -0.0033% chưa đạt sàn 0.20%",
+        "so_ky_khop": 31,
         "so_ky_tham_dinh": 20,
         "logloss_ngoai_mau": {
-          "mac_dinh": 4.605607638395,
-          "dang_hieu_luc": 4.605607638395,
-          "ung_vien": 4.605682762394
+          "mac_dinh": 4.605940592734,
+          "dang_hieu_luc": 4.605940592734,
+          "ung_vien": 4.606093676775
         },
-        "loi_tuong_doi": -1.631142e-05
+        "loi_tuong_doi": -3.3236217e-05
       },
       "deployment": "production",
       "deployment_reason": "cổng đã đo và từ chối đề bạt: đang chạy vector mặc định",
@@ -363,7 +363,7 @@
       "mode": "loto",
       "role": "Trọng số tổ hợp",
       "artifact": "data/ensemble/weights_loto.json",
-      "artifact_sha256": "16c5cb5043e3e2b83dff3e2222d38d3e0bec0a0b016f67cbbc549719cbe4fae0",
+      "artifact_sha256": "e6251331727d46bd4fc0ff18a66a760408ec90fea8535fa080caf7cf0d77fcec",
       "definition": {
         "window_days": 180,
         "half_life_days": 45,
@@ -387,17 +387,17 @@
           "w_active": 0.125,
           "w_stable": 0.125
         },
-        "days_used": 84
+        "days_used": 85
       },
       "validation": {
         "origin": "bi_tu_choi",
         "gate_reason": "biên thắng +0.0000% chưa đạt sàn 0.20%",
-        "so_ky_khop": 30,
+        "so_ky_khop": 31,
         "so_ky_tham_dinh": 20,
         "logloss_ngoai_mau": {
-          "mac_dinh": 0.544636514772,
-          "dang_hieu_luc": 0.544636514772,
-          "ung_vien": 0.544636514772
+          "mac_dinh": 0.545815545645,
+          "dang_hieu_luc": 0.545815545645,
+          "ung_vien": 0.545815545645
         },
         "loi_tuong_doi": 0.0
       },
@@ -411,7 +411,7 @@
       "mode": null,
       "role": "Kho tri thức",
       "artifact": "data/forecast/knowledge/kb.json",
-      "artifact_sha256": "1d8804d2fbada7bc7c3bd8cc2a2d0b95d59370e09492be5d5c2ecc86f7959a3d",
+      "artifact_sha256": "cb51c4e5ab5a73d4f8cc49bd350d254dc6a4059e77f937b34f0ae5f467378538",
       "definition": {
         "version": 1,
         "alpha_budget": 0.01,
@@ -439,8 +439,8 @@
       },
       "fingerprint": "66b4381fe59ccbd4257b51b99da6e61a838236df829cf4d97612541113cecc62",
       "training": {
-        "source_date": "2026-12-27",
-        "draws": 4309,
+        "source_date": "2026-12-28",
+        "draws": 4310,
         "batches": 3,
         "rules": 60,
         "retired": 0
@@ -460,7 +460,7 @@
       "mode": "de",
       "role": "Thành phần ML",
       "artifact": "models/ml_de.joblib",
-      "artifact_sha256": "8202e1d996077d05b3219bcc798c9e13be0dc36b3330b657ead447dbb9907aa4",
+      "artifact_sha256": "290efe82c3a05cdf9611f03d7e8dbdcb9ef8a1ed9d50bcd0ab6e2fff0b13cc37",
       "definition": {
         "model_type": "platt_temporal_hgb",
         "feature_schema_version": 2,
@@ -477,33 +477,33 @@
       },
       "fingerprint": "3dcef5f57d9633f1505e3121055574aa0ed89c2ad165f412159e93f4f2e8a31a",
       "training": {
-        "trained_through_date": "2026-12-27",
-        "calib_start": "2026-08-14 00:00:00",
-        "selection_start": "2026-09-28 00:00:00",
-        "val_start": "2026-11-12 00:00:00",
+        "trained_through_date": "2026-12-28",
+        "calib_start": "2026-08-15 00:00:00",
+        "selection_start": "2026-09-29 00:00:00",
+        "val_start": "2026-11-13 00:00:00",
         "selected_candidate": {
-          "name": "balanced",
-          "max_depth": 3,
-          "learning_rate": 0.04,
-          "max_iter": 220,
-          "l2_regularization": 0.6,
-          "min_samples_leaf": 20
+          "name": "shallow_smooth",
+          "max_depth": 2,
+          "learning_rate": 0.05,
+          "max_iter": 180,
+          "l2_regularization": 0.45,
+          "min_samples_leaf": 25
         }
       },
       "validation": {
-        "val_logloss": 0.055600717008,
-        "val_brier": 0.009887709384,
+        "val_logloss": 0.055912777806,
+        "val_brier": 0.009898235201,
         "baseline_logloss": 0.056001534355,
         "baseline_brier": 0.0099,
-        "logloss_skill": 0.007157256521,
-        "brier_skill": 0.001241476385,
+        "logloss_skill": 0.001584894954,
+        "brier_skill": 0.00017826249,
         "quality_pass": true,
-        "model_trust": 0.024829527691,
-        "selection_logloss": 0.056279718677,
-        "selection_brier": 0.009906808373
+        "model_trust": 0.003565249797,
+        "selection_logloss": 0.055968264579,
+        "selection_brier": 0.009899656117
       },
       "deployment": "production",
-      "deployment_reason": "trust 2,48%: xác suất công bố của thành phần ML là 2,48% xác suất thô cộng phần còn lại ở mức nền",
+      "deployment_reason": "trust 0,357%: xác suất công bố của thành phần ML là 0,357% xác suất thô cộng phần còn lại ở mức nền",
       "continuous_trust": true
     },
     {
@@ -512,7 +512,7 @@
       "mode": "loto",
       "role": "Thành phần ML",
       "artifact": "models/ml_loto.joblib",
-      "artifact_sha256": "62537f9cee39218b9d97d392f6b3bcc02806203f5657c7489556450e4cc63e9f",
+      "artifact_sha256": "d20566b0f16ab05c60765a52ff793fdbb671c6edfe13350a8d723f6fe5dc8cd3",
       "definition": {
         "model_type": "platt_temporal_hgb",
         "feature_schema_version": 2,
@@ -529,33 +529,33 @@
       },
       "fingerprint": "9cc7e0f0c047e520bd36b4a1182662639477de2de19d5734f4ee0847733b4be2",
       "training": {
-        "trained_through_date": "2026-12-27",
-        "calib_start": "2026-08-14 00:00:00",
-        "selection_start": "2026-09-28 00:00:00",
-        "val_start": "2026-11-12 00:00:00",
+        "trained_through_date": "2026-12-28",
+        "calib_start": "2026-08-15 00:00:00",
+        "selection_start": "2026-09-29 00:00:00",
+        "val_start": "2026-11-13 00:00:00",
         "selected_candidate": {
-          "name": "responsive",
-          "max_depth": 3,
-          "learning_rate": 0.06,
-          "max_iter": 160,
-          "l2_regularization": 0.35,
+          "name": "shallow_smooth",
+          "max_depth": 2,
+          "learning_rate": 0.05,
+          "max_iter": 180,
+          "l2_regularization": 0.45,
           "min_samples_leaf": 25
         }
       },
       "validation": {
-        "val_logloss": 0.551313847671,
-        "val_brier": 0.182508104147,
-        "baseline_logloss": 0.551350943661,
-        "baseline_brier": 0.18252095725,
-        "logloss_skill": 6.7281992e-05,
-        "brier_skill": 7.0419874e-05,
+        "val_logloss": 0.551601637609,
+        "val_brier": 0.18263483257,
+        "baseline_logloss": 0.551609820788,
+        "baseline_brier": 0.18263750413,
+        "logloss_skill": 1.4835086e-05,
+        "brier_skill": 1.4627663e-05,
         "quality_pass": true,
-        "model_trust": 0.00134563984,
-        "selection_logloss": 0.550612813977,
-        "selection_brier": 0.182185026637
+        "model_trust": 0.000292553251,
+        "selection_logloss": 0.55007690305,
+        "selection_brier": 0.181945559583
       },
       "deployment": "production",
-      "deployment_reason": "trust 0,135%: xác suất công bố của thành phần ML là 0,135% xác suất thô cộng phần còn lại ở mức nền",
+      "deployment_reason": "trust 0,0293%: xác suất công bố của thành phần ML là 0,0293% xác suất thô cộng phần còn lại ở mức nền",
       "continuous_trust": true
     },
     {
@@ -564,7 +564,7 @@
       "mode": "de",
       "role": "Học trực tuyến (Hedge hai trí nhớ)",
       "artifact": "data/forecast/online/de.json",
-      "artifact_sha256": "2f7d15e7169ab268f7917b5c3c8f92ca8ba54a69f4fe899d83f95731d45d3389",
+      "artifact_sha256": "cb263d449eda8aea64cb2f3e4c262024a4a0e034350aab042e389dd580e1f3c6",
       "definition": {
         "schema_version": 1,
         "recipe": {
@@ -582,28 +582,28 @@
       },
       "fingerprint": "35896dc0a2965bda46868578885d392d8f8dea5c4ce127e16325efdabd7ccfd6",
       "training": {
-        "settled_draws": 91,
-        "history_through": "2026-12-27",
-        "records": 92
+        "settled_draws": 92,
+        "history_through": "2026-12-28",
+        "records": 93
       },
       "validation": {
         "fast_loss": [
-          15.467850447534,
-          15.467923801801,
-          15.468813477121,
-          15.470393260928,
-          15.467922110288,
-          15.473566126386,
-          15.47120730189
+          15.498866215094,
+          15.498886087747,
+          15.499749372813,
+          15.501601294484,
+          15.498879559879,
+          15.504354805761,
+          15.502062545752
         ],
         "slow_loss": [
-          45.044994637953,
-          45.045,
-          45.053739077412,
-          45.042848476893,
-          45.045009455608,
-          45.047600724644,
-          45.05087584052
+          45.540045918939,
+          45.54,
+          45.548739377418,
+          45.538168308278,
+          45.540004568508,
+          45.54259638781,
+          45.54586730344
         ],
         "gate_active": false
       },
@@ -617,7 +617,7 @@
       "mode": "loto",
       "role": "Học trực tuyến (Hedge hai trí nhớ)",
       "artifact": "data/forecast/online/loto.json",
-      "artifact_sha256": "e1fdd92e047bb198638ab58c51bc4ac296e2d3fa7e64fa24766910b324d2db7c",
+      "artifact_sha256": "e311580dd377d1445fb0c5e24bf63031b017c74d2518da45e2f65664c338495e",
       "definition": {
         "schema_version": 1,
         "recipe": {
@@ -635,28 +635,28 @@
       },
       "fingerprint": "35896dc0a2965bda46868578885d392d8f8dea5c4ce127e16325efdabd7ccfd6",
       "training": {
-        "settled_draws": 91,
-        "history_through": "2026-12-27",
-        "records": 92
+        "settled_draws": 92,
+        "history_through": "2026-12-28",
+        "records": 93
       },
       "validation": {
         "fast_loss": [
-          5.708449913055,
-          5.708395643322,
-          5.710810254885,
-          5.709673920736,
-          5.708382091741,
-          5.710705671645,
-          5.708335693221
+          5.72481026268,
+          5.724783703761,
+          5.727125749978,
+          5.725475221627,
+          5.724767403522,
+          5.727021022462,
+          5.724719887386
         ],
         "slow_loss": [
-          16.577903643742,
-          16.57789960625,
-          16.584155673928,
-          16.579475753347,
-          16.577892466548,
-          16.57698351633,
-          16.57864308664
+          16.765517490759,
+          16.765539535989,
+          16.771795476668,
+          16.766567271859,
+          16.76552924108,
+          16.764620037296,
+          16.766277351602
         ],
         "gate_active": false
       },
@@ -670,7 +670,7 @@
       "mode": "de",
       "role": "Xác suất đã công bố",
       "artifact": "data/evaluation/model_quality/published_skill.csv",
-      "artifact_sha256": "9cc42f16e1efa4b36afb67910d27f560597b4c283a2f0797463b62775344220d",
+      "artifact_sha256": "9cf74073c0dd009c56a4bb2ab4fa6f5c1c446bec0b006010a31a8ad660318832",
       "definition": {
         "components": [
           "ml",
@@ -687,14 +687,14 @@
       "fingerprint": "97a1c52b1c4dc36e05ca2d5f13e4446c1d9e4b53d3eb9aa752deab74499ccff5",
       "training": {
         "first_graded": "2026-08-11",
-        "last_graded": "2026-12-27"
+        "last_graded": "2026-12-28"
       },
       "validation": {
-        "graded_draws": 121,
-        "mean_logloss_skill": -1.7172073e-05,
-        "stderr": 0.000389664808,
-        "ci95_low": -0.000780915098,
-        "ci95_high": 0.000746570952,
+        "graded_draws": 122,
+        "mean_logloss_skill": -2.6155459e-05,
+        "stderr": 0.000386562034,
+        "ci95_low": -0.000783817044,
+        "ci95_high": 0.000731506127,
         "monitor_state": "vung_0",
         "monitor_alarm": false
       },
@@ -708,7 +708,7 @@
       "mode": "loto",
       "role": "Xác suất đã công bố",
       "artifact": "data/evaluation/model_quality/published_skill.csv",
-      "artifact_sha256": "9cc42f16e1efa4b36afb67910d27f560597b4c283a2f0797463b62775344220d",
+      "artifact_sha256": "9cf74073c0dd009c56a4bb2ab4fa6f5c1c446bec0b006010a31a8ad660318832",
       "definition": {
         "components": [
           "ml",
@@ -725,14 +725,14 @@
       "fingerprint": "97a1c52b1c4dc36e05ca2d5f13e4446c1d9e4b53d3eb9aa752deab74499ccff5",
       "training": {
         "first_graded": "2026-08-11",
-        "last_graded": "2026-12-27"
+        "last_graded": "2026-12-28"
       },
       "validation": {
-        "graded_draws": 121,
-        "mean_logloss_skill": -3.0156953e-05,
-        "stderr": 4.7606949e-05,
-        "ci95_low": -0.000123466574,
-        "ci95_high": 6.3152667e-05,
+        "graded_draws": 122,
+        "mean_logloss_skill": -2.886278e-05,
+        "stderr": 4.7232849e-05,
+        "ci95_low": -0.000121439164,
+        "ci95_high": 6.3713605e-05,
         "monitor_state": "vung_0",
         "monitor_alarm": false
       },
@@ -746,7 +746,7 @@
       "mode": null,
       "role": "Bộ tự học hằng ngày",
       "artifact": "data/forecast/self_study/summary.json",
-      "artifact_sha256": "a45ec1275238b6e0b05622742bd0e120277aa5c59d085621fba632fb2216c38f",
+      "artifact_sha256": "5edce663b53a4681f092904b588091e4e52356f5d48c05f027a9b446ad050587",
       "definition": {
         "version": 1,
         "config": {
@@ -848,8 +848,8 @@
       },
       "fingerprint": "4c20f17f6e7060d20d3c531c31f28630e541b39b776a870166bc344ebfcf7052",
       "training": {
-        "data_through": "2026-12-27",
-        "draws": 4309,
+        "data_through": "2026-12-28",
+        "draws": 4310,
         "registered_on": "2026-12-22",
         "hypotheses": {
           "loto": 78,
@@ -857,13 +857,13 @@
         }
       },
       "validation": {
-        "loto_gain_nats": 10.5371,
-        "loto_z": 2.06564,
-        "de_gain_nats": -0.633162,
-        "de_z": -1.02066,
-        "prospective_draws": 5,
-        "loto_prospective_log10_e": -0.00265582,
-        "de_prospective_log10_e": -0.000193404,
+        "loto_gain_nats": 10.5295,
+        "loto_z": 2.06414,
+        "de_gain_nats": -0.633311,
+        "de_z": -1.0209,
+        "prospective_draws": 6,
+        "loto_prospective_log10_e": -0.00597961,
+        "de_prospective_log10_e": -0.000258302,
         "proven": 0,
         "eligible": {
           "loto": false,
@@ -880,7 +880,7 @@
       "mode": null,
       "role": "Máy dò quy luật Đặc Biệt",
       "artifact": "data/forecast/special_rules/latest.json",
-      "artifact_sha256": "506905c472f2c81b9aa609c86d23276146602bad8281a987505b60140cf56890",
+      "artifact_sha256": "ed49b7894ce8b01a6433c8f06b2a8214e375e00e84a1d4367d113f4258903e28",
       "definition": {
         "version": 1,
         "config": {
@@ -924,15 +924,15 @@
       },
       "fingerprint": "dddbccfb099ed6ad2dcb1e7952297cb05d8431c7c20a75992d8e6b75875e2343",
       "training": {
-        "data_through": "2026-12-27",
-        "draws": 4309,
+        "data_through": "2026-12-28",
+        "draws": 4310,
         "registered_on": "2026-12-25"
       },
       "validation": {
-        "log10_e": -0.0280052,
-        "any_rule": 0.0233274,
-        "prospective_draws": 2,
-        "prospective_log10_e": -0.00126271,
+        "log10_e": -0.0279552,
+        "any_rule": 0.0234398,
+        "prospective_draws": 3,
+        "prospective_log10_e": -0.00121274,
         "eligible": false
       },
       "deployment": "shadow",
@@ -945,7 +945,7 @@
       "mode": "de",
       "role": "Tầng xếp chồng",
       "artifact": "models/meta_de.joblib",
-      "artifact_sha256": "914b50689aa24f5769fbe32fd4ea01c9ad91b3a6ee66f44d56878be3c168effc",
+      "artifact_sha256": "b0585ff8994a9a0aee4d28e2b9fd44b159318d3bf1df20071b3108f2beb79135",
       "definition": {
         "schema_version": 3,
         "minimum_history_days": 100,
@@ -961,23 +961,23 @@
       "training": {
         "status": "trained",
         "component_tier": "four_with_stat",
-        "history_days": 118,
+        "history_days": 119,
         "tier_maturity_days": {
-          "five_component": 84,
-          "four_with_cau": 84,
-          "four_with_stat": 118
+          "five_component": 85,
+          "four_with_cau": 85,
+          "four_with_stat": 119
         },
-        "trained_through_target_date": "2026-12-27"
+        "trained_through_target_date": "2026-12-28"
       },
       "validation": {
         "quality_pass": false,
         "meta_trust": 0.0,
-        "logloss_skill": -0.008822979872,
-        "brier_skill": -0.000753483894,
-        "constant_logloss_skill": -0.008751050724,
-        "constant_brier_skill": -0.000746834375,
-        "validation_logloss": 4.645470263879,
-        "baseline_validation_logloss": 4.604841837039,
+        "logloss_skill": 6.9235468e-05,
+        "brier_skill": 6.478755e-06,
+        "constant_logloss_skill": 0.000126168497,
+        "constant_brier_skill": 1.180124e-05,
+        "validation_logloss": 4.604589158588,
+        "baseline_validation_logloss": 4.604907981546,
         "constant_validation_logloss": 4.605170185988
       },
       "deployment": "gated",
@@ -990,7 +990,7 @@
       "mode": "loto",
       "role": "Tầng xếp chồng",
       "artifact": "models/meta_loto.joblib",
-      "artifact_sha256": "87ead0c1a997dab4de70a3b55146c8a9def08ecf7d06cfb6f1843bbe215d165d",
+      "artifact_sha256": "35ed62f655af4b0886a9d155b873c5064e0d59ae9e715816946c77b34af2e439",
       "definition": {
         "schema_version": 3,
         "minimum_history_days": 100,
@@ -1006,24 +1006,24 @@
       "training": {
         "status": "trained",
         "component_tier": "four_with_stat",
-        "history_days": 120,
+        "history_days": 121,
         "tier_maturity_days": {
-          "five_component": 84,
-          "four_with_cau": 84,
-          "four_with_stat": 120
+          "five_component": 85,
+          "four_with_cau": 85,
+          "four_with_stat": 121
         },
-        "trained_through_target_date": "2026-12-27"
+        "trained_through_target_date": "2026-12-28"
       },
       "validation": {
         "quality_pass": false,
         "meta_trust": 0.0,
-        "logloss_skill": 0.000221619157,
-        "brier_skill": 0.000241349305,
-        "constant_logloss_skill": 0.000168493954,
-        "constant_brier_skill": 0.000183000465,
-        "validation_logloss": 0.549542927181,
-        "baseline_validation_logloss": 0.549664743418,
-        "constant_validation_logloss": 0.549635537445
+        "logloss_skill": 0.000178595374,
+        "brier_skill": 0.00019490057,
+        "constant_logloss_skill": 0.000147297488,
+        "constant_brier_skill": 0.000160572672,
+        "validation_logloss": 0.551009310686,
+        "baseline_validation_logloss": 0.551107735978,
+        "constant_validation_logloss": 0.55109048493
       },
       "deployment": "gated",
       "deployment_reason": "không thắng cả tổ hợp tuyến tính lẫn dự báo hằng số trên lát thẩm định",

@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "calendar_rows": 4309,
+  "calendar_rows": 4310,
   "calendar_start": "2015-01-01",
-  "calendar_end": "2026-12-27",
-  "exact_next_day_pairs": 4295,
+  "calendar_end": "2026-12-28",
+  "exact_next_day_pairs": 4296,
   "skipped_nonconsecutive_boundaries": 13,
-  "generated_at_utc": "2026-12-27T11:40:02Z",
+  "generated_at_utc": "2026-12-28T11:39:53Z",
   "contract": "only exact +1 calendar-day transitions are counted",
   "ranking": "p_value ascending; posterior_rate equals baseline until a cell passes FDR, then shrinks with one kappa per table"
 }

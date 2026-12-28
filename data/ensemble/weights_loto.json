@@ -1,7 +1,7 @@
 {
   "schema_version": 8,
   "mode": "loto",
-  "learned_at_utc": "2026-12-27T11:40:08Z",
+  "learned_at_utc": "2026-12-28T11:39:59Z",
   "window_days": 180,
   "half_life_days": 45,
   "days_used": [
@@ -88,37 +88,38 @@
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
   ],
   "component_availability_required": true,
   "metric": {
-    "logloss": 0.5514100245617084,
-    "brier": 0.18254781749531282
+    "logloss": 0.551645266672239,
+    "brier": 0.18265389571055207
   },
   "promotion": {
     "promoted": false,
     "reason": "biên thắng +0.0000% chưa đạt sàn 0.20%",
     "baseline": "mac_dinh",
-    "train_days": 30,
+    "train_days": 31,
     "validation_days": 20,
-    "train_last_day": "2026-11-03",
-    "validation_first_day": "2026-11-04",
+    "train_last_day": "2026-11-04",
+    "validation_first_day": "2026-11-05",
     "validation_logloss": {
-      "mac_dinh": 0.5446365147722784,
-      "dang_hieu_luc": 0.5446365147722784,
-      "ung_vien": 0.5446365147722784
+      "mac_dinh": 0.5458155456448798,
+      "dang_hieu_luc": 0.5458155456448798,
+      "ung_vien": 0.5458155456448798
     },
     "relative_gain": 0.0,
     "delta_ci95_low": 0.0,
     "delta_ci95_high": 0.0
   },
   "chronological_split": {
-    "weight_days": 50,
+    "weight_days": 51,
     "calibration_days": 34,
     "weight_first_day": "2026-10-05",
-    "weight_last_day": "2026-11-23",
-    "calibration_first_day": "2026-11-24",
-    "calibration_last_day": "2026-12-27",
+    "weight_last_day": "2026-11-24",
+    "calibration_first_day": "2026-11-25",
+    "calibration_last_day": "2026-12-28",
     "disjoint": true
   },
   "weights": {
