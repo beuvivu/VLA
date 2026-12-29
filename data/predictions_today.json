@@ -1,161 +1,161 @@
 {
-  "date": "2026-12-29",
-  "generated_at_local": "2026-12-29T04:42:30+07:00",
-  "generated_at_utc": "2026-12-28T21:42:30Z",
+  "date": "2026-12-30",
+  "generated_at_local": "2026-12-30T02:03:35+07:00",
+  "generated_at_utc": "2026-12-29T19:03:35Z",
   "top_lo_to": [
     {
-      "number": "54",
-      "probability": 0.2389481274261887,
+      "number": "02",
+      "probability": 0.23872047698791105,
       "baseline": 0.23817080988752193,
-      "lift": 0.0007773175386667774,
+      "lift": 0.0005496671003891174,
       "contribution_reasons": {
-        "double_hit": 0.6749,
-        "pattern_memory": 0.1661,
-        "special_set": 0.1591,
+        "double_hit": 0.8825,
+        "special_set": 0.0719,
+        "pattern_memory": -0.0455,
         "geometric": 0.0
       },
-      "gan_days": 5,
-      "gan_flagged": false
-    },
-    {
-      "number": "30",
-      "probability": 0.238913465881057,
-      "baseline": 0.23817080988752193,
-      "lift": 0.0007426559935350685,
-      "contribution_reasons": {
-        "pattern_memory": 0.8127,
-        "special_set": 0.153,
-        "double_hit": -0.0343,
-        "geometric": 0.0
-      },
-      "gan_days": 16,
-      "gan_flagged": true
-    },
-    {
-      "number": "91",
-      "probability": 0.23880974945514627,
-      "baseline": 0.23817080988752193,
-      "lift": 0.0006389395676243415,
-      "contribution_reasons": {
-        "pattern_memory": 0.6188,
-        "double_hit": 0.2604,
-        "special_set": 0.1208,
-        "geometric": 0.0
-      },
-      "gan_days": 4,
+      "gan_days": 0,
       "gan_flagged": false
     },
     {
       "number": "92",
-      "probability": 0.2387361982678369,
+      "probability": 0.23868523189935786,
       "baseline": 0.23817080988752193,
-      "lift": 0.000565388380314974,
+      "lift": 0.0005144220118359355,
       "contribution_reasons": {
-        "double_hit": 0.5741,
-        "pattern_memory": 0.2222,
-        "special_set": -0.2037,
+        "double_hit": 0.4727,
+        "pattern_memory": 0.4046,
+        "special_set": 0.1226,
+        "geometric": 0.0
+      },
+      "gan_days": 10,
+      "gan_flagged": false
+    },
+    {
+      "number": "95",
+      "probability": 0.23865422255297752,
+      "baseline": 0.23817080988752193,
+      "lift": 0.0004834126654555959,
+      "contribution_reasons": {
+        "double_hit": 0.5719,
+        "special_set": 0.3772,
+        "pattern_memory": 0.0509,
+        "geometric": 0.0
+      },
+      "gan_days": 1,
+      "gan_flagged": false
+    },
+    {
+      "number": "99",
+      "probability": 0.23863867585553786,
+      "baseline": 0.23817080988752193,
+      "lift": 0.00046786596801592917,
+      "contribution_reasons": {
+        "double_hit": 0.6479,
+        "special_set": 0.3309,
+        "pattern_memory": -0.0213,
+        "geometric": 0.0
+      },
+      "gan_days": 1,
+      "gan_flagged": false
+    },
+    {
+      "number": "91",
+      "probability": 0.23861300724416806,
+      "baseline": 0.23817080988752193,
+      "lift": 0.0004421973566461346,
+      "contribution_reasons": {
+        "double_hit": 0.8134,
+        "special_set": 0.1093,
+        "pattern_memory": 0.0773,
+        "geometric": 0.0
+      },
+      "gan_days": 0,
+      "gan_flagged": false
+    },
+    {
+      "number": "19",
+      "probability": 0.23860375933784606,
+      "baseline": 0.23817080988752193,
+      "lift": 0.00043294945032412713,
+      "contribution_reasons": {
+        "double_hit": 0.6059,
+        "pattern_memory": -0.2789,
+        "special_set": 0.1152,
+        "geometric": 0.0
+      },
+      "gan_days": 0,
+      "gan_flagged": false
+    },
+    {
+      "number": "81",
+      "probability": 0.2385846553564501,
+      "baseline": 0.23817080988752193,
+      "lift": 0.0004138454689281701,
+      "contribution_reasons": {
+        "double_hit": 0.6966,
+        "special_set": 0.1928,
+        "pattern_memory": -0.1106,
+        "geometric": 0.0
+      },
+      "gan_days": 0,
+      "gan_flagged": false
+    },
+    {
+      "number": "05",
+      "probability": 0.23858216580446825,
+      "baseline": 0.23817080988752193,
+      "lift": 0.00041135591694632656,
+      "contribution_reasons": {
+        "double_hit": 0.4847,
+        "special_set": 0.3635,
+        "pattern_memory": 0.1517,
         "geometric": 0.0
       },
       "gan_days": 9,
       "gan_flagged": false
     },
     {
-      "number": "94",
-      "probability": 0.23869988530798428,
+      "number": "36",
+      "probability": 0.23857771677927592,
       "baseline": 0.23817080988752193,
-      "lift": 0.0005290754204623493,
+      "lift": 0.00040690689175398864,
       "contribution_reasons": {
-        "pattern_memory": 0.4101,
-        "special_set": 0.3633,
-        "double_hit": 0.2266,
-        "geometric": 0.0
-      },
-      "gan_days": 0,
-      "gan_flagged": false
-    },
-    {
-      "number": "26",
-      "probability": 0.23867582634657683,
-      "baseline": 0.23817080988752193,
-      "lift": 0.0005050164590549022,
-      "contribution_reasons": {
-        "double_hit": 0.658,
-        "special_set": -0.3047,
-        "pattern_memory": 0.0373,
-        "geometric": 0.0
+        "double_hit": 0.3852,
+        "special_set": -0.3109,
+        "pattern_memory": 0.2763,
+        "geometric": -0.0275
       },
       "gan_days": 3,
       "gan_flagged": false
     },
     {
-      "number": "84",
-      "probability": 0.2386336410436437,
+      "number": "13",
+      "probability": 0.2385730405957453,
       "baseline": 0.23817080988752193,
-      "lift": 0.00046283115612177905,
+      "lift": 0.00040223070822337226,
       "contribution_reasons": {
-        "double_hit": 0.4271,
-        "special_set": 0.3369,
-        "pattern_memory": 0.236,
+        "double_hit": 0.4517,
+        "pattern_memory": 0.3823,
+        "special_set": 0.166,
         "geometric": 0.0
       },
-      "gan_days": 8,
-      "gan_flagged": false
-    },
-    {
-      "number": "00",
-      "probability": 0.23862267503295326,
-      "baseline": 0.23817080988752193,
-      "lift": 0.0004518651454313294,
-      "contribution_reasons": {
-        "double_hit": 0.5733,
-        "special_set": 0.3634,
-        "pattern_memory": -0.0633,
-        "geometric": 0.0
-      },
-      "gan_days": 0,
-      "gan_flagged": false
-    },
-    {
-      "number": "89",
-      "probability": 0.23861832580692938,
-      "baseline": 0.23817080988752193,
-      "lift": 0.0004475159194074485,
-      "contribution_reasons": {
-        "pattern_memory": 0.4802,
-        "special_set": 0.3667,
-        "double_hit": 0.1531,
-        "geometric": 0.0
-      },
-      "gan_days": 11,
-      "gan_flagged": false
-    },
-    {
-      "number": "93",
-      "probability": 0.23858694538967287,
-      "baseline": 0.23817080988752193,
-      "lift": 0.00041613550215094386,
-      "contribution_reasons": {
-        "double_hit": 0.5676,
-        "special_set": 0.3474,
-        "pattern_memory": -0.085,
-        "geometric": 0.0
-      },
-      "gan_days": 0,
+      "gan_days": 4,
       "gan_flagged": false
     }
   ],
   "top_dac_biet": {
     "top_numbers": [
-      "30",
+      "45",
       "28",
-      "02",
+      "05",
+      "46",
+      "49",
+      "13",
       "84",
-      "40",
-      "61",
-      "21",
-      "86",
-      "01",
-      "47"
+      "72",
+      "02",
+      "38"
     ],
     "cham": [
       0,
@@ -163,9 +163,11 @@
       2,
       3,
       4,
+      5,
       6,
       7,
-      8
+      8,
+      9
     ],
     "tong": [
       0,
@@ -173,111 +175,112 @@
       2,
       3,
       4,
-      7
+      5,
+      9
     ],
     "dan_36": [
-      "68",
-      "86",
-      "26",
-      "62",
-      "16",
       "36",
       "56",
-      "61",
       "63",
       "65",
+      "68",
+      "86",
+      "16",
+      "61",
       "67",
       "76",
-      "06",
+      "26",
       "46",
-      "60",
+      "62",
       "64",
+      "06",
+      "60",
       "66",
       "69",
       "96",
       "13",
-      "22",
-      "31",
-      "12",
-      "21",
+      "18",
       "25",
       "27",
+      "31",
+      "45",
       "52",
+      "54",
+      "58",
       "59",
       "72",
-      "77",
+      "81",
+      "85",
       "95",
       "04",
-      "18",
-      "23",
-      "28",
-      "29"
+      "12",
+      "15"
     ],
     "dan_64": [
-      "68",
-      "86",
-      "26",
-      "62",
-      "16",
       "36",
       "56",
-      "61",
       "63",
       "65",
+      "68",
+      "86",
+      "16",
+      "61",
       "67",
       "76",
-      "06",
+      "26",
       "46",
-      "60",
+      "62",
       "64",
+      "06",
+      "60",
       "66",
       "69",
       "96",
       "13",
-      "22",
-      "31",
-      "12",
-      "21",
+      "18",
       "25",
       "27",
+      "31",
+      "45",
       "52",
+      "54",
+      "58",
       "59",
       "72",
-      "77",
+      "81",
+      "85",
       "95",
       "04",
-      "18",
-      "23",
-      "28",
-      "29",
-      "32",
-      "38",
-      "40",
-      "58",
-      "81",
-      "82",
-      "83",
-      "85",
-      "92",
-      "01",
-      "02",
-      "03",
-      "07",
-      "10",
+      "12",
       "15",
-      "17",
-      "20",
-      "24",
-      "30",
+      "21",
+      "22",
       "34",
       "35",
-      "37",
-      "42",
+      "38",
+      "40",
       "43",
-      "45",
       "47",
       "51",
-      "53"
+      "53",
+      "57",
+      "74",
+      "75",
+      "77",
+      "83",
+      "01",
+      "03",
+      "05",
+      "07",
+      "09",
+      "10",
+      "14",
+      "17",
+      "23",
+      "24",
+      "28",
+      "29",
+      "30"
     ],
     "baseline": 0.01
   },
@@ -323,6 +326,6 @@
   },
   "gan_flagged": [
     "12",
-    "30"
+    "28"
   ]
 }
