@@ -1,6 +1,6 @@
 {
  "alpha": 0.01,
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "config": {
   "alpha": 0.01,
   "discover_from": 730,
@@ -361,7 +361,7 @@
      "2026-11-20",
      "2026-12-04",
      "2026-12-18",
-     "2026-12-28"
+     "2026-12-29"
     ],
     "gain": [
      -0.106,
@@ -620,7 +620,7 @@
      -0.638,
      -0.644,
      -0.638,
-     -0.633
+     -0.634
     ],
     "margin": [
      0.2676,
@@ -879,7 +879,7 @@
      0.0969,
      0.0969,
      0.0968,
-     0.0966
+     0.0967
     ],
     "settled": [
      0,
@@ -1400,7 +1400,7 @@
      0.729
     ]
    },
-   "draws": 4310,
+   "draws": 4311,
    "experience": {
     "candidates": 488,
     "cohorts": [
@@ -1496,29 +1496,29 @@
      },
      {
       "count": 20,
-      "effect_after": 0.0133626,
+      "effect_after": 0.0119912,
       "effect_before": 0.077482,
       "from": "2026-03-08",
-      "same_side": 9,
-      "to": "2026-12-28",
-      "z_after": 0.0218151,
+      "same_side": 8,
+      "to": "2026-12-29",
+      "z_after": 0.0103181,
       "z_before": 2.58522
      }
     ],
-    "error_after": 0.0679897,
-    "kept": 0.0121815,
-    "mean_after": 0.0369992
+    "error_after": 0.0680279,
+    "kept": 0.0114452,
+    "mean_after": 0.0358495
    },
    "found": [
     {
-     "draws_after": 3580,
+     "draws_after": 3581,
      "effect": 0.141807,
-     "effect_after": 0.00882385,
+     "effect_after": 0.0087736,
      "id": "ts30*ngay_thang",
      "order": 1,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0511496,
+      "draws": 7,
+      "log10_e": -0.0621051,
       "log10_peak": 0.0,
       "log10_threshold": 3.08506
      },
@@ -1526,17 +1526,17 @@
      "status": "khong-giu",
      "text": "«số về LOTO nhiều trong 30 kỳ» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": 2.70922,
-     "z_after": 0.527958
+     "z_after": 0.525025
     },
     {
-     "draws_after": 3579,
+     "draws_after": 3580,
      "effect": -0.13316,
-     "effect_after": -0.0063059,
+     "effect_after": -0.00626402,
      "id": "db_gan*cham_tong_db",
      "order": 2,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0352335,
+      "draws": 7,
+      "log10_e": -0.046443,
       "log10_peak": 0.0101487,
       "log10_threshold": 3.66119
      },
@@ -1544,17 +1544,17 @@
      "status": "khong-giu",
      "text": "«số lâu chưa về Đặc Biệt» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
      "z": -2.5475,
-     "z_after": 0.377249
+     "z_after": 0.374796
     },
     {
-     "draws_after": 3576,
+     "draws_after": 3577,
      "effect": 0.136207,
-     "effect_after": 0.0344952,
+     "effect_after": 0.0342578,
      "id": "db_dau30*ts30",
      "order": 3,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0413563,
+      "draws": 7,
+      "log10_e": -0.0324973,
       "log10_peak": 0.0,
       "log10_threshold": 3.98815
      },
@@ -1562,35 +1562,35 @@
      "status": "con-dau-hieu",
      "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»",
      "z": 2.61646,
-     "z_after": 2.0628
+     "z_after": 2.04889
     },
     {
-     "draws_after": 3575,
+     "draws_after": 3576,
      "effect": -0.132957,
-     "effect_after": -0.000175451,
+     "effect_after": -0.00049472,
      "id": "db_tong30*ts30",
      "order": 4,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00378457,
-      "log10_peak": 0.0076669,
+      "draws": 7,
+      "log10_e": 0.0411875,
+      "log10_peak": 0.0411875,
       "log10_threshold": 4.2147
      },
      "registered_at": "2017-01-12",
      "status": "khong-giu",
      "text": "«tổng về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»",
      "z": -2.55749,
-     "z_after": 0.0104905
+     "z_after": 0.0295841
     },
     {
-     "draws_after": 3543,
+     "draws_after": 3544,
      "effect": 0.126457,
-     "effect_after": -0.00931079,
+     "effect_after": -0.0092078,
      "id": "db_dau30*cham_bong_db",
      "order": 5,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0406818,
+      "draws": 7,
+      "log10_e": -0.0413028,
       "log10_peak": 0.0113866,
       "log10_threshold": 4.38709
      },
@@ -1598,17 +1598,17 @@
      "status": "khong-giu",
      "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số chạm bóng của Đặc Biệt kỳ trước»",
      "z": 2.53546,
-     "z_after": -0.554207
+     "z_after": -0.548154
     },
     {
-     "draws_after": 3536,
+     "draws_after": 3537,
      "effect": 0.124427,
-     "effect_after": -0.00884788,
+     "effect_after": -0.00879147,
      "id": "db_ts30*roi",
      "order": 6,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0435575,
+      "draws": 7,
+      "log10_e": -0.0489333,
       "log10_peak": 0.0402034,
       "log10_threshold": 4.52572
      },
@@ -1616,17 +1616,17 @@
      "status": "khong-giu",
      "text": "«số về Đặc Biệt trong 30 kỳ» gặp «số vừa về LOTO kỳ trước»",
      "z": 2.51637,
-     "z_after": -0.526133
+     "z_after": -0.522852
     },
     {
-     "draws_after": 3522,
+     "draws_after": 3523,
      "effect": -0.125912,
-     "effect_after": 0.00890513,
+     "effect_after": 0.00888685,
      "id": "db_gan_dau*ngay_thang",
      "order": 7,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0645443,
+      "draws": 7,
+      "log10_e": -0.0729685,
       "log10_peak": 0.0,
       "log10_threshold": 4.64136
      },
@@ -1634,17 +1634,17 @@
      "status": "khong-giu",
      "text": "«đầu lâu chưa về Đặc Biệt» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": -2.58963,
-     "z_after": -0.528488
+     "z_after": -0.527478
     },
     {
-     "draws_after": 3521,
+     "draws_after": 3522,
      "effect": 0.121815,
-     "effect_after": 0.0455215,
+     "effect_after": 0.045379,
      "id": "cung_dau_db*ts30",
      "order": 8,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0464475,
+      "draws": 7,
+      "log10_e": -0.046688,
       "log10_peak": 0.0218568,
       "log10_threshold": 4.74037
      },
@@ -1652,17 +1652,17 @@
      "status": "con-dau-hieu",
      "text": "«số cùng đầu với Đặc Biệt kỳ trước» gặp «số về LOTO nhiều trong 30 kỳ»",
      "z": 2.50833,
-     "z_after": 2.70115
+     "z_after": 2.69308
     },
     {
-     "draws_after": 3519,
+     "draws_after": 3520,
      "effect": -0.121968,
-     "effect_after": -0.0364154,
+     "effect_after": -0.0364074,
      "id": "db_gan_dau*ts30",
      "order": 9,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0471042,
+      "draws": 7,
+      "log10_e": -0.0542336,
       "log10_peak": 0.0119431,
       "log10_threshold": 4.82681
      },
@@ -1670,17 +1670,17 @@
      "status": "con-dau-hieu",
      "text": "«đầu lâu chưa về Đặc Biệt» gặp «số về LOTO nhiều trong 30 kỳ»",
      "z": -2.5174,
-     "z_after": 2.1602
+     "z_after": 2.16004
     },
     {
-     "draws_after": 3377,
+     "draws_after": 3378,
      "effect": 0.108401,
-     "effect_after": 0.0037153,
+     "effect_after": 0.00355707,
      "id": "db_ts100*ngay_thang",
      "order": 10,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0576901,
+      "draws": 7,
+      "log10_e": -0.0589958,
       "log10_peak": 0.0,
       "log10_threshold": 4.90343
      },
@@ -1688,17 +1688,17 @@
      "status": "khong-giu",
      "text": "«số về Đặc Biệt trong 100 kỳ» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": 2.5835,
-     "z_after": 0.215904
+     "z_after": 0.206739
     },
     {
-     "draws_after": 3349,
+     "draws_after": 3350,
      "effect": -0.102477,
-     "effect_after": 0.00526989,
+     "effect_after": 0.00528238,
      "id": "db_gan*ngay_thang",
      "order": 11,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0625547,
+      "draws": 7,
+      "log10_e": -0.0717175,
       "log10_peak": 0.00190858,
       "log10_threshold": 4.97218
      },
@@ -1706,35 +1706,35 @@
      "status": "khong-giu",
      "text": "«số lâu chưa về Đặc Biệt» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": -2.50177,
-     "z_after": -0.304971
+     "z_after": -0.30574
     },
     {
-     "draws_after": 3304,
+     "draws_after": 3305,
      "effect": -0.0994931,
-     "effect_after": 0.00355583,
+     "effect_after": 0.00285116,
      "id": "cham_bong_db*db_cung_thu",
      "order": 12,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0406211,
-      "log10_peak": 0.0,
+      "draws": 7,
+      "log10_e": 0.0292431,
+      "log10_peak": 0.0292431,
       "log10_threshold": 5.03448
      },
      "registered_at": "2017-10-14",
      "status": "khong-giu",
      "text": "«số chạm bóng của Đặc Biệt kỳ trước» gặp «số từng về Đặc Biệt đúng thứ của kỳ tới»",
      "z": -2.51896,
-     "z_after": -0.204391
+     "z_after": -0.163911
     },
     {
-     "draws_after": 3303,
+     "draws_after": 3304,
      "effect": 0.0989391,
-     "effect_after": -0.0199564,
+     "effect_after": -0.0197602,
      "id": "db_gan*db_ts30",
      "order": 13,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0250857,
+      "draws": 7,
+      "log10_e": -0.0499149,
       "log10_peak": 0.0673706,
       "log10_threshold": 5.09141
      },
@@ -1742,17 +1742,17 @@
      "status": "khong-giu",
      "text": "«số lâu chưa về Đặc Biệt» gặp «số về Đặc Biệt trong 30 kỳ»",
      "z": 2.50689,
-     "z_after": -1.14693
+     "z_after": -1.13582
     },
     {
-     "draws_after": 3265,
+     "draws_after": 3266,
      "effect": 0.0980115,
-     "effect_after": -0.0212267,
+     "effect_after": -0.021366,
      "id": "db_gan_duoi*db_ts30",
      "order": 14,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.00789499,
+      "draws": 7,
+      "log10_e": 0.0154141,
       "log10_peak": 0.26997,
       "log10_threshold": 5.14379
      },
@@ -1760,16 +1760,16 @@
      "status": "khong-giu",
      "text": "«đuôi lâu chưa về Đặc Biệt» gặp «số về Đặc Biệt trong 30 kỳ»",
      "z": 2.55583,
-     "z_after": -1.21289
+     "z_after": -1.22105
     },
     {
-     "draws_after": 3257,
+     "draws_after": 3258,
      "effect": 0.270048,
      "effect_after": -0.0141895,
      "id": "ngay_thang@3",
      "order": 15,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.0100179,
       "log10_peak": 0.0,
       "log10_threshold": 5.19227
@@ -1781,14 +1781,14 @@
      "z_after": -0.305652
     },
     {
-     "draws_after": 3252,
+     "draws_after": 3253,
      "effect": 0.260995,
-     "effect_after": 0.113406,
+     "effect_after": 0.11192,
      "id": "roi@1",
      "order": 16,
      "prospective": {
-      "draws": 6,
-      "log10_e": -9.64327e-17,
+      "draws": 7,
+      "log10_e": -0.00579237,
       "log10_peak": 0.0,
       "log10_threshold": 5.23739
      },
@@ -1796,16 +1796,16 @@
      "status": "con-dau-hieu",
      "text": "«số vừa về LOTO kỳ trước» riêng Thứ Ba",
      "z": 2.60995,
-     "z_after": 2.44283
+     "z_after": 2.41343
     },
     {
-     "draws_after": 3251,
+     "draws_after": 3252,
      "effect": -0.271134,
      "effect_after": 0.00598028,
      "id": "db_all@2",
      "order": 17,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00808911,
       "log10_peak": 0.0,
       "log10_threshold": 5.27956
@@ -1817,13 +1817,13 @@
      "z_after": -0.128819
     },
     {
-     "draws_after": 3242,
+     "draws_after": 3243,
      "effect": 0.253387,
      "effect_after": -0.074292,
      "id": "cau_db@4",
      "order": 18,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00907459,
       "log10_peak": 0.0,
       "log10_threshold": 5.31914
@@ -1835,13 +1835,13 @@
      "z_after": -1.59857
     },
     {
-     "draws_after": 3235,
+     "draws_after": 3236,
      "effect": 0.260888,
      "effect_after": 0.0268055,
      "id": "ngay_thang@4",
      "order": 19,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.0100179,
       "log10_peak": 0.0,
       "log10_threshold": 5.35642
@@ -1853,13 +1853,13 @@
      "z_after": 0.576162
     },
     {
-     "draws_after": 3227,
+     "draws_after": 3228,
      "effect": 0.249191,
      "effect_after": 0.00650759,
      "id": "cung_duoi_db@5",
      "order": 20,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.067203,
       "log10_peak": 0.067203,
       "log10_threshold": 5.39164
@@ -1871,13 +1871,13 @@
      "z_after": 0.139724
     },
     {
-     "draws_after": 3184,
+     "draws_after": 3185,
      "effect": -0.240741,
      "effect_after": 0.040293,
      "id": "cung_dau_db@6",
      "order": 21,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00815174,
       "log10_peak": 0.0,
       "log10_threshold": 5.42501
@@ -1889,13 +1889,13 @@
      "z_after": -0.85948
     },
     {
-     "draws_after": 3154,
+     "draws_after": 3155,
      "effect": -0.241124,
      "effect_after": -0.00403219,
      "id": "db_gan_duoi@5",
      "order": 22,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.0351629,
       "log10_peak": 0.0351629,
       "log10_threshold": 5.45672
@@ -1907,14 +1907,14 @@
      "z_after": 0.0856306
     },
     {
-     "draws_after": 3050,
+     "draws_after": 3051,
      "effect": 0.086934,
-     "effect_after": -0.00505321,
+     "effect_after": -0.00498748,
      "id": "db_ts30*cham_tong_db",
      "order": 23,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0174838,
+      "draws": 7,
+      "log10_e": -0.0226004,
       "log10_peak": 0.0176342,
       "log10_threshold": 5.48691
      },
@@ -1922,17 +1922,17 @@
      "status": "khong-giu",
      "text": "«số về Đặc Biệt trong 30 kỳ» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
      "z": 2.60077,
-     "z_after": -0.279073
+     "z_after": -0.275488
     },
     {
-     "draws_after": 2955,
+     "draws_after": 2956,
      "effect": -0.212816,
-     "effect_after": -0.126873,
+     "effect_after": -0.124529,
      "id": "gan@1",
      "order": 24,
      "prospective": {
-      "draws": 6,
-      "log10_e": -9.64327e-17,
+      "draws": 7,
+      "log10_e": -0.00246664,
       "log10_peak": 0.0,
       "log10_threshold": 5.51573
      },
@@ -1940,34 +1940,34 @@
      "status": "con-dau-hieu",
      "text": "«số vắng LOTO lâu» riêng Thứ Ba",
      "z": -2.54491,
-     "z_after": 2.60321
+     "z_after": 2.55815
     },
     {
-     "draws_after": 2932,
+     "draws_after": 2933,
      "effect": 0.0796154,
-     "effect_after": 0.0176671,
+     "effect_after": 0.0186508,
      "id": "db_ts365*gan",
      "order": 25,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00545108,
-      "log10_peak": 0.0306486,
+      "draws": 7,
+      "log10_e": 0.148465,
+      "log10_peak": 0.148465,
       "log10_threshold": 5.54328
      },
      "registered_at": "2018-10-25",
      "status": "khong-giu",
      "text": "«số về Đặc Biệt nhiều trong 365 kỳ» gặp «số vắng LOTO lâu»",
      "z": 2.53397,
-     "z_after": 0.956637
+     "z_after": 1.01008
     },
     {
-     "draws_after": 2896,
+     "draws_after": 2897,
      "effect": 0.212422,
      "effect_after": 0.137551,
      "id": "cham_tong_db@4",
      "order": 26,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.0275648,
       "log10_peak": 0.0275648,
       "log10_threshold": 5.56968
@@ -1979,13 +1979,13 @@
      "z_after": 2.79875
     },
     {
-     "draws_after": 2827,
+     "draws_after": 2828,
      "effect": -0.200329,
      "effect_after": 0.00474525,
      "id": "cau_db@0",
      "order": 27,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00689675,
       "log10_peak": 0.0,
       "log10_threshold": 5.595
@@ -1997,13 +1997,13 @@
      "z_after": -0.0952602
     },
     {
-     "draws_after": 2674,
+     "draws_after": 2675,
      "effect": -0.188604,
      "effect_after": 0.0619574,
      "id": "cham_db@6",
      "order": 28,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.00660299,
       "log10_peak": 0.00660299,
       "log10_threshold": 5.61934
@@ -2015,13 +2015,13 @@
      "z_after": -1.21095
     },
     {
-     "draws_after": 2615,
+     "draws_after": 2616,
      "effect": 0.181481,
      "effect_after": 0.0778517,
      "id": "db_cung_thu@2",
      "order": 29,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00342758,
       "log10_peak": 0.0,
       "log10_threshold": 5.64277
@@ -2033,13 +2033,13 @@
      "z_after": 1.50357
     },
     {
-     "draws_after": 2592,
+     "draws_after": 2593,
      "effect": 0.18372,
      "effect_after": 0.015796,
      "id": "db_ts30@4",
      "order": 30,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.00756828,
       "log10_peak": 0.00756828,
       "log10_threshold": 5.66534
@@ -2051,13 +2051,13 @@
      "z_after": 0.303842
     },
     {
-     "draws_after": 2564,
+     "draws_after": 2565,
      "effect": 0.180914,
      "effect_after": -0.0612226,
      "id": "db_ts100@4",
      "order": 31,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.0090539,
       "log10_peak": 0.0,
       "log10_threshold": 5.68712
@@ -2069,13 +2069,13 @@
      "z_after": -1.17126
     },
     {
-     "draws_after": 2338,
+     "draws_after": 2339,
      "effect": -0.165401,
      "effect_after": 0.00482491,
      "id": "db_gan@4",
      "order": 32,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00263224,
       "log10_peak": 0.0,
       "log10_threshold": 5.70816
@@ -2087,14 +2087,14 @@
      "z_after": -0.0881784
     },
     {
-     "draws_after": 2291,
+     "draws_after": 2292,
      "effect": -0.0619798,
-     "effect_after": -0.00703664,
+     "effect_after": -0.00785194,
      "id": "db_ts365*roi",
      "order": 33,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.00374616,
+      "draws": 7,
+      "log10_e": -0.0531675,
       "log10_peak": 0.0666349,
       "log10_threshold": 5.72851
      },
@@ -2102,16 +2102,16 @@
      "status": "khong-giu",
      "text": "«số về Đặc Biệt nhiều trong 365 kỳ» gặp «số vừa về LOTO kỳ trước»",
      "z": -2.52068,
-     "z_after": 0.336805
+     "z_after": 0.37591
     },
     {
-     "draws_after": 2261,
+     "draws_after": 2262,
      "effect": 0.164653,
      "effect_after": 0.0552543,
      "id": "cham_db@4",
      "order": 34,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.00660299,
       "log10_peak": 0.00660299,
       "log10_threshold": 5.74821
@@ -2123,13 +2123,13 @@
      "z_after": 0.993041
     },
     {
-     "draws_after": 2026,
+     "draws_after": 2027,
      "effect": 0.153285,
      "effect_after": -0.0114943,
      "id": "cung_dau_db@5",
      "order": 35,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00815174,
       "log10_peak": 0.0,
       "log10_threshold": 5.7673
@@ -2141,14 +2141,14 @@
      "z_after": -0.19574
     },
     {
-     "draws_after": 1928,
+     "draws_after": 1929,
      "effect": -0.0558554,
-     "effect_after": -0.0171983,
+     "effect_after": -0.0173558,
      "id": "cung_duoi_db*gan",
      "order": 36,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0255912,
+      "draws": 7,
+      "log10_e": 0.00205782,
       "log10_peak": 0.105031,
       "log10_threshold": 5.78582
      },
@@ -2156,17 +2156,17 @@
      "status": "dang-kiem",
      "text": "«số cùng đuôi với Đặc Biệt kỳ trước» gặp «số vắng LOTO lâu»",
      "z": -2.50852,
-     "z_after": 0.75516
+     "z_after": 0.762272
     },
     {
-     "draws_after": 1613,
+     "draws_after": 1614,
      "effect": 0.0519039,
-     "effect_after": -0.00557686,
+     "effect_after": -0.00646905,
      "id": "db_gan_duoi*db_tong30",
      "order": 37,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0389013,
+      "draws": 7,
+      "log10_e": -0.0591152,
       "log10_peak": 0.176281,
       "log10_threshold": 5.80379
      },
@@ -2174,16 +2174,16 @@
      "status": "khong-giu",
      "text": "«đuôi lâu chưa về Đặc Biệt» gặp «tổng về Đặc Biệt nhiều trong 30 kỳ»",
      "z": 2.50648,
-     "z_after": -0.223979
+     "z_after": -0.259892
     },
     {
-     "draws_after": 1550,
+     "draws_after": 1551,
      "effect": -0.138422,
      "effect_after": 0.0589206,
      "id": "duoi30@2",
      "order": 38,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00860721,
       "log10_peak": 0.0,
       "log10_threshold": 5.82125
@@ -2195,32 +2195,32 @@
      "z_after": -0.875918
     },
     {
-     "draws_after": 1273,
+     "draws_after": 1274,
      "effect": -0.0484231,
-     "effect_after": -0.0291786,
+     "effect_after": -0.025762,
      "id": "db_gan_duoi*db_cung_thu",
      "order": 39,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.109645,
-      "log10_peak": 0.109645,
+      "draws": 7,
+      "log10_e": 0.515204,
+      "log10_peak": 0.515204,
       "log10_threshold": 5.83823
      },
      "registered_at": "2023-06-22",
      "status": "dang-kiem",
      "text": "«đuôi lâu chưa về Đặc Biệt» gặp «số từng về Đặc Biệt đúng thứ của kỳ tới»",
      "z": -2.50306,
-     "z_after": 1.04107
+     "z_after": 0.919526
     },
     {
-     "draws_after": 1128,
+     "draws_after": 1129,
      "effect": -0.0471875,
-     "effect_after": -0.0260642,
+     "effect_after": -0.0266734,
      "id": "db_dau30*gan",
      "order": 40,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0480014,
+      "draws": 7,
+      "log10_e": -0.0469684,
       "log10_peak": 0.00114997,
       "log10_threshold": 5.85475
      },
@@ -2228,16 +2228,16 @@
      "status": "dang-kiem",
      "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số vắng LOTO lâu»",
      "z": -2.5045,
-     "z_after": 0.875383
+     "z_after": 0.896241
     },
     {
-     "draws_after": 1042,
+     "draws_after": 1043,
      "effect": -0.122633,
      "effect_after": 0.0279383,
      "id": "cau_db@3",
      "order": 41,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00449152,
       "log10_peak": 0.0,
       "log10_threshold": 5.87083
@@ -2249,13 +2249,13 @@
      "z_after": -0.339884
     },
     {
-     "draws_after": 256,
+     "draws_after": 257,
      "effect": 0.109494,
      "effect_after": 0.152944,
      "id": "cham_tong_db@3",
      "order": 42,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00672725,
       "log10_peak": 0.0,
       "log10_threshold": 5.8865
@@ -2269,746 +2269,746 @@
    ],
    "ideas": [
     {
-     "effect": -0.0115173,
+     "effect": -0.0115554,
      "group": "Khoảng vắng",
-     "high": 0.0414765,
+     "high": 0.0414244,
      "key": "db_gan",
-     "log10_e": -0.974481,
-     "low": -0.0636463,
+     "log10_e": -0.973094,
+     "low": -0.0636701,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00518514,
+      "draws": 7,
+      "log10_e": -0.00865503,
       "log10_peak": 0.0984404,
       "log10_threshold": 4.20952
      },
-     "rate": 0.098396,
-     "rate_high": 0.105886,
-     "rate_low": 0.0913041,
-     "reach": 0.0869586,
+     "rate": 0.0983907,
+     "rate_high": 0.105879,
+     "rate_low": 0.0913008,
+     "reach": 0.0869924,
      "settled": false,
      "status": "chua-du",
      "subject": "số lâu chưa về Đặc Biệt",
-     "z": -0.723393
+     "z": -0.725876
     },
     {
-     "effect": -0.0101474,
+     "effect": -0.0101575,
      "group": "Khoảng vắng",
-     "high": 0.0430048,
+     "high": 0.0429868,
      "key": "db_gan_dau",
-     "log10_e": -1.02215,
-     "low": -0.0629149,
+     "log10_e": -1.02186,
+     "low": -0.0629172,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0176165,
+      "draws": 7,
+      "log10_e": -0.0271369,
       "log10_peak": 0.0229633,
       "log10_threshold": 4.20952
      },
-     "rate": 0.0985362,
-     "rate_high": 0.106333,
-     "rate_low": 0.0911165,
-     "reach": 0.0888355,
+     "rate": 0.0985347,
+     "rate_high": 0.106331,
+     "rate_low": 0.0911159,
+     "reach": 0.0888414,
      "settled": false,
      "status": "chua-du",
      "subject": "đầu lâu chưa về Đặc Biệt",
-     "z": -0.637347
+     "z": -0.638065
     },
     {
-     "effect": 0.0139582,
+     "effect": 0.0142612,
      "group": "Khoảng vắng",
-     "high": 0.0665632,
+     "high": 0.0668044,
      "key": "db_gan_duoi",
-     "log10_e": -0.869691,
-     "low": -0.0382131,
+     "log10_e": -0.856972,
+     "low": -0.0378455,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.212407,
+      "draws": 7,
+      "log10_e": 0.10181,
       "log10_peak": 0.212407,
       "log10_threshold": 4.20952
      },
-     "rate": 0.102041,
-     "rate_high": 0.109931,
-     "rate_low": 0.0945302,
-     "reach": 0.0993141,
+     "rate": 0.102085,
+     "rate_high": 0.109968,
+     "rate_low": 0.0945822,
+     "reach": 0.0996785,
      "settled": false,
      "status": "chua-du",
      "subject": "đuôi lâu chưa về Đặc Biệt",
-     "z": 0.876703
+     "z": 0.895845
     },
     {
-     "effect": 0.0170977,
+     "effect": 0.0169123,
      "group": "Khoảng vắng",
-     "high": 0.0691411,
+     "high": 0.0689805,
      "key": "db_gan_tong",
-     "log10_e": -0.732612,
-     "low": -0.0344899,
+     "log10_e": -0.740991,
+     "low": -0.0347023,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0434937,
+      "draws": 7,
+      "log10_e": -0.055591,
       "log10_peak": 0.0252021,
       "log10_threshold": 4.20952
      },
-     "rate": 0.102516,
-     "rate_high": 0.110384,
-     "rate_low": 0.0950302,
-     "reach": 0.103841,
+     "rate": 0.102489,
+     "rate_high": 0.110359,
+     "rate_low": 0.0950002,
+     "reach": 0.103589,
      "settled": false,
      "status": "chua-du",
      "subject": "tổng lâu chưa về Đặc Biệt",
-     "z": 1.0739
+     "z": 1.06239
     },
     {
-     "effect": 0.00800511,
+     "effect": 0.0078619,
      "group": "Nóng – lạnh",
-     "high": 0.0603288,
+     "high": 0.0602124,
      "key": "db_ts30",
-     "log10_e": -1.09831,
-     "low": -0.0460257,
+     "log10_e": -1.10264,
+     "low": -0.0461935,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0132201,
+      "draws": 7,
+      "log10_e": -0.0375394,
       "log10_peak": 0.0181696,
       "log10_threshold": 4.20952
      },
-     "rate": 0.101628,
-     "rate_high": 0.112923,
-     "rate_low": 0.0911298,
-     "reach": 0.129233,
+     "rate": 0.101598,
+     "rate_high": 0.112897,
+     "rate_low": 0.0910989,
+     "reach": 0.128969,
      "settled": false,
      "status": "chua-du",
      "subject": "số về Đặc Biệt trong 30 kỳ",
-     "z": 0.502795
+     "z": 0.493863
     },
     {
-     "effect": 0.0108639,
+     "effect": 0.0114351,
      "group": "Nóng – lạnh",
-     "high": 0.0630748,
+     "high": 0.0635098,
      "key": "db_ts100",
-     "log10_e": -0.999257,
-     "low": -0.042298,
+     "log10_e": -0.978143,
+     "low": -0.0415978,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0488894,
+      "draws": 7,
+      "log10_e": -0.0234557,
       "log10_peak": 0.0337064,
       "log10_threshold": 4.20952
      },
-     "rate": 0.102213,
-     "rate_high": 0.113442,
-     "rate_low": 0.0917743,
-     "reach": 0.134418,
+     "rate": 0.10233,
+     "rate_high": 0.113539,
+     "rate_low": 0.0919058,
+     "reach": 0.13539,
      "settled": false,
      "status": "chua-du",
      "subject": "số về Đặc Biệt trong 100 kỳ",
-     "z": 0.682355
+     "z": 0.718318
     },
     {
-     "effect": -0.000638618,
+     "effect": 0.000142362,
      "group": "Nóng – lạnh",
-     "high": 0.053416,
+     "high": 0.0541899,
      "key": "db_ts365",
-     "log10_e": -1.22263,
-     "low": -0.0551659,
+     "log10_e": -1.22388,
+     "low": -0.0543776,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0429679,
-      "log10_peak": 0.014137,
+      "draws": 7,
+      "log10_e": 0.0555327,
+      "log10_peak": 0.0555327,
       "log10_threshold": 4.20952
      },
-     "rate": 0.0998779,
-     "rate_high": 0.110645,
-     "rate_low": 0.0898837,
-     "reach": 0.106455,
+     "rate": 0.100027,
+     "rate_high": 0.110806,
+     "rate_low": 0.0900219,
+     "reach": 0.108064,
      "settled": false,
      "status": "chua-du",
      "subject": "số về Đặc Biệt nhiều trong 365 kỳ",
-     "z": -0.0401111
+     "z": 0.0089428
     },
     {
-     "effect": -0.0195458,
+     "effect": -0.0192537,
      "group": "Nóng – lạnh",
-     "high": 0.0316941,
+     "high": 0.0320268,
      "key": "db_all",
-     "log10_e": -0.621489,
-     "low": -0.0708799,
+     "log10_e": -0.635275,
+     "low": -0.0706276,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0936048,
-      "log10_peak": 0.0936048,
+      "draws": 7,
+      "log10_e": 0.162888,
+      "log10_peak": 0.162888,
       "log10_threshold": 4.20952
      },
-     "rate": 0.0965923,
-     "rate_high": 0.10571,
-     "rate_low": 0.0880491,
-     "reach": 0.119509,
+     "rate": 0.0966426,
+     "rate_high": 0.105771,
+     "rate_low": 0.0880898,
+     "reach": 0.119102,
      "settled": false,
      "status": "chua-du",
      "subject": "số về Đặc Biệt nhiều trên toàn sổ",
-     "z": -1.22766
+     "z": -1.20946
     },
     {
-     "effect": 0.00617519,
+     "effect": 0.00597328,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0597275,
+     "high": 0.0595533,
      "key": "db_dau30",
-     "log10_e": -1.14322,
-     "low": -0.0477127,
+     "log10_e": -1.14829,
+     "low": -0.0479417,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0485733,
+      "draws": 7,
+      "log10_e": -0.0527776,
       "log10_peak": 0.0,
       "log10_threshold": 4.20952
      },
-     "rate": 0.101125,
-     "rate_high": 0.111274,
-     "rate_low": 0.09162,
-     "reach": 0.112745,
+     "rate": 0.101088,
+     "rate_high": 0.11124,
+     "rate_low": 0.0915814,
+     "reach": 0.112399,
      "settled": false,
      "status": "chua-du",
      "subject": "đầu về Đặc Biệt nhiều trong 30 kỳ",
-     "z": 0.387859
+     "z": 0.375225
     },
     {
-     "effect": -0.0276295,
+     "effect": -0.0280232,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0226058,
+     "high": 0.0221749,
      "key": "db_duoi30",
-     "log10_e": -0.207745,
-     "low": -0.07833,
+     "log10_e": -0.1861,
+     "low": -0.0786924,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0186154,
-      "log10_peak": 0.0194432,
+      "draws": 7,
+      "log10_e": 0.0361331,
+      "log10_peak": 0.0361331,
       "log10_threshold": 4.20952
      },
-     "rate": 0.0951744,
-     "rate_high": 0.10408,
-     "rate_low": 0.0867748,
-     "reach": 0.132252,
+     "rate": 0.095107,
+     "rate_high": 0.104001,
+     "rate_low": 0.0867172,
+     "reach": 0.132828,
      "settled": false,
      "status": "chua-du",
      "subject": "đuôi về Đặc Biệt nhiều trong 30 kỳ",
-     "z": -1.73539
+     "z": -1.76034
     },
     {
-     "effect": 0.00854724,
+     "effect": 0.00824218,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0616908,
+     "high": 0.0614394,
      "key": "db_tong30",
-     "log10_e": -1.07555,
-     "low": -0.0449006,
+     "log10_e": -1.08521,
+     "low": -0.0452588,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0417848,
+      "draws": 7,
+      "log10_e": -0.0557907,
       "log10_peak": 0.019523,
       "log10_threshold": 4.20952
      },
-     "rate": 0.10154,
-     "rate_high": 0.111509,
-     "rate_low": 0.0921911,
-     "reach": 0.115087,
+     "rate": 0.101485,
+     "rate_high": 0.111461,
+     "rate_low": 0.09213,
+     "reach": 0.114609,
      "settled": false,
      "status": "chua-du",
      "subject": "tổng về Đặc Biệt nhiều trong 30 kỳ",
-     "z": 0.536846
+     "z": 0.517751
     },
     {
-     "effect": 0.0122553,
+     "effect": 0.0120622,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0643511,
+     "high": 0.0641951,
      "key": "cham_db",
-     "log10_e": -0.945215,
-     "low": -0.040544,
+     "log10_e": -0.95277,
+     "low": -0.0407724,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.294145,
+      "draws": 7,
+      "log10_e": 0.20533,
       "log10_peak": 0.294145,
       "log10_threshold": 4.20952
      },
-     "rate": 0.101729,
-     "rate_high": 0.10924,
-     "rate_low": 0.0943913,
-     "reach": 0.0924049,
+     "rate": 0.101702,
+     "rate_high": 0.109217,
+     "rate_low": 0.0943603,
+     "reach": 0.0921749,
      "settled": false,
      "status": "chua-du",
      "subject": "số chạm Đặc Biệt kỳ trước",
-     "z": 0.769748
+     "z": 0.757711
     },
     {
-     "effect": 0.0108513,
+     "effect": 0.0106585,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0632579,
+     "high": 0.0631018,
      "key": "cham_bong_db",
-     "log10_e": -0.998364,
-     "low": -0.0422469,
+     "log10_e": -1.00545,
+     "low": -0.0424748,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0142968,
+      "draws": 7,
+      "log10_e": -0.0415617,
       "log10_peak": 0.0237983,
       "log10_threshold": 4.20952
      },
-     "rate": 0.10153,
-     "rate_high": 0.10908,
-     "rate_low": 0.0941596,
-     "reach": 0.090803,
+     "rate": 0.101503,
+     "rate_high": 0.109057,
+     "rate_low": 0.0941287,
+     "reach": 0.090573,
      "settled": false,
      "status": "chua-du",
      "subject": "số chạm bóng của Đặc Biệt kỳ trước",
-     "z": 0.681561
+     "z": 0.669535
     },
     {
-     "effect": 0.0319521,
+     "effect": 0.0318213,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0795366,
+     "high": 0.0794164,
      "key": "cham_tong_db",
-     "log10_e": 0.00743547,
-     "low": -0.0183895,
+     "log10_e": 0.000129905,
+     "low": -0.018519,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.047005,
+      "draws": 7,
+      "log10_e": -0.0485276,
       "log10_peak": 0.0,
       "log10_threshold": 4.20952
      },
-     "rate": 0.106764,
-     "rate_high": 0.11746,
-     "rate_low": 0.0962581,
-     "reach": 0.174599,
+     "rate": 0.106736,
+     "rate_high": 0.117432,
+     "rate_low": 0.0962321,
+     "reach": 0.174319,
      "settled": false,
      "status": "chua-du",
      "subject": "số chạm tổng của Đặc Biệt kỳ trước",
-     "z": 2.00689
+     "z": 1.99893
     },
     {
-     "effect": 0.0120796,
+     "effect": 0.0120018,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0621658,
+     "high": 0.0621058,
      "key": "bo_db",
-     "log10_e": -0.967908,
-     "low": -0.0415258,
+     "log10_e": -0.970889,
+     "low": -0.0416171,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.269775,
+      "draws": 7,
+      "log10_e": 0.218606,
       "log10_peak": 0.325734,
       "log10_threshold": 4.20952
      },
-     "rate": 0.103071,
-     "rate_high": 0.117189,
-     "rate_low": 0.0903413,
-     "reach": 0.171887,
+     "rate": 0.103051,
+     "rate_high": 0.117171,
+     "rate_low": 0.0903213,
+     "reach": 0.171706,
      "settled": false,
      "status": "chua-du",
      "subject": "số cùng bộ với Đặc Biệt kỳ trước",
-     "z": 0.758711
+     "z": 0.753921
     },
     {
-     "effect": 0.0139417,
+     "effect": 0.0138537,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.064056,
+     "high": 0.063987,
      "key": "cung_dau_db",
-     "log10_e": -0.890162,
-     "low": -0.0390114,
+     "log10_e": -0.893768,
+     "low": -0.0391138,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0433449,
+      "draws": 7,
+      "log10_e": -0.0550682,
       "log10_peak": 0.067203,
       "log10_threshold": 4.20952
      },
-     "rate": 0.104261,
-     "rate_high": 0.120924,
-     "rate_low": 0.0888901,
-     "reach": 0.209245,
+     "rate": 0.104234,
+     "rate_high": 0.1209,
+     "rate_low": 0.0888625,
+     "reach": 0.209,
      "settled": false,
      "status": "chua-du",
      "subject": "số cùng đầu với Đặc Biệt kỳ trước",
-     "z": 0.875667
+     "z": 0.87025
     },
     {
-     "effect": -0.00126743,
+     "effect": -0.00135158,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0517936,
+     "high": 0.0517053,
      "key": "cung_duoi_db",
-     "log10_e": -1.21789,
-     "low": -0.0569616,
+     "log10_e": -1.2174,
+     "low": -0.057042,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.37525,
+      "draws": 7,
+      "log10_e": 0.313012,
       "log10_peak": 0.514257,
       "log10_threshold": 4.20952
      },
-     "rate": 0.0996204,
-     "rate_high": 0.116646,
-     "rate_low": 0.0841619,
-     "reach": 0.166463,
+     "rate": 0.0995953,
+     "rate_high": 0.116616,
+     "rate_low": 0.0841413,
+     "reach": 0.16616,
      "settled": false,
      "status": "chua-du",
      "subject": "số cùng đuôi với Đặc Biệt kỳ trước",
-     "z": -0.0796061
+     "z": -0.0849024
     },
     {
-     "effect": 0.00211238,
+     "effect": 0.00202737,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0549544,
+     "high": 0.0548741,
      "key": "cung_tong_db",
-     "log10_e": -1.21684,
-     "low": -0.0533416,
+     "log10_e": -1.21764,
+     "low": -0.053431,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0433449,
+      "draws": 7,
+      "log10_e": -0.0550682,
       "log10_peak": 0.067203,
       "log10_threshold": 4.20952
      },
-     "rate": 0.100636,
-     "rate_high": 0.117736,
-     "rate_low": 0.0850967,
-     "reach": 0.177363,
+     "rate": 0.10061,
+     "rate_high": 0.117709,
+     "rate_low": 0.0850735,
+     "reach": 0.177085,
      "settled": false,
      "status": "chua-du",
      "subject": "số cùng tổng với Đặc Biệt kỳ trước",
-     "z": 0.132677
+     "z": 0.127354
     },
     {
-     "effect": 0.0337925,
+     "effect": 0.0336377,
      "group": "LOTO",
-     "high": 0.0817261,
+     "high": 0.0815803,
      "key": "roi",
-     "log10_e": 0.120486,
-     "low": -0.0164256,
+     "log10_e": 0.111507,
+     "low": -0.0165778,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.037599,
+      "draws": 7,
+      "log10_e": -0.0322446,
       "log10_peak": 0.0183327,
       "log10_threshold": 4.20952
      },
-     "rate": 0.106179,
-     "rate_high": 0.115369,
-     "rate_low": 0.0970877,
-     "reach": 0.153685,
+     "rate": 0.10615,
+     "rate_high": 0.11534,
+     "rate_low": 0.097061,
+     "reach": 0.153397,
      "settled": false,
      "status": "chua-du",
      "subject": "số vừa về LOTO kỳ trước",
-     "z": 2.12248
+     "z": 2.11302
     },
     {
-     "effect": -0.0255242,
+     "effect": -0.0252992,
      "group": "LOTO",
-     "high": 0.0249301,
+     "high": 0.0251719,
      "key": "gan",
-     "log10_e": -0.322119,
-     "low": -0.0761947,
+     "log10_e": -0.333803,
+     "low": -0.0759849,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0268317,
+      "draws": 7,
+      "log10_e": -0.00873821,
       "log10_peak": 0.0129868,
       "log10_threshold": 4.20952
      },
-     "rate": 0.095723,
-     "rate_high": 0.104302,
-     "rate_low": 0.0876142,
-     "reach": 0.123858,
+     "rate": 0.0957601,
+     "rate_high": 0.104345,
+     "rate_low": 0.0876466,
+     "reach": 0.123534,
      "settled": false,
      "status": "chua-du",
      "subject": "số vắng LOTO lâu",
-     "z": -1.60316
+     "z": -1.58923
     },
     {
-     "effect": 0.0220263,
+     "effect": 0.0222756,
      "group": "LOTO",
-     "high": 0.0725084,
+     "high": 0.0727147,
      "key": "ts30",
-     "log10_e": -0.505433,
-     "low": -0.0289325,
+     "log10_e": -0.493038,
+     "low": -0.0286435,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0428346,
+      "draws": 7,
+      "log10_e": -0.0107936,
       "log10_peak": 0.0428346,
       "log10_threshold": 4.20952
      },
-     "rate": 0.10418,
-     "rate_high": 0.114276,
-     "rate_low": 0.0947111,
-     "reach": 0.142755,
+     "rate": 0.104228,
+     "rate_high": 0.114318,
+     "rate_low": 0.0947627,
+     "reach": 0.143185,
      "settled": false,
      "status": "chua-du",
      "subject": "số về LOTO nhiều trong 30 kỳ",
-     "z": 1.38345
+     "z": 1.39929
     },
     {
-     "effect": 0.0255977,
+     "effect": 0.0255182,
      "group": "LOTO",
-     "high": 0.0760698,
+     "high": 0.0759924,
      "key": "dau30",
-     "log10_e": -0.319919,
-     "low": -0.0248752,
+     "log10_e": -0.323978,
+     "low": -0.0249566,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0485362,
+      "draws": 7,
+      "log10_e": -0.0554463,
       "log10_peak": 0.0012293,
       "log10_threshold": 4.20952
      },
-     "rate": 0.104356,
-     "rate_high": 0.113315,
-     "rate_low": 0.0958884,
-     "reach": 0.133146,
+     "rate": 0.104342,
+     "rate_high": 0.1133,
+     "rate_low": 0.0958753,
+     "reach": 0.132997,
      "settled": false,
      "status": "chua-du",
      "subject": "đầu về LOTO nhiều trong 30 kỳ",
-     "z": 1.60777
+     "z": 1.60298
     },
     {
-     "effect": -0.00631153,
+     "effect": -0.00593673,
      "group": "LOTO",
-     "high": 0.0473851,
+     "high": 0.0478124,
      "key": "duoi30",
-     "log10_e": -1.1382,
-     "low": -0.0601287,
+     "log10_e": -1.14767,
+     "low": -0.0598057,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.129081,
+      "draws": 7,
+      "log10_e": 0.0266073,
       "log10_peak": 0.129081,
       "log10_threshold": 4.20952
      },
-     "rate": 0.0989202,
-     "rate_high": 0.108373,
-     "rate_low": 0.0900488,
-     "reach": 0.0995125,
+     "rate": 0.0989842,
+     "rate_high": 0.10845,
+     "rate_low": 0.0901006,
+     "reach": 0.0989945,
      "settled": false,
      "status": "chua-du",
      "subject": "đuôi về LOTO nhiều trong 30 kỳ",
-     "z": -0.396422
+     "z": -0.372929
     },
     {
-     "effect": 0.003991,
+     "effect": 0.00446737,
      "group": "LOTO",
-     "high": 0.057928,
+     "high": 0.0583407,
      "key": "duoi90",
-     "log10_e": -1.18901,
-     "low": -0.0501561,
+     "log10_e": -1.18055,
+     "low": -0.0496161,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0454129,
+      "draws": 7,
+      "log10_e": -0.0463293,
       "log10_peak": 0.0,
       "log10_threshold": 4.20952
      },
-     "rate": 0.100719,
-     "rate_high": 0.110814,
-     "rate_low": 0.0912789,
-     "reach": 0.108139,
+     "rate": 0.100805,
+     "rate_high": 0.110894,
+     "rate_low": 0.0913696,
+     "reach": 0.108939,
      "settled": false,
      "status": "chua-du",
      "subject": "đuôi về LOTO nhiều trong 90 kỳ",
-     "z": 0.250672
+     "z": 0.280628
     },
     {
-     "effect": 0.016441,
+     "effect": 0.0172553,
      "group": "Lịch",
-     "high": 0.0670206,
+     "high": 0.0676439,
      "key": "db_cung_thu",
-     "log10_e": -0.774901,
-     "low": -0.0356496,
+     "log10_e": -0.738687,
+     "low": -0.0346717,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.105644,
+      "draws": 7,
+      "log10_e": -0.0432571,
       "log10_peak": 0.105644,
       "log10_threshold": 4.20952
      },
-     "rate": 0.103645,
-     "rate_high": 0.115614,
-     "rate_low": 0.092491,
-     "reach": 0.156144,
+     "rate": 0.103829,
+     "rate_high": 0.11577,
+     "rate_low": 0.0926899,
+     "reach": 0.157695,
      "settled": false,
      "status": "chua-du",
      "subject": "số từng về Đặc Biệt đúng thứ của kỳ tới",
-     "z": 1.03264
+     "z": 1.08393
     },
     {
-     "effect": 0.0137376,
+     "effect": 0.0136824,
      "group": "Lịch",
-     "high": 0.0622102,
+     "high": 0.0621683,
      "key": "ngay_thang",
-     "log10_e": -0.912631,
-     "low": -0.039853,
+     "log10_e": -0.914849,
+     "low": -0.0399164,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0338623,
+      "draws": 7,
+      "log10_e": -0.0350458,
       "log10_peak": 0.0,
       "log10_threshold": 4.20952
      },
-     "rate": 0.10252,
-     "rate_high": 0.112873,
-     "rate_low": 0.0935785,
-     "reach": 0.128732,
+     "rate": 0.102509,
+     "rate_high": 0.112863,
+     "rate_low": 0.0935692,
+     "reach": 0.128633,
      "settled": false,
      "status": "chua-du",
      "subject": "số trùng ngày, tháng của kỳ tới",
-     "z": 0.862846
+     "z": 0.859487
     },
     {
-     "effect": -0.0181099,
+     "effect": -0.0181624,
      "group": "Cầu vị trí",
-     "high": 0.0330986,
+     "high": 0.0330318,
      "key": "cau_db",
-     "log10_e": -0.678364,
-     "low": -0.0709634,
+     "log10_e": -0.675886,
+     "low": -0.0710032,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00695106,
+      "draws": 7,
+      "log10_e": -0.00722166,
       "log10_peak": 0.0,
       "log10_threshold": 4.20952
      },
-     "rate": 0.0961296,
-     "rate_high": 0.107441,
-     "rate_low": 0.0856048,
-     "reach": 0.143952,
+     "rate": 0.0961188,
+     "rate_high": 0.107425,
+     "rate_low": 0.085598,
+     "reach": 0.14402,
      "settled": false,
      "status": "chua-du",
      "subject": "số được cầu vừa trúng Đặc Biệt chỉ tới",
-     "z": -1.13747
+     "z": -1.14091
     }
    ],
    "next": [
     {
      "number": "12",
-     "p": 0.0100627,
+     "p": 0.0101281,
      "reasons": [
       {
-       "delta": 0.000100335,
+       "delta": 0.000135724,
        "text": "«số về LOTO nhiều trong 30 kỳ» gặp «số trùng ngày, tháng của kỳ tới»"
       },
       {
-       "delta": -9.16662e-06,
+       "delta": 7.84584e-06,
+       "text": "«đuôi về Đặc Biệt nhiều trong 30 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "54",
+     "p": 0.0100792,
+     "reasons": [
+      {
+       "delta": 3.03934e-05,
+       "text": "«số cùng đầu với Đặc Biệt kỳ trước» gặp «số về LOTO nhiều trong 30 kỳ»"
+      },
+      {
+       "delta": 1.10454e-05,
+       "text": "«số về Đặc Biệt nhiều trong 365 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "84",
+     "p": 0.0100576,
+     "reasons": [
+      {
+       "delta": 1.73044e-05,
        "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»"
+      },
+      {
+       "delta": 1.09111e-05,
+       "text": "«số cùng đuôi với Đặc Biệt kỳ trước»"
       }
      ]
     },
     {
      "number": "80",
-     "p": 0.0100465,
+     "p": 0.0100547,
      "reasons": [
       {
-       "delta": 3.04037e-05,
+       "delta": 2.37881e-05,
        "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»"
       },
       {
-       "delta": 1.33999e-05,
+       "delta": 1.71894e-05,
        "text": "«đuôi về Đặc Biệt nhiều trong 30 kỳ»"
       }
      ]
     },
     {
-     "number": "78",
-     "p": 0.0100431,
+     "number": "30",
+     "p": 0.0100538,
      "reasons": [
       {
-       "delta": 1.54531e-05,
-       "text": "«số cùng đầu với Đặc Biệt kỳ trước» gặp «số về LOTO nhiều trong 30 kỳ»"
+       "delta": 4.79171e-05,
+       "text": "«số về LOTO nhiều trong 30 kỳ» gặp «số trùng ngày, tháng của kỳ tới»"
       },
       {
-       "delta": 1.00129e-05,
-       "text": "«số vừa về LOTO kỳ trước»"
-      }
-     ]
-    },
-    {
-     "number": "96",
-     "p": 0.0100424,
-     "reasons": [
-      {
-       "delta": 1.21606e-05,
-       "text": "«số cùng đuôi với Đặc Biệt kỳ trước»"
-      },
-      {
-       "delta": -1.21334e-05,
+       "delta": 1.71894e-05,
        "text": "«đuôi về Đặc Biệt nhiều trong 30 kỳ»"
-      }
-     ]
-    },
-    {
-     "number": "70",
-     "p": 0.0100422,
-     "reasons": [
-      {
-       "delta": 1.33999e-05,
-       "text": "«đuôi về Đặc Biệt nhiều trong 30 kỳ»"
-      },
-      {
-       "delta": 1.00129e-05,
-       "text": "«số vừa về LOTO kỳ trước»"
-      }
-     ]
-    },
-    {
-     "number": "32",
-     "p": 0.0100399,
-     "reasons": [
-      {
-       "delta": 2.90629e-05,
-       "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»"
-      },
-      {
-       "delta": 1.00129e-05,
-       "text": "«số vừa về LOTO kỳ trước»"
       }
      ]
     },
     {
      "number": "83",
-     "p": 0.0100399,
+     "p": 0.0100443,
      "reasons": [
       {
-       "delta": 2.37977e-05,
+       "delta": 2.37881e-05,
        "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»"
       },
       {
-       "delta": 6.92672e-06,
-       "text": "«số về LOTO nhiều trong 30 kỳ»"
+       "delta": 7.84584e-06,
+       "text": "«đuôi về Đặc Biệt nhiều trong 30 kỳ»"
       }
      ]
     },
     {
-     "number": "75",
-     "p": 0.0100353,
+     "number": "90",
+     "p": 0.0100403,
      "reasons": [
       {
-       "delta": 1.00129e-05,
-       "text": "«số vừa về LOTO kỳ trước»"
+       "delta": 2.37881e-05,
+       "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»"
       },
       {
-       "delta": 9.83976e-06,
+       "delta": 1.71894e-05,
+       "text": "«đuôi về Đặc Biệt nhiều trong 30 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "24",
+     "p": 0.0100356,
+     "reasons": [
+      {
+       "delta": 1.09111e-05,
+       "text": "«số cùng đuôi với Đặc Biệt kỳ trước»"
+      },
+      {
+       "delta": 8.80614e-06,
        "text": "«số chạm Đặc Biệt kỳ trước»"
       }
      ]
     },
     {
-     "number": "21",
-     "p": 0.0100353,
+     "number": "44",
+     "p": 0.0100345,
      "reasons": [
       {
-       "delta": 5.52559e-05,
-       "text": "«số về LOTO nhiều trong 30 kỳ» gặp «số trùng ngày, tháng của kỳ tới»"
+       "delta": 1.09111e-05,
+       "text": "«số cùng đuôi với Đặc Biệt kỳ trước»"
       },
       {
-       "delta": -6.53589e-06,
-       "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»"
+       "delta": 8.80614e-06,
+       "text": "«số chạm Đặc Biệt kỳ trước»"
       }
      ]
     },
     {
-     "number": "63",
-     "p": 0.0100351,
+     "number": "14",
+     "p": 0.0100331,
      "reasons": [
       {
-       "delta": 1.00129e-05,
-       "text": "«số vừa về LOTO kỳ trước»"
+       "delta": 1.09111e-05,
+       "text": "«số cùng đuôi với Đặc Biệt kỳ trước»"
       },
       {
-       "delta": 9.83976e-06,
+       "delta": 8.80614e-06,
        "text": "«số chạm Đặc Biệt kỳ trước»"
       }
      ]
     }
    ],
-   "observations": 4310,
+   "observations": 4311,
    "prospective": {
-    "draws": 6,
-    "log10_e": -0.000258302,
+    "draws": 7,
+    "log10_e": -0.000374013,
     "log10_peak": 0.0,
     "log10_threshold": 2.77815,
     "ready": false
@@ -3020,7 +3020,7 @@
     "z": -0.0877733
    },
    "walk": {
-    "bound": 1.15789,
+    "bound": 1.15811,
     "by_year": [
      {
       "draws": 358,
@@ -3083,47 +3083,47 @@
       "z": 0.529454
      },
      {
-      "draws": 358,
-      "total": -0.151124,
+      "draws": 359,
+      "total": -0.151391,
       "year": "2026",
-      "z": -1.44447
+      "z": -1.44702
      }
     ],
-    "draws": 3945,
+    "draws": 3946,
     "from": "2016-01-05",
-    "log10_e": -0.275044,
-    "total": -0.633311,
-    "z": -1.0209
+    "log10_e": -0.275159,
+    "total": -0.633578,
+    "z": -1.02133
    },
    "weights": {
     "lead": [
      {
       "id": "ts30*ngay_thang",
       "text": "«số về LOTO nhiều trong 30 kỳ» gặp «số trùng ngày, tháng của kỳ tới»",
-      "weight": 0.0499538
+      "weight": 0.0500716
      },
      {
       "id": "db_dau30*ts30",
       "text": "«đầu về Đặc Biệt nhiều trong 30 kỳ» gặp «số về LOTO nhiều trong 30 kỳ»",
-      "weight": 0.0282332
+      "weight": 0.0273701
      },
      {
       "id": "db_duoi30",
       "text": "«đuôi về Đặc Biệt nhiều trong 30 kỳ»",
-      "weight": 0.0142988
+      "weight": 0.0156397
      },
      {
       "id": "cung_dau_db*ts30",
       "text": "«số cùng đầu với Đặc Biệt kỳ trước» gặp «số về LOTO nhiều trong 30 kỳ»",
-      "weight": 0.0128855
+      "weight": 0.0126152
      },
      {
       "id": "roi",
       "text": "«số vừa về LOTO kỳ trước»",
-      "weight": 0.0104783
+      "weight": 0.0101468
      }
     ],
-    "uniform": 0.728833
+    "uniform": 0.728928
    }
   },
   "loto": {
@@ -3387,7 +3387,7 @@
      "2026-11-20",
      "2026-12-04",
      "2026-12-18",
-     "2026-12-28"
+     "2026-12-29"
     ],
     "gain": [
      -0.109,
@@ -3646,7 +3646,7 @@
      10.533,
      10.539,
      10.536,
-     10.529
+     10.515
     ],
     "margin": [
      0.0454,
@@ -4423,10 +4423,10 @@
      0.666,
      0.66,
      0.662,
-     0.665
+     0.675
     ]
    },
-   "draws": 4310,
+   "draws": 4311,
    "experience": {
     "candidates": 777,
     "cohorts": [
@@ -4522,29 +4522,29 @@
      },
      {
       "count": 20,
-      "effect_after": 0.000722779,
+      "effect_after": 0.000813776,
       "effect_before": 0.011651,
       "from": "2026-03-08",
-      "same_side": 10,
-      "to": "2026-12-28",
-      "z_after": -0.0580415,
+      "same_side": 9,
+      "to": "2026-12-29",
+      "z_after": -0.0501242,
       "z_before": 2.55735
      }
     ],
-    "error_after": 0.0872462,
-    "kept": 0.0634153,
-    "mean_after": 0.0918764
+    "error_after": 0.0870985,
+    "kept": 0.0636486,
+    "mean_after": 0.0926681
    },
    "found": [
     {
-     "draws_after": 3580,
+     "draws_after": 3581,
      "effect": -0.0382572,
-     "effect_after": 0.00672609,
+     "effect_after": 0.00679034,
      "id": "dau365*cham_tong_db",
      "order": 1,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0266827,
+      "draws": 7,
+      "log10_e": -0.057201,
       "log10_peak": 0.0,
       "log10_threshold": 3.08506
      },
@@ -4552,17 +4552,17 @@
      "status": "khong-giu",
      "text": "«đầu về nhiều trong 365 kỳ» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
      "z": -3.79788,
-     "z_after": -2.09115
+     "z_after": -2.11142
     },
     {
-     "draws_after": 3579,
+     "draws_after": 3580,
      "effect": -0.0347449,
-     "effect_after": 0.00258956,
+     "effect_after": 0.00250287,
      "id": "gan_nhip*dau90",
      "order": 2,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0522488,
+      "draws": 7,
+      "log10_e": -0.0371896,
       "log10_peak": 0.00278303,
       "log10_threshold": 3.66119
      },
@@ -4570,17 +4570,17 @@
      "status": "khong-giu",
      "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»",
      "z": -3.45393,
-     "z_after": -0.804988
+     "z_after": -0.778147
     },
     {
-     "draws_after": 3578,
+     "draws_after": 3579,
      "effect": -0.0346423,
-     "effect_after": 0.00324746,
+     "effect_after": 0.00316482,
      "id": "gan_dinh*dau90",
      "order": 3,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0524339,
+      "draws": 7,
+      "log10_e": -0.0415095,
       "log10_peak": 0.0,
       "log10_threshold": 3.98815
      },
@@ -4588,17 +4588,17 @@
      "status": "khong-giu",
      "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»",
      "z": -3.44843,
-     "z_after": -1.00936
+     "z_after": -0.983811
     },
     {
-     "draws_after": 3577,
+     "draws_after": 3578,
      "effect": 0.0302094,
-     "effect_after": 0.00764573,
+     "effect_after": 0.00757689,
      "id": "tong30*bo_db",
      "order": 4,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0423027,
+      "draws": 7,
+      "log10_e": -0.0601377,
       "log10_peak": 0.00600813,
       "log10_threshold": 4.2147
      },
@@ -4606,17 +4606,17 @@
      "status": "con-dau-hieu",
      "text": "«tổng về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
      "z": 3.01125,
-     "z_after": 2.37608
+     "z_after": 2.35501
     },
     {
-     "draws_after": 3576,
+     "draws_after": 3577,
      "effect": 0.0308662,
-     "effect_after": -0.0025355,
+     "effect_after": -0.00266759,
      "id": "ts30*bo_db",
      "order": 5,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.036491,
+      "draws": 7,
+      "log10_e": -0.0539275,
       "log10_peak": 0.0577659,
       "log10_threshold": 4.38709
      },
@@ -4624,17 +4624,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
      "z": 3.0809,
-     "z_after": -0.78785
+     "z_after": -0.829012
     },
     {
-     "draws_after": 3575,
+     "draws_after": 3576,
      "effect": -0.0280898,
-     "effect_after": 0.00302736,
+     "effect_after": 0.0031157,
      "id": "dau90*cham_tong_db",
      "order": 6,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.046836,
+      "draws": 7,
+      "log10_e": -0.0552401,
       "log10_peak": 0.0,
       "log10_threshold": 4.52572
      },
@@ -4642,17 +4642,17 @@
      "status": "khong-giu",
      "text": "«đầu về nhiều trong 90 kỳ» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
      "z": -2.80757,
-     "z_after": -0.940553
+     "z_after": -0.968135
     },
     {
-     "draws_after": 3574,
+     "draws_after": 3575,
      "effect": 0.027167,
-     "effect_after": -0.00035459,
+     "effect_after": -0.000301873,
      "id": "cham_bong_db*ngay_thang",
      "order": 7,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0136583,
+      "draws": 7,
+      "log10_e": -0.0478575,
       "log10_peak": 0.000814548,
       "log10_threshold": 4.64136
      },
@@ -4660,17 +4660,17 @@
      "status": "khong-giu",
      "text": "«số chạm bóng của Đặc Biệt kỳ trước» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": 2.71901,
-     "z_after": -0.11015
+     "z_after": -0.0937873
     },
     {
-     "draws_after": 3573,
+     "draws_after": 3574,
      "effect": 0.0257341,
-     "effect_after": 0.00112429,
+     "effect_after": 0.0011267,
      "id": "ts365*bong",
      "order": 8,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0277755,
+      "draws": 7,
+      "log10_e": -0.0377255,
       "log10_peak": 0.0325917,
       "log10_threshold": 4.74037
      },
@@ -4678,17 +4678,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 365 kỳ» gặp «bóng của số vừa về»",
      "z": 2.57906,
-     "z_after": 0.349202
+     "z_after": 0.349999
     },
     {
-     "draws_after": 3572,
+     "draws_after": 3573,
      "effect": -0.0256805,
-     "effect_after": -0.00381516,
+     "effect_after": -0.00377315,
      "id": "gan_nhip*bo_db",
      "order": 9,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0249758,
+      "draws": 7,
+      "log10_e": -0.00955208,
       "log10_peak": 0.0,
       "log10_threshold": 4.82681
      },
@@ -4696,35 +4696,35 @@
      "status": "khong-giu",
      "text": "«số vắng quá nhịp riêng của nó» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
      "z": -2.57715,
-     "z_after": 1.18481
+     "z_after": 1.17193
     },
     {
-     "draws_after": 3566,
+     "draws_after": 3567,
      "effect": -0.0250645,
-     "effect_after": 0.00439766,
+     "effect_after": 0.00428574,
      "id": "gan*dau90",
      "order": 10,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0266759,
-      "log10_peak": 0.0,
+      "draws": 7,
+      "log10_e": 0.0522498,
+      "log10_peak": 0.0522498,
       "log10_threshold": 4.90343
      },
      "registered_at": "2017-01-21",
      "status": "khong-giu",
      "text": "«số vắng lâu» gặp «đầu về nhiều trong 90 kỳ»",
      "z": -2.53548,
-     "z_after": -1.36456
+     "z_after": -1.33002
     },
     {
-     "draws_after": 3564,
+     "draws_after": 3565,
      "effect": 0.0247081,
-     "effect_after": 0.000741169,
+     "effect_after": 0.000854805,
      "id": "duoi_truoc*cung_thu",
      "order": 11,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0450984,
+      "draws": 7,
+      "log10_e": 0.0105049,
       "log10_peak": 0.018123,
       "log10_threshold": 4.97218
      },
@@ -4732,17 +4732,17 @@
      "status": "khong-giu",
      "text": "«đuôi ra nhiều ở kỳ trước» gặp «số về nhiều đúng thứ của kỳ tới»",
      "z": 2.50602,
-     "z_after": 0.229915
+     "z_after": 0.265203
     },
     {
-     "draws_after": 3558,
+     "draws_after": 3559,
      "effect": -0.0249583,
-     "effect_after": 0.00661734,
+     "effect_after": 0.0066298,
      "id": "lon*cham_tong_db",
      "order": 12,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0493893,
+      "draws": 7,
+      "log10_e": -0.0540817,
       "log10_peak": 0.00967071,
       "log10_threshold": 5.03448
      },
@@ -4750,17 +4750,17 @@
      "status": "khong-giu",
      "text": "«số lộn của số vừa về» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
      "z": -2.55124,
-     "z_after": -2.05101
+     "z_after": -2.05516
     },
     {
-     "draws_after": 3537,
+     "draws_after": 3538,
      "effect": -0.0239434,
-     "effect_after": -0.00368329,
+     "effect_after": -0.00365371,
      "id": "gan_dinh*bo_db",
      "order": 13,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0169909,
+      "draws": 7,
+      "log10_e": -0.00885053,
       "log10_peak": 0.0,
       "log10_threshold": 5.09141
      },
@@ -4768,17 +4768,17 @@
      "status": "khong-giu",
      "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
      "z": -2.51303,
-     "z_after": 1.13825
+     "z_after": 1.12926
     },
     {
-     "draws_after": 3535,
+     "draws_after": 3536,
      "effect": 0.0238079,
-     "effect_after": -0.00513397,
+     "effect_after": -0.00511579,
      "id": "gan_nhip*tong30",
      "order": 14,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0492384,
+      "draws": 7,
+      "log10_e": 0.0553946,
       "log10_peak": 0.0749247,
       "log10_threshold": 5.14379
      },
@@ -4786,17 +4786,17 @@
      "status": "khong-giu",
      "text": "«số vắng quá nhịp riêng của nó» gặp «tổng về nhiều trong 30 kỳ»",
      "z": 2.50493,
-     "z_after": -1.5861
+     "z_after": -1.58071
     },
     {
-     "draws_after": 3532,
+     "draws_after": 3533,
      "effect": -0.0237279,
-     "effect_after": -0.00363121,
+     "effect_after": -0.00354146,
      "id": "gan*bo_db",
      "order": 15,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0519639,
+      "draws": 7,
+      "log10_e": -0.0329754,
       "log10_peak": 0.0,
       "log10_threshold": 5.19227
      },
@@ -4804,17 +4804,17 @@
      "status": "khong-giu",
      "text": "«số vắng lâu» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
      "z": -2.50562,
-     "z_after": 1.12136
+     "z_after": 1.09379
     },
     {
-     "draws_after": 3520,
+     "draws_after": 3521,
      "effect": 0.0234295,
-     "effect_after": 0.00264554,
+     "effect_after": 0.00255199,
      "id": "ts7*bo_db",
      "order": 16,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0519572,
+      "draws": 7,
+      "log10_e": -0.0481692,
       "log10_peak": 0.00151407,
       "log10_threshold": 5.23739
      },
@@ -4822,17 +4822,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 7 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
      "z": 2.5098,
-     "z_after": 0.815582
+     "z_after": 0.786853
     },
     {
-     "draws_after": 3513,
+     "draws_after": 3514,
      "effect": 0.0231731,
-     "effect_after": 0.00279272,
+     "effect_after": 0.00268276,
      "id": "bo_db*cau",
      "order": 17,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.010182,
+      "draws": 7,
+      "log10_e": -0.0545732,
       "log10_peak": 0.010182,
       "log10_threshold": 5.27956
      },
@@ -4840,17 +4840,17 @@
      "status": "khong-giu",
      "text": "«số cùng bộ với Đặc Biệt kỳ trước» gặp «số được nhiều cầu vị trí đang chạy chỉ tới»",
      "z": 2.50269,
-     "z_after": 0.860099
+     "z_after": 0.826351
     },
     {
-     "draws_after": 3502,
+     "draws_after": 3503,
      "effect": -0.0231449,
-     "effect_after": 0.000660485,
+     "effect_after": 0.000588484,
      "id": "gan_dinh*dau30",
      "order": 18,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0438756,
+      "draws": 7,
+      "log10_e": -0.0191288,
       "log10_peak": 0.0,
       "log10_threshold": 5.31914
      },
@@ -4858,17 +4858,17 @@
      "status": "khong-giu",
      "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 30 kỳ»",
      "z": -2.53127,
-     "z_after": -0.203097
+     "z_after": -0.180983
     },
     {
-     "draws_after": 3458,
+     "draws_after": 3459,
      "effect": -0.0220215,
-     "effect_after": -0.00483497,
+     "effect_after": -0.00481766,
      "id": "lag2*duoi90",
      "order": 19,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0518943,
+      "draws": 7,
+      "log10_e": -0.0598575,
       "log10_peak": 0.00458264,
       "log10_threshold": 5.35642
      },
@@ -4876,17 +4876,17 @@
      "status": "khong-giu",
      "text": "«số về cách đây 2 kỳ» gặp «đuôi về nhiều trong 90 kỳ»",
      "z": -2.52518,
-     "z_after": 1.47737
+     "z_after": 1.47229
     },
     {
-     "draws_after": 3440,
+     "draws_after": 3441,
      "effect": 0.0217957,
-     "effect_after": -0.00587513,
+     "effect_after": -0.00590492,
      "id": "bong*cham_tong_db",
      "order": 20,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.032056,
+      "draws": 7,
+      "log10_e": -0.0242909,
       "log10_peak": 0.0,
       "log10_threshold": 5.39164
      },
@@ -4894,17 +4894,17 @@
      "status": "khong-giu",
      "text": "«bóng của số vừa về» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
      "z": 2.54506,
-     "z_after": -1.79052
+     "z_after": -1.79986
     },
     {
-     "draws_after": 3402,
+     "draws_after": 3403,
      "effect": 0.020726,
-     "effect_after": 0.00359023,
+     "effect_after": 0.00352526,
      "id": "ts30*ngay_thang",
      "order": 21,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0104848,
+      "draws": 7,
+      "log10_e": -0.0381563,
       "log10_peak": 0.0104848,
       "log10_threshold": 5.42501
      },
@@ -4912,17 +4912,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 30 kỳ» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": 2.50956,
-     "z_after": 1.08811
+     "z_after": 1.06857
     },
     {
-     "draws_after": 3398,
+     "draws_after": 3399,
      "effect": 0.020879,
-     "effect_after": 0.00717602,
+     "effect_after": 0.007162,
      "id": "ts30*lag7",
      "order": 22,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.042818,
+      "draws": 7,
+      "log10_e": -0.0467127,
       "log10_peak": 0.0,
       "log10_threshold": 5.45672
      },
@@ -4930,17 +4930,17 @@
      "status": "con-dau-hieu",
      "text": "«số về nhiều trong 30 kỳ» gặp «số về cách đây 7 kỳ»",
      "z": 2.53738,
-     "z_after": 2.17359
+     "z_after": 2.16966
     },
     {
-     "draws_after": 3342,
+     "draws_after": 3343,
      "effect": 0.0197029,
-     "effect_after": 0.00201304,
+     "effect_after": 0.0019785,
      "id": "lag7*dau30",
      "order": 23,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.034275,
+      "draws": 7,
+      "log10_e": -0.0266786,
       "log10_peak": 0.00365034,
       "log10_threshold": 5.48691
      },
@@ -4948,17 +4948,17 @@
      "status": "khong-giu",
      "text": "«số về cách đây 7 kỳ» gặp «đầu về nhiều trong 30 kỳ»",
      "z": 2.51403,
-     "z_after": 0.604697
+     "z_after": 0.59441
     },
     {
-     "draws_after": 3338,
+     "draws_after": 3339,
      "effect": -0.0196023,
-     "effect_after": 0.00765711,
+     "effect_after": 0.00764214,
      "id": "ts7*tong30",
      "order": 24,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.053824,
+      "draws": 7,
+      "log10_e": 0.0545939,
       "log10_peak": 0.0704439,
       "log10_threshold": 5.51573
      },
@@ -4966,17 +4966,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 7 kỳ» gặp «tổng về nhiều trong 30 kỳ»",
      "z": -2.50948,
-     "z_after": -2.29874
+     "z_after": -2.29459
     },
     {
-     "draws_after": 3280,
+     "draws_after": 3281,
      "effect": -0.0189237,
-     "effect_after": -0.00298465,
+     "effect_after": -0.00299272,
      "id": "lon*cung_thu",
      "order": 25,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0167729,
+      "draws": 7,
+      "log10_e": -0.0205953,
       "log10_peak": 0.00470906,
       "log10_threshold": 5.54328
      },
@@ -4984,16 +4984,16 @@
      "status": "khong-giu",
      "text": "«số lộn của số vừa về» gặp «số về nhiều đúng thứ của kỳ tới»",
      "z": -2.53571,
-     "z_after": 0.888204
+     "z_after": 0.89074
     },
     {
-     "draws_after": 3251,
+     "draws_after": 3252,
      "effect": 0.0644224,
      "effect_after": 0.00913259,
      "id": "dau30@2",
      "order": 26,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00898194,
       "log10_peak": 0.0,
       "log10_threshold": 5.56968
@@ -5005,13 +5005,13 @@
      "z_after": 1.0222
     },
     {
-     "draws_after": 3240,
+     "draws_after": 3241,
      "effect": 0.0508846,
      "effect_after": -0.0181381,
      "id": "bo@6",
      "order": 27,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.0075396,
       "log10_peak": 0.0,
       "log10_threshold": 5.595
@@ -5023,13 +5023,13 @@
      "z_after": -2.02799
     },
     {
-     "draws_after": 3223,
+     "draws_after": 3224,
      "effect": 0.0478107,
      "effect_after": 0.0118426,
      "id": "lon@2",
      "order": 28,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.000793502,
       "log10_peak": 0.000793502,
       "log10_threshold": 5.61934
@@ -5041,13 +5041,13 @@
      "z_after": 1.3198
     },
     {
-     "draws_after": 3222,
+     "draws_after": 3223,
      "effect": 0.0475063,
      "effect_after": 0.00810668,
      "id": "dau90@2",
      "order": 29,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00477724,
       "log10_peak": 0.0,
       "log10_threshold": 5.64277
@@ -5059,13 +5059,13 @@
      "z_after": 0.903449
     },
     {
-     "draws_after": 3204,
+     "draws_after": 3205,
      "effect": 0.0474704,
      "effect_after": 0.0126552,
      "id": "ts30@0",
      "order": 30,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00970017,
       "log10_peak": 0.0,
       "log10_threshold": 5.66534
@@ -5077,32 +5077,32 @@
      "z_after": 1.40575
     },
     {
-     "draws_after": 3159,
+     "draws_after": 3160,
      "effect": -0.0171882,
-     "effect_after": -0.00290528,
+     "effect_after": -0.00299717,
      "id": "ts365*dau30",
      "order": 31,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0311713,
-      "log10_peak": 0.0,
+      "draws": 7,
+      "log10_e": 0.0152867,
+      "log10_peak": 0.0152867,
       "log10_threshold": 5.68712
      },
      "registered_at": "2018-03-12",
      "status": "khong-giu",
      "text": "«số về nhiều trong 365 kỳ» gặp «đầu về nhiều trong 30 kỳ»",
      "z": -2.50394,
-     "z_after": 0.848485
+     "z_after": 0.87546
     },
     {
-     "draws_after": 3091,
+     "draws_after": 3092,
      "effect": 0.016909,
-     "effect_after": 0.00215795,
+     "effect_after": 0.00211233,
      "id": "nhay2*dau365",
      "order": 32,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0457547,
+      "draws": 7,
+      "log10_e": -0.0605657,
       "log10_peak": 0.0,
       "log10_threshold": 5.70816
      },
@@ -5110,17 +5110,17 @@
      "status": "khong-giu",
      "text": "«số vừa về từ hai nháy» gặp «đầu về nhiều trong 365 kỳ»",
      "z": 2.53432,
-     "z_after": 0.615798
+     "z_after": 0.60288
     },
     {
-     "draws_after": 3090,
+     "draws_after": 3091,
      "effect": 0.0165598,
-     "effect_after": 0.00353872,
+     "effect_after": 0.00341461,
      "id": "cham_db*cung_thu",
      "order": 33,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.025669,
+      "draws": 7,
+      "log10_e": -0.0597475,
       "log10_peak": 0.0,
       "log10_threshold": 5.72851
      },
@@ -5128,35 +5128,35 @@
      "status": "khong-giu",
      "text": "«số chạm Đặc Biệt kỳ trước» gặp «số về nhiều đúng thứ của kỳ tới»",
      "z": 2.51605,
-     "z_after": 1.02213
+     "z_after": 0.986444
     },
     {
-     "draws_after": 3089,
+     "draws_after": 3090,
      "effect": -0.0165395,
-     "effect_after": -0.00277145,
+     "effect_after": -0.0028511,
      "id": "tong_truoc*cung_thu",
      "order": 34,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.000534001,
-      "log10_peak": 0.00164823,
+      "draws": 7,
+      "log10_e": 0.0527827,
+      "log10_peak": 0.0527827,
       "log10_threshold": 5.74821
      },
      "registered_at": "2018-05-21",
      "status": "khong-giu",
      "text": "«tổng ra nhiều ở kỳ trước» gặp «số về nhiều đúng thứ của kỳ tới»",
      "z": -2.51444,
-     "z_after": 0.800383
+     "z_after": 0.823518
     },
     {
-     "draws_after": 3048,
+     "draws_after": 3049,
      "effect": 0.0162668,
-     "effect_after": -0.0019837,
+     "effect_after": -0.00205951,
      "id": "lag2*cham_truoc",
      "order": 35,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0320194,
+      "draws": 7,
+      "log10_e": -0.0585583,
       "log10_peak": 0.0,
       "log10_threshold": 5.7673
      },
@@ -5164,16 +5164,16 @@
      "status": "khong-giu",
      "text": "«số về cách đây 2 kỳ» gặp «chữ số ra nhiều ở kỳ trước»",
      "z": 2.53152,
-     "z_after": -0.569068
+     "z_after": -0.590914
     },
     {
-     "draws_after": 3022,
+     "draws_after": 3023,
      "effect": 0.0420438,
      "effect_after": -0.00234146,
      "id": "cung_thu@4",
      "order": 36,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.0149468,
       "log10_peak": 0.0149468,
       "log10_threshold": 5.78582
@@ -5185,14 +5185,14 @@
      "z_after": -0.252877
     },
     {
-     "draws_after": 3005,
+     "draws_after": 3006,
      "effect": -0.01609,
-     "effect_after": 0.000431289,
+     "effect_after": 0.000459293,
      "id": "nhay2*lon",
      "order": 37,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0533523,
+      "draws": 7,
+      "log10_e": -0.059673,
       "log10_peak": 0.0,
       "log10_threshold": 5.80379
      },
@@ -5200,17 +5200,17 @@
      "status": "khong-giu",
      "text": "«số vừa về từ hai nháy» gặp «số lộn của số vừa về»",
      "z": -2.52485,
-     "z_after": -0.121431
+     "z_after": -0.129337
     },
     {
-     "draws_after": 2928,
+     "draws_after": 2929,
      "effect": -0.0151217,
-     "effect_after": 0.00210335,
+     "effect_after": 0.00205506,
      "id": "lag3*tong30",
      "order": 38,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0517248,
+      "draws": 7,
+      "log10_e": -0.0585586,
       "log10_peak": 0.0,
       "log10_threshold": 5.82125
      },
@@ -5218,16 +5218,16 @@
      "status": "khong-giu",
      "text": "«số về cách đây 3 kỳ» gặp «tổng về nhiều trong 30 kỳ»",
      "z": -2.50577,
-     "z_after": -0.591398
+     "z_after": -0.577918
     },
     {
-     "draws_after": 2895,
+     "draws_after": 2896,
      "effect": 0.0393516,
      "effect_after": 0.025443,
      "id": "dau90@5",
      "order": 39,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00967564,
       "log10_peak": 0.0,
       "log10_threshold": 5.83823
@@ -5239,32 +5239,32 @@
      "z_after": 2.68999
     },
     {
-     "draws_after": 2878,
+     "draws_after": 2879,
      "effect": 0.0391334,
-     "effect_after": 0.00512969,
+     "effect_after": 0.00606056,
      "id": "bo_db@1",
      "order": 40,
      "prospective": {
-      "draws": 6,
-      "log10_e": -9.64327e-17,
-      "log10_peak": 0.0,
+      "draws": 7,
+      "log10_e": 0.0284484,
+      "log10_peak": 0.0284484,
       "log10_threshold": 5.85475
      },
      "registered_at": "2018-12-18",
      "status": "khong-giu",
      "text": "«số cùng bộ với Đặc Biệt kỳ trước» riêng Thứ Ba",
      "z": 2.52342,
-     "z_after": 0.539716
+     "z_after": 0.638434
     },
     {
-     "draws_after": 2835,
+     "draws_after": 2836,
      "effect": 0.0145311,
-     "effect_after": 0.00291089,
+     "effect_after": 0.00303479,
      "id": "ts7*duoi_truoc",
      "order": 41,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0443864,
+      "draws": 7,
+      "log10_e": -0.05515,
       "log10_peak": 0.0,
       "log10_threshold": 5.87083
      },
@@ -5272,17 +5272,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 7 kỳ» gặp «đuôi ra nhiều ở kỳ trước»",
      "z": 2.51561,
-     "z_after": 0.80535
+     "z_after": 0.839777
     },
     {
-     "draws_after": 2823,
+     "draws_after": 2824,
      "effect": 0.0144123,
-     "effect_after": 0.00447071,
+     "effect_after": 0.00454998,
      "id": "dau_truoc*tong30",
      "order": 42,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00893217,
+      "draws": 7,
+      "log10_e": -0.0494336,
       "log10_peak": 0.0135581,
       "log10_threshold": 5.8865
      },
@@ -5290,16 +5290,16 @@
      "status": "khong-giu",
      "text": "«đầu ra nhiều ở kỳ trước» gặp «tổng về nhiều trong 30 kỳ»",
      "z": 2.50849,
-     "z_after": 1.23428
+     "z_after": 1.25639
     },
     {
-     "draws_after": 2786,
+     "draws_after": 2787,
      "effect": 0.0375846,
      "effect_after": -0.00507571,
      "id": "bong@6",
      "order": 43,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.0086732,
       "log10_peak": 0.0,
       "log10_threshold": 5.90178
@@ -5311,14 +5311,14 @@
      "z_after": -0.526163
     },
     {
-     "draws_after": 2779,
+     "draws_after": 2780,
      "effect": -0.0142229,
-     "effect_after": -0.00229134,
+     "effect_after": -0.0023032,
      "id": "ts90*dau30",
      "order": 44,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0480677,
+      "draws": 7,
+      "log10_e": -0.0533595,
       "log10_peak": 0.0,
       "log10_threshold": 5.91668
      },
@@ -5326,17 +5326,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 90 kỳ» gặp «đầu về nhiều trong 30 kỳ»",
      "z": -2.52359,
-     "z_after": 0.627647
+     "z_after": 0.631009
     },
     {
-     "draws_after": 2757,
+     "draws_after": 2758,
      "effect": 0.0143992,
-     "effect_after": -3.26728e-05,
+     "effect_after": -6.75426e-05,
      "id": "nhay2*duoi_truoc",
      "order": 45,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0453418,
+      "draws": 7,
+      "log10_e": -0.0434172,
       "log10_peak": 0.0,
       "log10_threshold": 5.93123
      },
@@ -5344,17 +5344,17 @@
      "status": "khong-giu",
      "text": "«số vừa về từ hai nháy» gặp «đuôi ra nhiều ở kỳ trước»",
      "z": 2.54169,
-     "z_after": -0.00881185
+     "z_after": -0.0182196
     },
     {
-     "draws_after": 2721,
+     "draws_after": 2722,
      "effect": -0.0141076,
-     "effect_after": 0.00175363,
+     "effect_after": 0.00175958,
      "id": "nhay2*ngay_thang",
      "order": 46,
      "prospective": {
-      "draws": 6,
-      "log10_e": 4.8425e-05,
+      "draws": 7,
+      "log10_e": -0.00533514,
       "log10_peak": 0.0345011,
       "log10_threshold": 5.94543
      },
@@ -5362,17 +5362,17 @@
      "status": "khong-giu",
      "text": "«số vừa về từ hai nháy» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": -2.5277,
-     "z_after": -0.469871
+     "z_after": -0.471554
     },
     {
-     "draws_after": 2569,
+     "draws_after": 2570,
      "effect": -0.0130301,
-     "effect_after": 0.00492727,
+     "effect_after": 0.00484599,
      "id": "ts365*lag3",
      "order": 47,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0523961,
+      "draws": 7,
+      "log10_e": -0.0496548,
       "log10_peak": 0.0271956,
       "log10_threshold": 5.95931
      },
@@ -5380,17 +5380,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 365 kỳ» gặp «số về cách đây 3 kỳ»",
      "z": -2.51154,
-     "z_after": -1.29769
+     "z_after": -1.27653
     },
     {
-     "draws_after": 2548,
+     "draws_after": 2549,
      "effect": -0.0130479,
-     "effect_after": 0.00403705,
+     "effect_after": 0.00397191,
      "id": "tong30*ngay_thang",
      "order": 48,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.046099,
+      "draws": 7,
+      "log10_e": -0.0602167,
       "log10_peak": 0.0,
       "log10_threshold": 5.97288
      },
@@ -5398,17 +5398,17 @@
      "status": "khong-giu",
      "text": "«tổng về nhiều trong 30 kỳ» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": -2.53408,
-     "z_after": -1.05888
+     "z_after": -1.042
     },
     {
-     "draws_after": 2486,
+     "draws_after": 2487,
      "effect": 0.0128273,
-     "effect_after": 0.00504572,
+     "effect_after": 0.00500736,
      "id": "nhay2*dau_truoc",
      "order": 49,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0522118,
+      "draws": 7,
+      "log10_e": -0.0551949,
       "log10_peak": 0.00136802,
       "log10_threshold": 5.98615
      },
@@ -5416,35 +5416,35 @@
      "status": "khong-giu",
      "text": "«số vừa về từ hai nháy» gặp «đầu ra nhiều ở kỳ trước»",
      "z": 2.5099,
-     "z_after": 1.29243
+     "z_after": 1.28287
     },
     {
-     "draws_after": 2483,
+     "draws_after": 2484,
      "effect": -0.0132418,
-     "effect_after": -0.00132435,
+     "effect_after": -0.00126346,
      "id": "gan*nhay2",
      "order": 50,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.00157595,
-      "log10_peak": 0.00157595,
+      "draws": 7,
+      "log10_e": 0.027844,
+      "log10_peak": 0.027844,
       "log10_threshold": 5.99914
      },
      "registered_at": "2020-01-21",
      "status": "khong-giu",
      "text": "«số vắng lâu» gặp «số vừa về từ hai nháy»",
      "z": -2.59373,
-     "z_after": 0.339015
+     "z_after": 0.323495
     },
     {
-     "draws_after": 2467,
+     "draws_after": 2468,
      "effect": 0.012522,
-     "effect_after": -0.00196928,
+     "effect_after": -0.00207654,
      "id": "lag3*ngay_thang",
      "order": 51,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.000453101,
+      "draws": 7,
+      "log10_e": -0.0489436,
       "log10_peak": 0.0,
       "log10_threshold": 6.01185
      },
@@ -5452,35 +5452,35 @@
      "status": "khong-giu",
      "text": "«số về cách đây 3 kỳ» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": 2.50145,
-     "z_after": -0.508247
+     "z_after": -0.536036
     },
     {
-     "draws_after": 2460,
+     "draws_after": 2461,
      "effect": -0.0128108,
-     "effect_after": -0.000979458,
+     "effect_after": -0.000925286,
      "id": "gan_nhip*nhay2",
      "order": 52,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.00488811,
-      "log10_peak": 0.00488811,
+      "draws": 7,
+      "log10_e": 0.0272421,
+      "log10_peak": 0.0272421,
       "log10_threshold": 6.0243
      },
      "registered_at": "2020-02-17",
      "status": "khong-giu",
      "text": "«số vắng quá nhịp riêng của nó» gặp «số vừa về từ hai nháy»",
      "z": -2.52955,
-     "z_after": 0.249537
+     "z_after": 0.235785
     },
     {
-     "draws_after": 2442,
+     "draws_after": 2443,
      "effect": 0.0124404,
-     "effect_after": 0.00833202,
+     "effect_after": 0.00827186,
      "id": "lag7*tong30",
      "order": 53,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0224861,
+      "draws": 7,
+      "log10_e": -0.0482797,
       "log10_peak": 0.0,
       "log10_threshold": 6.0365
      },
@@ -5488,35 +5488,35 @@
      "status": "con-dau-hieu",
      "text": "«số về cách đây 7 kỳ» gặp «tổng về nhiều trong 30 kỳ»",
      "z": 2.50609,
-     "z_after": 2.13947
+     "z_after": 2.12445
     },
     {
-     "draws_after": 2438,
+     "draws_after": 2439,
      "effect": -0.012607,
-     "effect_after": -0.0011461,
+     "effect_after": -0.00109175,
      "id": "gan_dinh*nhay2",
      "order": 54,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.00897493,
-      "log10_peak": 0.00897493,
+      "draws": 7,
+      "log10_e": 0.0319308,
+      "log10_peak": 0.0319308,
       "log10_threshold": 6.04845
      },
      "registered_at": "2020-03-10",
      "status": "khong-giu",
      "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «số vừa về từ hai nháy»",
      "z": -2.50819,
-     "z_after": 0.290652
+     "z_after": 0.276928
     },
     {
-     "draws_after": 2434,
+     "draws_after": 2435,
      "effect": 0.012428,
-     "effect_after": -0.00129557,
+     "effect_after": -0.00115695,
      "id": "lon*cau",
      "order": 55,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.04343,
+      "draws": 7,
+      "log10_e": -0.00101459,
       "log10_peak": 0.0,
       "log10_threshold": 6.06018
      },
@@ -5524,17 +5524,17 @@
      "status": "khong-giu",
      "text": "«số lộn của số vừa về» gặp «số được nhiều cầu vị trí đang chạy chỉ tới»",
      "z": 2.51024,
-     "z_after": -0.332126
+     "z_after": -0.296651
     },
     {
-     "draws_after": 2433,
+     "draws_after": 2434,
      "effect": 0.0124876,
-     "effect_after": 0.00208992,
+     "effect_after": 0.00216343,
      "id": "ts7*roi",
      "order": 56,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0184607,
+      "draws": 7,
+      "log10_e": -0.0498682,
       "log10_peak": 0.0,
       "log10_threshold": 6.07167
      },
@@ -5542,16 +5542,16 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 7 kỳ» gặp «số vừa về kỳ trước (lô rơi)»",
      "z": 2.52312,
-     "z_after": 0.535653
+     "z_after": 0.554608
     },
     {
-     "draws_after": 2420,
+     "draws_after": 2421,
      "effect": 0.0335899,
      "effect_after": 0.00622563,
      "id": "lag7@5",
      "order": 57,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00113118,
       "log10_peak": 0.0,
       "log10_threshold": 6.08296
@@ -5563,13 +5563,13 @@
      "z_after": 0.601732
     },
     {
-     "draws_after": 2252,
+     "draws_after": 2253,
      "effect": 0.0314739,
      "effect_after": -0.00953301,
      "id": "cau@6",
      "order": 58,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00687498,
       "log10_peak": 0.0,
       "log10_threshold": 6.09403
@@ -5581,14 +5581,14 @@
      "z_after": -0.888873
     },
     {
-     "draws_after": 2183,
+     "draws_after": 2184,
      "effect": -0.0115412,
-     "effect_after": 0.00451509,
+     "effect_after": 0.00443109,
      "id": "bong*dau30",
      "order": 59,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0520649,
+      "draws": 7,
+      "log10_e": -0.056105,
       "log10_peak": 0.0,
       "log10_threshold": 6.1049
      },
@@ -5596,17 +5596,17 @@
      "status": "khong-giu",
      "text": "«bóng của số vừa về» gặp «đầu về nhiều trong 30 kỳ»",
      "z": -2.51732,
-     "z_after": -1.09616
+     "z_after": -1.07602
     },
     {
-     "draws_after": 2161,
+     "draws_after": 2162,
      "effect": 0.01154,
-     "effect_after": -0.00111692,
+     "effect_after": -0.00116178,
      "id": "nhay2*cham_truoc",
      "order": 60,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0514184,
+      "draws": 7,
+      "log10_e": -0.0610187,
       "log10_peak": 0.00427171,
       "log10_threshold": 6.11558
      },
@@ -5614,17 +5614,17 @@
      "status": "khong-giu",
      "text": "«số vừa về từ hai nháy» gặp «chữ số ra nhiều ở kỳ trước»",
      "z": 2.50055,
-     "z_after": -0.266528
+     "z_after": -0.277299
     },
     {
-     "draws_after": 2090,
+     "draws_after": 2091,
      "effect": 0.0112281,
-     "effect_after": 0.00396216,
+     "effect_after": 0.00393622,
      "id": "ts365*duoi30",
      "order": 61,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0141888,
+      "draws": 7,
+      "log10_e": 0.0161076,
       "log10_peak": 0.0301043,
       "log10_threshold": 6.12607
      },
@@ -5632,16 +5632,16 @@
      "status": "dang-kiem",
      "text": "«số về nhiều trong 365 kỳ» gặp «đuôi về nhiều trong 30 kỳ»",
      "z": 2.51281,
-     "z_after": 0.94121
+     "z_after": 0.935273
     },
     {
-     "draws_after": 1779,
+     "draws_after": 1780,
      "effect": -0.0276236,
      "effect_after": 0.00735785,
      "id": "tong_truoc@0",
      "order": 62,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.0070748,
       "log10_peak": 0.0,
       "log10_threshold": 6.13638
@@ -5653,14 +5653,14 @@
      "z_after": -0.608125
     },
     {
-     "draws_after": 1699,
+     "draws_after": 1700,
      "effect": -0.0102028,
-     "effect_after": -0.00173218,
+     "effect_after": -0.00199769,
      "id": "dau30*bo_db",
      "order": 63,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00740551,
+      "draws": 7,
+      "log10_e": -0.0600072,
       "log10_peak": 0.0,
       "log10_threshold": 6.14651
      },
@@ -5668,17 +5668,17 @@
      "status": "dang-kiem",
      "text": "«đầu về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
      "z": -2.5125,
-     "z_after": 0.370998
+     "z_after": 0.427992
     },
     {
-     "draws_after": 1675,
+     "draws_after": 1676,
      "effect": 0.010273,
-     "effect_after": -0.00113853,
+     "effect_after": -0.00123346,
      "id": "ts365*nhay2",
      "order": 64,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0535548,
+      "draws": 7,
+      "log10_e": -0.0561224,
       "log10_peak": 0.0,
       "log10_threshold": 6.15648
      },
@@ -5686,17 +5686,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 365 kỳ» gặp «số vừa về từ hai nháy»",
      "z": 2.50829,
-     "z_after": -0.239579
+     "z_after": -0.259633
     },
     {
-     "draws_after": 1619,
+     "draws_after": 1620,
      "effect": -0.0100766,
-     "effect_after": 0.00192927,
+     "effect_after": 0.00196195,
      "id": "roi*cham_tong_db",
      "order": 65,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0405905,
+      "draws": 7,
+      "log10_e": -0.0428921,
       "log10_peak": 0.0,
       "log10_threshold": 6.16628
      },
@@ -5704,35 +5704,35 @@
      "status": "khong-giu",
      "text": "«số vừa về kỳ trước (lô rơi)» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
      "z": -2.52523,
-     "z_after": -0.403364
+     "z_after": -0.410324
     },
     {
-     "draws_after": 1435,
+     "draws_after": 1436,
      "effect": 0.00961027,
-     "effect_after": -0.00307817,
+     "effect_after": -0.00299241,
      "id": "bong*tong30",
      "order": 66,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.013665,
-      "log10_peak": 0.0308081,
+      "draws": 7,
+      "log10_e": 0.033729,
+      "log10_peak": 0.033729,
       "log10_threshold": 6.17592
      },
      "registered_at": "2023-01-07",
      "status": "khong-giu",
      "text": "«bóng của số vừa về» gặp «tổng về nhiều trong 30 kỳ»",
      "z": 2.50181,
-     "z_after": -0.6059
+     "z_after": -0.589223
     },
     {
-     "draws_after": 1210,
+     "draws_after": 1211,
      "effect": -0.00924818,
-     "effect_after": 0.00481553,
+     "effect_after": 0.00482176,
      "id": "lag2*duoi30",
      "order": 67,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0433664,
+      "draws": 7,
+      "log10_e": -0.0500938,
       "log10_peak": 0.0,
       "log10_threshold": 6.18541
      },
@@ -5740,17 +5740,17 @@
      "status": "khong-giu",
      "text": "«số về cách đây 2 kỳ» gặp «đuôi về nhiều trong 30 kỳ»",
      "z": -2.51314,
-     "z_after": -0.870399
+     "z_after": -0.871886
     },
     {
-     "draws_after": 1184,
+     "draws_after": 1185,
      "effect": 0.0091885,
-     "effect_after": -0.00770121,
+     "effect_after": -0.00743264,
      "id": "ts7*dau90",
      "order": 68,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0056243,
+      "draws": 7,
+      "log10_e": -0.0504327,
       "log10_peak": 0.0056243,
       "log10_threshold": 6.19475
      },
@@ -5758,17 +5758,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 7 kỳ» gặp «đầu về nhiều trong 90 kỳ»",
      "z": 2.50876,
-     "z_after": -1.37694
+     "z_after": -1.32949
     },
     {
-     "draws_after": 1181,
+     "draws_after": 1182,
      "effect": -0.00915156,
-     "effect_after": -0.00465823,
+     "effect_after": -0.0046976,
      "id": "ke_can*cau",
      "order": 69,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0335841,
+      "draws": 7,
+      "log10_e": -0.0351232,
       "log10_peak": 0.00571526,
       "log10_threshold": 6.20395
      },
@@ -5776,17 +5776,17 @@
      "status": "dang-kiem",
      "text": "«số liền kề số vừa về» gặp «số được nhiều cầu vị trí đang chạy chỉ tới»",
      "z": -2.50003,
-     "z_after": 0.831817
+     "z_after": 0.839203
     },
     {
-     "draws_after": 1164,
+     "draws_after": 1165,
      "effect": 0.00919126,
-     "effect_after": -0.00594593,
+     "effect_after": -0.00584058,
      "id": "ts7*dau365",
      "order": 70,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0524097,
+      "draws": 7,
+      "log10_e": -0.0574474,
       "log10_peak": 0.0,
       "log10_threshold": 6.213
      },
@@ -5794,17 +5794,17 @@
      "status": "khong-giu",
      "text": "«số về nhiều trong 7 kỳ» gặp «đầu về nhiều trong 365 kỳ»",
      "z": 2.51859,
-     "z_after": -1.05409
+     "z_after": -1.03586
     },
     {
-     "draws_after": 1039,
+     "draws_after": 1040,
      "effect": -0.00894564,
-     "effect_after": -0.00704354,
+     "effect_after": -0.00726443,
      "id": "lag3*tong_truoc",
      "order": 71,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0211463,
+      "draws": 7,
+      "log10_e": -0.0552768,
       "log10_peak": 0.0426747,
       "log10_threshold": 6.22192
      },
@@ -5812,17 +5812,17 @@
      "status": "dang-kiem",
      "text": "«số về cách đây 3 kỳ» gặp «tổng ra nhiều ở kỳ trước»",
      "z": -2.50577,
-     "z_after": 1.17973
+     "z_after": 1.21731
     },
     {
-     "draws_after": 1000,
+     "draws_after": 1001,
      "effect": 0.00891157,
-     "effect_after": 0.00576981,
+     "effect_after": 0.00591121,
      "id": "lag2*dau365",
      "order": 72,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0296244,
+      "draws": 7,
+      "log10_e": -0.0142019,
       "log10_peak": 0.0,
       "log10_threshold": 6.23071
      },
@@ -5830,34 +5830,34 @@
      "status": "dang-kiem",
      "text": "«số về cách đây 2 kỳ» gặp «đầu về nhiều trong 365 kỳ»",
      "z": 2.51292,
-     "z_after": 0.948076
+     "z_after": 0.971797
     },
     {
-     "draws_after": 814,
+     "draws_after": 815,
      "effect": 0.00869842,
-     "effect_after": -0.00144615,
+     "effect_after": -0.00176952,
      "id": "cham_db*ngay_thang",
      "order": 73,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0264372,
-      "log10_peak": 0.000987493,
+      "draws": 7,
+      "log10_e": 0.016062,
+      "log10_peak": 0.016062,
       "log10_threshold": 6.23937
      },
      "registered_at": "2024-09-27",
      "status": "dang-kiem",
      "text": "«số chạm Đặc Biệt kỳ trước» gặp «số trùng ngày, tháng của kỳ tới»",
      "z": 2.52909,
-     "z_after": -0.214391
+     "z_after": -0.262492
     },
     {
-     "draws_after": 634,
+     "draws_after": 635,
      "effect": 0.0221579,
      "effect_after": -0.0282224,
      "id": "roi@6",
      "order": 74,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": 0.0169337,
       "log10_peak": 0.0169337,
       "log10_threshold": 6.2479
@@ -5869,13 +5869,13 @@
      "z_after": -1.39893
     },
     {
-     "draws_after": 428,
+     "draws_after": 429,
      "effect": 0.0215182,
      "effect_after": 0.00410428,
      "id": "lag3@2",
      "order": 75,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00965878,
       "log10_peak": 0.0,
       "log10_threshold": 6.25632
@@ -5887,14 +5887,14 @@
      "z_after": 0.165194
     },
     {
-     "draws_after": 346,
+     "draws_after": 347,
      "effect": -0.0080355,
-     "effect_after": 0.0117246,
+     "effect_after": 0.0116103,
      "id": "ts90*dau90",
      "order": 76,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0481967,
+      "draws": 7,
+      "log10_e": -0.0540502,
       "log10_peak": 0.00265738,
       "log10_threshold": 6.26461
      },
@@ -5902,34 +5902,34 @@
      "status": "dang-kiem",
      "text": "«số về nhiều trong 90 kỳ» gặp «đầu về nhiều trong 90 kỳ»",
      "z": -2.50487,
-     "z_after": -1.13323
+     "z_after": -1.1238
     },
     {
-     "draws_after": 279,
+     "draws_after": 280,
      "effect": 0.00795968,
-     "effect_after": -0.00193619,
+     "effect_after": -0.00248504,
      "id": "lag7*dau90",
      "order": 77,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0592555,
-      "log10_peak": 0.0592555,
+      "draws": 7,
+      "log10_e": 0.0985388,
+      "log10_peak": 0.0985388,
       "log10_threshold": 6.27279
      },
      "registered_at": "2026-03-24",
      "status": "dang-kiem",
      "text": "«số về cách đây 7 kỳ» gặp «đầu về nhiều trong 90 kỳ»",
      "z": 2.50423,
-     "z_after": -0.168047
+     "z_after": -0.21607
     },
     {
-     "draws_after": 72,
+     "draws_after": 73,
      "effect": 0.0205445,
      "effect_after": 0.0600977,
      "id": "dau365@5",
      "order": 78,
      "prospective": {
-      "draws": 6,
+      "draws": 7,
       "log10_e": -0.00889858,
       "log10_peak": 0.0,
       "log10_threshold": 6.28086
@@ -5943,934 +5943,934 @@
    ],
    "ideas": [
     {
-     "effect": -0.00333413,
+     "effect": -0.00333684,
      "group": "Khoảng vắng",
-     "high": 0.00665684,
+     "high": 0.00665246,
      "key": "gan",
-     "log10_e": -0.750906,
-     "low": -0.0133308,
+     "log10_e": -0.750236,
+     "low": -0.0133319,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0470933,
+      "draws": 7,
+      "log10_e": -0.0538017,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.236991,
-     "rate_high": 0.240535,
+     "rate": 0.23699,
+     "rate_high": 0.240533,
      "rate_low": 0.23347,
-     "reach": 0.0197369,
+     "reach": 0.0197387,
      "settled": true,
      "status": "loai",
      "subject": "số vắng lâu",
-     "z": -1.08815
+     "z": -1.08917
     },
     {
-     "effect": -0.00262217,
+     "effect": -0.00260113,
      "group": "Khoảng vắng",
-     "high": 0.00749672,
+     "high": 0.00752102,
      "key": "gan_nhip",
-     "log10_e": -0.914051,
-     "low": -0.012815,
+     "log10_e": -0.918743,
+     "low": -0.012797,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0354901,
+      "draws": 7,
+      "log10_e": -0.0513441,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.236921,
-     "rate_high": 0.241772,
-     "rate_low": 0.23211,
-     "reach": 0.0254464,
+     "rate": 0.236931,
+     "rate_high": 0.241783,
+     "rate_low": 0.232119,
+     "reach": 0.0254112,
      "settled": true,
      "status": "loai",
      "subject": "số vắng quá nhịp riêng của nó",
-     "z": -0.855787
+     "z": -0.849028
     },
     {
-     "effect": -0.00193115,
+     "effect": -0.00191013,
      "group": "Khoảng vắng",
-     "high": 0.00833331,
+     "high": 0.00835758,
      "key": "gan_dinh",
-     "log10_e": -1.05773,
-     "low": -0.0122664,
+     "log10_e": -1.06181,
+     "low": -0.0122485,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.023523,
+      "draws": 7,
+      "log10_e": -0.0427268,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.237241,
-     "rate_high": 0.242216,
-     "rate_low": 0.23231,
-     "reach": 0.0246056,
+     "rate": 0.237251,
+     "rate_high": 0.242228,
+     "rate_low": 0.232319,
+     "reach": 0.0245702,
      "settled": true,
      "status": "loai",
      "subject": "số vắng gần bằng quãng vắng dài nhất của nó",
-     "z": -0.630262
+     "z": -0.623482
     },
     {
-     "effect": 0.00443626,
+     "effect": 0.00446443,
      "group": "Nóng – lạnh",
-     "high": 0.0142193,
+     "high": 0.0142424,
      "key": "ts7",
-     "log10_e": -0.472759,
-     "low": -0.00538239,
+     "log10_e": -0.465201,
+     "low": -0.00534933,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0517106,
+      "draws": 7,
+      "log10_e": -0.0590992,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.23999,
-     "rate_high": 0.244032,
-     "rate_low": 0.235975,
-     "reach": 0.0246094,
+     "rate": 0.240002,
+     "rate_high": 0.244042,
+     "rate_low": 0.235989,
+     "reach": 0.0246493,
      "settled": true,
      "status": "loai",
      "subject": "số về nhiều trong 7 kỳ",
-     "z": 1.44785
+     "z": 1.45723
     },
     {
-     "effect": 0.00630123,
+     "effect": 0.00626154,
      "group": "Nóng – lạnh",
-     "high": 0.0159329,
+     "high": 0.015894,
      "key": "ts30",
-     "log10_e": 0.0625456,
-     "low": -0.00335567,
+     "log10_e": 0.0504374,
+     "low": -0.00339595,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0268123,
+      "draws": 7,
+      "log10_e": -0.00964012,
       "log10_peak": 0.00213514,
       "log10_threshold": 4.32222
      },
-     "rate": 0.240629,
-     "rate_high": 0.244414,
-     "rate_low": 0.236868,
-     "reach": 0.0262149,
+     "rate": 0.240614,
+     "rate_high": 0.244399,
+     "rate_low": 0.236852,
+     "reach": 0.0261508,
      "settled": true,
      "status": "loai",
      "subject": "số về nhiều trong 30 kỳ",
-     "z": 2.05651
+     "z": 2.04381
     },
     {
-     "effect": 0.00634943,
+     "effect": 0.00634417,
      "group": "Nóng – lạnh",
-     "high": 0.015986,
+     "high": 0.0159798,
      "key": "ts90",
-     "log10_e": 0.0779197,
-     "low": -0.00330455,
+     "log10_e": 0.0764807,
+     "low": -0.00330888,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0507346,
+      "draws": 7,
+      "log10_e": -0.0586884,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.240598,
-     "rate_high": 0.244308,
-     "rate_low": 0.236913,
-     "reach": 0.0257686,
+     "rate": 0.240596,
+     "rate_high": 0.244306,
+     "rate_low": 0.236911,
+     "reach": 0.025759,
      "settled": true,
      "status": "loai",
      "subject": "số về nhiều trong 90 kỳ",
-     "z": 2.07224
+     "z": 2.07079
     },
     {
-     "effect": 0.00072466,
+     "effect": 0.000763404,
      "group": "Nóng – lạnh",
-     "high": 0.0112204,
+     "high": 0.0112534,
      "key": "ts365",
-     "log10_e": -1.23603,
-     "low": -0.00977541,
+     "log10_e": -1.23261,
+     "low": -0.00973102,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0732974,
+      "draws": 7,
+      "log10_e": 0.0171658,
       "log10_peak": 0.0732974,
       "log10_threshold": 4.32222
      },
-     "rate": 0.238439,
-     "rate_high": 0.242345,
-     "rate_low": 0.234566,
-     "reach": 0.0175263,
+     "rate": 0.238454,
+     "rate_high": 0.242358,
+     "rate_low": 0.234582,
+     "reach": 0.0175788,
      "settled": true,
      "status": "loai",
      "subject": "số về nhiều trong 365 kỳ",
-     "z": 0.236505
+     "z": 0.249181
     },
     {
-     "effect": -0.000498197,
+     "effect": -0.000472458,
      "group": "Nóng – lạnh",
-     "high": 0.0100243,
+     "high": 0.0100511,
      "key": "ts_all",
-     "log10_e": -1.25338,
-     "low": -0.0110168,
+     "log10_e": -1.25511,
+     "low": -0.0109921,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0473542,
+      "draws": 7,
+      "log10_e": -0.0467611,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.237998,
-     "rate_high": 0.241663,
-     "rate_low": 0.234362,
-     "reach": 0.0159907,
+     "rate": 0.238007,
+     "rate_high": 0.241673,
+     "rate_low": 0.234371,
+     "reach": 0.0159555,
      "settled": true,
      "status": "loai",
      "subject": "số về nhiều trên toàn sổ",
-     "z": -0.162595
+     "z": -0.154214
     },
     {
-     "effect": 0.00263069,
+     "effect": 0.0026788,
      "group": "Kỳ trước",
-     "high": 0.0127268,
+     "high": 0.0127632,
      "key": "roi",
-     "log10_e": -0.916094,
-     "low": -0.00751585,
+     "log10_e": -0.905439,
+     "low": -0.00745623,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0359211,
+      "draws": 7,
+      "log10_e": -0.0581405,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.239153,
-     "rate_high": 0.242942,
-     "rate_low": 0.235375,
-     "reach": 0.0200327,
+     "rate": 0.239171,
+     "rate_high": 0.242956,
+     "rate_low": 0.235397,
+     "reach": 0.0200901,
      "settled": true,
      "status": "loai",
      "subject": "số vừa về kỳ trước (lô rơi)",
-     "z": 0.858569
+     "z": 0.874379
     },
     {
-     "effect": 0.00590226,
+     "effect": 0.00586361,
      "group": "Kỳ trước",
-     "high": 0.0153438,
+     "high": 0.0153087,
      "key": "nhay2",
-     "log10_e": -0.0921589,
-     "low": -0.00393192,
+     "log10_e": -0.103143,
+     "low": -0.00397157,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00273274,
-      "log10_peak": 0.0,
+      "draws": 7,
+      "log10_e": 0.0214676,
+      "log10_peak": 0.0214676,
       "log10_threshold": 4.32222
      },
-     "rate": 0.24009,
-     "rate_high": 0.243253,
-     "rate_low": 0.236917,
-     "reach": 0.0213393,
+     "rate": 0.240077,
+     "rate_high": 0.243241,
+     "rate_low": 0.236905,
+     "reach": 0.0212881,
      "settled": true,
      "status": "loai",
      "subject": "số vừa về từ hai nháy",
-     "z": 1.90247
+     "z": 1.89026
     },
     {
-     "effect": 0.00325497,
+     "effect": 0.00325957,
      "group": "Kỳ trước",
-     "high": 0.0132187,
+     "high": 0.0132213,
      "key": "lag2",
-     "log10_e": -0.772037,
-     "low": -0.00676256,
+     "log10_e": -0.770927,
+     "low": -0.00675591,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0321222,
+      "draws": 7,
+      "log10_e": 0.0265245,
       "log10_peak": 0.0338838,
       "log10_threshold": 4.32222
      },
-     "rate": 0.239387,
-     "rate_high": 0.243127,
-     "rate_low": 0.235654,
-     "reach": 0.0208111,
+     "rate": 0.239388,
+     "rate_high": 0.243128,
+     "rate_low": 0.235657,
+     "reach": 0.0208149,
      "settled": true,
      "status": "loai",
      "subject": "số về cách đây 2 kỳ",
-     "z": 1.06231
+     "z": 1.06395
     },
     {
-     "effect": 0.000854102,
+     "effect": 0.000924333,
      "group": "Kỳ trước",
-     "high": 0.0113092,
+     "high": 0.0113683,
      "key": "lag3",
-     "log10_e": -1.22407,
-     "low": -0.00964691,
+     "log10_e": -1.21669,
+     "low": -0.00956566,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.00565421,
-      "log10_peak": 0.0434496,
+      "draws": 7,
+      "log10_e": 0.0708473,
+      "log10_peak": 0.0708473,
       "log10_threshold": 4.32222
      },
-     "rate": 0.23849,
-     "rate_high": 0.242408,
-     "rate_low": 0.234585,
-     "reach": 0.0177922,
+     "rate": 0.238516,
+     "rate_high": 0.242431,
+     "rate_low": 0.234615,
+     "reach": 0.0178856,
      "settled": true,
      "status": "loai",
      "subject": "số về cách đây 3 kỳ",
-     "z": 0.27875
+     "z": 0.301709
     },
     {
-     "effect": 0.00305157,
+     "effect": 0.00304024,
      "group": "Kỳ trước",
-     "high": 0.013057,
+     "high": 0.0130469,
      "key": "lag7",
-     "log10_e": -0.820186,
-     "low": -0.00700647,
+     "log10_e": -0.822836,
+     "low": -0.00701894,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0515101,
+      "draws": 7,
+      "log10_e": -0.0575262,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.239311,
-     "rate_high": 0.243067,
-     "rate_low": 0.235564,
-     "reach": 0.0205567,
+     "rate": 0.239307,
+     "rate_high": 0.243063,
+     "rate_low": 0.235559,
+     "reach": 0.0205407,
      "settled": true,
      "status": "loai",
      "subject": "số về cách đây 7 kỳ",
-     "z": 0.995929
+     "z": 0.992359
     },
     {
-     "effect": 0.000706101,
+     "effect": 0.000759614,
      "group": "Quan hệ số",
-     "high": 0.0111767,
+     "high": 0.0112226,
      "key": "lon",
-     "log10_e": -1.23824,
-     "low": -0.00981647,
+     "log10_e": -1.23357,
+     "low": -0.00975538,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0624273,
-      "log10_peak": 0.121219,
+      "draws": 7,
+      "log10_e": 0.123575,
+      "log10_peak": 0.123575,
       "log10_threshold": 4.32222
      },
-     "rate": 0.238453,
-     "rate_high": 0.242663,
-     "rate_low": 0.234262,
-     "reach": 0.0188606,
+     "rate": 0.238475,
+     "rate_high": 0.242681,
+     "rate_low": 0.234287,
+     "reach": 0.0189384,
      "settled": true,
      "status": "loai",
      "subject": "số lộn của số vừa về",
-     "z": 0.230447
+     "z": 0.247944
     },
     {
-     "effect": -6.9847e-05,
+     "effect": -0.000107762,
      "group": "Quan hệ số",
-     "high": 0.0104491,
+     "high": 0.0104097,
      "key": "bong",
-     "log10_e": -1.2689,
-     "low": -0.0106344,
+     "log10_e": -1.26859,
+     "low": -0.0106709,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0357715,
+      "draws": 7,
+      "log10_e": -0.022453,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.238145,
-     "rate_high": 0.242085,
-     "rate_low": 0.234219,
-     "reach": 0.0165908,
+     "rate": 0.238131,
+     "rate_high": 0.24207,
+     "rate_low": 0.234206,
+     "reach": 0.0166474,
      "settled": true,
      "status": "loai",
      "subject": "bóng của số vừa về",
-     "z": -0.0227957
+     "z": -0.0351744
     },
     {
-     "effect": -0.00143459,
+     "effect": -0.00151295,
      "group": "Quan hệ số",
-     "high": 0.00894103,
+     "high": 0.0088467,
      "key": "ke_can",
-     "log10_e": -1.14592,
-     "low": -0.011842,
+     "log10_e": -1.13339,
+     "low": -0.0119045,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0355913,
+      "draws": 7,
+      "log10_e": -0.0596434,
       "log10_peak": 0.00812888,
       "log10_threshold": 4.32222
      },
-     "rate": 0.237638,
-     "rate_high": 0.241508,
-     "rate_low": 0.233798,
-     "reach": 0.0183597,
+     "rate": 0.237609,
+     "rate_high": 0.241472,
+     "rate_low": 0.233775,
+     "reach": 0.0184569,
      "settled": true,
      "status": "loai",
      "subject": "số liền kề số vừa về",
-     "z": -0.468202
+     "z": -0.493839
     },
     {
-     "effect": -0.00111797,
+     "effect": -0.00118973,
      "group": "Quan hệ số",
-     "high": 0.00931794,
+     "high": 0.00923328,
      "key": "bo",
-     "log10_e": -1.19207,
-     "low": -0.0115721,
+     "log10_e": -1.18256,
+     "low": -0.011631,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.051167,
+      "draws": 7,
+      "log10_e": -0.0513521,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.237739,
-     "rate_high": 0.241788,
-     "rate_low": 0.233724,
-     "reach": 0.0186686,
+     "rate": 0.237711,
+     "rate_high": 0.241755,
+     "rate_low": 0.233702,
+     "reach": 0.0187629,
      "settled": true,
      "status": "loai",
      "subject": "số cùng bộ với số vừa về",
-     "z": -0.364866
+     "z": -0.388337
     },
     {
-     "effect": 0.00641898,
+     "effect": 0.00636013,
      "group": "Đầu – đuôi kỳ trước",
-     "high": 0.0160483,
+     "high": 0.0159909,
      "key": "dau_truoc",
-     "log10_e": 0.0994597,
-     "low": -0.00323279,
+     "log10_e": 0.0812366,
+     "low": -0.00329281,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0519409,
+      "draws": 7,
+      "log10_e": -0.0533741,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.240567,
-     "rate_high": 0.244184,
-     "rate_low": 0.236969,
-     "reach": 0.0252487,
+     "rate": 0.240545,
+     "rate_high": 0.244163,
+     "rate_low": 0.236947,
+     "reach": 0.0251592,
      "settled": true,
      "status": "loai",
      "subject": "đầu ra nhiều ở kỳ trước",
-     "z": 2.09494
+     "z": 2.076
     },
     {
-     "effect": 0.00255789,
+     "effect": 0.00251543,
      "group": "Đầu – đuôi kỳ trước",
-     "high": 0.0126984,
+     "high": 0.012664,
      "key": "duoi_truoc",
-     "log10_e": -0.930935,
-     "low": -0.00759531,
+     "log10_e": -0.940233,
+     "low": -0.00764579,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0372067,
+      "draws": 7,
+      "log10_e": -0.0222968,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.239125,
-     "rate_high": 0.242929,
-     "rate_low": 0.235348,
-     "reach": 0.0199794,
+     "rate": 0.239109,
+     "rate_high": 0.242916,
+     "rate_low": 0.23533,
+     "reach": 0.0199233,
      "settled": true,
      "status": "loai",
      "subject": "đuôi ra nhiều ở kỳ trước",
-     "z": 0.834809
+     "z": 0.821056
     },
     {
-     "effect": -0.00309011,
+     "effect": -0.00311818,
      "group": "Đầu – đuôi kỳ trước",
-     "high": 0.00694647,
+     "high": 0.00691169,
      "key": "tong_truoc",
-     "log10_e": -0.808858,
-     "low": -0.013141,
+     "log10_e": -0.802232,
+     "low": -0.0131624,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0360214,
+      "draws": 7,
+      "log10_e": -0.0288413,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.237013,
-     "rate_high": 0.240785,
-     "rate_low": 0.233267,
-     "reach": 0.0205875,
+     "rate": 0.237002,
+     "rate_high": 0.240772,
+     "rate_low": 0.23326,
+     "reach": 0.0206209,
      "settled": true,
      "status": "loai",
      "subject": "tổng ra nhiều ở kỳ trước",
-     "z": -1.00851
+     "z": -1.0178
     },
     {
-     "effect": 0.00429601,
+     "effect": 0.00429955,
      "group": "Đầu – đuôi kỳ trước",
-     "high": 0.0141222,
+     "high": 0.0141241,
      "key": "cham_truoc",
-     "log10_e": -0.508677,
-     "low": -0.00553796,
+     "log10_e": -0.507678,
+     "low": -0.00553277,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0333563,
+      "draws": 7,
+      "log10_e": -0.0394809,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.23975,
-     "rate_high": 0.243382,
-     "rate_low": 0.236143,
-     "reach": 0.0218819,
+     "rate": 0.239751,
+     "rate_high": 0.243383,
+     "rate_low": 0.236145,
+     "reach": 0.021886,
      "settled": true,
      "status": "loai",
      "subject": "chữ số ra nhiều ở kỳ trước",
-     "z": 1.40207
+     "z": 1.40341
     },
     {
-     "effect": 0.00759482,
+     "effect": 0.00751854,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0172231,
+     "high": 0.0171456,
      "key": "dau30",
-     "log10_e": 0.490646,
-     "low": -0.00203421,
+     "log10_e": 0.464342,
+     "low": -0.00210921,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0519204,
+      "draws": 7,
+      "log10_e": -0.037102,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.24083,
-     "rate_high": 0.244222,
-     "rate_low": 0.237461,
-     "reach": 0.0254055,
+     "rate": 0.240803,
+     "rate_high": 0.244194,
+     "rate_low": 0.237435,
+     "reach": 0.025289,
      "settled": true,
      "status": "loai",
      "subject": "đầu về nhiều trong 30 kỳ",
-     "z": 2.47869
+     "z": 2.45411
     },
     {
-     "effect": 0.0121168,
+     "effect": 0.0120884,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0221802,
+     "high": 0.0221449,
      "key": "duoi30",
-     "log10_e": 2.3449,
-     "low": 0.0020329,
+     "log10_e": 2.33253,
+     "low": 0.00201152,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0186112,
+      "draws": 7,
+      "log10_e": -0.00945744,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.242524,
-     "rate_high": 0.246169,
-     "rate_low": 0.238899,
-     "reach": 0.0335832,
+     "rate": 0.242514,
+     "rate_high": 0.246156,
+     "rate_low": 0.238891,
+     "reach": 0.033528,
      "settled": true,
      "status": "theo-doi",
      "subject": "đuôi về nhiều trong 30 kỳ",
-     "z": 3.95453
+     "z": 3.94576
     },
     {
-     "effect": 0.000790625,
+     "effect": 0.000748592,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0112795,
+     "high": 0.0112415,
      "key": "tong30",
-     "log10_e": -1.22984,
-     "low": -0.0097007,
+     "log10_e": -1.23396,
+     "low": -0.00974683,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0133951,
+      "draws": 7,
+      "log10_e": 0.0462973,
       "log10_peak": 0.0923973,
       "log10_threshold": 4.32222
      },
-     "rate": 0.238449,
-     "rate_high": 0.24216,
-     "rate_low": 0.234765,
-     "reach": 0.0167487,
+     "rate": 0.238435,
+     "rate_high": 0.242146,
+     "rate_low": 0.234749,
+     "reach": 0.0166917,
      "settled": true,
      "status": "loai",
      "subject": "tổng về nhiều trong 30 kỳ",
-     "z": 0.258034
+     "z": 0.244346
     },
     {
-     "effect": 0.00884447,
+     "effect": 0.00879952,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0185098,
+     "high": 0.0184615,
      "key": "dau90",
-     "log10_e": 0.95189,
-     "low": -0.000815741,
+     "log10_e": 0.934935,
+     "low": -0.000857376,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.00597149,
+      "draws": 7,
+      "log10_e": -0.0338982,
       "log10_peak": 0.00597149,
       "log10_threshold": 4.32222
      },
-     "rate": 0.241199,
-     "rate_high": 0.244526,
-     "rate_low": 0.237892,
-     "reach": 0.0266853,
+     "rate": 0.241183,
+     "rate_high": 0.24451,
+     "rate_low": 0.237878,
+     "reach": 0.0266142,
      "settled": true,
      "status": "loai",
      "subject": "đầu về nhiều trong 90 kỳ",
-     "z": 2.88654
+     "z": 2.87223
     },
     {
-     "effect": 0.00490827,
+     "effect": 0.00488935,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.014655,
+     "high": 0.014637,
      "key": "duoi90",
-     "log10_e": -0.344177,
-     "low": -0.0048503,
+     "log10_e": -0.349279,
+     "low": -0.00487011,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0443151,
+      "draws": 7,
+      "log10_e": -0.0456939,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.240012,
-     "rate_high": 0.243691,
-     "rate_low": 0.236358,
-     "reach": 0.0231783,
+     "rate": 0.240005,
+     "rate_high": 0.243684,
+     "rate_low": 0.236351,
+     "reach": 0.02315,
      "settled": true,
      "status": "loai",
      "subject": "đuôi về nhiều trong 90 kỳ",
-     "z": 1.60189
+     "z": 1.59592
     },
     {
-     "effect": 0.00597644,
+     "effect": 0.00600963,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0156534,
+     "high": 0.0156836,
      "key": "dau365",
-     "log10_e": -0.0354136,
-     "low": -0.00369295,
+     "log10_e": -0.0252001,
+     "low": -0.00365674,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.02807,
+      "draws": 7,
+      "log10_e": -0.0140806,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.240219,
-     "rate_high": 0.243551,
-     "rate_low": 0.23691,
-     "reach": 0.0225916,
+     "rate": 0.24023,
+     "rate_high": 0.243562,
+     "rate_low": 0.236922,
+     "reach": 0.022636,
      "settled": true,
      "status": "loai",
      "subject": "đầu về nhiều trong 365 kỳ",
-     "z": 1.95051
+     "z": 1.96159
     },
     {
-     "effect": 0.00716563,
+     "effect": 0.00715706,
      "group": "Nhịp đầu – đuôi",
-     "high": 0.0167988,
+     "high": 0.0167892,
      "key": "duoi365",
-     "log10_e": 0.343509,
-     "low": -0.00246476,
+     "log10_e": 0.340889,
+     "low": -0.0024723,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0323881,
+      "draws": 7,
+      "log10_e": 0.0284382,
       "log10_peak": 0.0323881,
       "log10_threshold": 4.32222
      },
-     "rate": 0.240572,
-     "rate_high": 0.243817,
-     "rate_low": 0.237347,
-     "reach": 0.0237063,
+     "rate": 0.240569,
+     "rate_high": 0.243814,
+     "rate_low": 0.237345,
+     "reach": 0.0236928,
      "settled": true,
      "status": "loai",
      "subject": "đuôi về nhiều trong 365 kỳ",
-     "z": 2.33862
+     "z": 2.33612
     },
     {
-     "effect": 0.00197016,
+     "effect": 0.00205336,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0122288,
+     "high": 0.0122927,
      "key": "cham_db",
-     "log10_e": -1.05285,
-     "low": -0.00831488,
+     "log10_e": -1.0367,
+     "low": -0.00821253,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0371907,
+      "draws": 7,
+      "log10_e": 0.0121926,
       "log10_peak": 0.0289769,
       "log10_threshold": 4.32222
      },
-     "rate": 0.238747,
-     "rate_high": 0.241756,
-     "rate_low": 0.235742,
-     "reach": 0.0150519,
+     "rate": 0.238772,
+     "rate_high": 0.241774,
+     "rate_low": 0.235772,
+     "reach": 0.0151305,
      "settled": true,
      "status": "loai",
      "subject": "số chạm Đặc Biệt kỳ trước",
-     "z": 0.642995
+     "z": 0.670231
     },
     {
-     "effect": -0.00143421,
+     "effect": -0.00144793,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.00894352,
+     "high": 0.00892615,
      "key": "cham_bong_db",
-     "log10_e": -1.14611,
-     "low": -0.0118379,
+     "log10_e": -1.14404,
+     "low": -0.011848,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0445913,
+      "draws": 7,
+      "log10_e": -0.0559944,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.237751,
-     "rate_high": 0.240791,
-     "rate_low": 0.234715,
-     "reach": 0.0145101,
+     "rate": 0.237747,
+     "rate_high": 0.240786,
+     "rate_low": 0.234712,
+     "reach": 0.0145223,
      "settled": true,
      "status": "loai",
      "subject": "số chạm bóng của Đặc Biệt kỳ trước",
-     "z": -0.468078
+     "z": -0.472614
     },
     {
-     "effect": -0.00437587,
+     "effect": -0.00437788,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.00543461,
+     "high": 0.00543117,
      "key": "cham_tong_db",
-     "log10_e": -0.484143,
-     "low": -0.0142682,
+     "log10_e": -0.483535,
+     "low": -0.0142688,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0510373,
+      "draws": 7,
+      "log10_e": -0.0580457,
       "log10_peak": 0.0,
       "log10_threshold": 4.32222
      },
-     "rate": 0.236293,
-     "rate_high": 0.240515,
+     "rate": 0.236292,
+     "rate_high": 0.240513,
      "rate_low": 0.23208,
-     "reach": 0.0255721,
+     "reach": 0.0255731,
      "settled": true,
      "status": "loai",
      "subject": "số chạm tổng của Đặc Biệt kỳ trước",
-     "z": -1.42814
+     "z": -1.42897
     },
     {
-     "effect": 0.00666859,
+     "effect": 0.00676515,
      "group": "Đặc Biệt kỳ trước",
-     "high": 0.0160856,
+     "high": 0.0161747,
      "key": "bo_db",
-     "log10_e": 0.167615,
-     "low": -0.00300115,
+     "log10_e": 0.198745,
+     "low": -0.00290129,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0491898,
+      "draws": 7,
+      "log10_e": -0.0471508,
       "log10_peak": 0.0073026,
       "log10_threshold": 4.32222
      },
-     "rate": 0.241659,
-     "rate_high": 0.246677,
-     "rate_low": 0.236619,
-     "reach": 0.035713,
+     "rate": 0.24171,
+     "rate_high": 0.246725,
+     "rate_low": 0.23667,
+     "reach": 0.0359151,
      "settled": true,
      "status": "loai",
      "subject": "số cùng bộ với Đặc Biệt kỳ trước",
-     "z": 2.1764
+     "z": 2.2082
     },
     {
-     "effect": -0.000662711,
+     "effect": -0.000741871,
      "group": "Lịch",
-     "high": 0.00983838,
+     "high": 0.00974933,
      "key": "cung_thu",
-     "log10_e": -1.24122,
-     "low": -0.0111732,
+     "log10_e": -1.23444,
+     "low": -0.0112425,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.0174488,
-      "log10_peak": 0.0,
+      "draws": 7,
+      "log10_e": 0.0453802,
+      "log10_peak": 0.0453802,
       "log10_threshold": 4.32222
      },
-     "rate": 0.237918,
-     "rate_high": 0.241938,
-     "rate_low": 0.233933,
-     "reach": 0.0177948,
+     "rate": 0.237888,
+     "rate_high": 0.241904,
+     "rate_low": 0.233906,
+     "reach": 0.0179047,
      "settled": true,
      "status": "loai",
      "subject": "số về nhiều đúng thứ của kỳ tới",
-     "z": -0.216287
+     "z": -0.242153
     },
     {
-     "effect": 0.00139405,
+     "effect": 0.00143777,
      "group": "Lịch",
-     "high": 0.0116688,
+     "high": 0.0117022,
      "key": "ngay_thang",
-     "log10_e": -1.15692,
-     "low": -0.0090665,
+     "log10_e": -1.1503,
+     "low": -0.0090127,
      "prospective": {
-      "draws": 6,
-      "log10_e": 0.0437421,
+      "draws": 7,
+      "log10_e": -0.00878067,
       "log10_peak": 0.0437421,
       "log10_threshold": 4.32222
      },
-     "rate": 0.238687,
-     "rate_high": 0.242569,
-     "rate_low": 0.234873,
-     "reach": 0.0184646,
+     "rate": 0.238703,
+     "rate_high": 0.242581,
+     "rate_low": 0.234893,
+     "reach": 0.0185186,
      "settled": true,
      "status": "loai",
      "subject": "số trùng ngày, tháng của kỳ tới",
-     "z": 0.454972
+     "z": 0.469298
     },
     {
-     "effect": 0.00197546,
+     "effect": 0.00195908,
      "group": "Cầu vị trí",
-     "high": 0.0122311,
+     "high": 0.0122171,
      "key": "cau",
-     "log10_e": -1.0519,
-     "low": -0.00830914,
+     "log10_e": -1.05512,
+     "low": -0.00832794,
      "prospective": {
-      "draws": 6,
-      "log10_e": -0.00319536,
+      "draws": 7,
+      "log10_e": 0.000498155,
       "log10_peak": 0.00691899,
       "log10_threshold": 4.32222
      },
-     "rate": 0.238996,
-     "rate_high": 0.243308,
-     "rate_low": 0.23472,
-     "reach": 0.0215675,
+     "rate": 0.238989,
+     "rate_high": 0.243302,
+     "rate_low": 0.234713,
+     "reach": 0.021543,
      "settled": true,
      "status": "loai",
      "subject": "số được nhiều cầu vị trí đang chạy chỉ tới",
-     "z": 0.644723
+     "z": 0.63946
     }
    ],
    "next": [
     {
      "number": "92",
-     "p": 0.238801,
+     "p": 0.238671,
      "reasons": [
       {
-       "delta": 0.000247247,
+       "delta": 0.000220622,
        "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
       },
       {
-       "delta": 0.000153292,
-       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      }
-     ]
-    },
-    {
-     "number": "09",
-     "p": 0.238723,
-     "reasons": [
-      {
-       "delta": 0.000189112,
-       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      },
-      {
-       "delta": 0.000115213,
-       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      }
-     ]
-    },
-    {
-     "number": "72",
-     "p": 0.238587,
-     "reasons": [
-      {
-       "delta": 0.000106109,
-       "text": "«tổng về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»"
-      },
-      {
-       "delta": 9.27245e-05,
-       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      }
-     ]
-    },
-    {
-     "number": "24",
-     "p": 0.238545,
-     "reasons": [
-      {
-       "delta": 0.000183673,
-       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      },
-      {
-       "delta": 9.85412e-05,
+       "delta": 0.000145202,
        "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
       }
      ]
     },
     {
      "number": "64",
-     "p": 0.238524,
+     "p": 0.238568,
      "reasons": [
       {
-       "delta": 8.53716e-05,
+       "delta": 0.000104155,
        "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
       },
       {
-       "delta": 6.70663e-05,
-       "text": "«tổng về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»"
-      }
-     ]
-    },
-    {
-     "number": "27",
-     "p": 0.238483,
-     "reasons": [
-      {
-       "delta": 0.000129927,
-       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      },
-      {
-       "delta": 0.000106109,
-       "text": "«tổng về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»"
-      }
-     ]
-    },
-    {
-     "number": "91",
-     "p": 0.238481,
-     "reasons": [
-      {
-       "delta": 0.000127982,
+       "delta": 8.01654e-05,
        "text": "«đầu ra nhiều ở kỳ trước»"
-      },
-      {
-       "delta": 6.70663e-05,
-       "text": "«tổng về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»"
       }
      ]
     },
     {
-     "number": "43",
-     "p": 0.238478,
+     "number": "59",
+     "p": 0.238491,
      "reasons": [
       {
-       "delta": 9.9067e-05,
-       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
+       "delta": 8.67833e-05,
+       "text": "«số về nhiều trong 7 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»"
       },
       {
-       "delta": 7.9349e-05,
-       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
+       "delta": 6.59995e-05,
+       "text": "«số vắng quá nhịp riêng của nó» gặp «số cùng bộ với Đặc Biệt kỳ trước»"
       }
      ]
     },
     {
-     "number": "22",
-     "p": 0.238447,
-     "reasons": [
-      {
-       "delta": 0.000183673,
-       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      },
-      {
-       "delta": 9.85412e-05,
-       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
-      }
-     ]
-    },
-    {
-     "number": "19",
+     "number": "21",
      "p": 0.238435,
      "reasons": [
       {
-       "delta": 0.000105272,
+       "delta": 0.000158227,
        "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
       },
       {
-       "delta": 6.70663e-05,
-       "text": "«tổng về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»"
+       "delta": 8.86632e-05,
+       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "81",
+     "p": 0.238434,
+     "reasons": [
+      {
+       "delta": 9.19599e-05,
+       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      },
+      {
+       "delta": 5.12386e-05,
+       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "89",
+     "p": 0.238408,
+     "reasons": [
+      {
+       "delta": 9.19599e-05,
+       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      },
+      {
+       "delta": 5.12386e-05,
+       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "05",
+     "p": 0.238406,
+     "reasons": [
+      {
+       "delta": 0.000122036,
+       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      },
+      {
+       "delta": 8.50422e-05,
+       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "24",
+     "p": 0.2384,
+     "reasons": [
+      {
+       "delta": 0.000107968,
+       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      },
+      {
+       "delta": 5.86385e-05,
+       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "87",
+     "p": 0.238377,
+     "reasons": [
+      {
+       "delta": 9.19599e-05,
+       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      },
+      {
+       "delta": 5.12386e-05,
+       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      }
+     ]
+    },
+    {
+     "number": "97",
+     "p": 0.238375,
+     "reasons": [
+      {
+       "delta": 9.04967e-05,
+       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»"
+      },
+      {
+       "delta": 8.75224e-05,
+       "text": "«đầu về nhiều trong 365 kỳ» gặp «số chạm tổng của Đặc Biệt kỳ trước»"
       }
      ]
     }
    ],
-   "observations": 116370,
+   "observations": 116397,
    "prospective": {
-    "draws": 6,
-    "log10_e": -0.00597961,
+    "draws": 7,
+    "log10_e": -0.0122773,
     "log10_peak": 0.00437186,
     "log10_threshold": 2.77815,
     "ready": false
    },
    "recent": {
     "draws": 365,
-    "expected": 869.1,
-    "hits": 884,
-    "z": 0.601722
+    "expected": 869.3,
+    "hits": 885,
+    "z": 0.634692
    },
    "walk": {
-    "bound": 1.15789,
+    "bound": 1.15811,
     "by_year": [
      {
       "draws": 358,
@@ -6933,62 +6933,62 @@
       "z": -0.767288
      },
      {
-      "draws": 358,
-      "total": -0.0954571,
+      "draws": 359,
+      "total": -0.109958,
       "year": "2026",
-      "z": -0.519165
+      "z": -0.59625
      }
     ],
-    "draws": 3945,
+    "draws": 3946,
     "from": "2016-01-05",
-    "log10_e": 4.5729,
-    "total": 10.5295,
-    "z": 2.06414
+    "log10_e": 4.5666,
+    "total": 10.515,
+    "z": 2.06129
    },
    "weights": {
     "lead": [
      {
       "id": "dau365*cham_tong_db",
       "text": "«đầu về nhiều trong 365 kỳ» gặp «số chạm tổng của Đặc Biệt kỳ trước»",
-      "weight": 0.0458011
+      "weight": 0.0473175
      },
      {
       "id": "gan_nhip*dau90",
       "text": "«số vắng quá nhịp riêng của nó» gặp «đầu về nhiều trong 90 kỳ»",
-      "weight": 0.0438565
+      "weight": 0.040098
      },
      {
       "id": "tong30*bo_db",
       "text": "«tổng về nhiều trong 30 kỳ» gặp «số cùng bộ với Đặc Biệt kỳ trước»",
-      "weight": 0.026837
+      "weight": 0.0249293
      },
      {
       "id": "gan_dinh*dau90",
       "text": "«số vắng gần bằng quãng vắng dài nhất của nó» gặp «đầu về nhiều trong 90 kỳ»",
-      "weight": 0.0242661
+      "weight": 0.0222406
      },
      {
       "id": "dau_truoc",
       "text": "«đầu ra nhiều ở kỳ trước»",
-      "weight": 0.0200178
+      "weight": 0.0186295
      }
     ],
-    "uniform": 0.665382
+    "uniform": 0.675027
    }
   }
  },
  "reading": {
-  "conclusion": "Sau 4 310 kỳ, bộ học chưa có bằng chứng rằng căn cứ nào giúp chọn số tốt hơn chọn bừa. Điều đã rõ: 35/35 căn cứ LOTO hơn kém chọn bừa không quá 5%. Với Đặc Biệt, chưa căn cứ nào đủ dữ liệu để kết luận ở mức ấy.",
+  "conclusion": "Sau 4 311 kỳ, bộ học chưa có bằng chứng rằng căn cứ nào giúp chọn số tốt hơn chọn bừa. Điều đã rõ: 35/35 căn cứ LOTO hơn kém chọn bừa không quá 5%. Với Đặc Biệt, chưa căn cứ nào đủ dữ liệu để kết luận ở mức ấy.",
   "experience_de": "Đặc Biệt: mỗi năm lấy 20 giả thuyết ghép đẹp nhất trên quá khứ (|z| trung bình 2,5) rồi xem năm sau. Sau 10 lần, chúng chỉ còn giữ 1% hiệu ứng, z trung bình +0,04 ± 0,07. Phần còn giữ không khác 0 rõ rệt: đẹp trên quá khứ không phải lý do để tin.",
   "experience_loto": "LOTO: mỗi năm lấy 20 giả thuyết ghép đẹp nhất trên quá khứ (|z| trung bình 2,6) rồi xem năm sau. Sau 10 lần, chúng chỉ còn giữ 6% hiệu ứng, z trung bình +0,09 ± 0,09. Phần còn giữ không khác 0 rõ rệt: đẹp trên quá khứ không phải lý do để tin.",
-  "forecast_de": "Đặc Biệt: đi tiến 3 945 kỳ, dự báo của bộ học kém dự báo đều 0,63 nat (z = −1,02). Trong 365 kỳ gần nhất, 10 số đứng đầu có 36 lần về, chọn bừa kỳ vọng 36,5. Bộ học chạy bóng, chưa vào tổ hợp: cần z đi tiến từ 2,326 và bằng chứng trên kỳ mới (nay 6 kỳ, e cao nhất 1,0, ngưỡng 600).",
-  "forecast_loto": "LOTO: đi tiến 3 945 kỳ, dự báo của bộ học hơn dự báo đều 10,53 nat (z = +2,06). Phần học được lớn nhất nằm ở năm 2024 (+11,08 nat). Trong 365 kỳ gần nhất, 10 số đứng đầu có 884 lần về, chọn bừa kỳ vọng 869,1. Bộ học chạy bóng, chưa vào tổ hợp: cần z đi tiến từ 2,326 và bằng chứng trên kỳ mới (nay 6 kỳ, e cao nhất 1,0, ngưỡng 600).",
+  "forecast_de": "Đặc Biệt: đi tiến 3 946 kỳ, dự báo của bộ học kém dự báo đều 0,63 nat (z = −1,02). Trong 365 kỳ gần nhất, 10 số đứng đầu có 36 lần về, chọn bừa kỳ vọng 36,5. Bộ học chạy bóng, chưa vào tổ hợp: cần z đi tiến từ 2,326 và bằng chứng trên kỳ mới (nay 7 kỳ, e cao nhất 1,0, ngưỡng 600).",
+  "forecast_loto": "LOTO: đi tiến 3 946 kỳ, dự báo của bộ học hơn dự báo đều 10,51 nat (z = +2,06). Phần học được lớn nhất nằm ở năm 2024 (+11,08 nat). Trong 365 kỳ gần nhất, 10 số đứng đầu có 885 lần về, chọn bừa kỳ vọng 869,3. Bộ học chạy bóng, chưa vào tổ hợp: cần z đi tiến từ 2,326 và bằng chứng trên kỳ mới (nay 7 kỳ, e cao nhất 1,0, ngưỡng 600).",
   "found_de": "Đặc Biệt: bộ học đã tự ghi nhận 42 giả thuyết ghép. Trên các kỳ sau ngày ghi nhận, 31 không giữ được hiệu ứng, 5 còn đang kiểm, 6 còn dấu hiệu (may rủi cũng cho khoảng 1,1). Chưa giả thuyết nào có bằng chứng trên kỳ mới.",
   "found_loto": "LOTO: bộ học đã tự ghi nhận 78 giả thuyết ghép. Trên các kỳ sau ngày ghi nhận, 64 không giữ được hiệu ứng, 10 còn đang kiểm, 4 còn dấu hiệu (may rủi cũng cho khoảng 2,0). Chưa giả thuyết nào có bằng chứng trên kỳ mới.",
   "knowledge_de": "Đặc Biệt: chưa căn cứ nào rõ ở mức hơn kém 5%. 27 căn cứ chưa đủ dữ liệu: sai số còn khoảng ±9,7%; muốn xuống 5% cần thêm khoảng 30 năm kỳ quay.",
-  "knowledge_loto": "LOTO: 35/35 căn cứ đã rõ — tỉ lệ về của 10 số đứng đầu theo chúng hơn kém chọn bừa không quá 5%. Đáng theo dõi vì lệch rõ trên quá khứ, chưa được kỳ mới xác nhận: «đuôi về nhiều trong 30 kỳ» (+0,44 điểm %).",
-  "today": "Kỳ 28/12/2026 vào sổ: bộ học nay đã đọc 116 370 con LOTO và 4 310 giải Đặc Biệt. Nó chấm lại 62 căn cứ quen thuộc và thử 1 265 giả thuyết ghép. Hôm nay không giả thuyết ghép nào đủ mạnh để ghi nhận thêm."
+  "knowledge_loto": "LOTO: 35/35 căn cứ đã rõ — tỉ lệ về của 10 số đứng đầu theo chúng hơn kém chọn bừa không quá 5%. Đáng theo dõi vì lệch rõ trên quá khứ, chưa được kỳ mới xác nhận: «đuôi về nhiều trong 30 kỳ» (+0,43 điểm %).",
+  "today": "Kỳ 29/12/2026 vào sổ: bộ học nay đã đọc 116 397 con LOTO và 4 311 giải Đặc Biệt. Nó chấm lại 62 căn cứ quen thuộc và thử 1 265 giả thuyết ghép. Hôm nay không giả thuyết ghép nào đủ mạnh để ghi nhận thêm."
  },
- "target_date": "2026-12-29",
+ "target_date": "2026-12-30",
  "version": 1
 }
