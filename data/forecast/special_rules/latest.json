@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "config": {
   "alpha": 0.01,
   "birth": 0.002,
@@ -37,11 +37,11 @@
    ]
   }
  },
- "draws": 4311,
+ "draws": 4312,
  "evidence": {
-  "any_rule": 0.0213519,
+  "any_rule": 0.0215096,
   "any_rule_before": 0.0843198,
-  "log10_e": -0.0288828,
+  "log10_e": -0.0288128,
   "log10_peak": 0.00291224,
   "log10_threshold": 2.0
  },
@@ -50,31 +50,31 @@
    "key": "pair",
    "name": "Cầu hai vị trí",
    "rules": 41559870,
-   "share": 0.00314771
+   "share": 0.00312013
   },
   {
    "key": "single",
    "name": "Cầu một vị trí",
    "rules": 141240,
-   "share": 0.00611882
+   "share": 0.0062696
   },
   {
    "key": "sum",
    "name": "Cầu tổng hai vị trí",
    "rules": 6933600,
-   "share": 0.0042419
+   "share": 0.00441973
   },
   {
    "key": "prize",
    "name": "Số của một giải kỳ trước",
    "rules": 162000,
-   "share": 0.00317642
+   "share": 0.00315516
   },
   {
    "key": "fixed",
    "name": "Số, đầu, đuôi, tổng, chạm về nhiều",
    "rules": 1120,
-   "share": 0.00466701
+   "share": 0.00454494
   }
  ],
  "launched_on": "2026-12-25",
@@ -82,120 +82,120 @@
   {
    "base": 0.1,
    "code": "single:duoi:1:13:0",
-   "draws": 1011,
-   "expected": 101.1,
+   "draws": 1012,
+   "expected": 101.2,
    "family": "single",
    "hits": 60,
    "rate": 0.06,
-   "says": "đuôi 5",
-   "share": 0.00304866,
+   "says": "đuôi 3",
+   "share": 0.00318363,
    "since": "2024-03-16",
    "text": "đuôi bằng chữ số 4 của G2.1, kỳ trước"
   },
   {
    "base": 0.01,
    "code": "prize:so:1:16:0:0",
-   "draws": 1011,
-   "expected": 10.11,
+   "draws": 1012,
+   "expected": 10.12,
    "family": "prize",
    "hits": 24,
    "rate": 0.025,
-   "says": "16",
-   "share": 0.00139971,
+   "says": "45",
+   "share": 0.00137809,
    "since": "2024-03-16",
    "text": "hai số cuối G5.3, kỳ trước"
   },
   {
    "base": 0.1,
    "code": "sum:tong:3:75:81:4",
-   "draws": 2511,
-   "expected": 251.1,
+   "draws": 2512,
+   "expected": 251.2,
    "family": "sum",
-   "hits": 340,
+   "hits": 341,
    "rate": 0.14,
-   "says": "tổng 7",
-   "share": 0.000360582,
+   "says": "tổng 1",
+   "share": 0.000504734,
    "since": "2019-12-26",
    "text": "tổng bằng chữ số 2 của G5.3 cộng chữ số 4 của G5.4 cộng 4, cách 3 kỳ"
   },
   {
    "base": 0.01,
    "code": "pair:so:5:32:0:42:5",
-   "draws": 2311,
-   "expected": 23.11,
+   "draws": 2312,
+   "expected": 23.12,
    "family": "pair",
    "hits": 54,
    "rate": 0.025,
-   "says": "85",
-   "share": 0.000295596,
+   "says": "73",
+   "share": 0.000291071,
    "since": "2020-08-08",
    "text": "ghép chữ số 3 của G3.3 với bóng dương chữ số 3 của G3.5, cách 5 kỳ"
   },
   {
    "base": 0.01,
    "code": "pair:so:1:82:7:96:0",
-   "draws": 511,
-   "expected": 5.11,
+   "draws": 512,
+   "expected": 5.12,
    "family": "pair",
    "hits": 22,
    "rate": 0.05,
-   "says": "37",
-   "share": 0.00026459,
+   "says": "60",
+   "share": 0.000254991,
    "since": "2025-08-02",
    "text": "ghép chữ số 1 của G5.5 cộng 7 với chữ số 1 của G6.3, kỳ trước"
   }
  ],
  "next": [
   {
-   "number": "16",
-   "p": 0.0100249
+   "number": "45",
+   "p": 0.0100217
   },
   {
-   "number": "37",
-   "p": 0.0100102
-  },
-  {
-   "number": "17",
-   "p": 0.0100038
+   "number": "60",
+   "p": 0.0100115
   },
   {
    "number": "22",
-   "p": 0.0100035
+   "p": 0.0100039
   },
   {
-   "number": "34",
-   "p": 0.0100032
+   "number": "56",
+   "p": 0.0100039
   },
   {
-   "number": "86",
-   "p": 0.010003
-  },
-  {
-   "number": "79",
-   "p": 0.0100028
-  },
-  {
-   "number": "89",
-   "p": 0.0100027
+   "number": "65",
+   "p": 0.0100038
   },
   {
    "number": "68",
-   "p": 0.0100025
+   "p": 0.0100037
   },
   {
-   "number": "26",
-   "p": 0.0100025
+   "number": "29",
+   "p": 0.0100036
+  },
+  {
+   "number": "92",
+   "p": 0.0100035
+  },
+  {
+   "number": "01",
+   "p": 0.0100034
+  },
+  {
+   "number": "10",
+   "p": 0.0100033
   }
  ],
  "prospective": {
   "consistent": true,
-  "draws": 4,
-  "log10_e": -0.0021403,
+  "draws": 5,
+  "log10_e": -0.00207031,
   "log10_peak": 0.0
  },
  "reach": [
   {
-   "draws": 4311,
+   "draws": 4312,
    "rate": 0.026
   },
   {
@@ -209,6 +209,6 @@
  ],
  "rules": 48797830,
  "state": "chua-co",
- "target_date": "2026-12-30",
+ "target_date": "2026-12-31",
  "version": 1
 }

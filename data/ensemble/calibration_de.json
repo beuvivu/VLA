@@ -1,7 +1,7 @@
 {
   "schema_version": 8,
   "mode": "de",
-  "learned_at_utc": "2026-12-29T11:38:36Z",
+  "learned_at_utc": "2026-12-30T11:40:27Z",
   "window_days": 180,
   "half_life_days": 45,
   "component_availability_required": true,
@@ -12,12 +12,12 @@
     "temperature": 1.0
   },
   "chronological_split": {
-    "weight_days": 51,
+    "weight_days": 52,
     "calibration_days": 35,
     "weight_first_day": "2026-10-05",
-    "weight_last_day": "2026-11-24",
-    "calibration_first_day": "2026-11-25",
-    "calibration_last_day": "2026-12-29",
+    "weight_last_day": "2026-11-25",
+    "calibration_first_day": "2026-11-26",
+    "calibration_last_day": "2026-12-30",
     "disjoint": true
   },
   "selection": {

@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "mode": "loto",
-  "history_days": 4311,
+  "history_days": 4312,
   "calendar_contiguous": true,
   "calendar_start": "2015-01-01",
-  "calendar_end": "2026-12-29",
-  "active_numbers_last_draw": 24,
+  "calendar_end": "2026-12-30",
+  "active_numbers_last_draw": 23,
   "transition_prior_strength": 1000000.0,
   "component_prior_strengths": {
     "transition_median": 1000000.0,
@@ -13,12 +13,12 @@
       1000000.0,
       1000000.0,
       1000000.0,
-      93283.0154854632
+      61092.60727294953
     ],
-    "hazard": 41.650334125446314,
+    "hazard": 41.64085478853355,
     "lag_median": 1000000.0,
-    "regime_recent": 508.98764633423946,
-    "regime_long": 1454.1106173081562
+    "regime_recent": 545.98933058573,
+    "regime_long": 1500.3349007179172
   },
   "component_priors_learned": {
     "transition": true,
@@ -29,18 +29,18 @@
   },
   "transition_pool": {
     "kind": "arithmetic",
-    "t_statistic": 5.157318832249989,
+    "t_statistic": 4.989638802391903,
     "holdout_days": 1078,
-    "brier_arithmetic": 0.1814430133330092,
-    "brier_logodds": 0.18156962895164167
+    "brier_arithmetic": 0.1814477355415393,
+    "brier_logodds": 0.18156581376555275
   },
-  "transition_active_mean_trials": 1031.8333333333333,
-  "regime_js_divergence_30_vs_180": 0.010793683413288183,
-  "entropy_recent": 4.5568466757606965,
-  "entropy_long": 4.595236085247875,
-  "global_dynamics_reliability": 0.7592387715678717,
+  "transition_active_mean_trials": 1024.7391304347825,
+  "regime_js_divergence_30_vs_180": 0.010908214879798466,
+  "entropy_recent": 4.556722238447338,
+  "entropy_long": 4.595238395342357,
+  "global_dynamics_reliability": 0.7588202533250902,
   "hazard_nonzero_bins": 44,
-  "generated_at_utc": "2026-12-29T11:34:59Z",
+  "generated_at_utc": "2026-12-30T11:36:33Z",
   "interpretation": "Higher-order Bayesian dynamics are shrinkage-regularized statistical evidence computed only on a verified daily-contiguous calendar. They do not imply deterministic numerical laws.",
-  "anchor_date": "2026-12-29"
+  "anchor_date": "2026-12-30"
 }

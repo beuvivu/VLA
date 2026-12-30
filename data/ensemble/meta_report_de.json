@@ -43,54 +43,54 @@
     "p_stable"
   ],
   "tier_maturity_days": {
-    "five_component": 86,
-    "four_with_cau": 86,
-    "four_with_stat": 120
+    "five_component": 87,
+    "four_with_cau": 87,
+    "four_with_stat": 121
   },
   "tier_trust_cap": 0.25,
   "selected_candidate": {
-    "name": "meta_balanced",
+    "name": "meta_interaction",
     "max_depth": 3,
-    "learning_rate": 0.035,
-    "max_iter": 220,
-    "l2_regularization": 1.2,
-    "min_samples_leaf": 30
+    "learning_rate": 0.05,
+    "max_iter": 170,
+    "l2_regularization": 1.5,
+    "min_samples_leaf": 40
   },
   "quality_pass": false,
   "meta_trust": 0.0,
   "holdout_gate": {
-    "logloss_skill": -0.004575658404414096,
-    "brier_skill": -0.00042457683277663527,
-    "constant_logloss_skill": -0.004392959319030831,
-    "constant_brier_skill": -0.00040755293167471507,
+    "logloss_skill": -0.011784549462839244,
+    "brier_skill": -0.0010183165026893537,
+    "constant_logloss_skill": -0.011682480201564704,
+    "constant_brier_skill": -0.0010087614704410441,
     "quality_pass": false,
-    "gate_skill": -0.004575658404414096,
-    "blend_logloss_skill": -0.001034567751762916,
-    "blend_brier_skill": -9.674669780679324e-05,
-    "blend_constant_logloss_skill": -0.0008525126736458333,
-    "blend_constant_brier_skill": -7.972837528402721e-05,
+    "gate_skill": -0.011784549462839244,
+    "blend_logloss_skill": -0.0015882165212368626,
+    "blend_brier_skill": -0.00014625933077949682,
+    "blend_constant_logloss_skill": -0.0014871758704226856,
+    "blend_constant_brier_skill": -0.00013671262258885264,
     "blend_quality_pass": false,
-    "blend_gate_skill": -0.001034567751762916,
-    "blend_logloss": 4.609096151935942,
-    "blend_brier": 0.9900789310915311,
+    "blend_gate_skill": -0.0015882165212368626,
+    "blend_logloss": 4.612018883967882,
+    "blend_brier": 0.990135345496363,
     "holdout_days": 24,
-    "linear_delta_ci95_low": -0.001399478758037956,
-    "linear_delta_ci95_high": 0.010778934439116547,
-    "constant_delta_ci95_low": -0.0010906809033665965,
-    "constant_delta_ci95_high": 0.008663794940390905,
+    "linear_delta_ci95_low": -0.02105113786231663,
+    "linear_delta_ci95_high": 0.03149325810378936,
+    "constant_delta_ci95_low": -0.02046433173068953,
+    "constant_delta_ci95_high": 0.029936061296178457,
     "bootstrap_block_days": 3,
     "uncertainty_pass": false
   },
-  "validation_logloss": 4.625400511272351,
-  "validation_brier": 0.9904034774023578,
-  "baseline_validation_logloss": 4.604332657849742,
-  "baseline_validation_brier": 0.9899831534905464,
-  "logloss_skill": -0.004575658404414096,
-  "brier_skill": -0.00042457683277663527,
+  "validation_logloss": 4.658969995510732,
+  "validation_brier": 0.9909986738557365,
+  "baseline_validation_logloss": 4.604705614435603,
+  "baseline_validation_brier": 0.9899905501410213,
+  "logloss_skill": -0.011784549462839244,
+  "brier_skill": -0.0010183165026893537,
   "constant_validation_logloss": 4.605170185988091,
   "constant_validation_brier": 0.9899999999999999,
-  "constant_logloss_skill": -0.004392959319030831,
-  "constant_brier_skill": -0.00040755293167471507,
+  "constant_logloss_skill": -0.011682480201564704,
+  "constant_brier_skill": -0.0010087614704410441,
   "baseline_weights": {
     "p_ml": 0.25,
     "p_cau": 0.3,
@@ -104,9 +104,8 @@
     "b": 0.0,
     "temperature": 1.0
   },
-  "history_days": 120,
+  "history_days": 121,
   "selection_days": [
-    "2026-11-12",
     "2026-11-13",
     "2026-11-14",
     "2026-11-15",
@@ -129,10 +128,10 @@
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
   ],
   "validation_days": [
-    "2026-12-06",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
@@ -155,8 +154,9 @@
     "2026-12-26",
     "2026-12-27",
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-29",
+    "2026-12-30"
   ],
-  "trained_through_target_date": "2026-12-29",
-  "trained_at_utc": "2026-12-29T11:38:38Z"
+  "trained_through_target_date": "2026-12-30",
+  "trained_at_utc": "2026-12-30T11:40:29Z"
 }
