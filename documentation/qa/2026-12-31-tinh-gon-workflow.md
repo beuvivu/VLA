@@ -140,5 +140,30 @@ Kho công khai nên phút chạy không tốn tiền. Cái lợi là trang Actio
 ### Không làm
 
 - Không nới ngưỡng của `overdue-alarm.yml`, không giảm 24 mốc của `live-results.yml`, không bỏ cổng kiểm Bingo18.
-- Không xoá lịch sử chạy của workflow đã gỡ. GitHub còn hiện tên chúng ở cột trái trang Actions chừng nào còn lượt chạy cũ;
-  xoá lượt chạy thì không lấy lại được, nên để chủ dự án quyết định.
+- Không xoá lịch sử chạy của workflow đã gỡ. GitHub đánh dấu chúng là đã xoá ngay lúc gộp và thôi liệt kê; lượt chạy cũ vẫn
+  xem được. Danh sách còn hai tên cũ, `prepare-vietlott-navigation.yml` và `ui-remediation-build.yml`: mỗi tên có hai lượt trên
+  một nhánh cũ, tệp không còn ở nhánh ấy nên chúng không chạy được nữa.
+
+## Phần 3: CI còn khoảng nửa thời gian, đủ số phép kiểm
+
+Job «Kiểm thử thống kê, AI/ML và quy trình nghiên cứu» của `ci.yml` mất 15–20 phút. 11–14 phút trong đó là `pytest` chạy tuần tự
+trên một lõi, trong khi máy của GitHub có bốn lõi.
+
+`release_check.sh` nay chạy `python -m pytest -q -n auto --dist loadfile` (`pytest-xdist` ghim trong `requirements-dev.txt`). Mỗi
+tệp phép kiểm nằm trọn trong một tiến trình, nên dữ liệu dùng chung trong tệp chỉ dựng một lần và thứ tự trong tệp giữ nguyên.
+
+Đo trên máy phiên làm việc (bốn lõi, có Chromium, cấm bỏ qua như CI):
+
+| Lượt | Phép kiểm | Thời gian |
+|---|---:|---:|
+| CI tuần tự, nhánh PR #299 | 5 315 xanh | 862 s |
+| Bốn tiến trình, ba lượt | 5 315 xanh mỗi lượt | 244–266 s |
+| Tám tiến trình trên bốn lõi, để ép máy bận gấp đôi | 5 315 xanh | 272 s |
+
+Ba rủi ro đã kiểm:
+
+- **Hai tiến trình thấy hai danh sách phép kiểm khác nhau.** Thứ tự gom trùng khít dưới 12 hạt giống băm; lệch thì xdist tự đỏ.
+- **Hai phép kiểm ghi cùng một tệp.** Không tệp nào trong kho bị chạm tới (mtime, ctime) trong ba lượt chạy.
+- **Phép kiểm bị bỏ qua lọt lưới.** `test_a_skip_fails_the_run_only_where_ci_forbids_it` chạy cả tuần tự lẫn bằng đúng tham số
+  đọc từ `release_check.sh`. Bốn chỗ hỏng có chủ ý đều đỏ: tách một tệp ra nhiều tiến trình, bỏ một nhóm phép kiểm, và gỡ từng
+  móc cấm bỏ qua.

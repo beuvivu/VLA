@@ -196,22 +196,36 @@ PROBES = {
 }
 
 
-def _probe(tmp_path: Path, name: str, forbid: str) -> int:
+def _suite_options() -> list[str]:
+    script = (ROOT / "scripts" / "release" / "release_check.sh").read_text(encoding="utf-8")
+    [options] = re.findall(r"^python -m pytest(.*)$", script, re.M)
+    return options.split()
+
+
+def _probe(tmp_path: Path, name: str, forbid: str, options: list[str]) -> int:
     (tmp_path / name).write_text(PROBES[name], encoding="utf-8")
     env = {**os.environ, "PYTHONPATH": str(ROOT / "tests"), conftest.FORBID_SKIPS: forbid}
-    run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "conftest", name],
+    run = subprocess.run([sys.executable, "-m", "pytest", *options, "-p", "no:cacheprovider", "-p", "conftest", name],
                          check=False, cwd=tmp_path, env=env, capture_output=True, text=True)
     return run.returncode
 
 
-def test_a_skip_fails_the_run_only_where_ci_forbids_it(tmp_path: Path) -> None:
-    got = {name: (_probe(tmp_path, name, "1"), _probe(tmp_path, name, "0")) for name in PROBES}
-    assert got == {
-        "test_trong_ham.py": (pytest.ExitCode.TESTS_FAILED, pytest.ExitCode.OK),
-        "test_ca_tep.py": (pytest.ExitCode.INTERRUPTED, pytest.ExitCode.NO_TESTS_COLLECTED),
-        "test_tham_so_rong.py": (pytest.ExitCode.TESTS_FAILED, pytest.ExitCode.OK),
-        "test_xfail.py": (pytest.ExitCode.OK, pytest.ExitCode.OK),
+@pytest.mark.parametrize("options", [["-q"], _suite_options()], ids=["tuan-tu", "nhu-ci"])
+def test_a_skip_fails_the_run_only_where_ci_forbids_it(tmp_path: Path, options: list[str]) -> None:
+    red = {pytest.ExitCode.TESTS_FAILED, pytest.ExitCode.INTERRUPTED}
+    forbidden = {name: _probe(tmp_path, name, "1", options) for name in PROBES}
+    assert {name for name, code in forbidden.items() if code in red} == set(PROBES) - {"test_xfail.py"}
+    assert forbidden["test_xfail.py"] == pytest.ExitCode.OK
+    assert {name: _probe(tmp_path, name, "0", options) for name in PROBES} == {
+        "test_trong_ham.py": pytest.ExitCode.OK,
+        "test_ca_tep.py": pytest.ExitCode.NO_TESTS_COLLECTED,
+        "test_tham_so_rong.py": pytest.ExitCode.OK,
+        "test_xfail.py": pytest.ExitCode.OK,
     }
+
+
+def test_the_release_check_runs_the_whole_suite_with_each_file_in_one_process() -> None:
+    assert _suite_options() == ["-q", "-n", "auto", "--dist", "loadfile"]
 
 
 def test_the_ci_suite_treats_every_skip_as_a_failure() -> None:
