@@ -1,18 +1,18 @@
 {
   "schema_version": 3,
-  "generated_at_utc": "2026-12-30T11:38:22Z",
-  "anchor_date": "2026-12-30",
+  "generated_at_utc": "2026-12-31T11:36:12Z",
+  "anchor_date": "2026-12-31",
   "strategy_count": 20,
   "modes": {
     "loto": {
       "research_gate_pass_count": 0,
-      "smallest_p_value": 0.05812139122092777,
-      "smallest_q_value_fdr": 0.3544074009866609
+      "smallest_p_value": 0.0596291822377631,
+      "smallest_q_value_fdr": 0.35615735322072245
     },
     "de": {
       "research_gate_pass_count": 0,
-      "smallest_p_value": 0.021896735208188106,
-      "smallest_q_value_fdr": 0.2892851669712686
+      "smallest_p_value": 0.022044680048348007,
+      "smallest_q_value_fdr": 0.2751542980333535
     }
   },
   "production_integration": false,
