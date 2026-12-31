@@ -37,6 +37,18 @@ Sau tối thứ hai:
 - 48 trang mở trong Chromium với đồng hồ trình duyệt đặt 19:30 ngày 01-01-2027: không lỗi JavaScript, không «NaN», «undefined» hay
   ngày sai khuôn.
 
+Các phần còn lại của hệ thống cũng được chạy qua giao thừa:
+
+- **Miền Trung/Nam.** Sáu bước của job `sync` chạy với kỳ giả của đúng các đài thứ Năm 31-12 và thứ Sáu 01-01: mã 0 cả mười hai
+  lượt.
+- **Trang Live** ở 08:00, 18:16 và 19:30 ngày 01-01-2027, mở bằng địa chỉ thật với dữ liệu của bản clone: «hôm qua 31/12», «hôm nay
+  01/01», «ngày mai 02/01» đúng chỗ, không lỗi JavaScript, không tệp nào vắng.
+- **Các kịch bản quyết định.** `finalization_due.py` ở 19 thời điểm trong năm trạng thái (đã chốt 31-12, đang quay, vừa có kỳ, đã
+  chốt 01-01, đã đối soát), `pages_deploy_window.py` ở bốn, `check_overdue.py` ở bốn: chỉ chạy khi thật sự thiếu kỳ, dự báo hay đối
+  soát, và chỉ báo sổ thật sự thiếu.
+- **Bộ phép kiểm** với đồng hồ đặt 10:00 ngày 01-01-2027 và 12:00 ngày 06-02-2027 (đang nghỉ Tết): 5 341 phép kiểm của trang và cả
+  bộ của engine Vietlott xanh ở hai mốc, nên CI không đỏ chỉ vì ngày đổi.
+
 ## Những chỗ khác đã soát cho ngày đổi năm
 
 | Chỗ | Kết quả |
