@@ -8,8 +8,7 @@ on:
       - "scripts/ops/finalization_due.py"
       - "scripts/ops/push_generated_site.py"
       - "data/xsmb.csv"
-      - "requirements*.txt"
-      - "pyproject.toml"
+      - "requirements.txt"
       - ".github/workflows/update-data.yml"
   workflow_dispatch:
     inputs:

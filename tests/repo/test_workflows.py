@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 from datetime import date, timedelta
+from fnmatch import fnmatch
 from pathlib import Path
 
 import pytest
@@ -426,6 +427,11 @@ def _requirement_names(name: str, seen: set[str] | None = None) -> set[str]:
     return names
 
 
+def _requirement_files(name: str) -> set[str]:
+    lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+    return {name}.union(*(_requirement_files(line[3:].strip()) for line in lines if line.startswith("-r ")))
+
+
 def _installed_by(run_text: str) -> set[str]:
     installed: set[str] = set()
     for match in re.finditer(r"pip install([^\n]*)", run_text):
@@ -515,3 +521,16 @@ def test_every_workflow_installs_what_its_python_scripts_import() -> None:
         if missing:
             offenders.append(f"{workflow}:{job_name} thiếu {missing}")
     assert not offenders, "workflow chạy Python mà không cài đủ: " + "; ".join(offenders)
+
+
+def test_a_push_filter_names_exactly_the_requirement_files_the_workflow_installs() -> None:
+    checked = []
+    for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+        text = path.read_text(encoding="utf-8")
+        filters = ((yaml.safe_load(text).get(True) or {}).get("push") or {}).get("paths") or []
+        watched = {file.name for file in ROOT.glob("requirements*.txt") if any(fnmatch(file.name, rule) for rule in filters)}
+        if watched:
+            checked.append(path.name)
+            installs = re.findall(r"-r\s+(requirements[\w-]*\.txt)", text)
+            assert watched == set().union(*map(_requirement_files, installs)), path.name
+    assert checked == ["update-data.yml", "weekly-checks.yml"]

@@ -76,15 +76,16 @@ def _cell_values(cell, *, width: int, count: int) -> list[str]:
     return values[:count]
 
 
+def shows_day(text: str, selected_date: date) -> bool:
+    day, month = f"0?{selected_date.day}", f"0?{selected_date.month}"
+    year = f"(?:20)?{selected_date.year % 100:02d}(?![0-9])"
+    written = rf"(?<![0-9]){day}(?:/{month}(?:/{year}|(?![0-9]|/[0-9]{{2}}))|-{month}-{year})"
+    return re.search(written, text) is not None
+
+
 def parse_xskt_html(html_text: str, *, region: str, selected_date: date) -> list[RegionalPrize]:
     soup = BeautifulSoup(html_text or "", "lxml")
     stamp = datetime.now(VN_TZ).isoformat(timespec="seconds")
-    date_tokens = {
-        selected_date.strftime("%d/%m"),
-        f"{selected_date.day}/{selected_date.month}",
-        selected_date.strftime("%d-%m-%Y"),
-        f"{selected_date.day}-{selected_date.month}-{selected_date.year}",
-    }
     for table in soup.find_all("table"):
         trs = table.find_all("tr")
         if len(trs) < 10:
@@ -94,7 +95,7 @@ def parse_xskt_html(html_text: str, *, region: str, selected_date: date) -> list
             continue
         lead = header[0].get_text(" ", strip=True)
         preview = table.get_text(" ", strip=True)[:240]
-        if not any(t in lead or t in preview for t in date_tokens):
+        if not shows_day(f"{lead} {preview}", selected_date):
             continue
         provinces = [c.get_text(" ", strip=True) for c in header[1:]]
         if not provinces or any(not p or re.fullmatch(r"\d+", p) for p in provinces):
@@ -197,25 +198,43 @@ def complete_dates(rows: Iterable[RegionalPrize], region: str) -> set[str]:
     }
 
 
+def drawn_boards(rows: Iterable[RegionalPrize]) -> dict[frozenset[tuple[str, int, str]], str]:
+    boards: dict[tuple[str, str], set[tuple[str, int, str]]] = {}
+    for row in rows:
+        boards.setdefault((row.date, row.province), set()).add((row.prize, row.position, row.value))
+    first: dict[frozenset[tuple[str, int, str]], str] = {}
+    for (day, _), board in sorted(boards.items(), key=lambda item: item[0]):
+        first.setdefault(frozenset(board), day)
+    return first
+
+
 def sync_region(repo_root: Path, region: str, start: date, end: date, *, delay: float = 0.25):
     target = repo_root / "data" / "regions" / f"xs{region}.csv"
     existing = load_csv(target)
     have = complete_dates(existing, region)
+    drawn = drawn_boards(existing)
     added: list[RegionalPrize] = []
     attempted = 0
     http = requests.Session()
     cursor = start
     while cursor <= end:
-        if cursor.isoformat() not in have:
+        day = cursor.isoformat()
+        if day not in have:
             attempted += 1
             try:
                 rows = fetch_day(region, cursor, session=http)
             except requests.RequestException as exc:
                 print(f"XS{region.upper()}: chưa tải được ngày {cursor} ({type(exc).__name__})")
                 rows = []
-            if rows:
+            fetched = drawn_boards(rows)
+            stale = sorted(drawn[board] for board in fetched if drawn.get(board, day) < day)
+            if stale:
+                print(f"XS{region.upper()}: trang ngày {day} còn hiện kỳ {stale[-1]}, chưa ghi")
+            elif rows:
                 added.extend(rows)
-                have.add(cursor.isoformat())
+                have.add(day)
+                for board in fetched:
+                    drawn[board] = min(day, drawn.get(board, day))
             if delay:
                 time.sleep(delay)
         cursor += timedelta(days=1)

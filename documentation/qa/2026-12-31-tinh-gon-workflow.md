@@ -98,6 +98,8 @@ bình 20 phút sau khi nguồn đăng, chậm nhất 48 phút; Lotto 5/35 chậm
 - `push_generated_site.py` không còn kéo trọn lịch sử trước khi rebase. Bước đẩy của `regional-results.yml` từng mất 113 giây
   vì thế. Phép kiểm chạy thật trên bản clone `--depth=1` có nhánh đích đã đi trước.
 - `codeql.yml` bỏ bước dựng tay mà ngôn ngữ của kho không dùng tới.
+- `update-data.yml` chỉ chạy theo `requirements.txt`, tệp duy nhất nó cài. Bộ lọc cũ `requirements*.txt` và `pyproject.toml` làm một
+  thay đổi chỉ dành cho phép kiểm (PR #300) kéo theo cả pipeline 11 phút.
 
 ### Lỗi tìm thấy và đã sửa
 
@@ -146,19 +148,18 @@ Kho công khai nên phút chạy không tốn tiền. Cái lợi là trang Actio
 
 ## Phần 3: CI còn khoảng nửa thời gian, đủ số phép kiểm
 
-Job «Kiểm thử thống kê, AI/ML và quy trình nghiên cứu» của `ci.yml` mất 15–20 phút. 11–14 phút trong đó là `pytest` chạy tuần tự
+Job «Kiểm thử thống kê, AI/ML và quy trình nghiên cứu» của `ci.yml` mất 15–22 phút. 11–16 phút trong đó là `pytest` chạy tuần tự
 trên một lõi, trong khi máy của GitHub có bốn lõi.
 
 `release_check.sh` nay chạy `python -m pytest -q -n auto --dist loadfile` (`pytest-xdist` ghim trong `requirements-dev.txt`). Mỗi
 tệp phép kiểm nằm trọn trong một tiến trình, nên dữ liệu dùng chung trong tệp chỉ dựng một lần và thứ tự trong tệp giữ nguyên.
 
-Đo trên máy phiên làm việc (bốn lõi, có Chromium, cấm bỏ qua như CI):
-
-| Lượt | Phép kiểm | Thời gian |
-|---|---:|---:|
-| CI tuần tự, nhánh PR #299 | 5 315 xanh | 862 s |
-| Bốn tiến trình, ba lượt | 5 315 xanh mỗi lượt | 244–266 s |
-| Tám tiến trình trên bốn lõi, để ép máy bận gấp đôi | 5 315 xanh | 272 s |
+| Lượt | Máy | Phép kiểm | `pytest` | Cả job |
+|---|---|---:|---:|---:|
+| CI tuần tự, `main` sau PR #299 | GitHub, bốn lõi | 5 315 xanh | 942 s | 21 phút 39 giây |
+| CI bốn tiến trình, PR #300 | GitHub, bốn lõi | 5 317 xanh | 303 s | 9 phút 47 giây |
+| Bốn tiến trình, bốn lượt | phiên làm việc, bốn lõi | xanh hết mỗi lượt | 244–266 s | |
+| Tám tiến trình trên bốn lõi, để ép máy bận gấp đôi | phiên làm việc | 5 315 xanh | 272 s | |
 
 Ba rủi ro đã kiểm:
 

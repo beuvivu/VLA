@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from dataclasses import replace
 from datetime import date, datetime
 from pathlib import Path
 
@@ -19,7 +20,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _rows(region: str, day: date) -> list[regional.RegionalPrize]:
     return [
-        regional.RegionalPrize(day.isoformat(), region, "Đài mẫu", prize, pos, str(pos).zfill(width))
+        regional.RegionalPrize(
+            day.isoformat(), region, "Đài mẫu", prize, pos, str((day.toordinal() * 7 + pos) % 10**width).zfill(width)
+        )
         for prize, count, width in regional.PRIZE_SPECS
         for pos in range(1, count + 1)
     ]
@@ -115,6 +118,40 @@ def test_existing_complete_latest_day_does_not_need_the_source(repo, monkeypatch
 
     monkeypatch.setattr(regional, "fetch_day", unavailable)
     assert regional.main(["--require-latest", "--delay", "0"]) == 0
+
+
+def _shown_again(region: str, shown: date, asked: date) -> list[regional.RegionalPrize]:
+    return [replace(row, date=asked.isoformat()) for row in _rows(region, shown)]
+
+
+def test_a_page_still_showing_an_earlier_draw_is_not_saved_as_the_new_day(repo, monkeypatch, capsys):
+    path = repo / "data/regions/xsmt.csv"
+    previous, today = date(2026, 10, 8), date(2026, 10, 9)
+    regional.write_dataset(path, _rows("mt", previous))
+    monkeypatch.setattr(regional, "fetch_day", lambda region, day, **kw: _shown_again(region, previous, day))
+    assert regional.main(["--region", "mt", "--require-latest", "--delay", "0"]) == 1
+    assert regional.load_csv(path) == _rows("mt", previous)
+    assert "trang ngày 2026-10-09 còn hiện kỳ 2026-10-08" in capsys.readouterr().out
+
+    monkeypatch.setattr(regional, "fetch_day", lambda region, day, **kw: _rows(region, day))
+    assert regional.main(["--region", "mt", "--require-latest", "--delay", "0"]) == 0
+    assert regional.load_csv(path) == [*_rows("mt", previous), *_rows("mt", today)]
+
+
+def test_a_draw_saved_earlier_in_the_same_run_is_not_saved_twice(repo, monkeypatch):
+    first = date(2026, 10, 7)
+    monkeypatch.setattr(regional, "fetch_day", lambda region, day, **kw: _shown_again(region, first, day))
+    assert regional.main(["--region", "mt", "--backfill-days", "3", "--delay", "0"]) == 0
+    assert regional.load_csv(repo / "data/regions/xsmt.csv") == _rows("mt", first)
+
+
+def test_a_wrong_later_record_does_not_block_the_day_that_was_really_drawn(repo, monkeypatch):
+    path = repo / "data/regions/xsmt.csv"
+    drawn, wrong = date(2026, 10, 8), date(2026, 10, 9)
+    regional.write_dataset(path, _shown_again("mt", drawn, wrong))
+    monkeypatch.setattr(regional, "fetch_day", lambda region, day, **kw: _rows(region, day))
+    assert regional.main(["--region", "mt", "--backfill-days", "2", "--delay", "0"]) == 0
+    assert {row.date for row in regional.load_csv(path)} == {drawn.isoformat(), wrong.isoformat()}
 
 
 def test_partial_saved_day_cannot_satisfy_freshness(repo, monkeypatch):
