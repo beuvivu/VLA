@@ -587,6 +587,15 @@ def load_or_new(directory: Path, product: ProductCode) -> Forecaster:
 
 
 LEDGER = "ledger.jsonl"
+ISSUE_FIELDS = ("product", "target_id", "based_on_id", "based_on_date", "evidence_valid", "pre_draw", "target_draw_time", "picks", "ticket", "top")
+WEALTH_ROUNDING = 1.5e-4
+
+
+def _same_issue(old: dict, new: dict) -> bool:
+    if (old["product"], old["target_id"], old["digest"]) == (new["product"], new["target_id"], new["digest"]):
+        return True
+    return (all(old.get(k) == new[k] for k in ISSUE_FIELDS)
+            and abs(float(old.get("log10_wealth", 0.0)) - new["log10_wealth"]) <= WEALTH_ROUNDING)
 
 
 def record(directory: Path, rep: ForecastReport, pre_draw: bool = True, target_time: str | None = None) -> dict:
@@ -611,7 +620,7 @@ def _record_unlocked(directory: Path, rep: ForecastReport, pre_draw: bool = True
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 old = json.loads(line)
-                if (old["product"], old["target_id"], old["digest"]) == (entry["product"], entry["target_id"], entry["digest"]):
+                if _same_issue(old, entry):
                     return old
     with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
