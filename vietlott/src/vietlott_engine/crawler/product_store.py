@@ -46,16 +46,49 @@ MIRROR_ORDER_WINDOW = 30
 SECONDARY_SOURCE = "nhanaz_live"
 SECONDARY_PRODUCTS = {ProductCode.KENO}
 SECONDARY_TRACK_RECORD_MIN = 2_000
+ORDERED_SOURCE = "mirror_ordered"
+ORDERED_PRODUCTS = {ProductCode.BINGO18}
+ARCHIVE_SOURCES = frozenset({"nhanaz", "mirror", SECONDARY_SOURCE, ORDERED_SOURCE})
 OFFICIAL_SEED_SOURCES = frozenset({'vietlott.vn/list', 'nhanaz:official_vietlott'})
 
 
-def draw_order_lost(draws: dict[int, tuple]) -> bool:
-    newest = [values for _, (_, values) in sorted(draws.items(), reverse=True) if len(set(values)) > 1]
-    newest = newest[:MIRROR_ORDER_WINDOW]
-    if len(newest) < MIRROR_ORDER_WINDOW:
-        return False
-    return (all(list(v) == sorted(v) for v in newest)
-            or all(list(v) == sorted(v, reverse=True) for v in newest))
+def order_lost_ids(draws: dict[int, tuple]) -> set[int]:
+    lost: set[int] = set()
+    for reverse in (False, True):
+        run, distinct = [], 0
+        for did, (_, values) in sorted(draws.items()):
+            if list(values) == sorted(values, reverse=reverse):
+                run.append(did)
+                distinct += len(set(values)) > 1
+                continue
+            if distinct >= MIRROR_ORDER_WINDOW:
+                lost.update(run)
+            run, distinct = [], 0
+        if distinct >= MIRROR_ORDER_WINDOW:
+            lost.update(run)
+    return lost
+
+
+def same_faces(left: tuple, right: tuple) -> bool:
+    return left[0] == right[0] and sorted(left[1]) == sorted(right[1])
+
+
+def raw_id(row: dict) -> int | None:
+    text = str(row.get('id', '')).lstrip('#')
+    return int(text) if text.isdigit() else None
+
+
+def id_ranges(ids: set[int]) -> list[tuple[int, int]]:
+    ordered = sorted(ids)
+    starts = [i for i in ordered if i - 1 not in ids]
+    return list(zip(starts, [i for i in ordered if i + 1 not in ids]))
+
+
+def label_groups(rows: list[dict]) -> list[tuple[str, list[dict]]]:
+    groups: dict[str, list[dict]] = {}
+    for row in rows:
+        groups.setdefault(str(row.get('data_source') or 'unknown'), []).append(row)
+    return sorted(groups.items())
 
 
 class ProductStore:
@@ -189,29 +222,41 @@ class ProductSyncPipeline:
         self._fetch_rejected: list[dict] = []
         self._rejected_exclusions: list[dict] = []
         self._secondary_ids: dict[ProductCode, set[int]] = {}
+        self._order_gaps: dict[ProductCode, list[tuple[int, int]]] = {}
+        self._mirror_rows: dict[ProductCode, list[dict]] = {}
+        self._official_seed: dict[ProductCode, dict[int, tuple]] = {}
+        self._archive_reader = None
         self._source_audit: dict | None = None
 
     async def _jsonl(self, url: str) -> list[dict]:
         text = (await self.client.get(url)).text
         return await asyncio.to_thread(lambda: [json.loads(line) for line in text.splitlines() if line.strip()])
 
+    async def _mirror(self, product: ProductCode) -> list[dict]:
+        if product not in self._mirror_rows:
+            self._mirror_rows[product] = await self._jsonl(f"{self.mirror_base_url}/{MIRROR_FILES[product]}")
+        return self._mirror_rows[product]
+
     def _archive(self):
         from vietlott_engine.crawler.sources.nhanaz import NhanAZArchive
 
-        return NhanAZArchive(local_dir=self.nhanaz_dir) if self.nhanaz_dir else NhanAZArchive(self.client, self.nhanaz_base_url)
+        if self._archive_reader is None:
+            self._archive_reader = (NhanAZArchive(local_dir=self.nhanaz_dir) if self.nhanaz_dir
+                                    else NhanAZArchive(self.client, self.nhanaz_base_url))
+        return self._archive_reader
 
     def _official_seed_identities(self, product: ProductCode) -> dict[int, tuple]:
-        if self.store.seed_dir is None:
-            return {}
-        rows = [r for r in self.store._rows(self.store.seed_dir / SEED_FILES[product])
-                if r.get('src') in OFFICIAL_SEED_SOURCES]
-        parsed, _, _ = parse_fast_rows(product, rows, 'seed')
-        return identities(parsed)
+        if product not in self._official_seed:
+            rows = [r for r in self.store._rows(self.store.seed_dir / SEED_FILES[product])
+                    if r.get('src') in OFFICIAL_SEED_SOURCES] if self.store.seed_dir else []
+            self._official_seed[product] = identities(parse_fast_rows(product, rows, 'seed')[0])
+        return self._official_seed[product]
 
-    def _vet_fast_mirror(self, product: ProductCode, rows: list[dict], secondary_rows: list[dict]) -> None:
+    def _vet_fast_mirror(self, product: ProductCode, rows: list[dict], secondary_rows: list[dict]) -> list[dict]:
         parsed, _, duplicates = parse_fast_rows(product, rows, 'mirror')
         mirror = identities(parsed)
-        if product == ProductCode.BINGO18 and draw_order_lost(mirror):
+        lost = order_lost_ids(mirror) if product in ORDERED_PRODUCTS else set()
+        if max(mirror, default=0) in lost:
             self._source_audit = {'rule': 'fast-mirror-draw-order-v1', 'window': MIRROR_ORDER_WINDOW}
             raise SourceError(f'fast-game mirror lost the draw order: its newest {MIRROR_ORDER_WINDOW} draws with '
                               f'distinct dice all list them in one sorted order; not imported')
@@ -220,7 +265,7 @@ class ProductSyncPipeline:
         secondary = identities(secondary_rows)
         track = [did for did in mirror if did in official]
         track_bad = sorted(did for did in track if mirror[did] != official[did])
-        cross = [did for did in mirror if did in secondary]
+        cross = [did for did in mirror if did in secondary and did not in lost]
         cross_bad = sorted(did for did in cross if mirror[did] != secondary[did])
         self._source_audit = {
             'rule': 'fast-mirror-track-record-v1',
@@ -237,6 +282,7 @@ class ProductSyncPipeline:
         if len(cross) < MIRROR_CROSS_CHECK_MIN:
             raise SourceError(f'unverified fast-game mirror: independent cross-check {len(cross)} < '
                               f'{MIRROR_CROSS_CHECK_MIN} draws; not imported')
+        return [row for row in rows if raw_id(row) not in lost] if lost else rows
 
     def chain(self, product: ProductCode) -> list[str]:
         out = []
@@ -248,21 +294,60 @@ class ProductSyncPipeline:
             if s == "xskt":
                 continue
             out.append(s)
-        if product in SECONDARY_PRODUCTS and "mirror" in out and SECONDARY_SOURCE not in out:
-            out.insert(out.index("mirror") + 1, SECONDARY_SOURCE)
+        for extra, products in ((SECONDARY_SOURCE, SECONDARY_PRODUCTS), (ORDERED_SOURCE, ORDERED_PRODUCTS)):
+            if product in products and "mirror" in out and extra not in out:
+                out.insert(out.index("mirror") + 1, extra)
         return out
 
+    def _vet_ordered(self, product: ProductCode, mirror_rows: list[dict], secondary_rows: list[dict]) -> list[dict]:
+        parsed, _, duplicates = parse_fast_rows(product, mirror_rows, 'mirror')
+        mirror = identities(parsed)
+        lost = order_lost_ids(mirror)
+        official = self._official_seed_identities(product)
+        track = [did for did in mirror if did in official]
+        track_bad = [did for did in track if mirror[did] != official[did]
+                     and not (did in lost and same_faces(mirror[did], official[did]))]
+        self._source_audit = {'rule': 'fast-mirror-ordered-v1', 'official_overlap': len(track),
+                              'official_mismatches': len(track_bad), 'duplicates_conflicting': len(duplicates),
+                              'order_lost': len(lost), 'sources': {}}
+        if duplicates or track_bad or len(track) < MIRROR_TRACK_RECORD_MIN:
+            raise SourceError('unverified draw order: the mirror has no clean official track record; not imported')
+        trusted = {did: value for did, value in mirror.items() if did not in lost} | official
+        recent_from = (date.fromisoformat(max(day for day, _ in mirror.values()))
+                       - timedelta(days=MIRROR_CROSS_CHECK_DAYS)).isoformat()
+        accepted: dict[int, tuple] = {}
+        for name, rows in label_groups(secondary_rows):
+            parsed, rejected, duplicates = parse_fast_rows(product, rows, name)
+            values = identities(parsed)
+            shared = [did for did in values if did in mirror]
+            wrong = [did for did in shared if not same_faces(values[did], mirror[did])]
+            overlap = [did for did in values if did in trusted]
+            bad = [did for did in overlap if values[did] != trusted[did]]
+            recent = [did for did in shared if values[did][0] >= recent_from]
+            unordered = order_lost_ids(values)
+            ok = (not (wrong or bad or duplicates or rejected or unordered) and len(overlap) >= SECONDARY_TRACK_RECORD_MIN
+                  and len(recent) >= MIRROR_CROSS_CHECK_MIN)
+            self._source_audit['sources'][name] = {
+                'rows': len(rows), 'shared': len(shared), 'face_mismatches': len(wrong), 'order_overlap': len(overlap),
+                'order_mismatches': len(bad), 'recent_overlap': len(recent), 'order_lost': len(unordered),
+                'duplicates_conflicting': len(duplicates), 'rejected': len(rejected), 'accepted': ok}
+            if ok:
+                if any(accepted.get(did, values[did]) != values[did] for did in shared):
+                    raise SourceError('unverified draw order: accepted archive sources disagree; not imported')
+                accepted.update((did, values[did]) for did in shared)
+        if not accepted:
+            raise SourceError('unverified draw order: no archive source has a clean record of the draw order; not imported')
+        self._order_gaps[product] = id_ranges(lost - set(accepted))
+        return [{'id': did, 'date': day, 'result': list(result)} for did, (day, result) in accepted.items()]
+
     def _vet_secondary(self, product: ProductCode, mirror_rows: list[dict], secondary_rows: list[dict]) -> list[dict]:
-        trusted = self._official_seed_identities(product)
+        trusted = dict(self._official_seed_identities(product))
         mirror = identities(parse_fast_rows(product, mirror_rows, 'mirror')[0])
         trusted.update({did: value for did, value in mirror.items() if did not in trusted})
         dates = [value[0] for value in mirror.values()]
         recent_from = (date.fromisoformat(max(dates)) - timedelta(days=MIRROR_CROSS_CHECK_DAYS)).isoformat() if dates else ''
-        groups: dict[str, list[dict]] = {}
-        for row in secondary_rows:
-            groups.setdefault(str(row.get('data_source') or 'unknown'), []).append(row)
         accepted, audit = [], {}
-        for name, rows in sorted(groups.items()):
+        for name, rows in label_groups(secondary_rows):
             parsed, rejected, duplicates = parse_fast_rows(product, rows, name)
             values = identities(parsed)
             overlap = [did for did in values if did in trusted]
@@ -317,20 +402,29 @@ class ProductSyncPipeline:
         if source == "mirror":
             if product not in MIRROR_FILES:
                 raise SourceError(f"no mirror file for {product.value}")
-            rows = await self._jsonl(f"{self.mirror_base_url}/{MIRROR_FILES[product]}")
+            rows = await self._mirror(product)
             if product in FAST_PRODUCTS:
                 dates = [str(r.get('date', ''))[:10] for r in rows if r.get('date')]
                 since = (date.fromisoformat(max(dates)) - timedelta(days=MIRROR_CROSS_CHECK_DAYS)) if dates else self._since_date
                 got = await self._archive().draws(product, since=since, verified_only=True)
-                await asyncio.to_thread(self._vet_fast_mirror, product, rows, got.secondary)
+                return await asyncio.to_thread(self._vet_fast_mirror, product, rows, got.secondary)
             return rows
         if source == SECONDARY_SOURCE:
             if product not in SECONDARY_PRODUCTS:
                 raise SourceError(f"no vetted live archive for {product.value}")
-            rows = await self._jsonl(f"{self.mirror_base_url}/{MIRROR_FILES[product]}")
-            got = await self._archive().draws(product, since=None, verified_only=True)
-            await asyncio.to_thread(self._vet_fast_mirror, product, rows, got.secondary)
-            return await asyncio.to_thread(self._vet_secondary, product, rows, got.secondary)
+            newest = await self._archive().newest_labels(product, self._since_id or 0)
+            if not newest:
+                return []
+            rows = await self._mirror(product)
+            await asyncio.to_thread(self._vet_fast_mirror, product, rows, newest)
+            return await asyncio.to_thread(self._vet_secondary, product, rows, newest)
+        if source == ORDERED_SOURCE:
+            if product not in ORDERED_PRODUCTS:
+                raise SourceError(f"no draw-order repair for {product.value}")
+            rows = await self._mirror(product)
+            lost = await asyncio.to_thread(lambda: order_lost_ids(identities(parse_fast_rows(product, rows, 'mirror')[0])))
+            newest = await self._archive().newest_labels(product, min(lost) - 1) if lost else []
+            return await asyncio.to_thread(self._vet_ordered, product, rows, newest) if newest else []
         if source == "canonical":
             if product not in CANONICAL_FILES:
                 raise SourceError(f"no canonical records for {product.value}; use --source nhanaz, mirror or vietlott")
@@ -420,12 +514,13 @@ class ProductSyncPipeline:
         excluded = (await asyncio.to_thread(self.store.exclusions)).get(product.value, set())
         known_gaps = (await asyncio.to_thread(self.store.known_gaps)).get(product.value, [])
         candidates, origins, attempts = {}, {}, []
+        self._order_gaps.pop(product, None)
         blocked_ids = set()
         conflicts = set()
         validation_errors = []
         today = datetime.now(VN).date().isoformat()
         for s in self.chain(product) if source == 'auto' else [source]:
-            budget = self.archive_timeout_s if s in ('nhanaz', 'mirror', SECONDARY_SOURCE) else self.source_timeout_s
+            budget = self.archive_timeout_s if s in ARCHIVE_SOURCES else self.source_timeout_s
             started = time.perf_counter()
             self._fetch_rejected = []
             self._rejected_exclusions = []
@@ -481,7 +576,8 @@ class ProductSyncPipeline:
                         candidates.setdefault(did, value)
                     origins.setdefault(did, s)
                 excluded.update(int(e['draw_id']) for e in self._pending_exclusions if e['product']==product.value)
-                accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded, known_gaps)
+                gaps = known_gaps + self._order_gaps.get(product, [])
+                accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded, gaps)
                 new = [r for r in accepted if r['id'] not in known]
                 attempt['ok'] = bool(incoming) and not (rejected or invalid or bad)
                 advanced = any(r['id']>known_max for r in new)
@@ -498,7 +594,9 @@ class ProductSyncPipeline:
                 log.warning('%s: source %s failed (%s)', product.value, s, attempt['error'])
             finally:
                 attempt['elapsed_s'] = round(time.perf_counter()-started,3)
-        accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded, known_gaps)
+        order_gaps = self._order_gaps.get(product, [])
+        gaps = known_gaps + order_gaps
+        accepted, continuity = await asyncio.to_thread(contiguous_results, known, candidates, excluded, gaps)
         delta = [r for r in accepted if known.get(r['id']) != (r['date'],tuple(r['result']))]
         used = '+'.join(dict.fromkeys(origins[r['id']] for r in delta)) or next(
             (a['source'] for a in attempts if a['ok']), None)
@@ -507,8 +605,10 @@ class ProductSyncPipeline:
             errors.append('missing verified draw ranges: '+str(continuity['missing_ranges'][:10]))
         if conflicts:
             errors.append('conflicting source results: '+str(sorted(conflicts)[:20]))
-        unexplained = [g for g in continuity['historical_missing_ranges'] if not covered(g, known_gaps)]
+        unexplained = [g for g in continuity['historical_missing_ranges'] if not covered(g, gaps)]
         continuity['acknowledged_gaps'] = len(continuity['historical_missing_ranges']) - len(unexplained)
+        continuity['order_lost_gaps'] = [g for g in continuity['crossed_known_gaps'] + continuity['historical_missing_ranges']
+                                         if covered(g, order_gaps)]
         if unexplained:
             errors.append('historical verified draw gaps remain: '+str(unexplained[:10]))
         if not used:

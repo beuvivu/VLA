@@ -177,6 +177,27 @@ def test_ledger_records_once_then_scores(tmp_path: Path) -> None:
     assert learned == len(series) and again == []
 
 
+@pytest.mark.parametrize("change, rows", [
+    ({}, 1), ({"digest": "0" * 16}, 1), ({"digest": "0" * 16, "log10_wealth": 1e-4}, 1),
+    ({"digest": "0" * 16, "log10_wealth": 0.01}, 2), ({"digest": "0" * 16, "last_id": -1}, 2),
+    ({"digest": "0" * 16, "picks": True}, 2), ({"digest": "0" * 16, "pre_draw": False}, 2),
+])
+def test_a_forecast_that_differs_only_by_rounding_noise_is_not_recorded_twice(tmp_path: Path, change: dict, rows: int) -> None:
+    f = Forecaster("max3dpro")
+    f.update(load_series("max3dpro", seed_dir=SEED).head(60))
+    first = f.forecast()
+    record(tmp_path, first, target_time="2026-10-08T18:00:00+07:00")
+    again = first.model_copy(deep=True, update={"made_at": "2099-01-01T00:00:00+00:00", "digest": change.get("digest", first.digest)})
+    again.evidence.log10_wealth += change.get("log10_wealth", 0.0)
+    again.last_id += change.get("last_id", 0)
+    if change.get("picks"):
+        again.components[0].picks = ["0", *again.components[0].picks[1:]]
+    kept = record(tmp_path, again, pre_draw=change.get("pre_draw", True), target_time="2026-10-08T18:00:00+07:00")
+    lines = (tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == rows
+    assert (kept["made_at"] == first.made_at) is (rows == 1)
+
+
 def test_cli_and_api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     from fastapi.testclient import TestClient
 

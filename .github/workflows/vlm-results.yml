@@ -65,14 +65,10 @@ on:
       - vietlott/src/vietlott_engine/crawler/**
       - vietlott/src/vietlott_engine/core/config.py
       - vietlott/src/vietlott_engine/cli.py
-      - vietlott/tests/test_fast_results_recovery.py
-      - vietlott/tests/test_fast_mirror_gate.py
       - vietlott/data/seed/known_gaps.json
       - vietlott/src/vlm/forecast/**
-      - vietlott/src/vlm/web/**
-      - vietlott/scripts/build_site.py
+      - vietlott/src/vietlott_engine/forecast/**
       - vietlott/scripts/persist_site.py
-      - vietlott/scripts/site_assets/**
 
 permissions:
   contents: write
@@ -114,12 +110,8 @@ jobs:
           python-version-file: .python-version
           cache: pip
           cache-dependency-path: vietlott/pyproject.toml
-      - name: Cài crawler
-        run: python -m pip install -e ".[dev,crawler]"
-      - name: Kiểm thử hồi quy thu thập Keno và Bingo18
-        run: python -m pytest tests/test_fast_results_recovery.py tests/test_fast_mirror_gate.py -q
-      - name: Đồng bộ main mới nhất trước khi cập nhật
-        run: python scripts/persist_site.py sync
+      - name: Cài engine và crawler
+        run: python -m pip install -e ".[crawler]"
 
       - name: Khôi phục trạng thái
         uses: actions/cache/restore@v6
@@ -135,8 +127,15 @@ jobs:
           restore-keys: vqe-state-
       - name: Cập nhật các sản phẩm đến hạn
         id: update
-        continue-on-error: true
-        run: vlm-update --once > results-status.json
+        run: |
+          code=0
+          vlm-update --once > results-status.json || code=$?
+          echo "code=${code}" >> "$GITHUB_OUTPUT"
+          if [ "${code}" -eq 3 ]; then
+            echo "::warning title=Vietlott::Có sản phẩm còn chờ nguồn công bố; lượt sau thử lại, kết quả đã lấy được giữ nguyên."
+            exit 0
+          fi
+          exit "${code}"
       - name: Tóm tắt trạng thái từng sản phẩm
         id: update_summary
         if: always()
@@ -157,6 +156,7 @@ jobs:
                    ('remain unverified', 'kỳ chưa xác minh'),
                    ('unverified fast-game mirror', 'bản sao chưa đủ tin'),
                    ('lost the draw order', 'bản sao mất thứ tự quay'),
+                   ('unverified draw order', 'thứ tự quay chưa đủ tin'),
                    ('unverified live archive', 'nguồn trực tiếp chưa đủ tin'),
                    ('failed validation', 'dòng sai cấu trúc'))
           data, source = None, None
@@ -204,30 +204,15 @@ jobs:
                   print('Không ghi được tóm tắt; xem trạng thái trong log.')
           PY
       - name: Chấm dự báo cũ và lưu bộ số cho kỳ chưa quay
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         run: vietlott forecast next --product all > forecasts.json
-      - name: Hoàn tất dự báo ML theo dữ liệu mới
-        continue-on-error: true
-        run: vlm-forecast next --product all > ml-forecasts.json
       - name: Học chuyển giao Max 3D ↔ Max 3D Pro (chạy bóng)
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         run: python -m vlm.forecast.transfer --dir data/forecast > transfer-report.json
       - name: Giữ kết quả đã xác thực trong repo
         id: persist
         if: always()
         run: python scripts/persist_site.py persist
-
-      - name: Dựng trang kết quả, dự báo và đối chiếu
-        id: build
-        if: always() && steps.persist.outcome == 'success'
-        run: python scripts/build_site.py --out site
-      - name: Lưu trang đã dựng
-        if: always() && steps.build.outcome == 'success'
-        uses: actions/upload-artifact@v7
-        with:
-          name: vlm-results-site-${{ github.run_id }}-${{ github.run_attempt }}
-          path: vietlott/site
-          retention-days: 7
       - name: Lưu trạng thái
         if: always() && steps.persist.outcome == 'success'
         continue-on-error: true
@@ -242,7 +227,7 @@ jobs:
             vietlott/data/results/status.json
           key: vqe-state-${{ github.run_id }}
       - name: Báo cáo cập nhật
-        if: always()
+        if: always() && steps.update.outputs.code != '0'
         uses: actions/upload-artifact@v7
         with:
           name: vietlott-results-status
@@ -250,8 +235,3 @@ jobs:
             vietlott/results-status.json
             vietlott/data/results/status.json
           retention-days: 14
-      - name: Báo lỗi nguồn hoặc worker
-        if: steps.update.outcome == 'failure'
-        run: |
-          echo "::error::Có sản phẩm chưa đồng bộ được; xem status. Kết quả đã lưu được giữ, kỳ còn thiếu sẽ được thử lại."
-          exit 1

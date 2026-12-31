@@ -114,7 +114,8 @@ của NhanAZ, lệch một kỳ là loại cả lượt. Khoảng hở lịch s�
 `vietlott/data/seed/known_gaps.json` (chỉ đổi báo cáo, không suy ra số); khoảng hở mới vẫn đỏ.
 Cửa sổ đối chiếu neo theo ngày mới nhất của BẢN SAO (không theo ngày của kho: sau lần nhập đầu nó ra 0); kỳ
 đăng lại mới hơn bản sao là «chờ xác minh», không phải lỗi; `not_advancing` theo nhịp nguồn vừa làm kho tiến
-(bản sao ~00:00/~12:00 UTC → `runner.MIRROR_GRACE` 13 giờ; nguồn khác 20 phút).
+(bản sao ~00:00/~12:00 UTC → `runner.MIRROR_GRACE` 13 giờ; nguồn khác 20 phút). Từ 31-12-2026 hạn 13 giờ áp cho mọi nguồn
+của `runner.BATCH_SOURCES` (`mirror`, `mirror_ordered`, `nhanaz_live`): kho thứ hai cũng chỉ tải vài lần mỗi ngày.
 Crawler Vietlott cũ (`src/vietlott_results.py`) đã nghỉ; kho lưu trữ `data/vietlott/` không mã nào
 đọc và đã gỡ 01-12-2026 (lịch sử git còn giữ).
 

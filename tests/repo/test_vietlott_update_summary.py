@@ -156,3 +156,45 @@ def test_summary_names_a_live_archive_without_a_track_record(tmp_path):
     (tmp_path / 'results-status.json').write_text(json.dumps(data))
     row = next(line for line in run_summary(tmp_path).splitlines() if line.startswith('| keno |'))
     assert row.endswith('| có | nguồn trực tiếp chưa đủ tin |')
+
+
+def test_summary_names_an_archive_that_cannot_vouch_for_the_draw_order(tmp_path):
+    message = ('mirror: fast-game mirror lost the draw order: not imported; '
+               f'mirror_ordered: unverified draw order: no archive source has a clean record of the draw order; {SECRET}')
+    data = {'products': {'bingo18': {'last_draw_id': 203529, 'last_draw_date': '2026-12-30',
+                                     'freshness': {'status': 'behind_schedule'}, 'error': message}}}
+    (tmp_path / 'results-status.json').write_text(json.dumps(data))
+    row = next(line for line in run_summary(tmp_path).splitlines() if line.startswith('| bingo18 |'))
+    assert row.endswith('| có | bản sao mất thứ tự quay, thứ tự quay chưa đủ tin |')
+
+
+def workflow_steps():
+    return yaml.safe_load(WORKFLOW.read_text(encoding='utf-8'))['jobs']['results']['steps']
+
+
+@pytest.mark.parametrize('code,red', [(0, False), (3, False), (1, True), (2, True), (127, True)])
+def test_the_update_step_is_red_only_when_the_code_is_broken(tmp_path, code, red):
+    step = next(s for s in workflow_steps() if s.get('id') == 'update')
+    assert not step.get('continue-on-error')
+    command = tmp_path / 'bin' / 'vlm-update'
+    command.parent.mkdir()
+    command.write_text(f'#!/bin/bash\n[ "$*" = "--once" ] || exit 99\necho partial\nexit {code}\n', encoding='utf-8')
+    command.chmod(0o755)
+    output = tmp_path / 'output'
+    result = subprocess.run(['bash', '-e', '-c', step['run']], cwd=tmp_path, capture_output=True, text=True, timeout=10,
+                            env={**os.environ, 'PATH': f'{command.parent}:{os.environ["PATH"]}', 'GITHUB_OUTPUT': str(output)},
+                            check=False)
+    assert result.returncode == (code if red else 0), result.stderr
+    assert output.read_text() == f'code={code}\n'
+    assert ('::warning' in result.stdout) is (code == 3)
+    assert (tmp_path / 'results-status.json').read_text() == 'partial\n'
+
+
+def test_a_broken_update_still_saves_what_was_fetched_and_no_other_step_hides_its_failure():
+    steps = workflow_steps()
+    after = steps[next(i for i, s in enumerate(steps) if s.get('id') == 'update') + 1:]
+    assert {'persist'} <= {s.get('id') for s in after}
+    assert [s['name'] for s in after if 'always()' not in s.get('if', '') and '!cancelled()' not in s.get('if', '')] == []
+    assert [s['name'] for s in steps if s.get('continue-on-error')] == ['Tóm tắt trạng thái từng sản phẩm', 'Lưu trạng thái']
+    report = next(s for s in after if str(s.get('uses', '')).startswith('actions/upload-artifact'))
+    assert "steps.update.outputs.code != '0'" in report['if']

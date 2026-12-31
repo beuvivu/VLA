@@ -214,6 +214,7 @@ class NhanAZArchive:
         self.base_url = base_url.rstrip("/")
         self.root: Path | None = None
         self.rejected_exclusions: list[dict] = []
+        self._texts: dict[str, str | None] = {}
         if local_dir is not None:
             p = Path(local_dir)
             self.root = p / "datasets" if (p / "datasets").is_dir() else p
@@ -221,6 +222,11 @@ class NhanAZArchive:
                 raise SourceError(f"{local_dir}: not a NhanAZ archive (no datasets/draws folder; clone branch datasets)")
 
     async def _text(self, rel: str, missing_ok: bool = False) -> str | None:
+        if rel not in self._texts:
+            self._texts[rel] = await self._read(rel, missing_ok)
+        return self._texts[rel]
+
+    async def _read(self, rel: str, missing_ok: bool) -> str | None:
         if self.root is not None:
             path = self.root / rel
             if not path.exists():
@@ -264,6 +270,21 @@ class NhanAZArchive:
             if prizes:
                 attach_prizes(out.rows, read_csv(prizes))
         return out
+
+    async def newest_labels(self, product: ProductCode, after: int) -> list[dict]:
+        rows: list[dict] = []
+        labels: set[str] = set()
+        for month in reversed(self._months(product, None)):
+            text = await self._text(f"draws/{product.value}/{month}.csv", missing_ok=True)
+            if not text:
+                continue
+            part = (await asyncio.to_thread(convert_draws, product, read_csv(text), verified_only=True)).secondary
+            labels |= {row['data_source'] for row in part if row['id'] > after}
+            rows += part
+            reached = any(row['id'] <= after for row in part)
+            if reached and not any(row['data_source'] in labels for row in part):
+                break
+        return [row for row in rows if row['data_source'] in labels]
 
     async def exclusions(self, *, verified_only: bool = False) -> list[dict]:
         text = await self._text("exclusions.csv", missing_ok=True)

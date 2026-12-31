@@ -284,7 +284,16 @@ def test_draw_order_is_judged_on_the_newest_draws_with_distinct_dice(monkeypatch
     elif order == 'short':
         values = {did: v for did, v in values.items() if did >= 4}
     draws = {did: (day(did), v) for did, v in values.items()}
-    assert product_store.draw_order_lost(draws) is lost
+    assert (max(draws) in product_store.order_lost_ids(draws)) is lost
+
+
+def test_a_sorted_stretch_stays_marked_after_the_draw_order_returns(monkeypatch):
+    monkeypatch.setattr(product_store, 'MIRROR_ORDER_WINDOW', 4)
+    values = {1: (3, 1, 2), 2: (1, 2, 6), 3: (4, 4, 4), 4: (2, 3, 4), 5: (1, 1, 5), 6: (2, 6, 6), 7: (5, 1, 2),
+              8: (1, 2, 3), 9: (6, 5, 1), 10: (6, 4, 2), 11: (3, 3, 3), 12: (5, 4, 1), 13: (6, 6, 1), 14: (2, 6, 1)}
+    lost = product_store.order_lost_ids({did: (day(did), v) for did, v in values.items()})
+    assert lost == {2, 3, 4, 5, 6} | {9, 10, 11, 12, 13}
+    assert product_store.id_ranges(lost) == [(2, 6), (9, 13)] and product_store.id_ranges(set()) == []
 
 
 def keno(did: int) -> list[int]:
@@ -296,6 +305,12 @@ class FakeArchive:
     def __init__(self, secondary):
         self.secondary = secondary
         self.rejected_exclusions = []
+        self.asked_after = []
+
+    async def newest_labels(self, product, after):
+        self.asked_after.append(after)
+        labels = {row['data_source'] for row in self.secondary if row['id'] > after}
+        return [row for row in self.secondary if row['data_source'] in labels]
 
     async def draws(self, product, since=None, *, verified_only=False):
         from vietlott_engine.crawler.sources.nhanaz import ArchiveDraws
@@ -322,17 +337,27 @@ def keno_sync(tmp_path, monkeypatch, *, live_override=None, live_ids=KENO_LIVE, 
     secondary = [{'id': d, 'date': day(d), 'result': (live_override or {}).get(d, keno(d)), 'data_source': 'live_api'}
                  for d in live_ids] + list(extra_live)
 
+    return store, archive_sync(store, ProductCode.KENO, text, secondary)
+
+
+def archive_sync(store, product, text, secondary, calls=None):
+    archive = FakeArchive(secondary)
+
     class Pipe(ProductSyncPipeline):
         def _archive(self):
-            return FakeArchive(secondary)
+            return archive
+
+    def handler(request):
+        if calls is not None:
+            calls.append(str(request.url))
+        return httpx.Response(200, text=text)
 
     async def run():
-        handler = lambda request: httpx.Response(200, text=text)
         async with AsyncHttpClient(transport=httpx.MockTransport(handler), rate_limit_per_s=10000, burst=1000) as client:
             pipe = Pipe(client, store, vietlott_base_url='https://official.test', mirror_base_url='https://mirror.test',
                         canonical_base_url='https://canonical.test', fallback_order=['mirror'])
-            return await pipe.run(ProductCode.KENO, 'auto')
-    return store, asyncio.run(run())
+            return await pipe.run(product, 'auto')
+    return asyncio.run(run())
 
 
 def live_attempt(report):
@@ -369,8 +394,190 @@ def test_a_live_source_is_refused_when_its_track_record_fails(tmp_path, monkeypa
         assert attempt['audit']['sources']['live_api']['accepted'] is False
 
 
+def test_an_idle_keno_check_downloads_the_mirror_once_and_asks_the_archive_only_for_newer_draws(tmp_path, monkeypatch):
+    store, _ = keno_sync(tmp_path, monkeypatch)
+    assert store.max_draw_id(ProductCode.KENO) == 30
+    text = '\n'.join(json.dumps({'date': day(d), 'id': f'{d:07d}', 'result': keno(d)}) for d in KENO_MIRROR) + '\n'
+    secondary = [{'id': d, 'date': day(d), 'result': keno(d), 'data_source': 'live_api'} for d in KENO_LIVE]
+    calls = []
+    report = archive_sync(store, ProductCode.KENO, text, secondary, calls)
+    assert report.inserted == 0 and report.error is None and len(calls) == 1
+    attempt = live_attempt(report)
+    assert (attempt['rows'], attempt['error']) == (0, 'no verified results') and 'audit' not in attempt
+
+
 def test_only_keno_gets_the_live_source():
     pipe = ProductSyncPipeline(None, ProductStore(Path('/nonexistent')), vietlott_base_url='https://o.test',
                                mirror_base_url='https://m.test', canonical_base_url='https://c.test')
     assert pipe.chain(ProductCode.KENO) == ['vietlott', 'nhanaz', 'mirror', product_store.SECONDARY_SOURCE]
-    assert product_store.SECONDARY_SOURCE not in pipe.chain(ProductCode.BINGO18)
+    assert pipe.chain(ProductCode.BINGO18) == ['vietlott', 'nhanaz', 'mirror', product_store.ORDERED_SOURCE]
+    assert product_store.ORDERED_SOURCE not in pipe.chain(ProductCode.MAX3D)
+
+
+B_SEED = range(1, 13)
+B_SORTED = range(15, 31)
+
+
+def feb(did: int) -> str:
+    return f'2026-01-{did:02d}' if did <= 31 else f'2026-02-{did - 31:02d}'
+
+
+def ordered_store(tmp_path, monkeypatch):
+    monkeypatch.setattr(product_store, 'MIRROR_ORDER_WINDOW', 6)
+    monkeypatch.setattr(product_store, 'SECONDARY_TRACK_RECORD_MIN', 4)
+    seed = tmp_path / 'seed'
+    if not seed.exists():
+        write_seed(seed)
+    return ProductStore(tmp_path / 'data', seed_dir=seed)
+
+
+def ordered_mirror(last=30, sorted_ids=B_SORTED, override=None):
+    lines = []
+    for did in range(1, last + 1):
+        value = digits(did) if did not in sorted_ids else sorted(digits(did))
+        lines.append(json.dumps({'date': feb(did), 'id': f'{did:07d}', 'result': (override or {}).get(did, value)}))
+    return '\n'.join(lines) + '\n'
+
+
+def archive_rows(ids, name='board_api', override=None):
+    return [{'id': did, 'date': feb(did), 'result': (override or {}).get(did, digits(did)), 'data_source': name}
+            for did in ids]
+
+
+def ordered_attempt(report):
+    return next(a for a in report.attempts if a['source'] == product_store.ORDERED_SOURCE)
+
+
+def bingo_rows(store):
+    history = store.load(ProductCode.BINGO18)
+    return dict(zip(history.draw_ids.tolist(), history.values.tolist()))
+
+
+def test_a_mirror_without_the_draw_order_is_completed_from_an_archive_that_kept_it(tmp_path, monkeypatch):
+    store = ordered_store(tmp_path, monkeypatch)
+    report = archive_sync(store, ProductCode.BINGO18, ordered_mirror(), archive_rows(range(9, 31)))
+    assert not mirror_attempt(report)['ok'] and 'lost the draw order' in mirror_attempt(report)['error']
+    rows = bingo_rows(store)
+    assert max(rows) == 30 and report.error is None and report.source_used == product_store.ORDERED_SOURCE
+    assert all(rows[did] == digits(did) for did in range(1, 31))
+    assert any(rows[did] != sorted(rows[did]) for did in B_SORTED)
+    audit = ordered_attempt(report)['audit']
+    assert audit['rule'] == 'fast-mirror-ordered-v1' and audit['official_overlap'] == 12
+    assert audit['sources']['board_api']['accepted'] is True
+
+
+def test_draws_whose_order_no_archive_kept_are_skipped_and_explained(tmp_path, monkeypatch):
+    store = ordered_store(tmp_path, monkeypatch)
+    secondary = archive_rows([*range(9, 21), *range(25, 31)])
+    report = archive_sync(store, ProductCode.BINGO18, ordered_mirror(), secondary)
+    rows = bingo_rows(store)
+    assert max(rows) == 30 and not set(range(21, 25)) & set(rows) and report.error is None
+    assert report.continuity['crossed_known_gaps'] == [[21, 24]]
+    assert report.continuity['order_lost_gaps'] == [[21, 24]]
+    again = archive_sync(store, ProductCode.BINGO18, ordered_mirror(), secondary)
+    assert again.error is None and again.inserted == 0
+    assert again.continuity['historical_missing_ranges'] == [[21, 24]] and again.continuity['acknowledged_gaps'] == 1
+    late = archive_sync(store, ProductCode.BINGO18, ordered_mirror(), archive_rows(range(9, 31)))
+    assert late.error is None and late.inserted == 4 and bingo_rows(store)[22] == digits(22)
+
+
+def test_an_archive_that_trails_the_mirror_leaves_the_newest_draws_for_later(tmp_path, monkeypatch):
+    store = ordered_store(tmp_path, monkeypatch)
+    report = archive_sync(store, ProductCode.BINGO18, ordered_mirror(), archive_rows(range(9, 26)))
+    assert store.max_draw_id(ProductCode.BINGO18) == 25
+    assert report.continuity['missing_ranges'] == [] and report.error is None
+
+
+def test_a_draw_missing_from_the_archive_is_not_skipped_while_the_mirror_still_has_its_order(tmp_path, monkeypatch):
+    store = ordered_store(tmp_path, monkeypatch)
+    secondary = archive_rows([*range(9, 17), *range(18, 31)])
+    report = archive_sync(store, ProductCode.BINGO18, ordered_mirror(sorted_ids=range(21, 31)), secondary)
+    assert store.max_draw_id(ProductCode.BINGO18) == 16
+    assert 'missing verified draw ranges: [[17, 17]]' in report.error
+
+
+@pytest.mark.parametrize('fault', ['face', 'date', 'order', 'order_past_the_seed', 'short_record', 'no_recent',
+                                   'duplicate', 'own_order_lost', 'mirror_official', 'mirror_short',
+                                   'archives_disagree', 'rejected'])
+def test_the_draw_order_is_refused_when_any_part_of_its_evidence_fails(tmp_path, monkeypatch, fault):
+    store = ordered_store(tmp_path, monkeypatch)
+    text, secondary = ordered_mirror(), archive_rows(range(9, 31))
+    if fault == 'face':
+        secondary = archive_rows(range(9, 31), override={20: [6, 6, 6]})
+    elif fault == 'date':
+        secondary[8]['date'] = feb(31)
+    elif fault == 'order':
+        secondary = archive_rows(range(9, 31), override={10: digits(10)[::-1]})
+    elif fault == 'order_past_the_seed':
+        text = ordered_mirror(sorted_ids=range(21, 31))
+        secondary = archive_rows(range(9, 31), override={16: digits(16)[::-1]})
+    elif fault == 'short_record':
+        secondary = archive_rows(range(12, 31))
+    elif fault == 'no_recent':
+        monkeypatch.setattr(product_store, 'MIRROR_CROSS_CHECK_DAYS', 3)
+    elif fault == 'duplicate':
+        secondary += archive_rows([20], override={20: digits(20)[::-1]})
+    elif fault == 'own_order_lost':
+        secondary = archive_rows(range(9, 31), override={did: sorted(digits(did)) for did in B_SORTED})
+    elif fault == 'mirror_official':
+        text = ordered_mirror(override={5: [6, 6, 6]})
+    elif fault == 'mirror_short':
+        monkeypatch.setattr(product_store, 'MIRROR_TRACK_RECORD_MIN', 13)
+    elif fault == 'archives_disagree':
+        secondary += archive_rows(range(9, 31), 'other_api', override={20: digits(20)[::-1]})
+    else:
+        secondary += [{'id': 31, 'date': feb(31), 'result': [7, 1, 1], 'data_source': 'board_api'}]
+    report = archive_sync(store, ProductCode.BINGO18, text, secondary)
+    assert store.max_draw_id(ProductCode.BINGO18) == 12
+    attempt = ordered_attempt(report)
+    assert not attempt['ok'] and 'unverified draw order' in attempt['error']
+    assert report.error
+
+
+def test_an_archive_that_sorted_its_dice_does_not_block_the_one_that_kept_the_order(tmp_path, monkeypatch):
+    store = ordered_store(tmp_path, monkeypatch)
+    secondary = archive_rows(range(9, 31)) + archive_rows(range(9, 31), 'sorted_api',
+                                                          override={did: sorted(digits(did)) for did in range(9, 31)})
+    report = archive_sync(store, ProductCode.BINGO18, ordered_mirror(), secondary)
+    assert store.max_draw_id(ProductCode.BINGO18) == 30 and report.error is None
+    sources = ordered_attempt(report)['audit']['sources']
+    assert {name: entry['accepted'] for name, entry in sources.items()} == {'board_api': True, 'sorted_api': False}
+
+
+def test_a_mirror_that_regains_the_draw_order_never_hands_over_its_sorted_stretch(tmp_path, monkeypatch):
+    monkeypatch.setattr(product_store, 'MIRROR_CROSS_CHECK_MIN', 4)
+    store = ordered_store(tmp_path, monkeypatch)
+    text = ordered_mirror(last=40)
+    secondary = archive_rows([*range(9, 21), *range(25, 41)])
+    report = archive_sync(store, ProductCode.BINGO18, text, secondary)
+    rows = bingo_rows(store)
+    assert mirror_attempt(report)['error'] is None
+    assert max(rows) == 40 and report.error is None and not set(range(21, 25)) & set(rows)
+    assert all(rows[did] == digits(did) for did in rows)
+
+
+def test_the_archive_is_read_backwards_only_as_far_as_the_labels_with_new_draws_go():
+    from vietlott_engine.crawler.sources.nhanaz import NhanAZArchive
+    names = {'2026-04': ((41, 'fresh'), (42, 'fresh')), '2026-03': ((31, 'fresh'), (32, 'old')),
+             '2026-02': ((21, 'old'),), '2026-01': ((11, 'fresh'),)}
+    read = []
+
+    class Archive(NhanAZArchive):
+        def __init__(self):
+            super().__init__(client=object())
+
+        def _months(self, product, since):
+            return ['2025-12', *sorted(names)]
+
+        async def _read(self, path, missing_ok=False):
+            read.append(path)
+            rows = names.get(path.rsplit('/', 1)[-1][:7], ())
+            return _csv([_draw('bingo18', f'{did:07d}', '2026-01-05', {'digits': digits(did)}, source=label,
+                               official_verification_status='pending') for did, label in rows], DRAW_COLS)
+
+    archive = Archive()
+    rows = asyncio.run(archive.newest_labels(ProductCode.BINGO18, 40))
+    assert sorted((row['id'], row['data_source']) for row in rows) == [(31, 'fresh'), (41, 'fresh'), (42, 'fresh')]
+    assert [path[-11:-4] for path in read] == ['2026-04', '2026-03', '2026-02']
+    assert asyncio.run(archive.newest_labels(ProductCode.BINGO18, 42)) == []
+    assert len(read) == 3
