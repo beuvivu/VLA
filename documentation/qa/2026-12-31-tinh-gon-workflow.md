@@ -57,3 +57,88 @@ giữ nguyên.
 
 Phép kiểm: `vietlott/tests/test_vlm_updates.py`, `vietlott/tests/test_forecast.py`, `vietlott/tests/test_fast_mirror_gate.py`,
 `tests/repo/test_vietlott_update_summary.py`. Mỗi phép kiểm mới đều đã thử hỏng có chủ ý và đều đỏ.
+
+## Phần 2: từ 28 xuống 13 tệp
+
+### Workflow đã gỡ, và việc của nó nay ở đâu
+
+| Đã gỡ | Vì sao thừa | Việc ấy nay ở đâu |
+|---|---|---|
+| `daily_update.yml` | thăm dò cùng một kỳ lần nữa sau `live-results.yml`, ngồi chờ trong máy ảo 265 phút mỗi ngày | `live-results.yml`; kỳ còn sót thì các mốc của `update-data.yml` |
+| `watchdog.yml` | mười lượt mỗi ngày xem còn thiếu gì rồi gọi `update-data.yml` | cổng của chính `update-data.yml`; báo động ở `overdue-alarm.yml` |
+| `post-finalization.yml` | cài lại thư viện để kiểm toán và đối soát nhánh `live` | job `reconcile` của `update-data.yml` |
+| `daily_prediction.yml` | 12 lượt mỗi ngày cho một bước 45 giây | một bước của pipeline, sau `online_learning` |
+| `vlm-update.yml` | từ 09-12, 5/44 lượt ghi được dữ liệu; mọi dòng là kỳ quay từ các nguồn mà `vlm-results.yml` cũng đọc | `vlm-results.yml` |
+| `dashboard-refresh.yml` | dựng `DASHBOARD.md` khi trình dựng đổi | `update-data.yml` chạy khi `src/` đổi và dựng tệp ấy |
+| `cache-purge.yml` | chạy lần cuối 28-11, hỏng 2/4 lần | nút xoá ở trang Actions → Caches của GitHub |
+| `backfill-history.yml` | chạy lần cuối 16-09 | kỳ thiếu trong 365 ngày thì pipeline tự bù; xa hơn thì chạy tay `src/ingest/backfill_history.py` |
+| `repo-growth.yml`, `dependency-audit.yml` | hai tệp, mỗi tệp một lượt mỗi tuần | `weekly-checks.yml` |
+| bảy tệp `inspect-reference-*.yml` | cùng một khung, chỉ khác kịch bản | `inspect-reference.yml`, đầu vào `tool` |
+
+Gỡ kèm vì không còn ai gọi: `src/ingest/fetch_results.py` và hai kịch bản xoá cache, canh giờ hẹn ngoài, cùng phép kiểm của chúng.
+Không workflow nào còn nhận `repository_dispatch`: kho chưa từng nhận một lượt nào, còn bộ lập lịch ngoài dùng
+`workflow_dispatch` như [`scheduling.md`](../operations/scheduling.md) hướng dẫn.
+
+### Lượt không có việc thì thoát trước khi cài gì
+
+- **`update-data.yml`** có tám mốc cách nhau 3 giờ thay cho chín mốc dồn trong 96 phút. `scripts/ops/finalization_due.py` trả lời
+  «còn thiếu gì» bằng thư viện chuẩn, trước bước cài: thiếu kỳ, thiếu dự báo kỳ sau, hoặc nhánh `live` chưa đối soát.
+- **`vlm-results.yml`** giữ 48 mốc nhưng thêm job `due`. Lượt trước để lại giờ hẹn của từng sản phẩm; chưa sản phẩm nào tới giờ
+  thì lượt kết thúc. Ngoài khung quay giờ hẹn là 2 giờ thay vì 1 giờ, và dừng ở đúng lúc khung quay mở hay kỳ đến hạn. Lượt có
+  việc cập nhật mọi sản phẩm cùng lúc: mô phỏng cho thấy nếu không làm thế, giờ hẹn của bảy sản phẩm trôi khỏi nhau và gần như
+  mốc nào cũng có việc.
+- **`vietlott-results.yml`** chỉ chạy khi `vlm-results.yml` vừa commit dữ liệu. Trước đó khoảng 80% lượt không đổi gì.
+
+Mô phỏng nhịp Vietlott mới trên 337 giờ nổ thật của tuần 24 → 30-12: 15,6 lượt có việc mỗi ngày (12–19). Kỳ 18:00 vào kho trung
+bình 20 phút sau khi nguồn đăng, chậm nhất 48 phút; Lotto 5/35 chậm nhất 89 phút; Keno và Bingo18 chậm nhất 135 phút.
+
+### Bớt việc trong từng lượt
+
+- Job `canonical` và `update` lấy bản nông thay vì cả lịch sử: bước lấy mã từng mất 53 và 48 giây.
+- `push_generated_site.py` không còn kéo trọn lịch sử trước khi rebase. Bước đẩy của `regional-results.yml` từng mất 113 giây
+  vì thế. Phép kiểm chạy thật trên bản clone `--depth=1` có nhánh đích đã đi trước.
+- `codeql.yml` bỏ bước dựng tay mà ngôn ngữ của kho không dùng tới.
+
+### Lỗi tìm thấy và đã sửa
+
+1. **Chạy lại cả pipeline cho kỳ hôm qua.** Kỳ hôm nay thường vào sổ từ ~18:18. Một lượt hẹn giờ hay đẩy mã rơi vào khoảng từ
+   lúc ấy tới 18:35 vẫn lấy kỳ hôm qua làm đích, coi là thiếu và tính lại mọi thứ. Nay sổ đã có kỳ hôm nay thì đích là kỳ ấy.
+2. **Đối soát có thể đè bảng đang quay.** Lượt đối soát kỳ hôm qua chạy trong giờ quay ghi ảnh chụp hôm qua lên nhánh `live`. Nay
+   nó so ngày trước và không đè kỳ mới hơn.
+3. **`workflow_run` không nổ sau lượt chốt tối.** Lượt ấy do `GITHUB_TOKEN` gọi, và GitHub không nối tiếp sau những lượt như
+   vậy: 0/28 lượt, so với 81/81 lượt đẩy mã và hẹn giờ. Dự đoán hằng ngày của kỳ sau vì thế phải chờ mốc hẹn giờ riêng. Nay nó
+   là một bước của pipeline.
+4. **Cổng bỏ lượt che chuỗi đỏ.** Lượt xanh vì «chưa tới giờ hẹn» cắt ngang chuỗi đỏ mà `overdue-alarm.yml` đếm. Nay lượt hỏng
+   bỏ mọi giờ hẹn, nên mốc kế tiếp chạy thật.
+5. **Dải chọn bừa nhảy khi chạy lại.** Lượt chạy lại sáng 31-12 trên cùng dữ liệu vẫn commit `board_record/record.json`. Dải của
+   «Thành tích qua các kỳ đã quay» so các đường mô phỏng sau khi đã trừ kỳ vọng, nên hai đường bằng nhau lệch nhau ở bit cuối và
+   sai số làm tròn quyết định đường nào nằm trong dải: lệch một bit ở xác suất nền làm dải nhảy tới 3 mục ở hơn 100 ô. Nay các
+   đường được so theo số NGUYÊN mục trúng, và lệch một bit không đổi ô nào. So với bản đang công bố chỉ dải đổi (tối đa 3 mục);
+   số trúng, p và kết luận giữ nguyên.
+6. **Dự đoán hằng ngày khác nhau theo CPU.** Cùng dữ liệu trên ba kiểu lệnh CPU, `lift` lệch tới 3,2·10⁻⁸, trên mức 10⁻⁹ mà
+   pipeline bỏ qua. Bước ấy nay giữ nguyên tệp khi kỳ đích và con số không đổi quá 10⁻⁸, đúng ngưỡng của workflow cũ.
+
+### Số lượt và số phút
+
+| Workflow | Trước, lượt / phút mỗi ngày | Sau, ước tính |
+|---|---:|---:|
+| `vlm-results.yml` | 57 / 362 | 48 / ~60, trong đó ~16 lượt có việc |
+| `vietlott-results.yml` | 64 / 138 | ≤ 17 / ~37 |
+| `daily_update.yml`, `watchdog.yml`, `daily_prediction.yml`, `vlm-update.yml` | 32 / 310 | 0 |
+| `update-data.yml` | 13,4 / 34 | ~10 / ~15, trong đó một lượt chốt kỳ |
+| `live-results.yml` | 24 / 277 | không đổi: phần lớn là chờ khung quay, nhờ thế kỳ về đúng giờ |
+
+Phép kiểm chính: `tests/repo/test_finalization_timing.py`, `tests/repo/test_workflow_shell_behaviour.py`,
+`tests/repo/test_vietlott_page_refresh.py`, `tests/repo/test_reference_workflow.py`, `tests/repo/test_workflow_map.py`,
+`tests/pipeline/test_daily_prediction_step.py`, `tests/forecast/test_daily_prediction.py`, `vietlott/tests/test_updates_due.py`,
+`vietlott/tests/test_vlm_updates.py`. Đã thử 91 chỗ hỏng có chủ ý: 90 chỗ đỏ, chỗ còn lại là thay đổi tương đương (dò thêm một
+bước 5 phút trước giờ hiện tại). Lần thử đầu lọt hai chỗ, và cả hai đã có phép kiểm: cài thư viện dù cổng nói không có việc, và
+bộ cập nhật không dùng giờ hẹn dừng ở lúc mở khung quay.
+
+Kho công khai nên phút chạy không tốn tiền. Cái lợi là trang Actions chỉ còn lượt có nghĩa, và một dòng đỏ là một lỗi thật.
+
+### Không làm
+
+- Không nới ngưỡng của `overdue-alarm.yml`, không giảm 24 mốc của `live-results.yml`, không bỏ cổng kiểm Bingo18.
+- Không xoá lịch sử chạy của workflow đã gỡ. GitHub còn hiện tên chúng ở cột trái trang Actions chừng nào còn lượt chạy cũ;
+  xoá lượt chạy thì không lấy lại được, nên để chủ dự án quyết định.

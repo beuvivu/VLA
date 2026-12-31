@@ -1,4 +1,4 @@
-name: Kiểm lỗ hổng thư viện Python
+name: Kiểm hằng tuần · lỗ hổng thư viện và dung lượng kho
 
 on:
   schedule:
@@ -18,18 +18,31 @@ permissions:
   contents: read
 
 concurrency:
-  group: dependency-audit-${{ github.ref }}
+  group: weekly-checks-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  measure:
+    name: Đo tốc độ tăng của kho
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - name: Đo gói mỏng 7 ngày, đỏ khi quá 40 MB/tuần
+        run: python scripts/ops/repo_growth.py --days 7 --limit-mb 40
+
   vla:
     name: Gói của pipeline và bộ kiểm
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
       - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
@@ -57,8 +70,6 @@ jobs:
         working-directory: vietlott
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
       - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version

@@ -231,8 +231,12 @@ def test_shallow_clone_can_rebase_onto_advanced_remote(writers, tmp_path):
     assert git(shallow, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
     commit(shallow, "left.html", "Bot shallow")
     commit(second, "right.html", "Bot remote")
+    commit(second, "race.html", "Bot remote lần hai")
     git(second, "push", "-q", "origin", "main")
     PUSH.push_generated_site(shallow, "main")
     published = assert_remote(remote, tmp_path)
     assert "Bot shallow" in (published / "docs/left.html").read_text()
     assert "Bot remote" in (published / "docs/right.html").read_text()
+    assert "Bot remote lần hai" in (published / "docs/race.html").read_text()
+    assert git(shallow, "rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+    assert git(remote, "rev-list", "--count", "main").stdout.strip() == "4"

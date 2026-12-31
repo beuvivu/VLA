@@ -16,6 +16,7 @@ from core.time_policy import DEFAULT_DRAW_CUTOFF
 from web.page_output import keep_committed_pages_when_only_stamps_changed
 
 ROOT = REPO_ROOT
+NO_FORECAST_DUE = 3
 
 
 def _child_env() -> dict[str, str]:
@@ -36,7 +37,7 @@ def _keep_committed_when_unchanged() -> None:
                      len(restored), ", ".join(restored))
 
 
-def _run(cmd: list[str], *, allow_fail: bool = False, timeout_s: int = 900) -> None:
+def _run(cmd: list[str], *, allow_fail: bool = False, timeout_s: int = 900, nothing_due: int | None = None) -> None:
     logging.info("RUN: %s", " ".join(cmd))
     started = time.perf_counter()
     try:
@@ -55,6 +56,9 @@ def _run(cmd: list[str], *, allow_fail: bool = False, timeout_s: int = 900) -> N
     if proc.returncode == 0:
         logging.info("OK %.2fs: %s", elapsed, " ".join(cmd))
         _keep_committed_when_unchanged()
+        return
+    if nothing_due is not None and proc.returncode == nothing_due:
+        logging.info("Không có gì để sinh ở lượt này (mã %s, %.2fs): %s", proc.returncode, elapsed, " ".join(cmd))
         return
     if allow_fail:
         logging.warning(
@@ -356,6 +360,12 @@ def main() -> None:
             )
 
             _run(_py("src/forecast/online_learning.py", "--mode", mode), allow_fail=False)
+
+        _run(
+            _py("src/forecast/modeling/run_daily_prediction.py"),
+            allow_fail=soft_fail,
+            nothing_due=NO_FORECAST_DUE,
+        )
 
     for mode in ["loto", "de"]:
         _run(_py("src/evaluation/prob_eval_history.py", "--mode", mode), allow_fail=soft_fail)

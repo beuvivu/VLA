@@ -6,6 +6,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
+import yaml
 
 from evaluation.production_audit import audit, expected_latest_draw
 from ingest.reconcile_live_canonical import build_payload
@@ -198,39 +199,25 @@ def test_prebuild_filter_covers_only_regenerated_analytics():
     ]
 
 
-def test_watchdog_and_post_finalization_workflows_are_wired():
-    watchdog = Path(".github/workflows/watchdog.yml").read_text(encoding="utf-8")
-    post = Path(".github/workflows/post-finalization.yml").read_text(encoding="utf-8")
-    daily = Path(".github/workflows/update-data.yml").read_text(encoding="utf-8")
+def test_every_finalization_ends_with_the_strict_audit_and_then_the_live_snapshot():
+    document = yaml.safe_load(Path(".github/workflows/update-data.yml").read_text(encoding="utf-8"))
+    runs = [step.get("run", "") for step in document["jobs"]["reconcile"]["steps"]]
 
-    for cron in (
-        "55 10 * * *", "5 11 * * *", "15 11 * * *", "25 11 * * *", "45 11 * * *",
-        "5 12 * * *", "25 12 * * *", "45 12 * * *", "5 13 * * *", "15 0 * * *",
-    ):
-        assert cron in watchdog
-    assert 'dispatch("live-results.yml")' in watchdog
-    assert 'dispatch("update-data.yml", {"reason": "watchdog_recovery"})' in watchdog
-    assert 'dispatch("pages.yml")' in watchdog
-    assert 'dispatch("post-finalization.yml")' in watchdog
+    def at(marker: str) -> int:
+        (found,) = [index for index, run in enumerate(runs) if marker in run]
+        return found
 
-    assert "actions: write" in daily
-    assert "canonical_ready" in daily
-    assert "trigger-post-finalization:" in daily
-    assert "post-finalization.yml/dispatches" in daily
+    audit_step, snapshot, push = (at(marker) for marker in (
+        "src/evaluation/production_audit.py", "src/ingest/reconcile_live_canonical.py", "refs/heads/live"))
+    assert audit_step < snapshot < push
+    assert "--strict" in runs[audit_step] and "--cutoff 18:35" in runs[audit_step]
+    assert "mktemp" in runs[audit_step] and "mktemp" in runs[snapshot]
 
-    assert "workflow_run:" not in post
-    assert "workflow_dispatch:" in post
-    assert "src/evaluation/production_audit.py" in post
-    assert "src/ingest/reconcile_live_canonical.py" in post
-    assert "/tmp/live-canonical.json" not in post
-    assert "mktemp" in post
 
-    assert "/tmp/production_audit.json" not in watchdog
-    assert "TemporaryDirectory" in watchdog
-
-    live = Path(".github/workflows/live-results.yml").read_text(encoding="utf-8")
-    assert "/tmp/live.json" not in live
-    assert "mktemp" in live
+def test_no_production_workflow_writes_to_a_fixed_temporary_path():
+    for name in ("update-data.yml", "live-results.yml"):
+        text = Path(".github/workflows", name).read_text(encoding="utf-8")
+        assert "mktemp" in text and "/tmp/" not in text, name
 
 
 def test_a_learner_that_stops_following_new_draws_turns_the_audit_red(monkeypatch: pytest.MonkeyPatch) -> None:

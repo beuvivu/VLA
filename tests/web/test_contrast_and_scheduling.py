@@ -181,12 +181,6 @@ def test_schedules_avoid_the_most_congested_minutes(name: str) -> None:
     assert not [m for m in minutes if m in (0, 30)], f"{name}: còn mốc ở phút {minutes}"
 
 
-@pytest.mark.parametrize("name", ["live-results.yml", "update-data.yml"])
-def test_workflows_accept_an_external_on_time_trigger(name: str) -> None:
-    text = (WORKFLOWS / name).read_text(encoding="utf-8")
-    assert "repository_dispatch:" in text, name
-
-
 def test_ci_runs_on_pushes_to_working_branches() -> None:
     text = (WORKFLOWS / "ci.yml").read_text(encoding="utf-8")
     branches = re.search(r"push:.*?branches:\s*\[([^\]]+)\]", text, re.S)

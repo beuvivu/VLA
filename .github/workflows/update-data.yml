@@ -5,14 +5,12 @@ on:
     branches: ["main", "master"]
     paths:
       - "src/**"
-      - "scripts/**"
-      - "tests/**"
+      - "scripts/ops/finalization_due.py"
+      - "scripts/ops/push_generated_site.py"
       - "data/xsmb.csv"
       - "requirements*.txt"
       - "pyproject.toml"
       - ".github/workflows/update-data.yml"
-  repository_dispatch:
-    types: [daily-finalize]
   workflow_dispatch:
     inputs:
       reason:
@@ -21,15 +19,14 @@ on:
         default: "manual"
         type: string
   schedule:
-    - cron: "33 11 * * *"
+    - cron: "41 2 * * *"
+    - cron: "41 5 * * *"
+    - cron: "41 8 * * *"
     - cron: "41 11 * * *"
-    - cron: "53 11 * * *"
-    - cron: "7 12 * * *"
-    - cron: "19 12 * * *"
-    - cron: "27 12 * * *"
-    - cron: "39 12 * * *"
-    - cron: "51 12 * * *"
-    - cron: "9 13 * * *"
+    - cron: "41 14 * * *"
+    - cron: "41 17 * * *"
+    - cron: "41 20 * * *"
+    - cron: "41 23 * * *"
 
 permissions:
   contents: read
@@ -62,13 +59,10 @@ jobs:
       VLA_CACHE_BUST: ${{ github.run_id }}
 
     steps:
-      - name: Lấy mã nguồn
+      - name: Lấy bản mới nhất của nhánh mặc định
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0
-
-      - name: Đồng bộ nhanh nhánh mặc định mới nhất
-        run: git pull --ff-only origin "${GITHUB_REF_NAME}"
+          ref: ${{ github.ref_name }}
 
       - name: Thiết lập Python
         uses: actions/setup-python@v7
@@ -80,45 +74,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           DISPATCH_REASON: ${{ inputs.reason || 'manual' }}
-        shell: bash
-        run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import csv
-          import os
-          from datetime import datetime, time
-
-          from core.time_policy import VIETNAM_TZ, latest_complete_draw_date, latest_draw_day, next_draw_day
-
-          now = datetime.now(VIETNAM_TZ)
-          target = latest_complete_draw_date(now=now, cutoff=time(18, 35))
-          latest = ""
-          try:
-              with open("data/xsmb.csv", newline="", encoding="utf-8") as f:
-                  latest = max(row["date"][:10] for row in csv.DictReader(f) if row.get("date"))
-          except Exception:
-              pass
-
-          event_name = os.environ.get("EVENT_NAME", "")
-          dispatch_reason = os.environ.get("DISPATCH_REASON", "manual")
-          forced = event_name in {"workflow_dispatch", "repository_dispatch", "push"}
-          live_verified = event_name == "workflow_dispatch" and dispatch_reason == "live_verified"
-          if live_verified:
-              target = latest_draw_day(now.date())
-          should_run = forced or latest != target.isoformat()
-          reason = "forced-" + dispatch_reason if forced else "scheduled-staleness"
-          next_day = next_draw_day(target).isoformat()
-          finalized = live_verified and latest == target.isoformat() and all(
-              os.path.exists(f"data/forecast/predict/predict_next_{mode}_all_{next_day}.csv")
-              for mode in ("loto", "de")
-          )
-          if finalized:
-              reason = "already-finalized"
-          print(f"run={'true' if should_run else 'false'}")
-          print(f"finalized={'true' if finalized else 'false'}")
-          print(f"latest={latest}")
-          print(f"target={target.isoformat()}")
-          print(f"reason={reason}")
-          PY
+        run: python scripts/ops/finalization_due.py --event "$EVENT_NAME" --reason "$DISPATCH_REASON" >> "$GITHUB_OUTPUT"
 
       - name: Cài đặt thư viện phụ thuộc
         if: steps.guard.outputs.run == 'true'
@@ -152,12 +108,6 @@ jobs:
           live_verified = event_name == "workflow_dispatch" and dispatch_reason == "live_verified"
           deadline = time.monotonic() + 15 * 60
 
-          def expected_target():
-              now = datetime.now(VIETNAM_TZ)
-              if live_verified:
-                  return latest_draw_day(now.date())
-              return latest_complete_draw_date(now=now, cutoff=dtime(18, 35))
-
           def latest_date():
               try:
                   with open("data/xsmb.csv", newline="", encoding="utf-8") as f:
@@ -165,6 +115,13 @@ jobs:
                   return max(values) if values else ""
               except Exception:
                   return ""
+
+          def expected_target():
+              now = datetime.now(VIETNAM_TZ)
+              today = latest_draw_day(now.date())
+              if live_verified or latest_date() == today.isoformat():
+                  return today
+              return latest_complete_draw_date(now=now, cutoff=dtime(18, 35))
 
           def audit_ok(target):
               try:
@@ -244,9 +201,16 @@ jobs:
               exit 1
             fi
 
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-            echo "canonical_changed=true" >> "$GITHUB_OUTPUT"
+            for attempt in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                echo "canonical_changed=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              sleep $(( attempt * 2 ))
+            done
+            echo "::error::Không đẩy được kết quả chuẩn sau 3 lần."
+            exit 1
           fi
 
   publish-results:
@@ -336,7 +300,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
-          fetch-depth: 0
 
       - name: Thiết lập Python
         uses: actions/setup-python@v7
@@ -446,50 +409,75 @@ jobs:
           python3 scripts/ops/push_generated_site.py --branch "${GITHUB_REF_NAME}"
           echo "generated_changed=true" >> "$GITHUB_OUTPUT"
 
-  trigger-post-finalization:
-    name: Kích hoạt kiểm toán và đối soát trực tiếp
+  reconcile:
+    name: Kiểm toán và đối soát nhánh live
     needs: [canonical, update]
     if: ${{ always() && needs.canonical.outputs.canonical_ready == 'true' && (needs.update.result == 'success' || (needs.update.result == 'skipped' && needs.canonical.outputs.finalized == 'true')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
-      actions: write
-      contents: read
+      contents: write
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      PYTHONPATH: ${{ github.workspace }}/src
     steps:
-      - name: Gọi quy trình sau hoàn tất
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      - name: Lấy commit dữ liệu mới tạo gần nhất
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Thiết lập Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+
+      - name: Cài đặt thư viện phụ thuộc
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: Chạy kiểm toán production nghiêm ngặt
+        run: |
+          audit_path="$(mktemp "${RUNNER_TEMP}/production-audit.XXXXXX.json")"
+          python src/evaluation/production_audit.py \
+            --cutoff 18:35 \
+            --strict \
+            --json-out "$audit_path"
+
+      - name: Tạo ảnh chụp trực tiếp chuẩn
+        id: live-payload
+        run: |
+          live_path="$(mktemp "${RUNNER_TEMP}/live-canonical.XXXXXX.json")"
+          python src/ingest/reconcile_live_canonical.py --out "$live_path"
+          printf 'path=%s\n' "$live_path" >> "$GITHUB_OUTPUT"
+
+      - name: Xuất bản ảnh chụp chuẩn lên nhánh live
         shell: bash
+        env:
+          LIVE_PATH: ${{ steps.live-payload.outputs.path }}
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import json
-          import os
-          import urllib.request
-
-          repo = os.environ["REPOSITORY"]
-          token = os.environ["GH_TOKEN"]
-          branch = os.environ.get("DEFAULT_BRANCH") or "main"
-          url = f"https://api.github.com/repos/{repo}/actions/workflows/post-finalization.yml/dispatches"
-          payload = json.dumps({"ref": branch}).encode("utf-8")
-          req = urllib.request.Request(
-              url,
-              data=payload,
-              method="POST",
-              headers={
-                  "Accept": "application/vnd.github+json",
-                  "Authorization": f"Bearer {token}",
-                  "X-GitHub-Api-Version": "2022-11-28",
-                  "Content-Type": "application/json",
-              },
-          )
-          with urllib.request.urlopen(req, timeout=20) as response:
-              if response.status != 204:
-                  raise RuntimeError(f"post-finalization dispatch returned HTTP {response.status}")
-          print("[OK] dispatched post-finalization.yml")
-          PY
+          draw_day() { python -c 'import json, sys; print(json.load(sys.stdin).get("draw_date") or "")'; }
+          canonical_day="$(draw_day < "$LIVE_PATH")"
+          if git fetch --quiet --no-tags --depth=1 origin live; then
+            live_day="$(git show FETCH_HEAD:live.json | draw_day || true)"
+            if [[ "$live_day" > "$canonical_day" ]]; then
+              echo "::notice::Nhánh live đang giữ kỳ $live_day, mới hơn kỳ chuẩn $canonical_day; không ghi đè."
+              exit 0
+            fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob="$(git hash-object -w "$LIVE_PATH")"
+          tree="$(printf '100644 blob %s\tlive.json\n' "$blob" | git mktree)"
+          commit="$(printf 'live: reconcile canonical result\n' | git commit-tree "$tree")"
+          for attempt in 1 2 3 4; do
+            if git push --force origin "$commit:refs/heads/live"; then
+              exit 0
+            fi
+            echo "::warning::Đẩy nhánh live lần $attempt hỏng; thử lại."
+            sleep $(( attempt * 3 + RANDOM % 3 ))
+          done
+          echo "::error::Không đẩy được ảnh chụp chuẩn lên nhánh live sau 4 lần."
+          exit 1
 
   deploy-pages:
     name: Triển khai bảng điều khiển đã làm mới (tùy chọn)

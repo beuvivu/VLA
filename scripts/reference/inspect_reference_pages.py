@@ -18,8 +18,8 @@ UA = (
 MAX_ROWS = 3
 MAX_COLS = 16
 MAX_TABLES = 6
-BODY_CHARS = int(os.environ.get("BODY_CHARS", "600"))
-HTML_CHARS = int(os.environ.get("HTML_CHARS", "6000"))
+BODY_CHARS = int(os.environ.get("BODY_CHARS") or "600")
+HTML_CHARS = int(os.environ.get("HTML_CHARS") or "6000")
 
 
 def summarise_table(table, index: int) -> None:
@@ -137,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
 
         selector = os.environ.get("HTML_SELECTOR", "").strip()
         if selector:
-            limit = int(os.environ.get("HTML_COUNT", "2"))
+            limit = int(os.environ.get("HTML_COUNT") or "2")
             for index, node in enumerate(soup.select(selector)[:limit], start=1):
                 print(f"  --- HTML #{index} ({selector}) ---")
                 print(str(node)[:HTML_CHARS])

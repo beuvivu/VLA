@@ -261,7 +261,7 @@ Regression guard: `tests/core/test_time_policy.py`, `tests/ingest/test_live_sync
 `tests/repo/test_workflows.py`.
 
 Affected modules: `time_policy.py`, `live_sync.py`, `sync.py`, `production_audit.py`,
-`monitor_health.py`, các workflow live/daily/watchdog.
+`monitor_health.py`, `live-results.yml`, `update-data.yml`.
 
 Confidence: high
 
@@ -302,20 +302,19 @@ Root cause: job production dùng cache pip mặc định trong khi mục tiêu c
 khôi phục dữ liệu/artifact theo từng run.
 
 Correct pattern: bỏ cache pip ở các job production, cài với `--no-cache-dir`,
-ghi nhận `VLA_CACHE_BUST=${{ github.run_id }}`, và chỉ purge toàn bộ cache bằng
-workflow `workflow_dispatch` có quyền `actions: write`; thao tác purge dùng REST
-API chuẩn để không phụ thuộc binary `gh` trên máy chạy.
+ghi nhận `VLA_CACHE_BUST=${{ github.run_id }}`. Workflow và kịch bản xoá cache viết
+kèm bản sửa này đã gỡ ngày 31-12-2026: job production không đọc cache pip nên không
+có gì phải xoá, và trang Actions → Caches của GitHub có sẵn nút xoá.
 
 Avoid: xóa cache tự động theo lịch hoặc giả định cache package là dữ liệu mới.
 
-Regression guard: `test_production_refreshes_do_not_restore_package_caches` và
-`test_cache_purge_is_explicit_and_not_scheduled`.
+Regression guard: `test_production_refreshes_do_not_restore_package_caches`.
 
-Affected modules: `.github/workflows/*.yml`, `scripts/ops/purge_github_caches.py` (tệp bọc `.sh` đã bỏ ngày 13-10-2026).
+Affected modules: `.github/workflows/*.yml`.
 
 Confidence: high
 
-Last verified: 2026-09-04
+Last verified: 2026-12-31
 
 ## REP-0014 — Cặp lộn của số kép phải dùng quan hệ kép-bóng
 

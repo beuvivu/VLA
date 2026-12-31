@@ -51,12 +51,6 @@ on:
     - cron: "13 23 * * *"
     - cron: "43 23 * * *"
   workflow_dispatch:
-  repository_dispatch:
-    types: [vietlott-results]
-  workflow_run:
-    workflows: ["Hoàn tất XSMB, thống kê và AI/ML"]
-    types: [completed]
-    branches: [main]
   push:
     branches: [main]
     paths:
@@ -69,9 +63,10 @@ on:
       - vietlott/src/vlm/forecast/**
       - vietlott/src/vietlott_engine/forecast/**
       - vietlott/scripts/persist_site.py
+      - vietlott/scripts/updates_due.py
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: vlm-vietlott-update
@@ -82,11 +77,40 @@ defaults:
     working-directory: vietlott
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: vietlott/scripts
+      - name: Khôi phục giờ hẹn mà lượt trước để lại
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            vietlott/data/vietlott.duckdb*
+            vietlott/data/parquet
+            vietlott/data/products
+            vietlott/data/forecast/*.json
+            vietlott/data/forecast/ml/*.json.gz
+            vietlott/data/results/status.json
+          key: vqe-state-${{ github.run_id }}
+          restore-keys: vqe-state-
+      - name: Bỏ lượt hẹn giờ khi chưa sản phẩm nào tới giờ hẹn
+        id: due
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: python3 scripts/updates_due.py --event "$EVENT_NAME" >> "$GITHUB_OUTPUT"
+
   results:
-    if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.head_branch == github.event.repository.default_branch &&
-       github.event.workflow_run.head_repository.full_name == github.repository)
+    needs: due
+    if: needs.due.outputs.run == 'true'
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -125,11 +149,11 @@ jobs:
             vietlott/data/results/status.json
           key: vqe-state-${{ github.run_id }}
           restore-keys: vqe-state-
-      - name: Cập nhật các sản phẩm đến hạn
+      - name: Cập nhật mọi sản phẩm
         id: update
         run: |
           code=0
-          vlm-update --once > results-status.json || code=$?
+          vlm-update --once --force > results-status.json || code=$?
           echo "code=${code}" >> "$GITHUB_OUTPUT"
           if [ "${code}" -eq 3 ]; then
             echo "::warning title=Vietlott::Có sản phẩm còn chờ nguồn công bố; lượt sau thử lại, kết quả đã lấy được giữ nguyên."
@@ -213,6 +237,9 @@ jobs:
         id: persist
         if: always()
         run: python scripts/persist_site.py persist
+      - name: Bỏ giờ hẹn khi lượt này hỏng để lượt sau vẫn chạy thật
+        if: failure() || cancelled()
+        run: python scripts/updates_due.py --forget
       - name: Lưu trạng thái
         if: always() && steps.persist.outcome == 'success'
         continue-on-error: true
@@ -226,6 +253,19 @@ jobs:
             vietlott/data/forecast/ml/*.json.gz
             vietlott/data/results/status.json
           key: vqe-state-${{ github.run_id }}
+      - name: Gọi dựng trang khi vừa ghi dữ liệu mới
+        if: ${{ !cancelled() && steps.persist.outputs.committed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3; do
+            if gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/vietlott-results.yml/dispatches" -f ref=main; then
+              exit 0
+            fi
+            sleep $(( attempt * 5 ))
+          done
+          echo "::error::Không gọi được workflow dựng trang Vietlott sau 3 lần."
+          exit 1
       - name: Báo cáo cập nhật
         if: always() && steps.update.outputs.code != '0'
         uses: actions/upload-artifact@v7

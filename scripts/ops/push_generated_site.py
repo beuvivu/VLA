@@ -63,8 +63,6 @@ def push_generated_site(root: Path, branch: str) -> None:
         location = _git(root, "rev-parse", "--git-path", state).stdout.strip()
         if (root / location).exists():
             raise RuntimeError("Đang có thao tác git chưa hoàn tất: " + state)
-    if _git(root, "rev-parse", "--is-shallow-repository").stdout.strip() == "true":
-        _git(root, "fetch", "--no-tags", "--unshallow", "origin", branch)
     for attempt in range(3):
         before = _fetch(root, branch)
         _rebase(root, branch)

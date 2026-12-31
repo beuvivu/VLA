@@ -53,7 +53,7 @@ def test_every_setup_python_step_reads_the_version_file(path):
 
 
 def test_the_workflow_rule_itself_catches_a_hard_coded_version():
-    assert len(WORKFLOWS) > 20
+    assert {"ci.yml", "update-data.yml", "vlm-ci.yml", "weekly-checks.yml"} <= {path.name for path in WORKFLOWS}
     good = {"jobs": {"a": {"steps": [{"uses": "actions/setup-python@v7",
                                       "with": {"python-version-file": VERSION_FILE}}]}}}
     pinned = {"jobs": {"a": {"steps": [{"uses": "actions/setup-python@v7", "with": {"python-version": "3.11"}}]}}}

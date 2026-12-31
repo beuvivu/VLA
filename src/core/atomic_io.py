@@ -106,21 +106,22 @@ FLOAT_NOISE_ABSOLUTE = 1e-12
 _FLOAT_SPELLING = re.compile(r"[.eEnN]")
 
 
-def floats_close(x: float, y: float) -> bool:
+def floats_close(x: float, y: float, absolute: float = FLOAT_NOISE_ABSOLUTE) -> bool:
     if math.isnan(x) or math.isnan(y):
         return math.isnan(x) and math.isnan(y)
     if math.isinf(x) or math.isinf(y):
         return x == y
-    return abs(x - y) <= max(FLOAT_NOISE_ABSOLUTE, FLOAT_NOISE_RELATIVE * max(abs(x), abs(y)))
+    return abs(x - y) <= max(absolute, FLOAT_NOISE_RELATIVE * max(abs(x), abs(y)))
 
 
-def same_tree_up_to_float_noise(old: object, new: object) -> bool:
+def same_tree_up_to_float_noise(old: object, new: object, absolute: float = FLOAT_NOISE_ABSOLUTE) -> bool:
     if isinstance(old, dict) and isinstance(new, dict):
-        return old.keys() == new.keys() and all(same_tree_up_to_float_noise(old[k], new[k]) for k in old)
+        return old.keys() == new.keys() and all(same_tree_up_to_float_noise(old[k], new[k], absolute) for k in old)
     if isinstance(old, list) and isinstance(new, list):
-        return len(old) == len(new) and all(same_tree_up_to_float_noise(a, b) for a, b in zip(old, new, strict=True))
+        return len(old) == len(new) and all(
+            same_tree_up_to_float_noise(a, b, absolute) for a, b in zip(old, new, strict=True))
     if type(old) is float and type(new) is float:
-        return floats_close(old, new)
+        return floats_close(old, new, absolute)
     return type(old) is type(new) and old == new
 
 
@@ -167,7 +168,7 @@ def same_table_up_to_float_noise(old: bytes, new: bytes) -> bool:
 
 
 WRITE_STAMP_KEYS = frozenset({
-    "generated_at", "generated_at_utc", "learned_at_utc", "trained_at_utc", "evaluated_at_utc",
+    "generated_at", "generated_at_utc", "generated_at_local", "learned_at_utc", "trained_at_utc", "evaluated_at_utc",
     "checked_at",
 })
 
@@ -183,9 +184,10 @@ def json_without_stamps(node: object, stamp_keys: frozenset[str] = WRITE_STAMP_K
     return node
 
 
-def same_but_for_stamps_and_noise(old: object, new: object,
-                                  stamp_keys: frozenset[str] = WRITE_STAMP_KEYS) -> bool:
-    return same_tree_up_to_float_noise(json_without_stamps(old, stamp_keys), json_without_stamps(new, stamp_keys))
+def same_but_for_stamps_and_noise(old: object, new: object, stamp_keys: frozenset[str] = WRITE_STAMP_KEYS,
+                                  absolute: float = FLOAT_NOISE_ABSOLUTE) -> bool:
+    return same_tree_up_to_float_noise(
+        json_without_stamps(old, stamp_keys), json_without_stamps(new, stamp_keys), absolute)
 
 
 def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[bytes]:

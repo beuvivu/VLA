@@ -6,6 +6,8 @@ from vietlott_engine.forecast.schedule import VN, WEEKLY, draws_on
 LIVE_PRODUCTS = ('mega645', 'power655', 'lotto535', 'max3d', 'max3dpro', 'keno', 'bingo18')
 FAST = (ProductCode.KENO, ProductCode.BINGO18)
 PUBLICATION_GRACE = timedelta(minutes=90)
+LIVE_POLL_S = 120
+IDLE_POLL_S = 7200
 
 
 def vietnam_time(now: datetime) -> datetime:
@@ -37,13 +39,24 @@ def poll_interval(product: str, now: datetime) -> int:
         live = 780 <= minute < 840 or 1260 <= minute < 1320
     else:
         live = code in WEEKLY and draws_on(code, now.date()) and 1080 <= minute < 1140
-    return 120 if live else 3600
+    return LIVE_POLL_S if live else IDLE_POLL_S
 
 
 def slot_key(product: str, now: datetime) -> str:
     now = vietnam_time(now)
     slot = latest_completed_slot(product, now)
     return f'{slot.isoformat() if slot else now.date()}:{poll_interval(product, now)}'
+
+
+def next_poll(product: str, now: datetime, delay: timedelta) -> datetime:
+    now, step = vietnam_time(now), timedelta(minutes=5)
+    current, latest = slot_key(product, now), now + delay
+    moment = now.replace(minute=now.minute // 5 * 5, second=0, microsecond=0) + step
+    while moment < latest:
+        if slot_key(product, moment) != current:
+            return moment
+        moment += step
+    return latest
 
 
 def _expected(product: str, now: datetime) -> tuple[datetime | None, date]:

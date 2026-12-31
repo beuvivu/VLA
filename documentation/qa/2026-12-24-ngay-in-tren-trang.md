@@ -39,7 +39,7 @@ dòng mang ngày kèm vị trí so với bảng giải:
 
 `Lottery.fetch` gặp `StalePage` thì hỏi nguồn kế tiếp; mọi nguồn đều hiện kỳ khác thì ghi «ngày không quay, hoặc nguồn chưa đăng
 kỳ mới» và bỏ ngày ấy, ở mọi mức đồng thuận. Vì thế bổ sung lịch sử lùi qua ngày nghỉ không còn đặt kỳ cũ vào ngày nghỉ.
-`live_sync` và `fetch_results` ghi cùng lỗi `StalePage` mà không cần sổ. Worker có cùng luật ở `worker/src/prize_map.js`
+`live_sync` ghi cùng lỗi `StalePage` mà không cần sổ. Worker có cùng luật ở `worker/src/prize_map.js`
 (`tests/worker/test_worker_parser_parity.py` buộc hai bản ra cùng kết quả trên mọi mẫu).
 
 ## Đo giữa giờ quay

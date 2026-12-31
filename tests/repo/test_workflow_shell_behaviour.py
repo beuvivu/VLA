@@ -247,123 +247,6 @@ def test_the_days_around_the_break_are_polled_from_the_usual_minute(live: LiveHa
     assert "verified=true" in live.output()
 
 
-def _run_gate(tmp: Path, now: datetime, *, latest: str) -> tuple[subprocess.CompletedProcess[str], str]:
-    harness = LiveHarness(tmp)
-    (tmp / "clock").write_text(str(int(now.timestamp())), encoding="utf-8")
-    (tmp / "data").mkdir()
-    (tmp / "data/xsmb.csv").write_text(f"date,special\n{latest},12345\n", encoding="utf-8")
-    (tmp / "output").write_text("", encoding="utf-8")
-    step = _step("daily_update.yml", "collect", "gate")
-    script = tmp / "gate.sh"
-    script.write_text(step["run"], encoding="utf-8")
-    result = subprocess.run(
-        _shell_command(step, script), cwd=tmp,
-        env={**os.environ, "PATH": f"{harness.bin}{os.pathsep}{os.environ['PATH']}",
-             "TZ": "Asia/Ho_Chi_Minh", "FAKE_DIR": str(tmp), "PYTHONPATH": str(ROOT / "src"),
-             "GITHUB_OUTPUT": str(tmp / "output"), "WINDOW_START": "18:15",
-             "MAX_WAIT_MINUTES": str(step["env"]["MAX_WAIT_MINUTES"])},
-        capture_output=True, text=True, timeout=60, check=False,
-    )
-    return result, (tmp / "output").read_text(encoding="utf-8")
-
-
-@pytest.mark.parametrize(("day", "latest", "run"), [
-    (LAST_BEFORE_TET, "2026-02-14", "true"),
-    *((day, LAST_BEFORE_TET, "false") for day in TET),
-    (FIRST_AFTER_TET, LAST_BEFORE_TET, "true"),
-    (FIRST_AFTER_TET, FIRST_AFTER_TET, "false"),
-])
-def test_the_daily_probe_only_starts_on_days_that_can_have_a_draw(
-    tmp_path: Path, day: str, latest: str, run: str
-) -> None:
-    result, output = _run_gate(tmp_path, _vn("18:00", day), latest=latest)
-
-    assert result.returncode == 0, result.stderr[-600:]
-    assert output == f"run={run}\n"
-
-
-WATCHDOG_SITE = """
-import base64, datetime, json, os, urllib.request
-
-_real = datetime.datetime
-_now = _real.fromisoformat(os.environ["FAKE_NOW"])
-class _Clock(_real):
-    @classmethod
-    def now(cls, tz=None):
-        return cls.fromtimestamp(_now.timestamp(), tz)
-datetime.datetime = _Clock
-
-class _Reply:
-    def __init__(self, status, body):
-        self.status, self.body = status, body
-    def read(self):
-        return self.body
-    def __enter__(self):
-        return self
-    def __exit__(self, *exc):
-        return False
-
-def _urlopen(request, timeout=None):
-    url = request.full_url
-    if request.get_method() == "POST":
-        with open(os.environ["FAKE_DIR"] + "/dispatched", "a", encoding="utf-8") as handle:
-            handle.write(url.split("/workflows/")[1].split("/")[0] + "\\n")
-        return _Reply(204, b"")
-    if "live.json" in url:
-        content = base64.b64encode(os.environ["FAKE_LIVE"].encode()).decode()
-        return _Reply(200, json.dumps({"content": content}).encode())
-    return _Reply(200, b'{"workflow_runs": []}')
-
-urllib.request.urlopen = _urlopen
-"""
-
-
-def _run_watchdog(tmp: Path, now: datetime, *, latest: str) -> tuple[subprocess.CompletedProcess[str], list[str]]:
-    for folder in ("site", "bin", "data", "src/evaluation"):
-        (tmp / folder).mkdir(parents=True)
-    (tmp / "site/sitecustomize.py").write_text(WATCHDOG_SITE, encoding="utf-8")
-    (tmp / "src/evaluation/production_audit.py").write_text("print('[OK] kiểm toán giả')\n", encoding="utf-8")
-    (tmp / "data/xsmb.csv").write_text(f"date,special\n{latest},12345\n", encoding="utf-8")
-    (tmp / "dispatched").write_text("", encoding="utf-8")
-    _write_exe(tmp / "bin/python", f'exec {sys.executable} "$@"\n')
-    live = {"draw_date": latest, "status": "complete_verified", "verified_complete": True,
-            "canonical_reconciled": True, "checked_at_local": f"{latest}T18:40:00+07:00"}
-    step = _step("watchdog.yml", "audit-and-recover", "Kiểm toán production và kích hoạt phục hồi khi cần")
-    script = tmp / "watchdog.sh"
-    script.write_text(step["run"], encoding="utf-8")
-    result = subprocess.run(
-        _shell_command(step, script), cwd=tmp,
-        env={**os.environ, "PATH": f"{tmp / 'bin'}{os.pathsep}{os.environ['PATH']}",
-             "PYTHONPATH": f"{tmp / 'site'}{os.pathsep}{ROOT / 'src'}", "TZ": "Asia/Ho_Chi_Minh",
-             "FAKE_DIR": str(tmp), "FAKE_NOW": now.isoformat(), "FAKE_LIVE": json.dumps(live),
-             "GH_TOKEN": "khong-phai-token-that", "REPOSITORY": "chu/kho", "DEFAULT_BRANCH": "main"},
-        capture_output=True, text=True, timeout=60, check=False,
-    )
-    return result, (tmp / "dispatched").read_text(encoding="utf-8").split()
-
-
-@pytest.mark.parametrize("day", TET)
-@pytest.mark.parametrize("hhmm", ["07:15", "17:55", "18:25", "19:05", "19:45"])
-def test_the_watchdog_recovers_nothing_during_the_break(tmp_path: Path, day: str, hhmm: str) -> None:
-    result, dispatched = _run_watchdog(tmp_path, _vn(hhmm, day), latest=LAST_BEFORE_TET)
-
-    assert result.returncode == 0, result.stderr[-600:]
-    assert dispatched == [], result.stdout
-
-
-@pytest.mark.parametrize(("hhmm", "expected"), [
-    ("17:50", []), ("18:25", ["live-results.yml"]), ("19:05", ["live-results.yml"]),
-    ("19:45", ["update-data.yml"]),
-])
-def test_the_watchdog_still_recovers_a_missing_draw_after_the_break(
-    tmp_path: Path, hhmm: str, expected: list[str]
-) -> None:
-    result, dispatched = _run_watchdog(tmp_path, _vn(hhmm, FIRST_AFTER_TET), latest=LAST_BEFORE_TET)
-
-    assert result.returncode == 0, result.stderr[-600:]
-    assert dispatched == expected, result.stdout
-
-
 def test_a_transient_push_error_does_not_end_the_live_window(live: LiveHarness) -> None:
     result = live.run(_vn("18:20"), statuses=["live", "complete_verified"], push_failures=1)
 
@@ -428,200 +311,6 @@ def test_the_live_harness_itself_catches_the_octal_bug(live: LiveHarness, tmp_pa
     assert result.returncode == 0
     assert "ra khỏi vòng, now_min=[]" in result.stdout
     assert (tmp_path / "sleeps").read_text(encoding="utf-8") == ""
-
-
-@pytest.mark.parametrize(("predictor_code", "step_code"), [(0, 0), (3, 0), (1, 1), (2, 2), (124, 124)])
-def test_prediction_step_only_skips_the_explicit_unavailable_exit_code(
-    tmp_path: Path, predictor_code: int, step_code: int,
-) -> None:
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    _write_exe(bin_dir / "python", f"exit {predictor_code}\n")
-    step = _step("daily_prediction.yml", "predict", "predict")
-    script = tmp_path / "predict.sh"
-    script.write_text(step["run"], encoding="utf-8")
-    output = tmp_path / "output"
-    result = subprocess.run(
-        _shell_command(step, script), cwd=tmp_path,
-        env={**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
-             "GITHUB_OUTPUT": str(output)},
-        capture_output=True, text=True, check=False,
-    )
-    assert result.returncode == step_code, result.stdout + result.stderr
-    if predictor_code in (0, 3):
-        assert output.read_text(encoding="utf-8") == (
-            "generated=true\n" if predictor_code == 0 else "generated=false\n"
-        )
-
-
-class PredictionRepo:
-
-    def __init__(self, tmp: Path) -> None:
-        self.tmp = tmp
-        self.bin = tmp / "bin"
-        self.bin.mkdir()
-        _write_exe(
-            self.bin / "python",
-            'if [[ "$1" == "src/forecast/modeling/run_daily_prediction.py" ]]; then\n'
-            '  if [[ "${PREDICTION_EXIT_CODE:-0}" != 0 ]]; then exit "$PREDICTION_EXIT_CODE"; fi\n'
-            '  n=$(( $(cat "$FAKE_DIR/stamp") + 1 )); echo "$n" > "$FAKE_DIR/stamp"\n'
-            "  shift=$(cat data/shift 2>/dev/null || echo 0)\n"
-            '  p=$(awk -v n="$n" -v s="$shift"'
-            " 'BEGIN{printf \"%.17g\", 0.23923968902 + n * 1e-11 + s}')\n"
-            '  lift=$(awk -v p="$p" \'BEGIN{printf "%.17g", p - 0.23765728565289646}\')\n'
-            '  printf \'{"date": "2026-09-25", "generated_at_local": "t%s",'
-            ' "generated_at_utc": "t%s", "top": "%s", "p": %s, "lift": %s}\\n\''
-            ' "$n" "$n" "$(cat data/marker)" "$p" "$lift"'
-            " > data/predictions_today.json\n"
-            "  exit 0\n"
-            "fi\n"
-            f'exec {sys.executable} "$@"\n',
-        )
-        _write_exe(self.bin / "sleep", "exit 0\n")
-        (tmp / "stamp").write_text("0", encoding="utf-8")
-        self.env = {
-            **os.environ,
-            "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
-            "FAKE_DIR": str(tmp),
-            "HOME": str(tmp),
-            "GIT_CONFIG_NOSYSTEM": "1",
-            "GIT_AUTHOR_NAME": "t",
-            "GIT_AUTHOR_EMAIL": "t@example.invalid",
-            "GIT_COMMITTER_NAME": "t",
-            "GIT_COMMITTER_EMAIL": "t@example.invalid",
-            "GITHUB_REF_NAME": "main",
-        }
-        self.remote = tmp / "remote.git"
-        self.git(tmp, "init", "--bare", "-b", "main", str(self.remote))
-        seed = tmp / "seed"
-        self.git(tmp, "clone", str(self.remote), str(seed))
-        (seed / "data").mkdir()
-        (seed / "data/marker").write_text("m1\n", encoding="utf-8")
-        (seed / "data/predictions_today.json").write_text(
-            '{"date": "2026-09-25", "generated_at_local": "t0",'
-            ' "generated_at_utc": "t0", "top": "m0"}\n',
-            encoding="utf-8",
-        )
-        self.git(seed, "add", ".")
-        self.git(seed, "commit", "-m", "gốc")
-        self.git(seed, "push", "origin", "main")
-
-    def git(self, cwd: Path, *args: str) -> str:
-        return subprocess.run(
-            ["git", *args], cwd=cwd, env=self.env, capture_output=True, text=True, check=True
-        ).stdout
-
-    def runner(self, name: str) -> Path:
-        path = self.tmp / name
-        self.git(self.tmp, "clone", str(self.remote), str(path))
-        subprocess.run(
-            ["python", "src/forecast/modeling/run_daily_prediction.py"], cwd=path, env=self.env, check=True
-        )
-        return path
-
-    def push_from(self, clone: Path, message: str) -> None:
-        self.git(clone, "add", ".")
-        self.git(clone, "commit", "-m", message)
-        self.git(clone, "push", "origin", "main")
-
-    def run_write_step(self, clone: Path) -> subprocess.CompletedProcess[str]:
-        step = _step("daily_prediction.yml", "predict", "Ghi kết quả vào kho")
-        script = self.tmp / "write.sh"
-        script.write_text(step["run"], encoding="utf-8")
-        return subprocess.run(
-            _shell_command(step, script),
-            cwd=clone,
-            env=self.env,
-            capture_output=True,
-            text=True,
-            timeout=120,
-            check=False,
-        )
-
-    def remote_file(self, path: str) -> str:
-        return self.git(self.tmp, "--git-dir", str(self.remote), "show", f"main:{path}")
-
-    def remote_log(self) -> list[str]:
-        return self.git(self.tmp, "--git-dir", str(self.remote), "log", "--format=%s").split("\n")
-
-
-def test_two_runs_predicting_the_same_draw_do_not_wedge_the_retry_loop(tmp_path: Path) -> None:
-    repo = PredictionRepo(tmp_path)
-    first = repo.runner("first")
-    second = repo.runner("second")
-    repo.push_from(first, "data: dự đoán cho kỳ 2026-09-25")
-
-    result = repo.run_write_step(second)
-
-    assert result.returncode == 0, (result.stdout + result.stderr)[-800:]
-    assert "unmerged" not in result.stderr
-    assert json.loads(repo.remote_file("data/predictions_today.json"))["top"] == "m1"
-
-
-def test_a_prediction_is_rebuilt_on_the_data_it_is_pushed_on_top_of(tmp_path: Path) -> None:
-    repo = PredictionRepo(tmp_path)
-    runner = repo.runner("runner")
-    other = tmp_path / "other"
-    repo.git(tmp_path, "clone", str(repo.remote), str(other))
-    (other / "data/marker").write_text("m2\n", encoding="utf-8")
-    repo.push_from(other, "data: kỳ mới")
-
-    result = repo.run_write_step(runner)
-
-    assert result.returncode == 0, (result.stdout + result.stderr)[-800:]
-    assert json.loads(repo.remote_file("data/predictions_today.json"))["top"] == "m2"
-
-
-@pytest.mark.parametrize(("predictor_code", "step_code"), [(3, 0), (1, 1), (2, 2), (124, 124)])
-def test_prediction_retry_only_skips_the_explicit_unavailable_exit_code(
-    tmp_path: Path, predictor_code: int, step_code: int,
-) -> None:
-    repo = PredictionRepo(tmp_path)
-    runner = repo.runner("runner")
-    other = tmp_path / "other"
-    repo.git(tmp_path, "clone", str(repo.remote), str(other))
-    (other / "data/marker").write_text("m2\n", encoding="utf-8")
-    repo.push_from(other, "data: kỳ mới")
-    before = repo.remote_file("data/predictions_today.json")
-    repo.env["PREDICTION_EXIT_CODE"] = str(predictor_code)
-
-    result = repo.run_write_step(runner)
-
-    assert result.returncode == step_code, result.stdout + result.stderr
-    assert repo.remote_file("data/predictions_today.json") == before
-
-
-def test_a_timestamp_or_float_noise_change_is_not_committed(tmp_path: Path) -> None:
-    repo = PredictionRepo(tmp_path)
-    first = repo.runner("first")
-    repo.push_from(first, "data: dự đoán cho kỳ 2026-09-25")
-    before = repo.remote_log()
-    again = repo.runner("again")
-    assert repo.remote_file("data/predictions_today.json") != (
-        again / "data/predictions_today.json"
-    ).read_text(encoding="utf-8"), "mẫu dựng sẵn phải thật sự khác byte"
-
-    result = repo.run_write_step(again)
-
-    assert result.returncode == 0, (result.stdout + result.stderr)[-800:]
-    assert repo.remote_log() == before
-
-
-def test_a_meaningful_probability_change_is_still_committed(tmp_path: Path) -> None:
-    repo = PredictionRepo(tmp_path)
-    first = repo.runner("first")
-    repo.push_from(first, "data: dự đoán cho kỳ 2026-09-25")
-    other = tmp_path / "other"
-    repo.git(tmp_path, "clone", str(repo.remote), str(other))
-    (other / "data/shift").write_text("0.001\n", encoding="utf-8")
-    repo.push_from(other, "data: dữ liệu làm xác suất đổi")
-    runner = repo.runner("runner")
-
-    result = repo.run_write_step(runner)
-
-    assert result.returncode == 0, (result.stdout + result.stderr)[-800:]
-    published = json.loads(repo.remote_file("data/predictions_today.json"))
-    assert published["p"] == pytest.approx(0.23923968902 + 0.001, abs=1e-6)
 
 
 def _run_dispatch_step(
@@ -700,59 +389,190 @@ def test_the_finalization_dispatch_does_not_retry_a_permission_error(tmp_path: P
     assert len(seen) == 1
 
 
-def _run_live_reconcile_push(tmp_path: Path, failures: int) -> tuple[subprocess.CompletedProcess, int]:
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    (tmp_path / "push_failures").write_text(str(failures), encoding="utf-8")
-    (tmp_path / "pushes").write_text("", encoding="utf-8")
-    _write_exe(bin_dir / "sleep", "exit 0\n")
-    _write_exe(
-        bin_dir / "git",
-        'case "$1" in\n'
-        "  config) exit 0 ;;\n"
-        '  hash-object) [[ -f "$3" ]] || exit 9; echo blob ;;\n'
-        '  mktree|commit-tree) cat > /dev/null; echo "obj$RANDOM" ;;\n'
-        "  push)\n"
-        '    left=$(cat "$FAKE_DIR/push_failures")\n'
-        "    if (( left > 0 )); then\n"
-        '      echo $(( left - 1 )) > "$FAKE_DIR/push_failures"\n'
-        "      echo \"! [remote rejected] obj -> live (cannot lock ref 'refs/heads/live')\" >&2\n"
-        "      exit 1\n"
-        "    fi\n"
-        '    echo "$3" >> "$FAKE_DIR/pushes" ;;\n'
-        '  *) echo "git giả không hiểu: $*" >&2; exit 2 ;;\n'
-        "esac\n",
-    )
-    step = _step("post-finalization.yml", "reconcile", "Xuất bản ảnh chụp chuẩn lên nhánh live")
-    assert step["env"] == {"LIVE_PATH": "${{ steps.live-payload.outputs.path }}"}
-    live_json = tmp_path / "live-canonical.json"
-    live_json.write_text('{"status": "complete_verified"}', encoding="utf-8")
-    script = tmp_path / "publish.sh"
-    script.write_text(step["run"], encoding="utf-8")
-    result = subprocess.run(
-        _shell_command(step, script),
-        cwd=tmp_path,
-        env={**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
-             "FAKE_DIR": str(tmp_path), "LIVE_PATH": str(live_json)},
-        capture_output=True, text=True, timeout=60, check=False,
-    )
-    pushes = len((tmp_path / "pushes").read_text(encoding="utf-8").splitlines())
-    return result, pushes
+class LiveBranch:
+
+    def __init__(self, tmp: Path) -> None:
+        self.tmp = tmp
+        self.origin = tmp / "origin.git"
+        self.clone = tmp / "clone"
+        self.bin = tmp / "bin"
+        self.bin.mkdir()
+        self.git("init", "-q", "--bare", str(self.origin))
+        self.git("init", "-q", str(self.clone))
+        self.git("remote", "add", "origin", str(self.origin), cwd=self.clone)
+        _write_exe(self.bin / "python", f'exec {sys.executable} "$@"\n')
+        _write_exe(self.bin / "sleep", "exit 0\n")
+        _write_exe(
+            self.bin / "git",
+            'if [[ "$1" == push ]]; then\n'
+            '  left=$(cat "$FAKE_DIR/push_failures")\n'
+            "  if (( left > 0 )); then\n"
+            '    echo $(( left - 1 )) > "$FAKE_DIR/push_failures"\n'
+            "    echo \"! [remote rejected] obj -> live (cannot lock ref 'refs/heads/live')\" >&2\n"
+            "    exit 1\n"
+            "  fi\n"
+            "fi\n"
+            f'exec {shutil.which("git")} "$@"\n',
+        )
+
+    def git(self, *args: str, cwd: Path | None = None, stdin: str | None = None) -> str:
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                              cwd=cwd or self.tmp, input=stdin, capture_output=True, text=True, check=True).stdout.strip()
+
+    def holds(self, payload: str) -> None:
+        blob = self.git("hash-object", "-w", "--stdin", cwd=self.origin, stdin=payload)
+        tree = self.git("mktree", cwd=self.origin, stdin=f"100644 blob {blob}\tlive.json\n")
+        commit = self.git("commit-tree", tree, "-m", "live: XSMB snapshot", cwd=self.origin)
+        self.git("update-ref", "refs/heads/live", commit, cwd=self.origin)
+
+    def published(self) -> str | None:
+        shown = subprocess.run(["git", "show", "refs/heads/live:live.json"], cwd=self.origin, capture_output=True, text=True,
+                               check=False)
+        return shown.stdout if shown.returncode == 0 else None
+
+    def reconcile(self, canonical: str, failures: int = 0) -> subprocess.CompletedProcess[str]:
+        step = _step("update-data.yml", "reconcile", "Xuất bản ảnh chụp chuẩn lên nhánh live")
+        assert step["env"] == {"LIVE_PATH": "${{ steps.live-payload.outputs.path }}"}
+        (self.tmp / "push_failures").write_text(str(failures), encoding="utf-8")
+        payload = self.tmp / "live-canonical.json"
+        payload.write_text(canonical, encoding="utf-8")
+        script = self.tmp / "publish.sh"
+        script.write_text(step["run"], encoding="utf-8")
+        return subprocess.run(
+            _shell_command(step, script), cwd=self.clone,
+            env={**os.environ, "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}", "FAKE_DIR": str(self.tmp),
+                 "LIVE_PATH": str(payload)},
+            capture_output=True, text=True, timeout=60, check=False,
+        )
 
 
-def test_a_concurrent_live_push_does_not_fail_the_canonical_reconcile(tmp_path: Path) -> None:
-    result, pushes = _run_live_reconcile_push(tmp_path, failures=1)
-
-    assert result.returncode == 0, result.stderr[-600:]
-    assert pushes == 1
+CANONICAL = json.dumps({"draw_date": "2026-12-22", "status": "complete_verified", "canonical_reconciled": True})
 
 
-def test_a_live_push_that_never_recovers_fails_the_reconcile(tmp_path: Path) -> None:
-    result, pushes = _run_live_reconcile_push(tmp_path, failures=10**6)
+@pytest.mark.parametrize("before", [
+    None, "{hỏng", "{}", json.dumps({"draw_date": "2026-12-21"}),
+    json.dumps({"draw_date": "2026-12-22", "status": "complete_provisional"}),
+])
+def test_the_reconcile_replaces_whatever_is_not_newer_with_a_single_commit(tmp_path: Path, before: str | None) -> None:
+    branch = LiveBranch(tmp_path)
+    if before is not None:
+        branch.holds(before)
 
-    assert result.returncode != 0
-    assert pushes == 0
-    assert "Không đẩy được ảnh chụp chuẩn" in result.stdout
+    result = branch.reconcile(CANONICAL)
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert branch.published() == CANONICAL
+    assert branch.git("rev-list", "--count", "refs/heads/live", cwd=branch.origin) == "1"
+
+
+def test_the_reconcile_never_covers_a_draw_in_progress_with_an_older_one(tmp_path: Path) -> None:
+    branch = LiveBranch(tmp_path)
+    today = json.dumps({"draw_date": "2026-12-23", "status": "partial"})
+    branch.holds(today)
+
+    result = branch.reconcile(CANONICAL)
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert branch.published() == today
+    assert "::notice::" in result.stdout and "2026-12-23" in result.stdout
+
+
+@pytest.mark.parametrize(("failures", "code"), [(1, 0), (3, 0), (4, 1)])
+def test_the_reconcile_retries_a_rejected_push_and_says_when_it_gives_up(tmp_path: Path, failures: int, code: int) -> None:
+    branch = LiveBranch(tmp_path)
+
+    result = branch.reconcile(CANONICAL, failures)
+
+    assert result.returncode == code, result.stdout + result.stderr
+    assert branch.published() == (CANONICAL if code == 0 else None)
+    assert ("::error::Không đẩy được ảnh chụp chuẩn" in result.stdout) is (code == 1)
+
+
+class CanonicalPush:
+
+    def __init__(self, tmp: Path) -> None:
+        self.tmp = tmp
+        self.origin, self.seed, self.runner = tmp / "origin.git", tmp / "seed", tmp / "runner"
+        _git_in(tmp, "init", "-q", "--bare", "-b", "main", str(self.origin))
+        _git_in(tmp, "clone", "-q", str(self.origin), str(self.seed))
+        self.write(self.seed, "data/xsmb.csv", "date,special\n2026-12-21,1\n")
+        self.write(self.seed, "docs/index.html", "cũ")
+        for number in range(3):
+            self.write(self.seed, "docs/index.html", f"lượt {number}")
+            self.commit(self.seed, f"nền {number}")
+        _git_in(self.seed, "push", "-q", "origin", "HEAD:main")
+        _git_in(tmp, "clone", "-q", "--depth=1", f"file://{self.origin}", str(self.runner))
+
+    @staticmethod
+    def write(repo: Path, name: str, text: str) -> None:
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    @staticmethod
+    def commit(repo: Path, message: str) -> None:
+        _git_in(repo, "add", "-A")
+        _git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", message)
+
+    def advance(self, name: str, text: str) -> None:
+        self.write(self.seed, name, text)
+        self.commit(self.seed, f"đổi {name}")
+        _git_in(self.seed, "push", "-q", "origin", "HEAD:main")
+
+    def run(self, refuse: int = 0) -> tuple[subprocess.CompletedProcess[str], str]:
+        step = _step("update-data.yml", "canonical", "canonical_commit")
+        script, output, bin_dir = self.tmp / "commit.sh", self.tmp / "output", self.tmp / "bin"
+        script.write_text(step["run"], encoding="utf-8")
+        output.write_text("", encoding="utf-8")
+        bin_dir.mkdir()
+        _write_exe(bin_dir / "sleep", "exit 0\n")
+        (self.tmp / "refuse").write_text(str(refuse), encoding="utf-8")
+        hook = self.origin / "hooks/pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        _write_exe(hook, f'left=$(cat "{self.tmp}/refuse")\n'
+                         f'if (( left > 0 )); then echo $(( left - 1 )) > "{self.tmp}/refuse"; exit 1; fi\n')
+        result = subprocess.run(
+            _shell_command(step, script), cwd=self.runner,
+            env={**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}", "GITHUB_OUTPUT": str(output),
+                 "GITHUB_REF_NAME": "main", "TARGET_DATE": "2026-12-22"},
+            capture_output=True, text=True, timeout=120, check=False,
+        )
+        return result, output.read_text(encoding="utf-8").strip()
+
+    def remote(self, name: str) -> str:
+        return subprocess.run(["git", "show", f"main:{name}"], cwd=self.origin, capture_output=True, text=True, check=True).stdout
+
+
+NEW_LEDGER = "date,special\n2026-12-21,1\n2026-12-22,2\n"
+
+
+@pytest.mark.parametrize("refuse", [0, 2])
+def test_the_canonical_result_lands_on_a_branch_that_moved_on(tmp_path: Path, refuse: int) -> None:
+    repo = CanonicalPush(tmp_path)
+    for name in ("source_audit.json", "excel/daily.xlsx"):
+        repo.write(repo.runner, f"data/{name}", "{}")
+    repo.write(repo.runner, "data/xsmb.csv", NEW_LEDGER)
+    repo.advance("docs/index.html", "trang của workflow khác")
+
+    result, output = repo.run(refuse)
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert output == "canonical_changed=true"
+    assert repo.remote("data/xsmb.csv") == NEW_LEDGER
+    assert repo.remote("docs/index.html") == "trang của workflow khác"
+
+
+def test_a_canonical_result_that_never_lands_stops_the_chain(tmp_path: Path) -> None:
+    repo = CanonicalPush(tmp_path)
+    for name in ("source_audit.json", "excel/daily.xlsx"):
+        repo.write(repo.runner, f"data/{name}", "{}")
+    repo.write(repo.runner, "data/xsmb.csv", NEW_LEDGER)
+
+    result, output = repo.run(refuse=99)
+
+    assert result.returncode == 1 and output == ""
+    assert "::error::Không đẩy được kết quả chuẩn" in result.stdout
+    assert "2026-12-22" not in repo.remote("data/xsmb.csv")
 
 
 def _git_in(repo: Path, *args: str) -> None:

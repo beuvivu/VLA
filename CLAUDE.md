@@ -28,7 +28,7 @@ Gốc `src/` chỉ còn `pipeline.py`; mọi module khác nằm trong một gói
 và mọi chỗ nhắc `module.hàm` trong tệp này vẫn đúng.
 
     core        miền XSMB, lịch quay, đồng hồ, mã số, I/O nguyên tử, đường dẫn kho (paths), thử lại
-    ingest      nguồn, đồng bộ, live, thăm dò đủ 27 ô (fetch_results), sổ chuẩn Lottery, kiểm dữ liệu
+    ingest      nguồn, đồng bộ, live (thăm dò tới khi đủ 27 ô), sổ chuẩn Lottery, kiểm dữ liệu
     ensemble    neo mức, trọng số, thành phần, hiệu chỉnh, gộp ý kiến, co ngót, đa dạng đuôi
     stats       thống kê mô tả/kiểm định, ma trận, tín hiệu thống kê, động học số
     soi_cau     cầu vị trí, bảy kiểu cầu, cầu theo đường, tổng – bóng – chạm;
@@ -130,7 +130,7 @@ Từ 01-12-2026 `data/stats/advanced` chỉ giữ bảng có người đọc: 37
 cùng mã ghi (cả `stats.advanced_stats`, và bảng theo kỳ, ma trận kỳ, tần suất năm/tháng của `statistical_matrices`); bảng ghi
 thêm vào đó phải có trình đọc trong `src/`, `scripts/` hoặc workflow (`tests/stats/test_advanced_tables_are_read.py`). `images/` nằm ngoài `docs/`, chỉ README nhúng nó: ba ảnh `README.j2` dùng là
 tất cả; 19 ảnh khác vẽ và commit lại mỗi lượt chốt mà không ai xem đã gỡ (`tests/stats/test_images_are_used.py`).
-Dung lượng kho (06-11-2026): `repo-growth.yml` chạy mỗi thứ Hai, đo gói mỏng 7 ngày bằng `scripts/ops/repo_growth.py`,
+Dung lượng kho (06-11-2026): `weekly-checks.yml` chạy mỗi thứ Hai, đo gói mỏng 7 ngày bằng `scripts/ops/repo_growth.py`,
 đỏ khi quá 40 MB/tuần. Bảng nguồn tăng chia CHÍNH gói ấy, theo chỉ mục của gói, chứ không cộng `objectsize:disk`
 của từng blob, và tìm delta LẠI từ đầu (`--no-reuse-delta`): dùng lại cặp delta gói clone kế thừa từ máy chủ
 thì trang Miền Trung là delta với trang Miền Nam, và tuần 15-11 báo 24,5 thay vì 18,5 MB. Chỉ đo trên bản clone
@@ -156,14 +156,18 @@ Docker engine `python:3.15-slim`; ma trận `vlm-ci.yml` kiểm 3.11 (sàn `requ
 `tests/repo/test_python_version.py` canh. Gói trực tiếp trong `requirements*.txt` ghim ĐÚNG bản (joblib của
 mô hình phụ thuộc scikit-learn), kể cả `requirements-ml-engine.txt`/`-dev.txt` và lệnh `pip install` viết thẳng trong
 workflow (khoảng `>=` cũng bị bắt). Dependabot không cập nhật pip cho Python 3.15 (`tool_version_not_supported`), nên
-`dependency-audit.yml` chạy `pip-audit` mỗi thứ Hai trên đúng các bản đã ghim của VLA và engine, cộng mọi gói và mọi phần tuỳ
+`weekly-checks.yml` chạy `pip-audit` mỗi thứ Hai trên đúng các bản đã ghim của VLA và engine, cộng mọi gói và mọi phần tuỳ
 chọn engine mà workflow cài thẳng (`scripts/ops/audit_install_set.py` đọc từ chính các workflow): có lỗ hổng là đỏ, trừ lỗ hổng CHƯA có bản vá đã khai trong
 `.github/accepted-vulnerabilities.json` (lý do mã không đi qua chỗ hỏng, hạn xem lại ≤ 100 ngày); có bản vá, đổi bản hay quá hạn là đỏ lại
 (`scripts/ops/audit_report.py`, `documentation/qa/2026-12-24-lo-hong-chua-co-ban-va.md`). Đổi phiên bản thì chạy lại phép so đầu ra pipeline cũ/mới
 (`documentation/qa/2026-11-01-python-3-15-va-dong-bo-keno.md`): đợt này xác suất công bố trùng từng bit.
 Bộ đọc CSV mặc định của pandas ≥ 3.1 đúng từng bit nên không còn `float_precision`
 (`tests/core/test_csv_float_round_trip.py`).
-Mắt xích giữa workflow (tên `workflow_run`, tệp gọi qua API, không vòng) và bản đồ
+Mười ba workflow (31-12-2026, trước đó 28; `documentation/qa/2026-12-31-tinh-gon-workflow.md` ghi việc của từng tệp đã gỡ nay ở
+đâu). Trước khi thêm tệp mới, xem việc ấy có là một job hay một bước của workflow đang có không. Workflow theo giờ phải tự hỏi
+«có việc không» bằng thư viện chuẩn, TRƯỚC bước cài (`scripts/ops/finalization_due.py`, `vietlott/scripts/updates_due.py`, job
+`due` của miền). Nối hai workflow bằng lời gọi API theo tên tệp, đừng dùng `workflow_run`: nó không nổ sau một lượt do
+`GITHUB_TOKEN` gọi (0/28 lượt chốt kỳ, so với 81/81 lượt đẩy mã và hẹn giờ). Mắt xích và bản đồ
 `documentation/operations/workflow-map.md` dựng bằng `scripts/ops/workflow_map.py --write`;
 `tests/repo/test_workflow_map.py` canh. `overdue-alarm.yml` (24-12-2026) chạy hai lượt mỗi ngày và đỏ khi một trong mười sổ
 kết quả thiếu kỳ đã quay quá 12 giờ, hoặc khi một workflow có `cron` đỏ từ ba lượt liền và 12 giờ chưa có lượt xanh
@@ -260,7 +264,7 @@ Bảng màu và hiệu ứng lấy theo trang mẫu chủ dự án chọn (một
 dựng trên Bootstrap 5). Ta KHÔNG bê tệp của họ về — kho này viết CSS tay,
 không framework — mà đọc ngôn ngữ thị giác rồi tự viết. Proxy môi trường phát
 triển chặn trang đó, nên đọc qua runner Actions:
-`.github/workflows/inspect-reference-design.yml`.
+`.github/workflows/inspect-reference.yml`, `tool=design`.
 
     nền           --solitude-blue #f0f4fd -> --selago #eaedff
     nhấn          --base-color #2946f3, --majorelle-blue #724ade
@@ -444,7 +448,7 @@ tốt hơn thì phải kiểm lại trước khi tin. Đừng "sửa" báo độ
 ngưỡng.
 
 Bộ tự học (Hedge hai chế độ, sổ ba tác tử, kho tri thức, xếp chồng đã học) phải học tới kỳ mới nhất:
-`production_audit.stale_learners` làm đỏ kiểm toán ĐẦY ĐỦ (post-finalization, watchdog; không phải `--consistency-only`
+`production_audit.stale_learners` làm đỏ kiểm toán ĐẦY ĐỦ (job `reconcile` của `update-data.yml`; không phải `--consistency-only`
 của release_check, chạy cả lúc kết quả chuẩn đã commit mà phân tích chưa) khi một bộ thoát mã 0 mà bỏ qua kỳ mới. Trọng số tổ hợp không bị
 đòi vì nó cố ý đứng yên khi sổ đủ năm thành phần chưa đủ ngày. Trạng thái và ngày tự bật của từng bước:
 `documentation/qa/2026-11-15-tu-hieu-chinh.md`.
@@ -469,6 +473,8 @@ JSON và mọi bảng CSV trong `data/` còn bỏ qua NHIỄU SỐ THỰC giữa
 Vietlott; bảng không tính thứ tự dòng vì nhiễu đổi chỗ được hai dòng gần hoà): `np.corrcoef`, `np.dot`, hàm đặc biệt scipy lệch bit
 cuối theo lệnh SIMD. Đo trên lịch sử: bắt 3/3 tệp nhiễu của lượt chạy lại sau PR #223 và 21 bảng + 10 JSON của lượt 09-11, không
 bắt nhầm tệp nào của hai lượt hằng ngày 10-11 và 14-11. Số nguyên, chuỗi, mã có số 0 đầu, cờ đúng/sai vẫn so tuyệt đối.
+Hai chỗ vượt mức ấy tự lo (31-12-2026): `predictions_today.json` chỉ ghi lại khi kỳ đích hay một số đổi quá 10⁻⁸, và
+`board_record.chance_band` so đường mô phỏng bằng số NGUYÊN mục trúng (trừ kỳ vọng rồi mới so thì bit cuối dời dải tới 3 mục).
 (2) Pack xếp chồng ghi qua `model_io.dump_pack_unless_equivalent` (so `joblib.hash` sau khi tuần tự hoá lại, vì numpy đặt bước
 nhảy tuỳ ý cho chiều dài 1). (3) Báo cáo ba tác tử ghi `sort_keys`; sổ bảng mô phỏng giữ dòng cũ khi bảng trùng. (4) `write_page`
 là điểm bất động: khối `ui-source-detail-layout` bóc rồi chèn lại; trước đó `regional-results.yml` và pipeline đổi chỗ nó qua lại
@@ -567,7 +573,7 @@ Theo yêu cầu chủ dự án: nguồn chính `xoso.com.vn`; dự phòng `mketq
 `www.minhngoc.net.vn`, CHỈ gọi khi nguồn chính gặp sự cố (`sources.primary_has_failed`:
 không bóc được giá trị nào, hoặc đã quá `PRIMARY_COMPLETE_BY` = 18:40 giờ VN mà còn thiếu ô).
 Khi dự phòng được gọi, chỉ dữ liệu dự phòng được hợp nhất — nguồn chính đã hỏng không cầm
-phiếu. Ngưỡng đồng thuận là MỘT nhóm ở mọi nơi (`live_sync`, `fetch_results`, `sync`,
+phiếu. Ngưỡng đồng thuận là MỘT nhóm ở mọi nơi (`live_sync`, `sync`,
 `update-data.yml`, Worker `MIN_AGREEMENT`, `production_audit`, `reconcile_live_canonical`);
 hai dự phòng nói khác nhau ở một ô là thế hoà, ô ấy không được xác minh. Năm nguồn cũ đã nghỉ
 vì đo trên runner là hỏng (`RETIRED_SOURCE_NAMES`, vẫn được quét riêng tư); đừng thêm lại
@@ -576,7 +582,7 @@ nguồn khi chưa đo bằng `diagnose-live-sources.yml`. Bản JS của Worker 
 
 Trước giờ quay, trang live của mọi nguồn vẫn hiện TRỌN kỳ hôm qua (đo 00:37 ngày 13-10-2026).
 Nguồn mà mọi giá trị trùng đúng ô của kỳ đã lưu gần nhất bị coi là chưa có gì
-(`sources.shows_previous_draw`, lỗi `StalePage`) ở `live_sync`, `ingest/fetch_results` và Worker
+(`sources.shows_previous_draw`, lỗi `StalePage`) ở `live_sync` và Worker
 — thiếu chốt này, lượt thăm dò đầu khung báo kỳ hôm nay "đã xác minh" bằng số của hôm qua. Worker
 lấy kỳ MỚI NHẤT trong ảnh chụp KV, khoá `previous-draw.json` và sổ chuẩn `data/xsmb.json` (khởi
 động lạnh); không có gì để so thì không chốt kỳ đủ ô. Sổ chuẩn
@@ -595,15 +601,21 @@ hay liên kết ngày khi chưa quay — lỗi "trùng lặp giải 7". Mẫu tr
 `update-data.yml` có ba chặng: `canonical` (chốt và commit kết quả chuẩn) → song song
 `publish-results` (dựng trang chủ/sổ kết quả/soi cầu vị trí rồi triển khai Pages, không commit)
 và `update` (pipeline đầy đủ); `deploy-pages` chờ CẢ HAI nên bản đầy đủ luôn triển khai sau cùng.
-Lượt `live_verified` gọi `sync.py --cutoff 00:00` (12-10-2026 quay khống 3 phút vì mốc 18:35);
-khi kỳ hôm nay đã có dự báo kỳ sau (`finalized`) nó bỏ `publish-results` và `update` nhưng VẪN
+Sau `update`, job `reconcile` chạy kiểm toán nghiêm ngặt rồi ghi ảnh chụp chuẩn lên nhánh `live`, không đè kỳ mới hơn: trong giờ
+quay nhánh ấy đang giữ kỳ hôm nay. Lượt `live_verified` gọi `sync.py --cutoff 00:00` (12-10-2026 quay khống 3 phút vì mốc
+18:35); khi kỳ hôm nay đã có dự báo kỳ sau (`finalized`) nó bỏ `publish-results` và `update` nhưng VẪN
 triển khai Pages và hậu kiểm lại. Đừng gộp lại thành một job: trang chủ khi ấy chờ ~5 phút
 pipeline. Điều kiện `if:` của các job được ĐÁNH GIÁ (kể cả `success()` ngầm định) trong
 `tests/repo/test_finalization_timing.py`; xem `documentation/operations/scheduling.md`.
+Lưới an toàn của nó (31-12-2026) là tám mốc cách nhau 3 giờ, thay cho `daily_update.yml`, `watchdog.yml` và chín mốc dồn trong 96
+phút. Mỗi mốc hỏi `scripts/ops/finalization_due.py`: thiếu kỳ, thiếu dự báo kỳ sau hoặc nhánh `live` chưa đối soát thì chạy đủ,
+không thì thoát. Sổ đã có kỳ hôm nay thì kỳ đích là hôm nay dù chưa tới 18:35: trước đó một lượt rơi vào 18:18–18:35 tính lại cả
+pipeline cho kỳ hôm qua. Dự đoán hằng ngày (`run_daily_prediction.py`) là một bước của pipeline; mã 3 «chưa có kỳ để dự đoán»
+không phải lỗi.
 Lịch `live-results.yml` (11-12-2026): 24 dòng cron, mỗi dòng MỘT giờ cố định. Lịch GitHub trễ 14–17 giờ đã đẩy chín
 mốc cũ ra sau giờ quay hai tối liền; đừng gom lại thành vài mốc trong ngày. Lượt tới khi `data/xsmb.csv` đã có kỳ hôm nay
 thoát trước khi thăm dò (`tests/repo/test_live_results_schedule.py`). Bộ lập lịch ngoài gọi `workflow_dispatch` với token
-chỉ Actions: write; `repository_dispatch` cần Contents: write.
+chỉ Actions: write; không workflow nào nhận `repository_dispatch`, thứ cần token Contents: write.
 
 ## Vietlott `vietlott/` — mã của VLA
 
@@ -648,6 +660,11 @@ Luật phải giữ:
   sau bản sao, từng nhãn nguồn của kho thứ hai được nhận khi trùng ≥ `SECONDARY_TRACK_RECORD_MIN` = 2 000 kỳ đã xác minh
   (sổ chính thức + bản sao đã qua cổng), ≥ 50 kỳ trong 31 ngày gần nhất, không lệch, không trùng mâu thuẫn. Chỉ Keno. `vlm.updates.runner` ghi thông điệp của báo cáo đồng bộ (`SourceResultError`), chỉ ngoại lệ khác
   mới ghi tên lớp: bảng tóm tắt workflow phân loại lỗi theo chuỗi ấy (`documentation/qa/2026-12-17-khoang-ho-keno-bingo18.md`).
+- Cổng của `vlm-results.yml` (31-12-2026): job `due` đọc `next_attempt` mà lượt trước để lại và bỏ lượt hẹn giờ khi chưa sản phẩm
+  nào tới giờ. Ngoài khung quay giờ hẹn là 2 giờ và dừng ở đúng lúc khung quay mở hay kỳ đến hạn (`schedule.next_poll`), nên đừng
+  đổi nhịp mà bỏ hàm ấy. Lượt có việc chạy `--force` để bảy giờ hẹn không trôi khỏi nhau. Lượt hỏng bỏ mọi giờ hẹn
+  (`updates_due.py --forget`): thiếu bước ấy, lượt xanh vì «chưa tới giờ» cắt mất chuỗi đỏ mà `overdue-alarm.yml` đếm. Vừa commit
+  dữ liệu thì nó gọi `vietlott-results.yml` qua API.
 - `vlm-update --once` thoát 0 khi mọi sản phẩm ổn, 3 khi còn chờ nguồn, 1 khi mã hỏng (31-12-2026). `vlm-results.yml` chỉ đỏ với mã
   khác 0 và 3; sổ trễ thật thì `overdue-alarm.yml` đỏ sau 12 giờ. Đừng gộp lại thành một mã: 266 lượt đỏ liền vì một nguồn
   Bingo18 che mất mọi lỗi khác (`documentation/qa/2026-12-31-tinh-gon-workflow.md`).
@@ -1022,7 +1039,7 @@ Khối `run:` của workflow là MÃ, không phải văn bản:
 đúng lệnh shell của GitHub, chỉ thay đồng hồ, lệnh ngủ, nguồn và lệnh đẩy.
 Soi chuỗi trong YAML không thấy được lỗi hệ bát phân của `$(date +%H)` hay
 một vòng thử lại tự kẹt giữa rebase — cả hai đã xảy ra thật. Khối lệnh soi nội dung tệp sinh ra thì chạy trên đầu ra của trình
-dựng thật, không trên bản giả chép tay các chuỗi nó đòi (25-12-2026: `dashboard-refresh.yml` đỏ ngay sau khi gộp). Khối `run:` không chứa
+dựng thật, không trên bản giả chép tay các chuỗi nó đòi (25-12-2026: một workflow đỏ ngay sau khi gộp vì thế). Khối `run:` không chứa
 `${{ }}` nào (25-11-2026): đầu vào dispatch, đầu ra bước khác, tên sự kiện đi qua `env:` rồi
 đọc là `"$BIEN"`, vì runner thay biểu thức vào văn bản lệnh trước khi shell đọc
 (`test_no_workflow_substitutes_an_expression_into_a_run_block`).

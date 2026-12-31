@@ -20,9 +20,7 @@ def test_the_engine_is_a_self_contained_project() -> None:
     for rel in ("pyproject.toml", "src/vietlott_engine/__init__.py", "src/vlm/__init__.py",
                 "data/seed", "scripts/persist_site.py", "scripts/build_site.py", "tests/conftest.py"):
         assert (ENGINE / rel).exists(), rel
-    assert {p.name for p in WORKFLOWS} == {
-        "vlm-ci.yml", "vlm-results.yml", "vlm-update.yml",
-    }
+    assert {p.name for p in WORKFLOWS} == {"vlm-ci.yml", "vlm-results.yml"}
 
 
 def _load(path: Path) -> dict:
@@ -62,21 +60,22 @@ def test_engine_workflows_run_inside_the_engine_and_never_deploy_pages(workflow:
     assert cache_paths_outside_engine(document) == []
 
 
-def _cache_paths(document: dict, action: str) -> list[list[str]]:
-    return [
-        [line.strip() for line in str(step["with"]["path"]).splitlines() if line.strip()]
-        for job in (document.get("jobs") or {}).values()
-        for step in job.get("steps") or []
-        if str(step.get("uses", "")).startswith(action)
-    ]
+def _cache_steps(workflow: str, action: str) -> list[tuple[str, dict]]:
+    jobs = _load(ROOT / ".github" / "workflows" / workflow)["jobs"]
+    return [(f"{workflow}:{name}", step["with"]) for name, job in jobs.items() for step in job.get("steps") or []
+            if str(step.get("uses", "")).startswith(action)]
 
 
-def test_the_page_build_restores_exactly_what_the_engine_saves() -> None:
-    saved = {tuple(p) for name in ("vlm-results.yml", "vlm-update.yml")
-             for p in _cache_paths(_load(ROOT / ".github" / "workflows" / name), "actions/cache/save")}
-    assert len(saved) == 1, saved
-    restored = _cache_paths(_load(ROOT / ".github" / "workflows" / "vietlott-results.yml"), "actions/cache/restore")
-    assert [tuple(p) for p in restored] == list(saved)
+def test_every_reader_of_the_engine_state_asks_for_exactly_what_the_engine_saves() -> None:
+    ((writer, saved),) = _cache_steps("vlm-results.yml", "actions/cache/save")
+    readers = dict(step for name in ("vlm-results.yml", "vietlott-results.yml")
+                   for step in _cache_steps(name, "actions/cache/restore"))
+    assert writer == "vlm-results.yml:results"
+    assert set(readers) == {"vlm-results.yml:due", "vlm-results.yml:results", "vietlott-results.yml:build"}
+    assert len(saved["path"].split()) == 6 and "vietlott/data/results/status.json" in saved["path"].split()
+    for name, step in readers.items():
+        assert step == {**saved, "restore-keys": "vqe-state-"}, name
+    assert saved["key"].startswith("vqe-state-")
 
 
 def test_the_rules_themselves_catch_violations() -> None:

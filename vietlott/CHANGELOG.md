@@ -12,6 +12,14 @@
 - **Mã thoát của `vlm-update --once`.** 0 là mọi sản phẩm ổn, 3 là còn chờ nguồn (nguồn lỗi, chưa đăng, chậm lịch), 1 là mã
   hỏng. Trước đó cả hai loại sau đều là 1, nên workflow đỏ cả khi chỉ có một nguồn trễ. Lượt vừa có kỳ mới vừa báo nguồn lỗi
   nay vẫn học các kỳ mới ấy.
+- **Giờ hẹn.** Ngoài cửa sổ quay mỗi sản phẩm hẹn lại sau 2 giờ thay vì 1 giờ, và lời hẹn dừng ở đúng lúc cửa sổ mở hay kỳ
+  đến hạn (`schedule.next_poll`): đổi nhịp không bao giờ làm ngủ qua giờ quay. Keno và Bingo18 theo nhịp ấy khi kỳ cuối đến
+  từ nguồn cập nhật theo mẻ. Nguồn hỏng ngoài cửa sổ được hỏi lại thưa dần tới 2 giờ thay vì mỗi 5 phút.
+- **Cổng của `vlm-results.yml`.** `scripts/updates_due.py` đọc giờ hẹn mà lượt trước để lại và bỏ lượt hẹn giờ khi chưa sản
+  phẩm nào tới giờ. Lượt hỏng thì bỏ mọi giờ hẹn, nên mốc kế tiếp chạy thật. `persist_site.py persist` ghi `committed` vào
+  `GITHUB_OUTPUT`; workflow chỉ gọi dựng trang khi vừa commit.
+- **`vlm-update.yml` đã gỡ.** Từ 09-12, khi `vlm-results.yml` có đủ 48 mốc, 5/44 lượt của nó ghi được dữ liệu, và mọi dòng là
+  kỳ quay từ `mirror`, `xskt`, `nhanaz_live`: đúng các nguồn `vlm-results.yml` đọc.
 - **Sổ dự báo.** Hai lần ghi cùng một dự báo chỉ khác nhiễu làm tròn giữa các CPU không còn thành hai dòng
   (`engine._same_issue`). Trong 323 kỳ đích của sổ có 187 kỳ bị ghi lặp; dòng cũ giữ nguyên, bảng thành tích vốn đếm một phiếu
   mỗi giờ quay.

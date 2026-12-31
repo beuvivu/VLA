@@ -873,6 +873,6 @@ GitHub Pages có hai trang:
 
 Dựng bằng `python scripts/build_site.py --out site` sau khi đồng bộ; builder không gọi mạng hoặc học lại mô hình. `site/data/dashboard.json` là snapshot mới; các JSON `summary`, `scoreboard`, `forecast/*`, `ledger.jsonl` vẫn giữ đường dẫn cũ.
 
-`results.yml` dựng và xuất bản Pages cùng luồng cập nhật kết quả (đến 10 phút/lần trong giờ mở, mỗi giờ ban đêm). `update.yml` đồng bộ tổng thể hai lần/ngày. Trang đang mở kiểm tra JSON mới mỗi 60 giây, giữ bộ lọc/kỳ đã chọn và có nút Làm mới. Cron GitHub có thể trễ; thời gian “Cập nhật” cho biết tuổi snapshot, không cam kết realtime.
+Trên kho VLA, `vlm-results.yml` cập nhật kết quả (48 mốc mỗi ngày, mốc nào chưa sản phẩm nào tới giờ hẹn thì thoát) và gọi `vietlott-results.yml` dựng trang khi vừa có dữ liệu mới. Trang đang mở kiểm tra JSON mới mỗi 60 giây, giữ bộ lọc/kỳ đã chọn và có nút Làm mới. Cron GitHub có thể trễ; thời gian “Cập nhật” cho biết tuổi snapshot, không cam kết realtime.
 
 Đối chiếu dùng phân phối/bộ số đầu tiên đã lưu trước kỳ quay, đúng sản phẩm + mã kỳ + ngày. Không lấy checkpoint hiện tại để tạo dự báo quá khứ. Dự báo tham khảo Keno/Bingo18 chưa đủ thời điểm để chứng nhận live; không đưa vào thành tích. Jackpot là quỹ của đúng kỳ, số người trúng khuyết hiển thị “—”; không lấy số tiền của kỳ trước. Xem thiết kế và hợp đồng dữ liệu tại [docs/VLM_RESULTS_HOME.md](docs/VLM_RESULTS_HOME.md).

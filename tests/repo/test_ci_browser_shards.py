@@ -133,7 +133,7 @@ def test_every_job_installing_the_pinned_playwright_runs_on_an_image_it_supports
     workflows = {path.name: yaml.safe_load(path.read_text(encoding="utf-8"))
                  for path in sorted((ROOT / ".github" / "workflows").glob("*.yml"))}
     runners = python_playwright_runners(workflows)
-    assert len(runners) >= 5, runners
+    assert {"ci.yml:browser", "ci.yml:test", "inspect-reference.yml:inspect"} <= runners.keys()
     wrong = {job: runner for job, runner in runners.items() if runner != PLAYWRIGHT_RUNNER}
     assert not wrong, f"playwright 1.55 không cài được Chromium trên ubuntu-latest (26.04): {wrong}"
     sample = {

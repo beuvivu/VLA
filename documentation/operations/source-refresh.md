@@ -70,26 +70,23 @@ Cache dẫn xuất Python/pytest/ruff có thể xóa rồi dựng lại; không 
 báo, lịch sử quay, trọng số đã lưu, mô hình hoặc phân phối null nghiên cứu.
 Đó là trạng thái và bằng chứng của hệ tự học.
 
-Workflow `cache-purge.yml` chạy thủ công hoặc khi sửa chính workflow/script
-bảo trì trên `main`. Script chụp toàn bộ danh sách, kiểm ID rồi DELETE từng
-`/actions/caches/{id}`. Sau xóa phải liệt kê lại và xác nhận các ID ban đầu
-không còn. Cache mới sinh đồng thời được báo riêng. Lỗi API, dữ liệu hỏng
-hoặc xác minh thất bại khiến workflow thất bại; không nuốt lỗi.
+Từ 31-12-2026 kho không còn workflow xóa cache của GitHub Actions. GitHub tự
+xóa cache bảy ngày không ai đọc, và trang Actions → Caches có nút xóa từng
+mục. Cache `vqe-state-…` mang trạng thái engine Vietlott giữa hai lượt: xóa
+hết thì lượt kế tiếp dựng lại từ nhật ký trong git, chỉ chậm hơn.
 
-Các job engine có thể tạo cache mới phục vụ kỳ sau. Xóa cache không thay
-thế việc quản lý phiên bản tài nguyên; URL theo nội dung mới là cơ chế giúp
-trình duyệt tải đúng CSS/JavaScript khi website thay đổi.
+Xóa cache không thay thế việc quản lý phiên bản tài nguyên; URL theo nội dung
+mới là cơ chế giúp trình duyệt tải đúng CSS/JavaScript khi website thay đổi.
 
 ## Kiểm chứng bắt buộc khi sửa luồng này
 
 - `tests/web/test_site_assets.py`: băm theo byte, tính lũy đẳng, bảo toàn dữ liệu
   nhúng, tham chiếu ngoài phạm vi, manifest, thiếu tệp và thứ tự pipeline.
-- `tests/repo/test_cache_purge.py`, `tests/repo/test_workflows.py`: hợp đồng API,
-  phân trang, lỗi mạng, xác minh xóa và phạm vi trigger/quyền workflow.
+- `tests/repo/test_workflows.py`: phạm vi trigger và quyền của từng workflow.
 - `tests/repo/test_vietlott_release_snapshot.py`: chạy shell ghi trang trong kho
   tạm, kiểm manifest từ nội dung đã commit và không để sót thay đổi `docs/`.
 - `tests/repo/test_push_generated_site.py`: các bot dùng clone và bare remote
   tạm thật; bảo toàn thay đổi hai phía, chốt manifest sau rebase và chặn
   xung đột ngoài tệp dẫn xuất.
 - Bộ kiểm trang đã xuất, JavaScript, và Chromium trên desktop/mobile.
-- Sau cập nhật main, kiểm kết quả CI/Pages/cache purge cùng mã phát hành public.
+- Sau cập nhật main, kiểm kết quả CI và Pages cùng mã phát hành public.

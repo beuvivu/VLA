@@ -186,7 +186,7 @@ trang đều làm đỏ.
 
 | Việc | Vì sao bị chặn | Việc cần làm |
 | --- | --- | --- |
-| Chạy đúng giờ | Cron của GitHub trễ 2,5–6 giờ (đo lại 24-09: lượt live nổ 19:07–22:47 giờ VN). `repository_dispatch: live-window` có **0 lượt từ trước tới nay** | Hoặc dựng bộ hẹn giờ ngoài theo `documentation/operations/on-time-trigger.md`, việc này cần PAT: theo `CLAUDE.md`, token không bao giờ đi qua phiên này. Hoặc triển khai Worker theo `documentation/operations/live-worker.md`, cần tài khoản Cloudflare |
+| Chạy đúng giờ | Cron của GitHub trễ 2,5–6 giờ (đo lại 24-09: lượt live nổ 19:07–22:47 giờ VN). `repository_dispatch: live-window` có **0 lượt từ trước tới nay** | Hoặc dựng bộ hẹn giờ ngoài theo `documentation/operations/scheduling.md`, việc này cần PAT: theo `CLAUDE.md`, token không bao giờ đi qua phiên này. Hoặc triển khai Worker theo `documentation/operations/live-worker.md`, cần tài khoản Cloudflare |
 | `github-advanced-security` | `CAPIError: 400 The requested model is not supported` — phía GitHub | Không sửa được trong kho |
 
 ## 5. Cố ý KHÔNG làm

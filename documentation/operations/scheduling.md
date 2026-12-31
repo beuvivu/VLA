@@ -1,5 +1,22 @@
 # Vì sao kết quả về muộn, và cách chạy đúng giờ
 
+## Lịch hiện tại (31-12-2026)
+
+| Workflow | Mốc mỗi ngày | Lượt không có việc thì sao |
+|---|---:|---|
+| `live-results.yml` | 24, mỗi giờ một mốc | tới quá sớm, hoặc sổ đã có kỳ hôm nay: thoát trước khi thăm dò |
+| `update-data.yml` | 8, cách nhau 3 giờ | không thiếu kỳ, dự báo hay đối soát: thoát trước khi cài thư viện |
+| `regional-results.yml` | 24, mỗi giờ một mốc | cả hai miền đã có ngày đích: thoát sau vài giây |
+| `vlm-results.yml` | 48, cách nhau 30 phút | chưa sản phẩm nào tới giờ hẹn: thoát sau vài giây |
+| `vietlott-results.yml` | 1 | `vlm-results.yml` gọi nó khi vừa có dữ liệu mới; mốc này là dự phòng |
+| `overdue-alarm.yml` | 2 | luôn chạy, dưới một phút |
+| `weekly-checks.yml`, `codeql.yml` | mỗi tuần một lượt | |
+
+GitHub trễ 4–17 giờ và trễ bao nhiêu thì đổi theo tuần, nên không mốc nào rơi đúng giờ đã đặt. Vì thế lịch là các mốc rải đều
+quanh ngày, và mỗi workflow tự hỏi «có việc không» trước khi làm. Các mục dưới là số đo theo thời gian đã dẫn tới lịch ấy.
+Chúng còn nhắc `daily_update.yml`, `watchdog.yml` và `vlm-update.yml`: ba workflow này đã gỡ ngày 31-12-2026
+([lý do và số đo](../qa/2026-12-31-tinh-gon-workflow.md)).
+
 ## Vấn đề đo được
 
 Lịch chạy (`schedule`) của GitHub Actions là **cố gắng tốt nhất**, không phải
@@ -23,41 +40,16 @@ không bao giờ thấy các số hiện dần.
 
 ### Đo lại 05-10-2026 — chờ trong runner thay vì đuổi theo độ trễ
 
-Đo trên 26 ngày (10-09 → 05-10-2026), lấy `created_at` của lần chạy trừ giờ
-mốc:
+Đo trên 26 ngày (10-09 → 05-10-2026), lấy `created_at` của lần chạy trừ giờ mốc: trễ ngắn nhất 3 giờ 31 phút, dài nhất
+8 giờ 34 phút. Ngày 05-10 có workflow không nổ mốc nào trong 7,7 giờ đầu: GitHub còn bỏ mốc. `live-results.yml` nổ khi kỳ
+quay đã xong, nên kỳ về kho lúc 18:58–20:51 giờ VN.
 
-| Mốc (UTC) | Trễ ngắn nhất | Trễ dài nhất |
-|---|---|---|
-| 00:15 (watchdog) | 4 giờ 16 | 5 giờ 33 |
-| 06:37 (live-results) | 4 giờ 34 | 8 giờ 34 |
-| 08:51 (daily_update) | 3 giờ 31 | 8 giờ 11 |
-
-Ngày 05-10 không mốc nào của `daily_update.yml` nổ trong 7,7 giờ đầu: GitHub
-còn bỏ mốc. Hệ quả của lịch cũ:
-
-- `daily_update.yml` nổ lúc 19:00–23:30 giờ VN, **sau** hạn thăm dò 19:30, nên
-  bộ thăm dò thoát mà không gọi nguồn lần nào.
-- `live-results.yml` nổ khi kỳ quay đã xong; kỳ về kho lúc 18:58–20:51 giờ VN
-  (trung vị ~20:00) chỉ nhờ lượt live ấy kích hoạt hoàn tất.
-
-Ba thay đổi:
-
-1. **Lượt đến sớm CHỜ trong runner.** `daily_update.yml` chờ tối đa 260 phút
-   (timeout 350, dưới trần 360 của GitHub), `live-results.yml` chờ tối đa 240
-   phút (timeout 315). Lượt nào nổ từ ~14:00 giờ VN đều thăm dò đúng 18:08–18:15.
-2. **Mốc dời vào sáng sớm** (08:13–13:17 giờ VN), cách nhau ≤ 45 phút, để độ
-   trễ 4–8 giờ đẩy chúng rơi vào buổi chiều. Với mọi độ trễ trong dải đo được,
-   ít nhất BA mốc của mỗi workflow rơi vào khung chờ — dự phòng cho mốc bị bỏ.
-   Mốc cuối của `daily_update.yml` (15:17 VN) vừa là lưới an toàn vừa lo
-   trường hợp GitHub bỗng đúng giờ, và nổ trước nửa đêm VN kể cả ở độ trễ dài
-   nhất đo được.
-3. **Lượt nổ muộn vẫn thử một vòng.** Trước đây bộ thăm dò khởi động sau hạn
-   19:30 thoát ngay; nay nó gọi nguồn một lần, lấy được kỳ đã xong thì kích
-   hoạt hoàn tất luôn.
-
-Mô phỏng trên chính 26 ngày đo: **26/26 ngày** thu được kỳ lúc 18:35 giờ VN.
-`tests/repo/test_workflows.py` ghim phép tính ấy cùng bảng độ trễ — dải trễ trôi
-thì đo lại, cập nhật `MEASURED_DELAYS`, và phép kiểm nói lịch còn đủ hay không.
+- **Lượt đến sớm CHỜ trong runner.** `live-results.yml` chờ tối đa 240 phút (timeout 315, dưới trần 360 của GitHub). Lượt nào
+  nổ từ ~14:08 giờ VN đều thăm dò đúng 18:08.
+- **Lượt nổ muộn vẫn thử một vòng.** Trước đó bộ thăm dò khởi động sau hạn 19:30 thoát ngay; nay nó gọi nguồn một lần, lấy
+  được kỳ đã xong thì kích hoạt hoàn tất luôn.
+- `tests/repo/test_workflows.py` giữ bảng độ trễ đo được (`MEASURED_DELAYS`) và buộc mỗi ngày trong bảng có ít nhất một lượt
+  rơi vào khung chờ. Dải trễ trôi thì đo lại và cập nhật bảng ấy.
 
 Phút lẻ vẫn giữ: hàng đợi của GitHub dồn nặng nhất ở phút `:00` và `:30`.
 
@@ -161,20 +153,9 @@ H = 0…23.
   - mỗi dòng khớp đúng một lần mỗi ngày;
   - khoảng cách lớn nhất giữa hai mốc liền nhau, tính vòng qua nửa đêm, không quá 30 phút.
 
-Hệ quả cần biết:
-
-- **Pages triển khai nhiều hơn.** Mỗi lượt `vlm-results.yml` kết thúc đều kích hoạt `vietlott-results.yml`.
-  Workflow này dựng lại trang Vietlott và triển khai Pages kể cả khi trang không đổi (khoảng 3 phút, gói `docs/`
-  41 MB). Số lần triển khai tăng từ khoảng 20 lên khoảng 60 mỗi ngày, tức khoảng 2–3 lần mỗi giờ.
-- **Lượt `vlm-update.yml` có thể bị huỷ khi đang chờ.**
-  - `vlm-update.yml` dùng chung nhóm concurrency `vlm-vietlott-update` với `vlm-results.yml`.
-  - Khi đã có một lượt đang chạy, GitHub chỉ giữ một lượt chờ, và lượt chờ mới thay lượt chờ cũ.
-  - Vì vậy nếu `vlm-update.yml` đang chờ sau một lượt `vlm-results.yml` mà lại có lượt `vlm-results.yml` khác tới,
-    lượt `vlm-update.yml` bị huỷ. Dòng lịch còn lại của nó chạy lại sau khoảng 12 giờ.
-  - Từ 24-11 đến 08-12-2026, 0/28 lượt `vlm-update.yml` bị huỷ.
-- **Bộ lập lịch ngoài vẫn là cách duy nhất để chạy đúng giờ.** Đến 11-12-2026, kho chưa nhận một lượt
-  `repository_dispatch` nào (`actions/runs?event=repository_dispatch` trả `total_count` = 0). Mọi lượt
-  `workflow_dispatch` đều do `github-actions[bot]` gọi. Nghĩa là chưa có lời gọi nào từ bên ngoài tới được kho.
+Từ 31-12-2026 48 mốc ấy đi qua cổng `due`: chỉ lượt có sản phẩm tới giờ hẹn mới chạy thật (mục cuối phần này). **Bộ lập lịch
+ngoài vẫn là cách duy nhất để chạy đúng giờ.** Đến 31-12-2026 kho chưa nhận một lời gọi nào từ bên ngoài: mọi lượt
+`workflow_dispatch` theo giờ đều do `github-actions[bot]` gọi.
 
 ### Đo lại 11-12-2026 — trễ 14–17 giờ, kỳ chốt nhờ may
 
@@ -237,13 +218,24 @@ Hệ quả cần biết:
 - `live-results.yml` không thăm dò từ 18:08. Lượt nào còn trong khung chờ thì đợi tới 18:45 rồi hỏi nguồn **một** lượt.
   Nguồn vẫn hiện kỳ trước thì lượt kết thúc xanh, kèm thông báo. Nguồn có đủ một kỳ mới thì lượt **đỏ**: lịch đã khai sai,
   phải gỡ ngày ấy khỏi danh sách rồi chạy tay `update-data.yml`.
-- `daily_update.yml` không thăm dò; `watchdog.yml` không đòi nhịp live và không đòi kỳ của ngày nghỉ.
 - `update-data.yml` lấy kỳ gần nhất đã quay làm đích, nên không đợi một kỳ không tồn tại.
 - `vlm-results.yml` vẫn chạy: Lotto 5/35, Keno và Bingo18 quay cả ngày Tết. Mega, Power, Max 3D, Max 3D Pro nghỉ hai ngày,
   engine tự biết (`draws_on`). `regional-results.yml` không đổi: XSMT và XSMN quay mọi ngày.
 
-Bốn workflow XSMB hỏi `core.time_policy`; không khối `run:` nào tự cộng một ngày
+`live-results.yml` và `update-data.yml` hỏi `core.time_policy`; không khối `run:` nào tự cộng một ngày
 (`tests/repo/test_next_draw_has_one_source.py`). Chi tiết: `documentation/qa/2026-12-23-san-sang-tet-2027.md`.
+
+### Từ 31-12-2026 — một lưới cho XSMB, một cổng cho Vietlott
+
+- **XSMB.** Trước đó có bốn đường cùng dẫn vào `update-data.yml`: live, `daily_update.yml` (thăm dò lần nữa, ngồi chờ trong máy
+  ảo 265 phút mỗi ngày), chín mốc cron dồn trong 96 phút, và mười mốc `watchdog.yml`. Nay còn live và tám mốc
+  `41 {2,5,8,11,14,17,20,23} * * *`. Mỗi mốc hỏi `scripts/ops/finalization_due.py`: thiếu kỳ, thiếu dự báo hoặc nhánh `live`
+  chưa đối soát thì chạy đủ, không thì thoát. Trễ bao nhiêu thì hai lượt liền nhau vẫn cách nhau khoảng 3 giờ, nên một lượt
+  hỏng được làm lại trong khoảng ấy.
+- **Vietlott.** Trước đó khoảng 57 lượt mỗi ngày đều cài thư viện và hỏi mọi nguồn, 80% không đổi gì. Nay job `due` đọc giờ
+  hẹn của từng sản phẩm. Ngoài khung quay mỗi sản phẩm hẹn lại sau 2 giờ, và lời hẹn dừng ở đúng lúc khung quay mở hay kỳ
+  đến hạn (`vlm.updates.schedule.next_poll`), nên không bao giờ ngủ qua giờ quay. Mô phỏng trên 337 giờ nổ thật: khoảng 16
+  lượt làm việc mỗi ngày.
 
 ## Cách chạy đúng giờ chắc chắn
 
@@ -263,8 +255,7 @@ Gọi `workflow_dispatch` từ một bộ lập lịch bên ngoài.
   từ chối mọi lần gọi (HTTP 403).
 - Điểm gọi `POST /repos/beuvivu/VLA/actions/workflows/<tệp>/dispatches` chỉ cần **Actions: write**. Token
   Contents: write thì đẩy được mã vào kho; token Actions: write thì không.
-- Ba workflow vẫn nhận `repository_dispatch` (`live-window`, `daily-finalize`, `vietlott-results`). Lời gọi cũ có
-  token Contents: write vẫn chạy được.
+- Từ 31-12-2026 không workflow nào nhận `repository_dispatch` nữa: kho chưa từng nhận một lượt nào.
 
 ### Bước 1 — tạo token
 
@@ -303,11 +294,9 @@ Vietlott, sau từng khung quay, mỗi khung hai lần phòng nguồn đăng ch�
 | 18:40 và 19:05 | 11:40 và 12:05 | Mega 6/45, Power 6/55, Max 3D, Max 3D Pro 18:00 |
 | 21:15 và 21:35 | 14:15 và 14:35 | Lotto 5/35 21:00 |
 
-Chưa đặt các mốc này thì `vlm-results.yml` vẫn chạy ngay sau mỗi lượt `update-data.yml` (nối bằng
-`workflow_run`), nên kỳ 18:00 không phải chờ lịch của GitHub. Đo 13–15/10/2026 trước khi có hai
-đường này: lịch "mỗi 10 phút" của GitHub chạy cách nhau 1–5 giờ, kết quả Vietlott vào kho trễ
-trung vị 5,6 giờ (Mega) đến 8,6 giờ (Lotto 5/35), có kỳ 34 giờ; dự báo Lotto kỳ 21:00 gần như
-không bao giờ kịp ghi trước giờ quay.
+Lời gọi từ ngoài luôn chạy thật, không qua cổng `due`. Chưa đặt các mốc này thì 48 mốc của `vlm-results.yml` tự lo. Theo mô
+phỏng ở trên, kỳ 18:00 vào kho trung bình khoảng 20 phút sau khi nguồn đăng, chậm nhất 48 phút; Lotto 5/35 chậm nhất 89 phút.
+Trước khi có 48 mốc (đo 13–15-10-2026) độ trễ ấy là 5,6 giờ (Mega) đến 8,6 giờ (Lotto 5/35).
 
 ### Bước 3 — chọn nơi chạy lệnh
 

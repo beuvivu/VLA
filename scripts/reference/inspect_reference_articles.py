@@ -17,10 +17,10 @@ UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 )
-MAX_ARTICLES = int(os.environ.get("MAX_ARTICLES", "20"))
-MAX_LIST_PAGES = int(os.environ.get("MAX_LIST_PAGES", "3"))
-TEXT_CHARS = int(os.environ.get("TEXT_CHARS", "15000"))
-MAX_ROWS = int(os.environ.get("MAX_ROWS", "25"))
+MAX_ARTICLES = int(os.environ.get("MAX_ARTICLES") or "20")
+MAX_LIST_PAGES = int(os.environ.get("MAX_LIST_PAGES") or "3")
+TEXT_CHARS = int(os.environ.get("TEXT_CHARS") or "15000")
+MAX_ROWS = int(os.environ.get("MAX_ROWS") or "25")
 
 
 def get(session: requests.Session, url: str) -> BeautifulSoup | None:

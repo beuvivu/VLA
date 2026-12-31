@@ -23,6 +23,7 @@ from forecast.modeling import (
     local_stamp,
     utc_stamp,
 )
+from core.atomic_io import same_but_for_stamps_and_noise
 from core.number_reference import digit_sum_mod10, head, tail
 from core.time_policy import DEFAULT_DRAW_CUTOFF, missed_draws, next_draw_day, now_vietnam, vietnam_date
 from core.resilience import RetryPolicy, with_retry
@@ -30,6 +31,7 @@ from core.resilience import RetryPolicy, with_retry
 logger = logging.getLogger(__name__)
 
 PREDICTION_UNAVAILABLE = 3
+SOLVER_NOISE = 1e-8
 
 DISCLAIMER = (
     "Qua ba cổng đo trên dữ liệu thật của kho, không có bằng chứng nào cho thấy "
@@ -128,6 +130,14 @@ def build_bundle(tensor: DigitTensor, *, warmup_days: int, research_dir: Path) -
     )
 
 
+def _unchanged(path: Path, bundle: PredictionBundle) -> bool:
+    try:
+        published = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return same_but_for_stamps_and_noise(published, json.loads(json.dumps(bundle.to_dict())), absolute=SOLVER_NOISE)
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser()
@@ -178,7 +188,11 @@ def main() -> int:
     bundle = build_bundle(
         tensor, warmup_days=args.warmup_days, research_dir=Path(args.research_dir)
     )
-    path = bundle.to_json(Path(args.out))
+    path = Path(args.out)
+    if _unchanged(path, bundle):
+        logger.info("dự đoán cho ngày %s không đổi; giữ nguyên %s", bundle.date, path)
+        return 0
+    bundle.to_json(path)
     logger.info(
         "đã ghi %s cho ngày %s: %d con LOTO, %d con bị đánh dấu gan",
         path,

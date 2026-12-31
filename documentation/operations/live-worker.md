@@ -16,7 +16,7 @@ Worker này là chỗ thứ hai.
 
 ### Số đo, không phải phỏng đoán
 
-Đo trên chính `daily_update.yml`, 4 ngày 09–12/09/2026, 32 mốc lịch:
+Đo trên `daily_update.yml` (đã gỡ 31-12-2026), 4 ngày 09–12/09/2026, 32 mốc lịch:
 
 | | Kỳ vọng khi đặt lịch | Thực tế đo được |
 |---|---|---|
@@ -25,16 +25,14 @@ Worker này là chỗ thứ hai.
 | Trễ trung vị | 2h24m | **4h04m** |
 | Trễ tối đa | 5h05m | 4h40m |
 
-Mốc lịch **không** bị bỏ — con số "63 kỳ vọng, 10 thực tế" ở
-`on-time-trigger.md` đo trên `live-results.yml`, một workflow khác, và không
-suy rộng sang đây được. Vấn đề là các mốc được chỉnh theo độ trễ trung vị 144
-phút, trong khi độ trễ thật giờ là ~244 phút. Ngày 12/09, mốc "chính"
+Mốc lịch **không** bị bỏ. Vấn đề là các mốc được chỉnh theo độ trễ trung vị
+144 phút, trong khi độ trễ thật khi ấy là ~244 phút. Ngày 12/09, mốc "chính"
 `08:51 UTC` nổ lúc `12:22 UTC` = **19:22 giờ VN**; không mốc nào rơi trước
 18:43.
 
-Dải trễ ấy đã tự trôi một lần (144 → 244 phút) và sẽ trôi nữa. Chỉnh lại mốc
-là cải thiện, không phải đảm bảo. Lịch của Cloudflare nổ đúng phút đã đặt, nên
-Worker mới là đảm bảo.
+Dải trễ ấy đã tự trôi (144 → 244 phút, đến tháng 12 là 14–17 giờ) và sẽ trôi
+nữa. Chỉnh lại mốc là cải thiện, không phải đảm bảo. Lịch của Cloudflare nổ
+đúng phút đã đặt, nên Worker mới là đảm bảo.
 
 ## 2. Kiến trúc
 
@@ -237,7 +235,7 @@ kẹt của nguồn chính không được cầm phiếu ở ô nào
 khác nhau ở một ô là **thế hoà**: ô ấy là xung đột, không được xác minh
 (`test_two_disagreeing_fallbacks_leave_the_slot_unverified`).
 
-Lịch sử chuẩn (`Lottery.fetch`, `src/ingest/fetch_results.py`) theo cùng thứ tự:
+Lịch sử chuẩn (`Lottery.fetch`) theo cùng thứ tự:
 lấy kết quả trọn vẹn đầu tiên theo ưu tiên, nên ngày thường chỉ một lượt gọi
 nguồn chính thay vì hỏi tuần tự cả tám nguồn (~3,3 phút đo ngày 12-10).
 `tests/worker/test_source_failover_parity.py` buộc hai bản Python/JS ra cùng kết luận
@@ -247,10 +245,10 @@ trên từng ca, kể cả đúng mốc 18:40:00.
 
 Đo trên runner lúc 00:37 ngày 13-10-2026: trang **live** của cả ba nguồn, và trang
 theo ngày 13-10 của `mketqua.net`/`minhngoc.net.vn`, đều hiện **trọn kỳ 12-10**.
-Sổ chuẩn đã có chốt "trùng khít kỳ đã lưu" (`Lottery`), nhưng bản chụp live và bộ
-thăm dò `src/ingest/fetch_results.py` thì chưa: lượt thăm dò gặp trang chưa xoá bảng
-sẽ báo kỳ hôm nay "đã xác minh" bằng số của hôm qua, gọi hoàn tất `live_verified`,
-rồi ngừng thăm dò trước cả khi kỳ hôm nay bắt đầu.
+Sổ chuẩn đã có chốt "trùng khít kỳ đã lưu" (`Lottery`), nhưng khi ấy bản chụp live
+thì chưa: lượt thăm dò gặp trang chưa xoá bảng sẽ báo kỳ hôm nay "đã xác minh" bằng
+số của hôm qua, gọi hoàn tất `live_verified`, rồi ngừng thăm dò trước cả khi kỳ hôm
+nay bắt đầu.
 
 Nay nguồn có giá trị mà mọi giá trị trùng đúng ô của kỳ đã lưu gần nhất bị coi là
 chưa có gì (`sources.shows_previous_draw`, `snapshot.js::showsPreviousDraw`), với

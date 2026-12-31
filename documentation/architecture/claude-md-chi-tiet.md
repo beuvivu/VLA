@@ -91,8 +91,8 @@ trúng". Lần ghi KHÔNG có khoá ấy giữ `Law.top` (không chấm lại k�
 ký vẫn chấm `Law.top`. Mốc in trên trang lấy từ `dashboard.coverage_summary` (`hits.any_ticket_tail`), không
 viết cứng. Kỳ đã qua giờ quay mà chưa có kết quả: thẻ hiện chính bộ số đã ghi, nhãn "Đã quay, đang chờ kết
 quả" (`build_vietlott_results.shown_forecast`). Kết quả Mega/Power/Lotto: chuỗi `auto` hỏi `xskt` (trang
-đăng lại, đọc được từ runner) SAU bản sao NhanAZ (trễ hàng giờ); `vlm-results.yml` nhận `repository_dispatch`
-`vietlott-results` và chạy sau lượt `daily-finalize` — lịch mười phút của GitHub chạy cách nhau 1–5 giờ.
+đăng lại, đọc được từ runner) SAU bản sao NhanAZ (trễ hàng giờ). `vlm-results.yml` có 48 mốc mỗi ngày; mốc nào chưa sản
+phẩm nào tới giờ hẹn thì thoát trước khi cài thư viện (`documentation/operations/scheduling.md`).
 Bộ chữ số của nhánh ML (Lotto đặc biệt, Max 3D/Pro, Max 4D, Bingo18) có chuyên gia `bayes_mixture` (31-10-2026,
 `vlm.forecast.bayes_expert`, checkpoint ML version 5): luật hậu nghiệm của hỗn hợp Bayes của engine cũ, chạy chấm trước –
 học sau trên đúng các kỳ bộ ML học. Không có nó, bộ ML bỏ qua độ lệch thật của Max 3D (chữ số 6 hàng đơn vị 10,6–11,3% ở

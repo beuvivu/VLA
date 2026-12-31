@@ -1,23 +1,21 @@
 from __future__ import annotations
 
 import json
-import re
 import subprocess
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from core.time_policy import VIETNAM_TZ, utc_cron_for_vietnam
+from core.time_policy import VIETNAM_TZ
 from core.resilience import RetryPolicy, first_available, with_retry
 from core.xsmb_domain import FIELD_WIDTHS
 from forecast.modeling import run_daily_prediction
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / ".github/workflows/daily_prediction.yml"
 
 
 def test_retry_gives_up_after_the_configured_attempts() -> None:
@@ -97,39 +95,15 @@ def test_first_available_needs_at_least_one_source() -> None:
         first_available([])
 
 
-def test_workflow_runs_at_the_vietnamese_draw_time() -> None:
-    text = WORKFLOW.read_text(encoding="utf-8")
-    crons = re.findall(r'cron:\s*"([^"]+)"', text)
-    assert utc_cron_for_vietnam(18, 35) in crons
-
-
-def test_workflow_shares_the_data_pipeline_concurrency_group() -> None:
-    text = WORKFLOW.read_text(encoding="utf-8")
-    pipeline = (ROOT / ".github/workflows/update-data.yml").read_text(encoding="utf-8")
-    group = re.search(r"concurrency:\s*\n\s*group:\s*(\S+)", text).group(1)
-    pipeline_group = re.search(r"concurrency:\s*\n\s*group:\s*(\S+)", pipeline).group(1)
-    assert group == pipeline_group
-
-
-def test_workflow_retries_the_push() -> None:
-    text = WORKFLOW.read_text(encoding="utf-8")
-    assert "for attempt in 1 2 3 4" in text
-    assert 'git reset --hard "origin/${GITHUB_REF_NAME}"' in text
-    assert "git pull --rebase" not in text
-
-
-def test_workflow_pins_the_vietnamese_timezone() -> None:
-    assert "TZ: Asia/Ho_Chi_Minh" in WORKFLOW.read_text(encoding="utf-8")
-
-
 class _FlatModel:
     baseline = 0.01
+    level = 0.01
 
     def fit(self, _data: object) -> _FlatModel:
         return self
 
     def predict_day(self, _matrix: object) -> np.ndarray:
-        return np.full(100, 0.01)
+        return np.full(100, self.level)
 
 
 class _NoReasons:
@@ -193,6 +167,22 @@ def test_runner_refuses_stale_data(tmp_path: Path) -> None:
     assert "cũ hơn" in result.stderr
 
 
+def _issue(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, local: str, *, last: str, level: float = 0.01) -> tuple[int, Path]:
+    now = datetime.fromisoformat(local).replace(tzinfo=VIETNAM_TZ)
+    raw, out = tmp_path / "xsmb.csv", tmp_path / "out.json"
+    _history(12, last).to_csv(raw, index=False)
+    monkeypatch.setattr(_FlatModel, "level", level)
+    for name, value in {
+        "now_vietnam": lambda: now, "vietnam_date": now.date, "local_stamp": now.isoformat,
+        "utc_stamp": lambda: now.astimezone(UTC).isoformat(), "LotoModel": _FlatModel, "DeModel": _FlatModel,
+    }.items():
+        monkeypatch.setattr(run_daily_prediction, name, value)
+    monkeypatch.setattr(run_daily_prediction.Explainer, "from_training", lambda *_: _NoReasons())
+    monkeypatch.setattr(sys, "argv", ["x", "--raw", str(raw), "--out", str(out), "--warmup-days", "5",
+                                      "--research-dir", str(tmp_path), "--max-staleness-days", "1"])
+    return run_daily_prediction.main(), out
+
+
 @pytest.mark.parametrize(("local", "issued"), [
     ("2026-02-16T07:00", True), ("2026-02-19T23:00", True), ("2026-02-20T18:00", True),
     ("2026-02-20T18:40", False), ("2026-02-21T07:00", False),
@@ -200,20 +190,31 @@ def test_runner_refuses_stale_data(tmp_path: Path) -> None:
 def test_the_forecast_made_before_tet_stays_ahead_until_the_first_draw_after_it(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, local: str, issued: bool
 ) -> None:
-    now = datetime.fromisoformat(local).replace(tzinfo=VIETNAM_TZ)
-    raw, out = tmp_path / "xsmb.csv", tmp_path / "out.json"
-    _history(12, "2026-02-15").to_csv(raw, index=False)
-    monkeypatch.setattr(run_daily_prediction, "now_vietnam", lambda: now)
-    monkeypatch.setattr(run_daily_prediction, "vietnam_date", lambda: now.date())
-    monkeypatch.setattr(run_daily_prediction, "LotoModel", _FlatModel)
-    monkeypatch.setattr(run_daily_prediction, "DeModel", _FlatModel)
-    monkeypatch.setattr(run_daily_prediction.Explainer, "from_training", lambda *_: _NoReasons())
-    monkeypatch.setattr(sys, "argv", ["x", "--raw", str(raw), "--out", str(out), "--warmup-days", "5",
-                                      "--research-dir", str(tmp_path), "--max-staleness-days", "1"])
-    assert run_daily_prediction.main() == (0 if issued else run_daily_prediction.PREDICTION_UNAVAILABLE)
+    code, out = _issue(tmp_path, monkeypatch, local, last="2026-02-15")
+    assert code == (0 if issued else run_daily_prediction.PREDICTION_UNAVAILABLE)
     assert out.exists() is issued
     if issued:
         assert json.loads(out.read_text(encoding="utf-8"))["date"] == "2026-02-20"
+
+
+def test_a_rerun_keeps_the_published_file_until_the_draw_or_a_number_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def issue(local: str, last: str = "2026-03-01", level: float = 0.01) -> dict:
+        code, out = _issue(tmp_path, monkeypatch, local, last=last, level=level)
+        assert code == 0
+        return json.loads(out.read_text(encoding="utf-8"))
+
+    first = issue("2026-03-02T07:00")
+    assert first["date"] == "2026-03-02" and first["generated_at_local"] == "2026-03-02T07:00:00+07:00"
+    assert issue("2026-03-02T08:00", level=0.01 + 1.6e-11) == first
+    moved = issue("2026-03-02T09:00", level=0.01 + 1e-6)
+    assert moved["generated_at_local"] == "2026-03-02T09:00:00+07:00"
+    assert moved["top_lo_to"][0]["probability"] == 0.01 + 1e-6
+    following = issue("2026-03-02T19:00", last="2026-03-02", level=0.01 + 1e-6)
+    assert following["date"] == "2026-03-03"
+    (tmp_path / "out.json").write_text("{hỏng", encoding="utf-8")
+    assert issue("2026-03-02T20:00", last="2026-03-02", level=0.01 + 1e-6)["date"] == "2026-03-03"
 
 
 def test_published_bundle_carries_the_evidence_and_the_disclaimer() -> None:

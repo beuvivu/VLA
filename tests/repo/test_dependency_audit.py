@@ -18,7 +18,7 @@ import yaml
 from test_python_version import requirement_pins
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / ".github" / "workflows" / "dependency-audit.yml"
+WORKFLOW = ROOT / ".github" / "workflows" / "weekly-checks.yml"
 
 
 def _script(name: str):

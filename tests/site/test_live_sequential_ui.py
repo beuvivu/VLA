@@ -85,14 +85,3 @@ def test_live_workflow_timeout_outlasts_its_polling_budget() -> None:
         f"timeout {timeout_seconds}s phải lớn hơn ngân sách thăm dò {max_seconds}s"
     )
     assert timeout_seconds - max_seconds >= 300
-
-
-def test_watchdog_live_window_covers_the_whole_live_run() -> None:
-    watchdog = (ROOT / ".github/workflows/watchdog.yml").read_text(encoding="utf-8")
-    match = re.search(
-        r"live_window = 17 \* 60 \+ 55 <= local_hm <= (\d+) \* 60 \+ (\d+)", watchdog
-    )
-    assert match, "không tìm thấy định nghĩa live_window"
-    end_minutes = int(match.group(1)) * 60 + int(match.group(2))
-    live_end = 18 * 60 + _live_job_budget()[1] // 60
-    assert end_minutes >= live_end

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -45,13 +46,16 @@ def test_local_runs_keep_their_own_ledger() -> None:
 def test_workflows_reference_real_commands(workflow_files: dict[str, Path]) -> None:
     yaml = pytest.importorskip("yaml")
     wf = {name: yaml.safe_load(p.read_text(encoding="utf-8")) for name, p in workflow_files.items()}
-    assert {"ci.yml", "update.yml"} <= set(wf)
-    names = [s.get("name", "") for s in wf["update.yml"]["jobs"]["update"]["steps"]]
-    assert names.index("Ghi sổ dự báo vào repo") < names.index("Dựng trang")
-    steps = " ".join(str(s.get("run", "")) for job in wf["update.yml"]["jobs"].values() for s in job.get("steps", []))
-    for command in ("vietlott init", "vietlott sync", "vietlott products sync", "vietlott forecast next", "scripts/build_site.py"):
-        assert command in steps
-    assert (ROOT / "scripts" / "build_site.py").exists()
+    assert set(wf) == {"ci.yml", "results.yml"}
+    runs = [str(s.get("run", "")) for s in wf["results.yml"]["jobs"]["results"]["steps"]]
+    order = [next(i for i, run in enumerate(runs) if command in run) for command in (
+        "vlm-update --once", "vietlott forecast next", "python -m vlm.forecast.transfer", "scripts/persist_site.py persist",
+        "scripts/updates_due.py --forget", "vietlott-results.yml/dispatches")]
+    assert order == sorted(order) and len(set(order)) == len(order)
+    every = " ".join(str(s.get("run", "")) for document in wf.values() for job in document["jobs"].values() for s in job["steps"])
+    scripts = set(re.findall(r"scripts/\w+\.py", every))
+    assert scripts == {"scripts/build_site.py", "scripts/persist_site.py", "scripts/updates_due.py"}
+    assert all((ROOT / script).is_file() for script in scripts)
 
 
 def test_site_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
