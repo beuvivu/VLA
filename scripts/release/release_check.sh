@@ -34,7 +34,7 @@ ruff check --select E9,F63,F7,F82 src tests
 python -m compileall -q src tests
 
 printf '%s\n' "== Unit/regression tests =="
-python -m pytest -q
+python -m pytest -q -n auto --dist loadfile
 
 printf '%s\n' "== Source policy =="
 python - <<'PYSOURCE'

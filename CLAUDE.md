@@ -1026,7 +1026,9 @@ thử bằng đột biến — đổi đúng thứ nó canh và xác nhận nó 
 quét qua tập rỗng là phép kiểm không thể đỏ: khi tập có thể rỗng, ghim chính
 LUẬT trên dữ liệu dựng sẵn.
 
-Chạy bộ kiểm: `PYTHONPATH=src python3 -m pytest tests -q`
+Chạy bộ kiểm: `PYTHONPATH=src OMP_NUM_THREADS=1 python3 -m pytest -q -n auto --dist loadfile` — đúng lệnh của `release_check.sh`
+(31-12-2026), bốn phút trên bốn lõi thay vì mười bốn. Vì thế phép kiểm không được ghi vào cây kho hay dùng tên tệp tạm cố định,
+và danh sách tham số không được phụ thuộc thứ tự của `set`: các tiến trình phải gom ra cùng một danh sách.
 
 Phép kiểm bị bỏ qua cũng là phép kiểm không thể đỏ (16-12-2026). Job `test` của `ci.yml` cài Chromium và chạy với
 `UI_BROWSER_REQUIRED=1`, `TESTS_FORBID_SKIPS=1`: ở đó mọi phép bỏ qua (trong hàm, cả tệp, tham số rỗng) là ĐỎ
