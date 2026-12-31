@@ -9,6 +9,21 @@ from vlm.updates.lease import WriterLease
 from vlm.updates.schedule import LIVE_PRODUCTS
 
 
+BROKEN = 1
+WAITING_ON_SOURCES = 3
+UNHEALTHY = frozenset({'behind_schedule', 'not_advancing', 'invalid_schedule'})
+
+
+def exit_code(result: dict, product: str = 'all') -> int:
+    entries = [entry for name, entry in result['products'].items() if product in ('all', name)]
+    learning = [(entry.get('learning') or {}).get('error') for entry in entries]
+    if (result.get('worker_error') or any(entry.get('fault') for entry in entries)
+            or any(error not in (None, 'TimeoutError') for error in learning)):
+        return BROKEN
+    waiting = any(entry.get('error') or entry.get('freshness', {}).get('status') in UNHEALTHY for entry in entries)
+    return WAITING_ON_SOURCES if waiting else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description='VLM: tự cập nhật kết quả theo lịch giờ Việt Nam')
     mode = p.add_mutually_exclusive_group()
@@ -52,12 +67,7 @@ def main(argv: list[str] | None = None) -> int:
                 result = asyncio.run(run())
                 if result is not None:
                     print(json.dumps(result, ensure_ascii=False, indent=2))
-                    unhealthy = {'behind_schedule', 'not_advancing', 'invalid_schedule'}
-                    failed = result.get('worker_error') or any(
-                        entry.get('error') or entry.get('freshness', {}).get('status') in unhealthy
-                        for product, entry in result['products'].items()
-                        if args.product == 'all' or product == args.product)
-                    return 1 if failed else 0
+                    return exit_code(result, args.product)
             finally:
                 close = getattr(repo, 'close', None)
                 if close:
@@ -66,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except Exception as exc:
         print(json.dumps({'error':type(exc).__name__}, ensure_ascii=False))
-        return 1
+        return BROKEN
     return 0
 
 

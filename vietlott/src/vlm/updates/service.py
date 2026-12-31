@@ -337,6 +337,7 @@ def _replay_journal(state, pending_keys) -> int:
     matrix = []
     prizes = []
     existing = {spec.code.value:{d.draw_id:d for d in state.repository.load(spec.code)} for spec in GAMES.values()}
+    finance = {spec.code.value:{p.draw_id:p for p in state.repository.load_prizes(spec.code)} for spec in GAMES.values()}
     for r in records.values():
         if (r.game_type,r.draw_id) in pending_keys:
             continue
@@ -366,12 +367,15 @@ def _replay_journal(state, pending_keys) -> int:
             pots = {tier:getattr(r, tier + '_value') for tier in ('jackpot1', 'jackpot2')
                     if getattr(r, tier + '_value') is not None}
             if winners or pots:
-                cached = next((p for p in state.repository.load_prizes(r.game_type.value)
-                               if p.draw_id == r.draw_id and p.draw_date == r.draw_date.date()), None)
+                cached = finance[r.game_type].get(r.draw_id)
+                if cached is not None and cached.draw_date != r.draw_date.date():
+                    cached = None
                 prize = PrizeRecord(game=r.game_type, draw_id=r.draw_id, draw_date=r.draw_date.date(),
                     winners=winners, jackpot_pots=pots or None,
                     source=(r.sub_prizes_json or {}).get('finance_source', r.source))
-                prizes.append(_prefer_prize_record(prize, cached) if cached else prize)
+                best = _prefer_prize_record(prize, cached) if cached else prize
+                if best != cached:
+                    prizes.append(best)
         else:
             products[ProductCode(r.game_type)].append({'id':r.draw_id, 'date':r.draw_date.date().isoformat(),
                                                       'result':list(r.winning_numbers)})

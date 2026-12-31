@@ -99,8 +99,8 @@ def test_runner_failure_isolated_persisted_and_retried_after_restart(tmp_path):
         await r.tick()
         status=json.loads(path.read_text())['products']
         assert status['power655']['failures']==1
-        assert status['power655']['error']=='RuntimeError'
-        assert status['bingo18']['last_draw_id']==1
+        assert status['power655']['error']=='RuntimeError' and status['power655']['fault'] is True
+        assert status['bingo18']['last_draw_id']==1 and status['bingo18']['fault'] is False
         assert status['bingo18']['freshness']['verified'] is False
         assert 'secret' not in path.read_text()
         now+=timedelta(seconds=30)
@@ -129,6 +129,7 @@ def test_a_failed_sync_report_is_recorded_with_its_own_message_but_an_exception_
         assert (status['keno']['failures'],status['keno']['last_draw_id'])==(1,306803)
         assert status['bingo18']['error']=='x'*SOURCE_ERROR_CHARS
         assert status['power655']['error']=='RuntimeError'
+        assert [status[p]['fault'] for p in ('keno','bingo18','power655')]==[False,False,True]
         assert 'secret' not in path.read_text()
     asyncio.run(run())
 
@@ -221,7 +222,7 @@ def test_pending_weekly_result_is_still_retried_within_five_minutes_after_live_w
 
 
 @pytest.mark.parametrize('clock,code,status', [('2026-10-03T19:00:00+07:00', 0, 'publication_pending'),
-                                               ('2026-10-03T20:00:00+07:00', 1, 'behind_schedule')])
+                                               ('2026-10-03T20:00:00+07:00', 3, 'behind_schedule')])
 def test_cli_once_waits_for_publication_before_failing(tmp_path,monkeypatch,capsys,clock,code,status):
     from vietlott_engine.core.config import Settings
     from vlm.updates.cli import main
@@ -546,6 +547,10 @@ def test_fast_game_no_id_advance_for_twenty_minutes_is_reported(tmp_path):
 
 
 @pytest.mark.parametrize('source, hours, expected', [('mirror', 12, 'date_only'), ('mirror', 14, 'not_advancing'),
+                                                     ('mirror_ordered', 12, 'date_only'),
+                                                     ('mirror_ordered', 14, 'not_advancing'),
+                                                     ('nhanaz_live', 12, 'date_only'),
+                                                     ('nhanaz_live', 14, 'not_advancing'),
                                                      ('vietlott', 1, 'not_advancing')])
 def test_fast_game_stall_is_judged_by_the_cadence_of_the_source_that_last_advanced(tmp_path, source, hours, expected):
     from vlm.updates.runner import UpdateRunner
@@ -654,7 +659,7 @@ def test_api_failed_startup_releases_storage_and_writer_lease(tmp_path):
 
 
 @pytest.mark.parametrize('worker_error', [False, True])
-def test_cli_once_returns_failure_for_stale_results_or_failed_checkpoint(tmp_path,monkeypatch,capsys,worker_error):
+def test_cli_once_tells_late_sources_apart_from_a_broken_worker(tmp_path,monkeypatch,capsys,worker_error):
     from vietlott_engine.core.config import Settings
     from vlm.updates.cli import main
     from vlm.updates.runner import UpdateRunner
@@ -673,7 +678,7 @@ def test_cli_once_returns_failure_for_stale_results_or_failed_checkpoint(tmp_pat
             monkeypatch.setattr(runner, '_save', save)
         return runner
     monkeypatch.setattr(service, 'make_runner', make)
-    assert main(['--once', '--product', 'power655']) == 1
+    assert main(['--once', '--product', 'power655']) == (1 if worker_error else 3)
     result = json.loads(capsys.readouterr().out)
     assert result['products']['power655']['freshness']['status'] == ('caught_up' if worker_error else 'behind_schedule')
     if worker_error: assert result['worker_error'] == 'OSError'
@@ -958,3 +963,83 @@ def test_pending_is_retained_until_journal_fsync_succeeds_after_restart(tmp_path
     assert journal_syncs
     assert restored.repository.load('mega645')[0].numbers == (1,2,3,4,5,6)
     assert not list((tmp_path / 'updates').glob('pending-*.json'))
+
+
+@pytest.mark.parametrize('entry, worker_error, code', [
+    ({'freshness':{'status':'caught_up'}}, None, 0),
+    ({'freshness':{'status':'publication_pending'}}, None, 0),
+    ({'freshness':{'status':'date_only'}, 'learning':{'enabled':True,'error':'TimeoutError','pending':True}}, None, 0),
+    ({'freshness':{'status':'behind_schedule'}}, None, 3),
+    ({'freshness':{'status':'not_advancing'}}, None, 3),
+    ({'freshness':{'status':'caught_up'}, 'error':'missing verified draw ranges: [[1, 2]]', 'fault':False}, None, 3),
+    ({'freshness':{'status':'caught_up'}, 'error':'KeyError', 'fault':True}, None, 1),
+    ({'freshness':{'status':'caught_up'}, 'learning':{'enabled':True,'error':'ValueError'}}, None, 1),
+    ({'freshness':{'status':'behind_schedule'}}, 'OSError', 1),
+])
+def test_the_exit_code_separates_waiting_on_sources_from_broken_code(entry, worker_error, code):
+    from vlm.updates.cli import exit_code
+    result = {'products':{'keno':entry, 'mega645':{'freshness':{'status':'caught_up'}}}, 'worker_error':worker_error}
+    assert exit_code(result) == code
+    assert exit_code(result, 'keno') == code
+    assert exit_code(result, 'mega645') == (1 if worker_error else 0)
+
+
+@pytest.mark.parametrize('error, fault', [('SourceError', False), ('TimeoutError', False), ('SourceResultError', False),
+                                          ('KeyError', True), ('StorageError', True), ('DataValidationError', True)])
+def test_only_source_trouble_is_not_counted_as_a_fault_of_the_code(tmp_path, error, fault):
+    from vietlott_engine.core import exceptions
+    from vlm.updates import runner
+    kinds = {'KeyError':KeyError, 'TimeoutError':TimeoutError, 'SourceResultError':runner.SourceResultError}
+    kind = kinds.get(error) or getattr(exceptions, error)
+    async def run():
+        async def update(product): raise kind('x')
+        r = runner.UpdateRunner(tmp_path / 'status.json', update, products=('keno',),
+                                clock=lambda:datetime.fromisoformat('2026-10-03T20:00:00+07:00'))
+        return (await r.tick())['products']['keno']
+    entry = asyncio.run(run())
+    assert entry['fault'] is fault and entry['failures'] == 1
+
+
+@pytest.mark.parametrize('inserted, error, learned', [(2, 'missing verified draw ranges: [[5, 5]]', True),
+                                                      (0, 'missing verified draw ranges: [[5, 5]]', False),
+                                                      (0, None, True)])
+def test_new_draws_are_learned_even_when_the_same_sync_still_reports_a_gap(tmp_path, inserted, error, learned):
+    from vlm.updates.runner import UpdateRunner
+    calls = []
+    async def run():
+        async def update(product):
+            return {'last_draw_id':4,'last_draw_date':'2026-10-03','draws_on_last_date':4,'inserted':inserted,
+                    'source':'mirror','error':error}
+        async def learn(product):
+            calls.append(product)
+            return {'enabled':True,'error':None}
+        r = UpdateRunner(tmp_path / 'status.json', update, products=('keno',), learn=learn,
+                         clock=lambda:datetime.fromisoformat('2026-10-03T20:00:00+07:00'))
+        await r.tick()
+    asyncio.run(run())
+    assert calls == (['keno'] if learned else [])
+
+
+def test_replaying_the_journal_reads_the_prize_table_once_and_writes_only_what_is_missing(tmp_path, monkeypatch):
+    from vietlott_engine.api.deps import AppState
+    from vietlott_engine.core.config import Settings
+    from vietlott_engine.crawler.storage import InMemoryRepository
+    import vlm.updates.service as service
+    rows = [{'id':i, 'date':f'2026-09-{i:02d}', 'result':[1, 2, 3, 4, 5, 5 + i], 'source':'vietlott',
+             'jackpot1_value':12_000_000_000 + i, 'winners':{'jackpot1':0, 'first':i}} for i in range(1, 9)]
+    records = [service.DrawRecord.from_legacy('mega645', row) for row in rows]
+    path = tmp_path / 'updates' / 'results.jsonl'
+    path.parent.mkdir(parents=True)
+    path.write_text(''.join(r.model_dump_json() + '\n' for r in records), encoding='utf-8')
+    state = AppState(Settings(storage_backend='memory', data_dir=tmp_path, seed_file_dir=None), InMemoryRepository())
+    reads, writes = [], []
+    load, upsert = state.repository.load_prizes, state.repository.upsert_prizes
+    monkeypatch.setattr(state.repository, 'load_prizes', lambda code: reads.append(code) or load(code))
+    monkeypatch.setattr(state.repository, 'upsert_prizes', lambda batch: writes.append(len(batch)) or upsert(batch))
+    assert service.replay_results(state) == 8
+    first = {p.draw_id:(dict(p.winners), dict(p.jackpot_pots or {})) for p in load('mega645')}
+    assert set(first) == set(range(1, 9)) and first[3][0]['first'] == 3
+    assert len(reads) <= 9 and writes == [8]
+    assert service.replay_results(state) == 8
+    assert writes == [8]
+    assert {p.draw_id:(dict(p.winners), dict(p.jackpot_pots or {})) for p in load('mega645')} == first

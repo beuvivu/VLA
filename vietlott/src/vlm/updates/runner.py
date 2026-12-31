@@ -9,15 +9,20 @@ from collections.abc import Awaitable, Callable
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from vietlott_engine.core.exceptions import SourceError
 from vietlott_engine.forecast.schedule import VN
 from vlm.updates.schedule import LIVE_PRODUCTS, freshness, poll_interval, slot_key, vietnam_time
 
 MIRROR_GRACE = timedelta(hours=13)
+BATCH_SOURCES = frozenset({'mirror', 'mirror_ordered', 'nhanaz_live'})
 SOURCE_ERROR_CHARS = 2000
 
 
 class SourceResultError(RuntimeError):
     pass
+
+
+WAITING_ON_SOURCES = (SourceResultError, SourceError, TimeoutError)
 
 
 class UpdateRunner:
@@ -60,13 +65,13 @@ class UpdateRunner:
         if product not in ('keno', 'bingo18') or not progress:
             return result
         advanced_at = vietnam_time(datetime.fromisoformat(progress))
-        from_mirror = entry.get('last_advance_source') == 'mirror'
-        waiting = from_mirror and now - advanced_at < MIRROR_GRACE
+        in_batches = entry.get('last_advance_source') in BATCH_SOURCES
+        waiting = in_batches and now - advanced_at < MIRROR_GRACE
         if result['status'] == 'behind_schedule' and waiting:
             result.update(status='date_only', note='Waiting for the next twice-daily verified mirror update.')
         if result['status'] == 'date_only' and 360 <= minute < 1314:
-            grace = MIRROR_GRACE if from_mirror else timedelta(minutes=20)
-            baseline = advanced_at if from_mirror else max(advanced_at, now.replace(hour=6, minute=0, second=0, microsecond=0))
+            grace = MIRROR_GRACE if in_batches else timedelta(minutes=20)
+            baseline = advanced_at if in_batches else max(advanced_at, now.replace(hour=6, minute=0, second=0, microsecond=0))
             if now - baseline >= grace:
                 result.update(status='not_advancing', verified=False,
                               note=f'No observed draw-ID advance for {grace} during selling hours; check source delay.')
@@ -125,8 +130,10 @@ class UpdateRunner:
             entry = self._state['products'].setdefault(product, {})
             entry.setdefault('first_polled_at', now.isoformat())
             entry.update(last_attempt=now.isoformat(), slot=slot_key(product, now))
+            grew = False
             try:
                 result = await asyncio.wait_for(self.update(product), self.timeout_s)
+                grew = bool(result.get('inserted'))
                 entry.update({key:result[key] for key in ('source_attempts','continuity') if key in result})
                 if result.get('error'):
                     entry.update({key:result[key] for key in ('last_draw_id','last_draw_date',
@@ -141,7 +148,7 @@ class UpdateRunner:
                     entry['last_advance_source'] = result.get('latest_source') or result.get('source')
                 entry.update({key: result.get(key) for key in
                               ('last_draw_id', 'last_draw_date', 'draws_on_last_date', 'inserted', 'source', 'prize_error', 'learning')})
-                entry.update(last_success=vietnam_time(self.clock()).isoformat(), failures=0, error=None)
+                entry.update(last_success=vietnam_time(self.clock()).isoformat(), failures=0, error=None, fault=False)
                 entry['freshness'] = self._freshness(product, entry, vietnam_time(self.clock()))
                 if result.get('inserted', 0) > 0:
                     entry['last_new_result'] = entry['last_success']
@@ -152,13 +159,13 @@ class UpdateRunner:
                 raise
             except Exception as exc:
                 failures = int(entry.get('failures', 0)) + 1
-                entry.update(failures=failures,
+                entry.update(failures=failures, fault=not isinstance(exc, WAITING_ON_SOURCES),
                              error=str(exc) if isinstance(exc, SourceResultError) else type(exc).__name__)
                 delay = min(300, 30 * 2 ** min(failures - 1, 4))
             entry['next_attempt'] = (vietnam_time(self.clock()) + timedelta(seconds=delay)).isoformat()
             self._state['updated_at'] = vietnam_time(self.clock()).isoformat()
             self._save()
-            if self.learn is not None and entry.get('error') is None:
+            if self.learn is not None and (grew or entry.get('error') is None):
                 entry['learning'] = {'enabled':True, 'status':'running', 'error':None}
                 self._save()
                 try:
