@@ -116,7 +116,7 @@ flowchart LR
 | `overdue-alarm.yml` | Báo động sổ quá hạn và workflow hỏng kéo dài | cron `23 0 * * *`, `23 12 * * *`; workflow_dispatch | — | — | — |
 | `pages.yml` | Triển khai GitHub Pages | push (2 bộ lọc đường dẫn); workflow_dispatch | — | — | có |
 | `regional-results.yml` | Đồng bộ XSMT và XSMN | 24 dòng cron: phút 51 của mọi giờ; push (11 bộ lọc đường dẫn); workflow_dispatch | — | có | có |
-| `update-data.yml` | Hoàn tất XSMB, thống kê và AI/ML | 8 dòng cron: phút 41 của giờ 2, 5, 8, 11, 14, 17, 20, 23 (UTC); push (7 bộ lọc đường dẫn); workflow_dispatch | — | có | có |
+| `update-data.yml` | Hoàn tất XSMB, thống kê và AI/ML | 8 dòng cron: phút 41 của giờ 2, 5, 8, 11, 14, 17, 20, 23 (UTC); push (6 bộ lọc đường dẫn); workflow_dispatch | — | có | có |
 | `vietlott-results.yml` | Trang Vietlott (dựng từ engine) | cron `25 14 * * *`; push (12 bộ lọc đường dẫn); workflow_dispatch | — | có | có |
 | `vlm-ci.yml` | VLM · Kiểm thử engine Vietlott | push (6 bộ lọc đường dẫn); pull_request; workflow_dispatch | — | — | — |
 | `vlm-results.yml` | VLM · Tự cập nhật kết quả từng sản phẩm Vietlott | 48 dòng cron: phút 13 và 43 của mọi giờ; push (10 bộ lọc đường dẫn); workflow_dispatch | `vietlott-results.yml` (API) | có | — |

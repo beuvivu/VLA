@@ -897,6 +897,9 @@ Chi tiết và số đo: `documentation/qa/2026-11-16-nang-cap-lottery-intellige
 - Lịch `regional-results.yml` (15-12-2026): 24 dòng cron mỗi giờ một mốc; job `due` bỏ lượt hẹn giờ khi cả hai miền đã
   có ngày đích `core.regional_domain.required_date` (trước 18:00 giờ VN là hôm qua). Một dòng 20:25 cũ chạy trưa hôm
   sau, kết quả miền về muộn 17,5–24 giờ (`documentation/qa/2026-12-15-lich-dong-bo-mien.md`).
+- Bảng miền chỉ được nhận khi đầu bảng in ĐÚNG ngày được hỏi, đọc như một ngày trọn vẹn (`regional_lottery.shows_day`), và khi nó không
+  trùng khít một kỳ trước đó của sổ (31-12-2026). Đừng quay lại phép tìm chuỗi con: `1/1` nằm trong `31/12`, nên trang còn hiện bảng
+  31-12 sẽ thành kỳ 01-01, và ngày đã đủ ô không bao giờ được hỏi lại (`documentation/qa/2026-12-31-ngay-dau-nam.md`).
 - Workflow miền chỉ ghi trang của mình (18-12-2026). Nó dựng hai trang miền rồi chốt gói bằng
   `site_assets.py --refresh docs --check`, như trang Vietlott. KHÔNG chạy `refresh_navigation.py`: lệnh ấy bọc lại mọi
   trang, và khối bằng chứng của từng trang đọc `xsmb.csv`. Lượt miền 18:39 rơi giữa commit chuẩn và commit phân tích của

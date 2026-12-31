@@ -1,0 +1,50 @@
+# Ngày đầu năm: bảng 31-12 sẽ được đọc thành kỳ 01-01 — 31-12-2026
+
+## Lỗi
+
+`ingest.regional_lottery` nhận bảng kết quả miền Trung/Nam khi ngày được hỏi nằm Ở ĐÂU ĐÓ trong đầu bảng. Chuỗi `1/1` nằm trong
+`31/12`, nên khi hỏi ngày 01-01-2027 mà trang còn hiện bảng 31-12, bộ đọc coi đó là kỳ 01-01 và ghi vào sổ. Sổ miền không sửa ngày
+đã có đủ ô, nên bộ số sai nằm lại vĩnh viễn, còn kỳ 01-01 thật không bao giờ được lấy.
+
+Đo mọi ngày của năm 2027 với các bảng cũ 1–9 ngày, luật cũ nhầm đúng một cặp: 01-01 với `31/12`. Cả năm có 1 304 cặp ngày nhầm
+được, nhưng các cặp còn lại đòi trang hiện một bảng cũ hơn nhiều. Sổ hiện tại sạch: 450 ngày mỗi miền, không kỳ nào lặp lại, không
+ngày nào hở.
+
+## Sửa
+
+- `shows_day` đọc ngày như một ngày trọn vẹn: không có chữ số nào dính liền hai đầu, năm in ra (nếu có) phải đúng. Thử 98 550 cách
+  viết (sáu dạng ngày, mười lăm khung chữ, ba năm): mọi cách viết đúng ngày mà luật cũ nhận thì luật mới vẫn nhận.
+- `sync_region` không ghi một bảng trùng khít kỳ TRƯỚC của sổ, dù đầu bảng in ngày nào. Nó in «trang ngày … còn hiện kỳ …, chưa
+  ghi» và để lượt sau hỏi lại. Đây là chốt đã có ở XSMB (`Lottery.fetch`) và nay có ở miền. Chỉ so với kỳ trước ngày được hỏi:
+  một dòng sai ở ngày sau không chặn được ngày quay thật.
+
+Phép kiểm: `tests/ingest/test_regional_lottery.py`, `tests/ingest/test_regional_sync_freshness.py`. Mười hai đột biến đều đỏ.
+
+## Diễn tập hai tối giao thừa
+
+Chạy đúng các lệnh của job `update` và `reconcile` trong một bản clone bỏ đi. Đồng hồ máy đặt 18:40 giờ VN, mỗi tối thêm một kỳ giả
+do `fair_endings` sinh ra.
+
+| Bước | Tối 31-12-2026 | Tối 01-01-2027 |
+|---|---|---|
+| `pipeline.py --strict` | mã 0, 488 s | mã 0, 487 s |
+| `monitor_health`, `production_audit --strict`, `reconcile_live_canonical`, `skill_monitor` | mã 0 cả bốn | mã 0 cả bốn |
+| Tệp còn bẩn sau khi commit | 0 | 0 |
+
+Sau tối thứ hai:
+
+- 584 phép kiểm của `verify-published-pages` xanh trên các trang vừa dựng.
+- 48 trang mở trong Chromium với đồng hồ trình duyệt đặt 19:30 ngày 01-01-2027: không lỗi JavaScript, không «NaN», «undefined» hay
+  ngày sai khuôn.
+
+## Những chỗ khác đã soát cho ngày đổi năm
+
+| Chỗ | Kết quả |
+|---|---|
+| Bộ đọc ngày in của XSMB | đòi năm in trên trang, nên không nhầm được |
+| Bộ đọc của Vietlott | lấy ngày kèm năm từ liên kết của kỳ |
+| Tệp tháng của Keno, Bingo18 | sang `2027-01` được; thiếu tệp tháng mới thì coi là chưa có kỳ, không hỏng |
+| Đặc trưng «từ đầu năm», «từ đầu tháng» của Cầu Kèo | năm chưa có kỳ nào vẫn tính được |
+| Gom theo tuần | trang dùng ngày thứ Hai đầu tuần, Python dùng năm ISO kèm tuần ISO, nên 31-12-2026 và 01-01-2027 ở cùng một tuần |
+| Ngày trong trình duyệt và Worker | tính bằng UTC, không cộng tay ngày/tháng |
+| Lịch nghỉ Tết 2027 | đã khai cho XSMB và Vietlott |

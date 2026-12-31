@@ -1,6 +1,8 @@
-from datetime import date
+from datetime import date, timedelta
 
-from ingest.regional_lottery import parse_xskt_html
+import pytest
+
+from ingest.regional_lottery import parse_xskt_html, shows_day
 
 
 SAMPLE = """
@@ -30,3 +32,47 @@ def test_parse_xskt_regional_table_preserves_leading_zeroes():
 def test_parser_rejects_incomplete_table():
     broken = SAMPLE.replace("<td>921241</td>", "<td></td>")
     assert parse_xskt_html(broken, region="mt", selected_date=date(2026, 10, 5)) == []
+
+
+NEW_YEAR = date(2027, 1, 1)
+
+
+def _page(lead: str) -> str:
+    return SAMPLE.replace("<th>05/10</th>", f"<th>{lead}</th>")
+
+
+@pytest.mark.parametrize("lead", ["01/01", "1/1", "T6 01/01", "Thứ sáu 1/1/2027", "01/01/27", "01-01-2027", "1-1-2027"])
+def test_every_way_the_page_writes_the_day_is_read(lead):
+    rows = parse_xskt_html(_page(lead), region="mt", selected_date=NEW_YEAR)
+    assert len(rows) == 36
+    assert {row.date for row in rows} == {"2027-01-01"}
+
+
+@pytest.mark.parametrize("lead", ["31/12", "T5 31/12", "31/12/2026", "31-12-2026", "01/01/2026", "1-1-26", "21/1", "1/10", "11/1"])
+def test_another_days_table_is_never_read_as_new_years_day(lead):
+    assert parse_xskt_html(_page(lead), region="mt", selected_date=NEW_YEAR) == []
+
+
+def test_no_day_of_the_year_is_mistaken_for_another():
+    days = [date(2028, 1, 1) + timedelta(days=n) for n in range(366)]
+    for shown in days:
+        for text in (shown.strftime("%d/%m"), f"{shown.day}/{shown.month}"):
+            assert [day for day in days if shows_day(text, day)] == [shown]
+
+
+def test_a_longer_number_is_not_a_day():
+    assert not shows_day("131/12", date(2026, 12, 31))
+    assert not shows_day("31/123", date(2026, 12, 31))
+
+
+def test_yesterdays_board_below_an_unfinished_one_is_not_todays_result():
+    unfinished = _page("01/01").replace("<td>921241</td>", "<td></td>")
+    page = unfinished + _page("31/12")
+    assert parse_xskt_html(page, region="mt", selected_date=NEW_YEAR) == []
+    assert len(parse_xskt_html(page, region="mt", selected_date=date(2026, 12, 31))) == 36
+
+
+def test_the_day_may_be_written_after_the_first_cell():
+    page = _page("Giải").replace("<th>Phú Yên</th>", "<th>Phú Yên 01/01</th>")
+    assert len(parse_xskt_html(page, region="mt", selected_date=NEW_YEAR)) == 36
+    assert parse_xskt_html(page, region="mt", selected_date=date(2026, 12, 31)) == []
