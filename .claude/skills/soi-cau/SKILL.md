@@ -54,8 +54,8 @@ từng ô — `tests/fixtures/bridge_reference_2026-09-28.json`.
 
 ## Đọc trang tham chiếu (proxy chặn)
 
-1. Dispatch `.github/workflows/inspect-reference-bridge.yml` (input `urls` cách nhau
-   dấu phẩy, `max_rows`), ref `main`.
+1. Dispatch `.github/workflows/inspect-reference.yml` với `tool=bridge` (input `urls` cách nhau
+   dấu phẩy, `limit` là số hàng tối đa mỗi bảng), ref `main`.
 2. Lấy job id (`actions_list list_workflow_jobs`), đọc log (`get_job_logs`); log lớn thì
    lưu tệp, parse JSON `logs_content`, bỏ tiền tố thời gian.
 3. Log in điều khiển biểu mẫu, chữ trên trang (cắt 5 000 ký tự), liên kết, từng ô bảng
@@ -105,5 +105,5 @@ phương pháp bài nêu). Kiểm 4 225 kỳ: cả năm quy tắc ngang chọn b
 tuần" là do khung dài (1 − 0,8⁷ ≈ 79%). Mốc LOTO có điều kiện: 1 − C(100 − m, k)/C(100, k), m = số
 con khác nhau đã về. Bằng chứng tiến cứu cộng dồn trong `digit_sum_hypothesis` (sổ
 `data/research/hypotheses/digit_sum_rules.csv`, từ kỳ 06-10-2026, kết luận sau 180 kỳ) — đọc trạng thái ở
-đó trước khi nói một quy tắc "đang chạy". Đọc bài: dispatch `inspect-reference-articles.yml` (`start_url`), log dài thì
+đó trước khi nói một quy tắc "đang chạy". Đọc bài: dispatch `inspect-reference.yml` với `tool=articles` (`start_url`), log dài thì
 lưu tệp rồi tách theo dòng `BÀI`.

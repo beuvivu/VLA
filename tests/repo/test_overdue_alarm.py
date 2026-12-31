@@ -157,7 +157,7 @@ def test_only_three_reds_over_half_a_day_raise_the_alarm(runs: list[dict], red: 
 def test_every_scheduled_workflow_is_watched_except_the_alarm_itself() -> None:
     folder = ROOT / ".github" / "workflows"
     with_cron = {path.name for path in folder.glob("*.yml") if re.search(r"^\s+- cron:", path.read_text(encoding="utf-8"), re.M)}
-    assert alarm.OWN_WORKFLOW in with_cron and len(with_cron) > 10
+    assert {alarm.OWN_WORKFLOW, "live-results.yml", "update-data.yml", "vlm-results.yml", "regional-results.yml"} <= with_cron
     assert set(alarm.scheduled_workflows(folder)) == with_cron - {alarm.OWN_WORKFLOW}
 
 

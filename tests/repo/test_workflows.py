@@ -39,14 +39,16 @@ def test_live_workflow_uses_utc_schedule_and_subminute_poll_loop() -> None:
     assert "cancel-in-progress: false" in text
 
 
-def test_daily_workflow_has_primary_and_recovery_finalization_times() -> None:
+def test_the_finalization_safety_net_leaves_no_gap_longer_than_three_hours() -> None:
+    crons = re.findall(r'cron: "([^"]+)"', _text("update-data.yml"))
+    assert not [c for c in crons if int(c.split()[0]) in (0, 30) or c.split()[2:] != ["*", "*", "*"]], crons
+    minutes = sorted(_vietnam_minutes(c) for c in crons)
+    gaps = [(after - before) % (24 * 60) for before, after in zip(minutes, [*minutes[1:], minutes[0]], strict=True)]
+    assert len(minutes) == 8 and max(gaps) <= 3 * 60, gaps
+
+
+def test_the_finalization_run_is_strict_about_the_draw_it_publishes() -> None:
     text = _text("update-data.yml")
-    crons = re.findall(r'cron: "([^"]+)"', text)
-    assert len(crons) >= 9
-    minutes = [_vietnam_minutes(c) for c in crons]
-    assert min(minutes) >= 18 * 60 + 30, "mốc đầu phải sau giờ quay 18:30"
-    assert max(minutes) >= 20 * 60, "cần mốc phục hồi muộn"
-    assert not [c for c in crons if int(c.split()[0]) in (0, 30)]
     assert "--cutoff 18:35" in text
     assert '"--consensus-min-recent", "1"' in text
     assert "Ghi nhận kết quả chuẩn ngay lập tức" in text
@@ -55,36 +57,6 @@ def test_daily_workflow_has_primary_and_recovery_finalization_times() -> None:
     assert '--expected-date "$TARGET_DATE"' in text
     assert "push:" in text
     assert '"reason": "live_verified"' in _text("live-results.yml")
-
-
-def test_watchdog_and_post_finalization_use_utc7_cutoff_and_recovery() -> None:
-    watchdog = _text("watchdog.yml")
-    for cron in ("55 10", "5 11", "15 11", "25 11", "45 11", "5 12", "25 12", "45 12", "5 13"):
-        assert f'cron: "{cron} * * *"' in watchdog
-    assert '"18:35"' in watchdog
-    assert '"reason": "watchdog_recovery"' in watchdog
-    assert "--cutoff 18:35" in _text("post-finalization.yml")
-
-
-def test_dashboard_refresh_checks_vietnamese_contract() -> None:
-    text = _text("dashboard-refresh.yml")
-    for marker in ("lịch 7 cột", "Sau co về nền", "Kiểm toán và liên kết chi tiết"):
-        assert marker in text
-    assert "Lift vs baseline" not in text
-
-
-def test_daily_workflow_scopes_privileged_permissions_to_the_jobs_that_need_them() -> None:
-    text = _text("update-data.yml")
-    top, jobs = text.split("jobs:\n", 1)
-    update, rest = jobs.split("  trigger-post-finalization:\n", 1)
-    trigger, deploy = rest.split("  deploy-pages:\n", 1)
-
-    assert "permissions:\n  contents: read" in top
-    assert "    permissions:\n      contents: write" in update
-    assert "    permissions:\n      actions: write\n      contents: read" in trigger
-    assert (
-        "    permissions:\n      contents: read\n      id-token: write\n      pages: write"
-    ) in deploy
 
 
 def test_pages_use_official_actions_deployment_flow() -> None:
@@ -97,18 +69,10 @@ def test_pages_use_official_actions_deployment_flow() -> None:
 
 
 def test_production_refreshes_do_not_restore_package_caches() -> None:
-    for name in ("ci.yml", "live-results.yml", "update-data.yml", "dashboard-refresh.yml"):
+    for name in ("ci.yml", "live-results.yml", "update-data.yml"):
         text = _text(name)
         assert "cache:" not in text
         assert "--no-cache-dir" in text
-
-
-def test_cache_purge_is_explicit_and_not_scheduled() -> None:
-    text = _text("cache-purge.yml")
-    assert "workflow_dispatch:" in text
-    assert "schedule:" not in text
-    assert "actions: write" in text
-    assert "scripts/ops/purge_github_caches.py --confirm" in text
 
 
 def _regional_build_step() -> dict:
@@ -272,14 +236,6 @@ def test_regional_workflow_commits_html_and_its_refreshed_asset_bundle(
     assert check_site(published / "docs") == []
 
 
-def test_daily_update_prefers_dispatch_over_schedule() -> None:
-    text = _text("daily_update.yml")
-    assert "repository_dispatch:" in text
-    assert "types: [daily-collect]" in text
-    crons = re.findall(r'cron: "([^"]+)"', text)
-    assert len(crons) <= 8, "quá nhiều mốc chỉ tăng số lần chạy thừa"
-
-
 MEASURED_DELAYS = [
     ("09-10", 263, 307, 257), ("09-11", 261, 307, 250), ("09-12", 256, 274, 211),
     ("09-13", 268, 337, 277), ("09-14", 277, 398, 384), ("09-15", 276, 325, 302),
@@ -291,7 +247,6 @@ MEASURED_DELAYS = [
     ("10-01", 332, 432, 410), ("10-02", 317, 387, 372), ("10-03", 299, 320, 305),
     ("10-04", 333, 371, 333), ("10-05", 319, 514, None),
 ]
-UTC_MIDNIGHT_VN = 17 * 60
 
 
 def _utc_minutes(name: str) -> list[int]:
@@ -306,17 +261,11 @@ def _slots_landing_in(slots: list[int], low: int, high: int, delay: int) -> int:
     return sum(low <= slot + delay <= high for slot in slots)
 
 
-@pytest.mark.parametrize(
-    "name, window, cap",
-    [
-        ("daily_update.yml", 11 * 60 + 15, "daily"),
-        ("live-results.yml", 11 * 60 + 8, "live"),
-    ],
-)
-def test_some_slot_lands_in_the_waiting_window_on_every_measured_day(name, window, cap) -> None:
-    slots = _utc_minutes(name)
-    wait = _wait_cap_minutes(cap)
-    low, high = window - wait, 11 * 60 + 35
+def test_some_slot_lands_in_the_waiting_window_on_every_measured_day() -> None:
+    slots = _utc_minutes("live-results.yml")
+    window = 11 * 60 + 8
+    wait = re.search(r"max_wait_seconds=\$\(\(\s*(\d+)\s*\*\s*60\s*\)\)", _text("live-results.yml"))
+    low, high = window - int(wait.group(1)), 11 * 60 + 35
     missed = []
     for day, early, mid, _ in MEASURED_DELAYS:
         for delay in range(min(early, mid), max(early, mid) + 1):
@@ -325,68 +274,6 @@ def test_some_slot_lands_in_the_waiting_window_on_every_measured_day(name, windo
                 break
     assert not missed, f"ngày có ít hơn {REDUNDANT_SLOTS} mốc rơi vào khung chờ: {missed}"
     assert _slots_landing_in(slots, low, window, 0), "GitHub đúng giờ thì không mốc nào chờ được"
-
-
-def _wait_cap_minutes(which: str) -> int:
-    if which == "daily":
-        return int(re.search(r'MAX_WAIT_MINUTES:\s*"(\d+)"', _text("daily_update.yml")).group(1))
-    found = re.search(r"max_wait_seconds=\$\(\(\s*(\d+)\s*\*\s*60\s*\)\)", _text("live-results.yml"))
-    return int(found.group(1))
-
-
-def test_the_last_backstop_fires_before_midnight_even_at_the_worst_measured_delay() -> None:
-    last = _utc_minutes("daily_update.yml")[-1]
-    worst = max(late for *_, late in MEASURED_DELAYS if late is not None)
-    assert last + worst < UTC_MIDNIGHT_VN
-
-
-def test_early_arrivals_exit_instead_of_idling_the_runner() -> None:
-    text = _text("daily_update.yml")
-    found = re.search(r'MAX_WAIT_MINUTES:\s*"(\d+)"', text)
-    assert found is not None, "thiếu trần chờ MAX_WAIT_MINUTES cho job đến quá sớm"
-
-    cap = int(found.group(1))
-    timeout = int(re.search(r"timeout-minutes:\s*(\d+)", text).group(1))
-    poll_window = 75
-
-    assert timeout >= cap + poll_window, (
-        f"timeout {timeout} phút không đủ cho trần chờ {cap} cộng khung thăm dò "
-        f"{poll_window}; job sẽ bị giết giữa chừng"
-    )
-
-
-def test_gate_skips_when_todays_draw_is_already_stored() -> None:
-    text = _text("daily_update.yml")
-    assert "data/xsmb.csv" in text
-    assert "run=false" in text
-    assert "steps.gate.outputs.run == 'true'" in text
-
-
-def test_last_backstop_guard_matches_the_actual_last_cron() -> None:
-    text = _text("daily_update.yml")
-    crons = re.findall(r'cron: "([^"]+)"', text)
-    guard = re.search(r'LAST_CRON:\s*"([^"]+)"', text)
-    assert guard, "thiếu hằng số LAST_CRON"
-    assert guard.group(1) == crons[-1], (
-        f"LAST_CRON={guard.group(1)!r} không khớp mốc cuối {crons[-1]!r}"
-    )
-
-
-def test_missing_data_at_the_last_backstop_fails_the_job() -> None:
-    text = _text("daily_update.yml")
-    assert "::error::" in text
-    assert re.search(r'FIRED_CRON.*=.*LAST_CRON|"\$FIRED_CRON"\s*=\s*"\$LAST_CRON"', text)
-    assert "exit 1" in text
-
-
-def test_daily_update_sets_the_timezone_at_job_level() -> None:
-    text = _text("daily_update.yml")
-    assert "TZ: Asia/Ho_Chi_Minh" in text
-
-
-def test_daily_update_bounds_the_runner() -> None:
-    text = _text("daily_update.yml")
-    assert re.search(r"timeout-minutes:\s*\d+", text)
 
 
 def test_every_dock_page_builder_runs_in_the_release_chain() -> None:
@@ -594,9 +481,10 @@ def test_the_closure_follows_a_dotted_module_into_its_package(tmp_path: Path) ->
 def test_the_audit_actually_finds_the_jobs_that_run_python() -> None:
     seen = {(workflow, job) for workflow, job, _, _ in _jobs_running_python()}
     for expected in (
-        ("post-finalization.yml", "reconcile"),
-        ("daily_update.yml", "collect"),
-        ("watchdog.yml", "audit-and-recover"),
+        ("update-data.yml", "canonical"),
+        ("update-data.yml", "reconcile"),
+        ("regional-results.yml", "sync"),
+        ("live-results.yml", "live"),
     ):
         assert expected in seen, (expected, sorted(seen))
 

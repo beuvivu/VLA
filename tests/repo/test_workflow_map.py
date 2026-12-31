@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
+
+import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("workflow_map", ROOT / "scripts/ops/workflow_map.py")
@@ -19,8 +23,23 @@ def test_the_published_map_matches_the_workflows():
 
 def test_every_link_between_workflows_points_at_something_real():
     workflows = MAP.load()
-    assert len(workflows) == len(list((ROOT / ".github/workflows").glob("*.yml"))) > 20
+    assert set(workflows) == {path.name for path in (ROOT / ".github/workflows").iterdir()}
+    assert {(w.file, target) for w in workflows.values() for target in w.dispatches} == {
+        ("live-results.yml", "update-data.yml"), ("vlm-results.yml", "vietlott-results.yml")}
     assert MAP.broken_links(workflows) == []
+
+
+@pytest.mark.parametrize(("crons", "want"), [
+    (["17 3 * * 1"], "cron `17 3 * * 1`"),
+    (["23 0 * * *", "23 12 * * *"], "cron `23 0 * * *`, `23 12 * * *`"),
+    ([f"{m} {h} * * *" for h in range(24) for m in (13, 43)], "48 dòng cron: phút 13 và 43 của mọi giờ"),
+    ([f"41 {h} * * *" for h in (2, 5, 8, 11)], "4 dòng cron: phút 41 của giờ 2, 5, 8, 11 (UTC)"),
+    (["1 2 * * *", "2 3 * * *", "3 4 * * *", "4 5 * * *"], "cron `1 2 * * *`, `2 3 * * *`, `3 4 * * *`, `4 5 * * *`"),
+    (["1 2 * * *", "1 3 * * *", "1 4 * * *", "1 5 * * 1"], "cron `1 2 * * *`, `1 3 * * *`, `1 4 * * *`, `1 5 * * 1`"),
+    (["*/5 2 * * *", "1 3 * * *", "1 4 * * *", "1 5 * * *"], "cron `*/5 2 * * *`, `1 3 * * *`, `1 4 * * *`, `1 5 * * *`"),
+])
+def test_timers_are_summed_up_only_when_the_summary_says_the_same(crons: list[str], want: str):
+    assert MAP.timers(crons) == want
 
 
 def _write(folder: Path, file: str, body: str) -> None:
@@ -50,9 +69,21 @@ def test_the_link_rules_catch_each_kind_of_break(tmp_path):
     assert "vòng kích hoạt" in problems and "ping.yml" in problems and "pong.yml" in problems
 
 
-def test_every_external_timer_event_is_documented_for_the_owner():
-    docs = "".join((ROOT / "documentation/operations" / name).read_text(encoding="utf-8")
-                   for name in ("scheduling.md", "on-time-trigger.md"))
-    types = {kind for w in MAP.load().values() for kind in w.dispatch_types}
-    assert types, "không đọc được repository_dispatch nào — luật đang quét trên rỗng"
-    assert sorted(kind for kind in types if re.search(rf"(?<![\w-]){re.escape(kind)}(?![\w-])", docs) is None) == []
+def _calls_the_owner_is_told_to_make(text: str) -> dict[str, dict]:
+    rows = re.findall(r"^\|[^|\n]*\|[^|\n]*\| `([\w.-]+\.yml)` \| `(\{.*\})` \|$", text, flags=re.MULTILINE)
+    assert len(rows) == len(dict(rows))
+    return {file: json.loads(body) for file, body in rows}
+
+
+def test_every_call_the_owner_is_told_to_make_is_one_github_accepts():
+    calls = _calls_the_owner_is_told_to_make((ROOT / "documentation/operations/scheduling.md").read_text(encoding="utf-8"))
+    assert set(calls) == {"live-results.yml", "update-data.yml", "vlm-results.yml"}
+    for file, body in calls.items():
+        document = yaml.safe_load((ROOT / ".github/workflows" / file).read_text(encoding="utf-8"))
+        assert "workflow_dispatch" in document[True], file
+        declared = set(((document[True]["workflow_dispatch"] or {}).get("inputs") or {}))
+        assert body.pop("ref") == "main" and set(body) <= {"inputs"} and set(body.get("inputs", {})) <= declared, file
+
+
+def test_no_workflow_waits_for_an_event_the_documented_token_cannot_send():
+    assert [w.file for w in MAP.load().values() if "repository_dispatch" in w.events] == []

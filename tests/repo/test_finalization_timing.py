@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
@@ -16,8 +17,11 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/update-data.yml"
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
+SPEC = importlib.util.spec_from_file_location("finalization_due", ROOT / "scripts/ops/finalization_due.py")
+due = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(due)
 
-pytestmark = pytest.mark.skipif(shutil.which("bash") is None, reason="cần bash")
+pytestmark = pytest.mark.skipif(shutil.which("bash") is None or shutil.which("git") is None, reason="cần bash và git")
 
 
 def _jobs() -> dict:
@@ -100,7 +104,22 @@ class Runner:
         shim = tmp / "bin" / "python"
         shim.write_text(f'#!/usr/bin/env bash\nexec "{sys.executable}" "$@"\n', encoding="utf-8")
         shim.chmod(0o755)
+        (tmp / "scripts").symlink_to(ROOT / "scripts", target_is_directory=True)
         self.today = now.date()
+        self.stderr = ""
+
+    def git(self, *args: str, cwd: Path | None = None, stdin: str | None = None) -> str:
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                              cwd=cwd or self.tmp, input=stdin, capture_output=True, text=True, check=True).stdout.strip()
+
+    def live(self, payload: str) -> None:
+        origin = self.tmp / "origin.git"
+        self.git("init", "-q", "--bare", str(origin))
+        blob = self.git("hash-object", "-w", "--stdin", cwd=origin, stdin=payload)
+        tree = self.git("mktree", cwd=origin, stdin=f"100644 blob {blob}\tlive.json\n")
+        self.git("update-ref", "refs/heads/live", self.git("commit-tree", tree, "-m", "live", cwd=origin), cwd=origin)
+        self.git("init", "-q")
+        self.git("remote", "add", "origin", str(origin))
 
     def stored(self, day) -> None:
         (self.tmp / "data" / "xsmb.csv").write_text(
@@ -135,6 +154,7 @@ class Runner:
             cwd=self.tmp, env=env, capture_output=True, text=True, timeout=120, check=False,
         )
         assert proc.returncode == 0, proc.stderr
+        self.stderr = proc.stderr
         return dict(
             line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines() if "=" in line
         )
@@ -160,7 +180,7 @@ def test_a_live_verified_run_fetches_today_at_once(tmp_path: Path) -> None:
 def test_other_runs_keep_the_1835_cutoff(tmp_path: Path) -> None:
     runner = Runner(tmp_path)
     runner.stored(runner.today - timedelta(days=3))
-    runner.run("canonical", "canonical", event="repository_dispatch")
+    runner.run("canonical", "canonical", event="schedule")
     calls = runner.sync_calls()
     assert calls, "phải gọi sync"
     assert {c[c.index("--cutoff") + 1] for c in calls} == {"18:35"}
@@ -239,9 +259,9 @@ def test_no_evening_of_the_tet_break_waits_for_a_draw(
 
 @pytest.mark.parametrize("day", TET)
 @pytest.mark.parametrize(("event", "reason"), [
-    ("repository_dispatch", "manual"), ("workflow_dispatch", "live_verified"),
+    ("schedule", "manual"), ("push", "manual"), ("workflow_dispatch", "live_verified"),
 ])
-def test_a_forced_run_during_the_tet_break_ends_without_retrying(
+def test_a_run_during_the_tet_break_ends_without_retrying(
     tmp_path: Path, day: date, event: str, reason: str
 ) -> None:
     runner = Runner(tmp_path, _at(day.isoformat(), "19:05"))
@@ -259,6 +279,97 @@ def test_the_first_draw_after_tet_is_fetched_on_its_own_evening(tmp_path: Path) 
     assert (guard["run"], guard["target"]) == ("true", FIRST_AFTER_TET.isoformat())
     assert (out["ready"], out["target"]) == ("true", FIRST_AFTER_TET.isoformat())
     assert len(runner.sync_calls()) == 1
+
+
+RECONCILED = {"draw_date": "2026-12-22", "status": "complete_verified", "verified_complete": True,
+              "canonical_reconciled": True}
+
+
+def _decide(now: datetime, latest: str, *, event: str = "schedule", reason: str = "manual",
+            forecasts: tuple[str, ...] = (), live=lambda: pytest.fail("không cần đọc nhánh live")) -> dict[str, str]:
+    return due.decide(now=now, event=event, reason=reason, latest=latest, ready=lambda day: day in forecasts, live=live)
+
+
+@pytest.mark.parametrize(("hhmm", "latest", "forecasts", "target", "why"), [
+    ("19:05", "2026-12-21", ("2026-12-22",), "2026-12-22", "missing-draw"),
+    ("19:05", "", (), "2026-12-22", "missing-draw"),
+    ("18:35", "2026-12-21", ("2026-12-22",), "2026-12-22", "missing-draw"),
+    ("19:05", "2026-12-22", ("2026-12-22",), "2026-12-22", "missing-forecast"),
+    ("18:34", "2026-12-21", (), "2026-12-21", "missing-forecast"),
+    ("18:28", "2026-12-22", ("2026-12-22",), "2026-12-22", "missing-forecast"),
+])
+def test_a_scheduled_run_starts_for_a_missing_draw_or_forecast(
+    hhmm: str, latest: str, forecasts: tuple[str, ...], target: str, why: str
+) -> None:
+    out = _decide(_at("2026-12-22", hhmm), latest, forecasts=forecasts)
+    assert out == {"run": "true", "finalized": "false", "latest": latest, "target": target, "reason": why}
+
+
+@pytest.mark.parametrize(("live", "why"), [
+    (RECONCILED, "up-to-date"),
+    (None, "up-to-date"),
+    ({"draw_date": "2026-12-23", "status": "partial"}, "up-to-date"),
+    ({**RECONCILED, "draw_date": "2026-12-21"}, "live-not-reconciled"),
+    ({**RECONCILED, "canonical_reconciled": False}, "live-not-reconciled"),
+    ({**RECONCILED, "verified_complete": False}, "live-not-reconciled"),
+    ({**RECONCILED, "status": "complete_provisional"}, "live-not-reconciled"),
+    ({}, "live-not-reconciled"),
+])
+def test_a_scheduled_run_with_nothing_missing_still_repairs_a_live_board_left_behind(live: dict | None, why: str) -> None:
+    out = _decide(_at("2026-12-22", "20:41"), "2026-12-22", forecasts=("2026-12-23",), live=lambda: live)
+    assert (out["run"], out["reason"]) == (str(why != "up-to-date").lower(), why)
+
+
+@pytest.mark.parametrize(("event", "reason"), [
+    ("push", "manual"), ("workflow_dispatch", "manual"), ("workflow_dispatch", "live_verified"),
+])
+def test_an_event_other_than_the_timer_always_runs(event: str, reason: str) -> None:
+    out = _decide(_at("2026-12-22", "19:05"), "2026-12-21", event=event, reason=reason)
+    assert (out["run"], out["finalized"], out["reason"]) == ("true", "false", f"forced-{reason}")
+
+
+def test_a_run_with_nothing_to_do_ends_before_anything_is_installed() -> None:
+    steps = _jobs()["canonical"]["steps"]
+    gate = [step.get("id") for step in steps].index("guard")
+    assert not [step["name"] for step in steps[:gate + 1] if "pip install" in step.get("run", "") or "if" in step]
+    assert [step.get("if") for step in steps[gate + 1:]] == [
+        "steps.guard.outputs.run == 'true'", "steps.guard.outputs.run == 'true'", "steps.canonical.outputs.ready == 'true'"]
+
+
+@pytest.mark.parametrize("event", ["schedule", "push"])
+def test_a_run_between_an_early_result_and_1835_does_not_wait_for_the_cutoff(tmp_path: Path, event: str) -> None:
+    runner = Runner(tmp_path, _at("2026-12-22", "18:21"))
+    runner.stored(runner.today)
+    (tmp_path / "data/source_audit.json").write_text(
+        json.dumps({runner.today.isoformat(): {"accepted": True, "agreement": 1}}), encoding="utf-8")
+    out = runner.run("canonical", "canonical", event=event)
+    assert (out["ready"], out["target"]) == ("true", runner.today.isoformat())
+    assert runner.sync_calls() == [], "kỳ hôm nay đã có trong sổ, không việc gì phải chờ tới 18:35"
+
+
+@pytest.mark.parametrize(("payload", "runs", "why"), [
+    (json.dumps(RECONCILED), "false", "up-to-date"),
+    (json.dumps({**RECONCILED, "canonical_reconciled": False}), "true", "live-not-reconciled"),
+    (json.dumps({**RECONCILED, "draw_date": "2026-12-23"}), "false", "up-to-date"),
+    ("{hỏng", "true", "live-not-reconciled"),
+])
+def test_the_gate_reads_the_real_live_branch(tmp_path: Path, payload: str, runs: str, why: str) -> None:
+    runner = Runner(tmp_path, _at("2026-12-22", "20:41"))
+    runner.stored(runner.today)
+    runner.predicted(runner.today + timedelta(days=1))
+    runner.live(payload)
+    out = runner.run("canonical", "guard", event="schedule")
+    assert (out["run"], out["reason"]) == (runs, why)
+    assert "::warning::" not in runner.stderr
+
+
+def test_an_unreadable_live_branch_is_a_warning_not_a_reason_to_rebuild(tmp_path: Path) -> None:
+    runner = Runner(tmp_path, _at("2026-12-22", "20:41"))
+    runner.stored(runner.today)
+    runner.predicted(runner.today + timedelta(days=1))
+    out = runner.run("canonical", "guard", event="schedule")
+    assert (out["run"], out["reason"]) == ("false", "up-to-date")
+    assert "::warning::Không đọc được nhánh live" in runner.stderr
 
 
 _TOKEN = re.compile(
@@ -324,12 +435,12 @@ SCENARIOS = {
 
 @pytest.mark.parametrize("name", list(SCENARIOS))
 def test_each_job_runs_exactly_when_it_should(name: str) -> None:
-    ctx, publish, update, deploy, trigger = SCENARIOS[name]
+    ctx, publish, update, deploy, reconcile = SCENARIOS[name]
     got = tuple(
         _condition(job)(ctx)
-        for job in ("publish-results", "update", "deploy-pages", "trigger-post-finalization")
+        for job in ("publish-results", "update", "deploy-pages", "reconcile")
     )
-    assert got == (publish, update, deploy, trigger), name
+    assert got == (publish, update, deploy, reconcile), name
 
 
 def test_the_results_pages_do_not_wait_for_the_analytics_pipeline() -> None:
@@ -355,16 +466,11 @@ def test_the_full_deploy_comes_after_the_results_deploy() -> None:
     assert {"update", "publish-results"} <= _needs(_jobs()["deploy-pages"])
 
 
-@pytest.mark.parametrize(
-    ("job", "expected"),
-    [
-        ("canonical", {"contents": "write"}),
-        ("update", {"contents": "write"}),
-        ("publish-results", {"contents": "read", "id-token": "write", "pages": "write"}),
-        ("deploy-pages", {"contents": "read", "id-token": "write", "pages": "write"}),
-        ("trigger-post-finalization", {"actions": "write", "contents": "read"}),
-        ("verify-published-pages", {"contents": "read"}),
-    ],
-)
-def test_each_job_holds_only_the_permissions_it_needs(job: str, expected: dict) -> None:
-    assert _jobs()[job]["permissions"] == expected
+def test_each_job_holds_only_the_permissions_it_needs() -> None:
+    document = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    deploy = {"contents": "read", "id-token": "write", "pages": "write"}
+    assert document["permissions"] == {"contents": "read"}
+    assert {name: job["permissions"] for name, job in document["jobs"].items()} == {
+        "canonical": {"contents": "write"}, "update": {"contents": "write"}, "reconcile": {"contents": "write"},
+        "publish-results": deploy, "deploy-pages": deploy, "verify-published-pages": {"contents": "read"},
+    }

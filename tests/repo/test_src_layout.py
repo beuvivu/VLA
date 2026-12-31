@@ -156,11 +156,11 @@ def test_the_flat_import_rule_itself_catches_a_flat_import() -> None:
 
 def test_the_missing_script_rule_itself_catches_a_stale_path(tmp_path: Path) -> None:
     (tmp_path / "src" / "ingest").mkdir(parents=True)
-    (tmp_path / "src" / "ingest" / "fetch_results.py").write_text("", encoding="utf-8")
-    run = "python src/crawler/fetch_results.py && python3 -u src/ingest/fetch_results.py\n"
+    (tmp_path / "src" / "ingest" / "live_sync.py").write_text("", encoding="utf-8")
+    run = "python src/crawler/live_sync.py && python3 -u src/ingest/live_sync.py\n"
     run += "echo ::error::src/vietlott_engine/__init__.py; for f in src/webapp.py; do :; done\n"
-    run += "subprocess.run([sys.executable, \"src/utils/old.py\"]); p = ROOT / \"src/ingest/fetch_results.py\""
-    assert missing_src_scripts(run, tmp_path) == ["src/crawler/fetch_results.py", "src/utils/old.py"]
+    run += "subprocess.run([sys.executable, \"src/utils/old.py\"]); p = ROOT / \"src/ingest/live_sync.py\""
+    assert missing_src_scripts(run, tmp_path) == ["src/crawler/live_sync.py", "src/utils/old.py"]
 
 
 def test_the_cycle_rule_itself_catches_a_cycle() -> None:
@@ -226,7 +226,7 @@ def test_nothing_imports_a_module_by_its_old_flat_name() -> None:
 
 def test_retired_packages_are_really_gone() -> None:
     assert not any((SRC / name).exists() for name in RETIRED_PACKAGES)
-    assert (SRC / "ingest" / "fetch_results.py").is_file()
+    assert (SRC / "ingest" / "live_sync.py").is_file()
     assert (SRC / "core" / "resilience.py").is_file()
     for nested in NESTED_PACKAGES:
         assert (SRC / nested / "__init__.py").is_file(), nested
@@ -243,7 +243,7 @@ def test_every_script_a_command_runs_from_src_exists() -> None:
     ]
     texts = {path: path.read_text(encoding="utf-8") for path in commands}
     seen = {m for text in texts.values() for m in _SRC_SCRIPT.findall(text)}
-    assert {"src/ingest/fetch_results.py", "src/ingest/sync.py", "src/evaluation/production_audit.py"} <= seen
+    assert {"src/ingest/live_sync.py", "src/ingest/sync.py", "src/evaluation/production_audit.py"} <= seen
     offenders = {
         str(path.relative_to(ROOT)): missing
         for path, text in texts.items()

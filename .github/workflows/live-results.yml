@@ -2,8 +2,6 @@ name: Kết quả XSMB gần thời gian thực
 
 on:
   workflow_dispatch:
-  repository_dispatch:
-    types: [live-window]
   schedule:
     - cron: "23 0 * * *"
     - cron: "23 1 * * *"

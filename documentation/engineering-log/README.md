@@ -22,6 +22,5 @@ Phần đắt nhất của một sự cố không phải bản vá mà là quá 
 lại thì lần sau đọc mất năm phút; không ghi thì phải dò lại từ đầu.
 
 Ví dụ cụ thể: `incidents/INC-0003-live-refresh-delay.md` giải thích vì sao có
-tín hiệu `reason=live_verified` trong khâu bàn giao live → daily. Cơ chế đó
-được dùng lại nguyên vẹn trong `.github/workflows/daily_update.yml`. Không có
-hồ sơ này thì dòng mã đó trông như tuỳ tiện.
+tín hiệu `reason=live_verified` trong khâu bàn giao live → `update-data.yml`.
+Không có hồ sơ này thì dòng mã đó trông như tuỳ tiện.

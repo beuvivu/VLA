@@ -90,8 +90,8 @@ từng cái. Theo gói mỏng, `docs/` chỉ chiếm khoảng 15%.
 
 ### Phương án 1 (06-11-2026)
 
-- **Workflow:** `.github/workflows/repo-growth.yml`, chạy thứ Hai 10:41 giờ VN và chạy tay được. Nó lấy bản
-  clone đầy đủ rồi gọi `scripts/ops/repo_growth.py --days 7 --limit-mb 40`.
+- **Workflow:** `.github/workflows/repo-growth.yml` (từ 31-12-2026 là job `measure` của `weekly-checks.yml`), chạy
+  thứ Hai và chạy tay được. Nó lấy bản clone đầy đủ rồi gọi `scripts/ops/repo_growth.py --days 7 --limit-mb 40`.
 - **Trang tóm tắt** của lượt chạy có: gói, phần tăng 7 ngày, số ngày tới 1 GB, và phần tăng theo thư mục.
 - **Đỏ** khi kho tăng quá 40 MB/tuần.
 - **Lượt đầu (thứ Hai 09-11) nhiều khả năng đỏ.** Cửa sổ bắt đầu 10:41 ngày 02-11, nên còn chứa phần lớn ba

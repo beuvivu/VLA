@@ -95,8 +95,8 @@ Khoảng trống thật đã được ghi lại và vẫn đang mở:
 
 1. **Dữ liệu quá ngắn.** 393 kỳ là trần cứng cho mọi mô hình. Bổ sung lịch sử
    nhiều năm là thay đổi duy nhất làm dịch chuyển được mọi kết quả ở trên.
-2. **Chạy đúng giờ.** `repository_dispatch` vẫn chưa từng được gọi; lịch
-   GitHub trễ 2–6 giờ (`documentation/operations/on-time-trigger.md`).
+2. **Chạy đúng giờ.** Lịch GitHub trễ nhiều giờ, và chưa có bộ lập lịch ngoài
+   nào gọi vào kho (`documentation/operations/scheduling.md`).
 
 ## 5. Về kiến trúc Next.js + FastAPI + Redis + DuckDB
 

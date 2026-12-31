@@ -230,6 +230,10 @@ def test_json_trees_relax_floats_and_nothing_else() -> None:
     for key, value in (("days", 47), ("ok", 1), ("first", "2026-10-01"), ("rows", [0.2]), ("skill", 0.11)):
         assert not S.same_tree_up_to_float_noise(old, {**old, key: value}), key
     assert not S.same_tree_up_to_float_noise({"n": 1}, {"n": 1.0})
+    lift, later = {"picks": [{"lift": 5e-4}]}, {"picks": [{"lift": 5e-4 + 1.6e-11}]}
+    assert not S.same_but_for_stamps_and_noise(lift, later)
+    assert S.same_but_for_stamps_and_noise(lift, later, absolute=1e-8)
+    assert not S.same_but_for_stamps_and_noise(lift, {"picks": [{"lift": 5e-4 + 2e-8}]}, absolute=1e-8)
     assert not S.same_tree_up_to_float_noise(old, {**old, "new": 1})
 
 

@@ -121,4 +121,4 @@ Hệ quả cho bất kỳ đề xuất kiến trúc nào:
   hơn nhiều bậc; ở quy mô này nó thêm ba thành phần phải vận hành mà không
   giải quyết vấn đề nào đang có.
 * Chi phí thật hiện nay không nằm ở truy vấn mà ở **thời điểm dữ liệu về**
-  (xem `documentation/operations/on-time-trigger.md`).
+  (xem `documentation/operations/scheduling.md`).

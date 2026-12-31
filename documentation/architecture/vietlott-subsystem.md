@@ -143,16 +143,17 @@ Theo những gì đã biết, nguồn kết quả không có webhook công khai,
 thể là polling theo lịch. Webhook hợp lý ở **chiều ra**: khi M1 lưu được kết quả mới, nó
 phát sự kiện `draw.ingested` để các bước sau chạy ngay thay vì chờ cron.
 
-- **Trên GitHub Actions:** dùng `workflow_run` hoặc `repository_dispatch`. Sự kiện đẩy code
-  bằng `GITHUB_TOKEN` không kích hoạt workflow khác, nhưng hai trigger này thì có.
+- **Trên GitHub Actions:** gọi API `workflow_dispatch` của workflow dựng trang. Sự kiện đẩy code
+  bằng `GITHUB_TOKEN` không kích hoạt workflow khác, nhưng lời gọi ấy thì có. Từ 31-12-2026
+  `vlm-results.yml` gọi `vietlott-results.yml` như thế, ngay sau khi commit dữ liệu mới.
 - **Ở chế độ máy chủ thường trực:** FastAPI gọi trực tiếp hàm học và dựng trang.
 
 ### 2.4 Hai chế độ vận hành
 
 | | Chế độ A — tĩnh (đang chạy) | Chế độ B — máy chủ thường trực (tùy chọn) |
 |---|---|---|
-| Thu thập | `vlm-results.yml` mỗi 10 phút ban ngày, mỗi giờ ban đêm | API Docker, kiểm tra mỗi 2 phút trong cửa sổ quay |
-| Độ trễ thực tế | 10–40 phút (cron GitHub có thể bị hoãn) | khoảng 2–5 phút sau khi nguồn công bố |
+| Thu thập | `vlm-results.yml`, 48 mốc mỗi ngày; mốc nào chưa sản phẩm nào tới giờ hẹn thì thoát | API Docker, kiểm tra mỗi 2 phút trong cửa sổ quay |
+| Độ trễ thực tế | trung bình khoảng 20 phút sau khi nguồn đăng, chậm nhất 48 phút (mô phỏng trên giờ nổ thật 24 → 30-12-2026) | khoảng 2–5 phút sau khi nguồn công bố |
 | Lưu trữ | Journal trong git + cache DuckDB | Volume Docker `vqe-data` |
 | Hiển thị | Trang tĩnh trên GitHub Pages | Trang tĩnh, cộng API `/forecast`, `/updates/status` |
 | Chi phí | 0 | Một VPS nhỏ (1 vCPU, 1–2 GB RAM) |

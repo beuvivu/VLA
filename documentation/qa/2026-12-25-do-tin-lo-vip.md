@@ -115,7 +115,8 @@ Trên sổ thật, q nhỏ nhất là 0,88 ở bảng độ trễ LOTO, 0,91 ở
 **Một workflow đỏ ngay sau khi gộp.** `dashboard-refresh.yml` tự soi nội dung bảng trước khi đẩy, và vẫn đòi cụm «Độ nâng so với nền»
 mà đợt này đã bỏ. Bảng trên `main` không hỏng, vì bản mới nằm sẵn trong lần gộp, nhưng workflow ấy không làm việc được nữa. Phép kiểm
 của nó chạy trên một bảng giả chép tay các cụm workflow đòi, nên hai bên lệch nhau mà vẫn xanh. Nay phép kiểm chạy khối lệnh ấy trên
-bảng do trình dựng thật sinh ra (`tests/repo/test_dashboard_publication.py`).
+bảng do trình dựng thật sinh ra. Từ 31-12-2026 workflow ấy đã gỡ: `update-data.yml` dựng bảng, còn
+`tests/pages/test_markdown_dashboard.py` canh nội dung của nó.
 
 ## Đã xem và giữ nguyên
 

@@ -66,14 +66,43 @@ def test_completed_slots_respect_draw_day_delay_and_vietnam_time(product,now,wan
 @pytest.mark.parametrize('product,now,want', [
     ('keno','2026-10-03T06:00:00+07:00',120),
     ('bingo18','2026-10-03T22:14:59+07:00',120),
-    ('keno','2026-10-03T22:15:00+07:00',3600),
+    ('keno','2026-10-03T22:15:00+07:00',7200),
     ('power655','2026-10-03T18:00:00+07:00',120),
-    ('mega645','2026-10-03T18:30:00+07:00',3600),
+    ('mega645','2026-10-03T18:30:00+07:00',7200),
     ('lotto535','2026-10-03T21:30:00+07:00',120),
 ])
 def test_poll_only_uses_each_products_live_window(product,now,want):
     from vlm.updates.schedule import poll_interval
     assert poll_interval(product,datetime.fromisoformat(now))==want
+
+
+@pytest.mark.parametrize('product,now,want', [
+    ('mega645','2026-10-02T17:20:00+07:00','2026-10-02T18:00:00+07:00'),
+    ('mega645','2026-10-02T18:29:10+07:00','2026-10-02T18:30:00+07:00'),
+    ('mega645','2026-10-03T17:20:00+07:00','2026-10-03T19:20:00+07:00'),
+    ('lotto535','2026-10-03T12:07:30+07:00','2026-10-03T13:00:00+07:00'),
+    ('keno','2026-10-03T23:30:00+07:00','2026-10-04T00:00:00+07:00'),
+    ('keno','2026-10-04T05:59:59+07:00','2026-10-04T06:00:00+07:00'),
+])
+def test_the_next_poll_stops_where_a_window_opens_or_a_draw_falls_due(product,now,want):
+    from vlm.updates.schedule import next_poll
+    assert next_poll(product,datetime.fromisoformat(now),timedelta(hours=2)).isoformat()==want
+
+
+@pytest.mark.parametrize('product', ['mega645','power655','lotto535','max3d','max3dpro','keno','bingo18'])
+def test_no_change_of_rhythm_is_slept_through_at_any_minute_of_the_week(product):
+    from vlm.updates.schedule import next_poll, slot_key
+    monday=datetime.fromisoformat('2026-10-05T00:00:00+07:00')
+    keys=[slot_key(product,monday+timedelta(minutes=m)) for m in range(8*24*60)]
+    stopped=0
+    for start in range(3,7*24*60,37):
+        now=monday+timedelta(minutes=start,seconds=41)
+        for delay in (2,5,120):
+            change=next((m for m in range(start+1,start+delay+1) if keys[m]!=keys[start]),None)
+            want=now+timedelta(minutes=delay) if change is None else monday+timedelta(minutes=change)
+            assert next_poll(product,now,timedelta(minutes=delay))==want
+            stopped+=change is not None
+    assert stopped
 
 
 def test_date_only_fast_results_and_one_lotto_draw_cannot_certify_current_results():
@@ -998,6 +1027,55 @@ def test_only_source_trouble_is_not_counted_as_a_fault_of_the_code(tmp_path, err
         return (await r.tick())['products']['keno']
     entry = asyncio.run(run())
     assert entry['fault'] is fault and entry['failures'] == 1
+
+
+def _waits(tmp_path, product, start, ticks, update):
+    from vlm.updates.runner import UpdateRunner
+    now = datetime.fromisoformat(start)
+    async def run():
+        nonlocal now
+        waits = []
+        r = UpdateRunner(tmp_path / 'status.json', update, products=(product,), clock=lambda:now)
+        for _ in range(ticks):
+            entry = (await r.tick(force=True))['products'][product]
+            later = datetime.fromisoformat(entry['next_attempt'])
+            waits.append(int((later - now).total_seconds()))
+        return waits
+    return asyncio.run(run())
+
+
+@pytest.mark.parametrize('product, start, last_date, want', [
+    ('power655', '2026-10-03T14:00:00+07:00', '2026-10-01', [30, 60, 120, 240, 480, 960, 1920, 3840, 7200, 7200]),
+    ('power655', '2026-10-03T20:30:00+07:00', '2026-10-01', [30, 60, 120, 240, 300, 300, 300, 300, 300, 300]),
+    ('power655', '2026-10-03T18:35:00+07:00', '2026-10-01', [30, 60, 120, 240, 300, 300, 300, 300, 300, 300]),
+])
+def test_a_failing_source_is_retried_ever_more_rarely_but_a_late_draw_every_five_minutes(tmp_path, product, start,
+                                                                                         last_date, want):
+    async def update(product):
+        return {'last_draw_id':1, 'last_draw_date':last_date, 'draws_on_last_date':1, 'inserted':0, 'error':'source down'}
+    assert _waits(tmp_path, product, start, len(want), update) == want
+
+
+@pytest.mark.parametrize('source, date, want', [('mirror', '2026-10-03', 7200), ('mirror_ordered', '2026-10-03', 7200),
+                                                ('nhanaz_live', '2026-10-03', 7200), ('nhanaz_live', '2026-10-01', 7200),
+                                                ('vietlott', '2026-10-03', 120), ('vietlott', '2026-10-01', 120)])
+def test_a_fast_game_is_polled_at_the_cadence_of_the_source_that_last_advanced(tmp_path, source, date, want):
+    async def update(product):
+        return {'last_draw_id':77, 'last_draw_date':date, 'draws_on_last_date':9, 'inserted':1, 'source':source}
+    assert _waits(tmp_path, 'bingo18', '2026-10-03T09:00:00+07:00', 2, update) == [want, want]
+
+
+@pytest.mark.parametrize('start, last_date, want', [
+    ('2026-10-03T14:00:00+07:00', '2026-10-01', 7200), ('2026-10-03T17:20:00+07:00', '2026-10-01', 2400),
+    ('2026-10-03T18:05:00+07:00', '2026-10-01', 120),
+    ('2026-10-03T18:35:00+07:00', '2026-10-01', 120), ('2026-10-03T19:30:00+07:00', '2026-10-01', 300),
+    ('2026-10-03T20:30:00+07:00', '2026-10-01', 300), ('2026-10-03T20:30:00+07:00', '2026-10-03', 7200),
+    ('2026-10-03T20:30:00+07:00', '2026-10-02', 300),
+])
+def test_a_weekly_game_waits_two_hours_only_when_nothing_is_missing_or_about_to_be_drawn(tmp_path, start, last_date, want):
+    async def update(product):
+        return {'last_draw_id':9, 'last_draw_date':last_date, 'draws_on_last_date':1, 'inserted':0, 'source':'xskt'}
+    assert _waits(tmp_path, 'power655', start, 1, update) == [want]
 
 
 @pytest.mark.parametrize('inserted, error, learned', [(2, 'missing verified draw ranges: [[5, 5]]', True),

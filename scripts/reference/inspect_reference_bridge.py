@@ -16,9 +16,9 @@ UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 )
-MAX_TABLES = int(os.environ.get("MAX_TABLES", "8"))
-MAX_ROWS = int(os.environ.get("MAX_ROWS", "30"))
-TEXT_CHARS = int(os.environ.get("TEXT_CHARS", "5000"))
+MAX_TABLES = int(os.environ.get("MAX_TABLES") or "8")
+MAX_ROWS = int(os.environ.get("MAX_ROWS") or "30")
+TEXT_CHARS = int(os.environ.get("TEXT_CHARS") or "5000")
 
 
 def marked(cell) -> list[str]:

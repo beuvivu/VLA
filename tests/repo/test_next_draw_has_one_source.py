@@ -87,7 +87,7 @@ def test_only_calendar_walks_step_one_day_at_a_time() -> None:
 
 def test_no_workflow_or_shell_script_makes_its_own_next_draw() -> None:
     files = sorted((ROOT / ".github" / "workflows").glob("*.yml")) + sorted((ROOT / "scripts").rglob("*.sh"))
-    assert len(files) > 20
+    assert {"live-results.yml", "update-data.yml", "release_check.sh"} <= {path.name for path in files}
     found = Counter({path.relative_to(ROOT).as_posix(): len(SHELL_STEP.findall(path.read_text(encoding="utf-8")))
                      for path in files})
     assert +found == Counter(SHELL_WALKS)

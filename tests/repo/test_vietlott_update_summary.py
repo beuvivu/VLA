@@ -178,7 +178,7 @@ def test_the_update_step_is_red_only_when_the_code_is_broken(tmp_path, code, red
     assert not step.get('continue-on-error')
     command = tmp_path / 'bin' / 'vlm-update'
     command.parent.mkdir()
-    command.write_text(f'#!/bin/bash\n[ "$*" = "--once" ] || exit 99\necho partial\nexit {code}\n', encoding='utf-8')
+    command.write_text(f'#!/bin/bash\n[ "$*" = "--once --force" ] || exit 99\necho partial\nexit {code}\n', encoding='utf-8')
     command.chmod(0o755)
     output = tmp_path / 'output'
     result = subprocess.run(['bash', '-e', '-c', step['run']], cwd=tmp_path, capture_output=True, text=True, timeout=10,
@@ -194,7 +194,7 @@ def test_a_broken_update_still_saves_what_was_fetched_and_no_other_step_hides_it
     steps = workflow_steps()
     after = steps[next(i for i, s in enumerate(steps) if s.get('id') == 'update') + 1:]
     assert {'persist'} <= {s.get('id') for s in after}
-    assert [s['name'] for s in after if 'always()' not in s.get('if', '') and '!cancelled()' not in s.get('if', '')] == []
+    assert [s['name'] for s in after if not any(status in s.get('if', '') for status in ('always()', '!cancelled()', 'failure()'))] == []
     assert [s['name'] for s in steps if s.get('continue-on-error')] == ['Tóm tắt trạng thái từng sản phẩm', 'Lưu trạng thái']
     report = next(s for s in after if str(s.get('uses', '')).startswith('actions/upload-artifact'))
     assert "steps.update.outputs.code != '0'" in report['if']

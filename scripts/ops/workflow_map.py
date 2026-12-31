@@ -24,7 +24,6 @@ class Workflow:
     events: list[str]
     crons: list[str] = field(default_factory=list)
     follows: list[str] = field(default_factory=list)
-    dispatch_types: list[str] = field(default_factory=list)
     push_paths: int = 0
     dispatches: list[str] = field(default_factory=list)
     commits: bool = False
@@ -47,7 +46,6 @@ def load(folder: Path = WORKFLOWS) -> dict[str, Workflow]:
         document = yaml.safe_load(text)
         on = _events(document)
         run = on.get("workflow_run") or {}
-        repo = on.get("repository_dispatch") or {}
         push = on.get("push") or {}
         out[path.name] = Workflow(
             file=path.name,
@@ -55,7 +53,6 @@ def load(folder: Path = WORKFLOWS) -> dict[str, Workflow]:
             events=sorted(on),
             crons=[str(item["cron"]) for item in on.get("schedule") or []],
             follows=list(run.get("workflows") or []),
-            dispatch_types=list(repo.get("types") or []) if isinstance(repo, dict) else [],
             push_paths=len(push.get("paths") or []) if isinstance(push, dict) else 0,
             dispatches=sorted(set(_API_DISPATCH.findall(text)) | set(_CALL_DISPATCH.findall(text))),
             commits=any(marker in text for marker in _COMMIT_MARKERS) or re.search(r"\bgit push\b", text) is not None,
@@ -102,14 +99,22 @@ def _node(file: str) -> str:
     return re.sub(r"\W", "_", file.removesuffix(".yml"))
 
 
+def timers(crons: list[str]) -> str:
+    fields = [cron.split() for cron in crons]
+    slots = {(int(hour), int(minute)) for minute, hour, *rest in fields
+             if minute.isdigit() and hour.isdigit() and rest == ["*", "*", "*"]}
+    hours, minutes = sorted({hour for hour, _ in slots}), sorted({minute for _, minute in slots})
+    if len(crons) < 4 or len(slots) != len(crons) or len(slots) != len(hours) * len(minutes):
+        return "cron " + ", ".join(f"`{cron}`" for cron in crons)
+    when = "của mọi giờ" if len(hours) == 24 else f"của giờ {', '.join(map(str, hours))} (UTC)"
+    return f"{len(crons)} dòng cron: phút {' và '.join(map(str, minutes))} {when}"
+
+
 def render(workflows: dict[str, Workflow]) -> str:
     by_name = {w.name: w for w in workflows.values()}
-    lines = ["```mermaid", "flowchart LR", '  ext(["Bộ hẹn giờ ngoài · cron-job.org"])']
+    lines = ["```mermaid", "flowchart LR"]
     linked = set()
     for w in workflows.values():
-        for kind in w.dispatch_types:
-            lines.append(f"  ext -- {kind} --> {_node(w.file)}")
-            linked.add(w.file)
         for target in w.dispatches:
             lines.append(f"  {_node(w.file)} -. API .-> {_node(target)}")
             linked |= {w.file, target}
@@ -118,7 +123,7 @@ def render(workflows: dict[str, Workflow]) -> str:
                 lines.append(f"  {_node(by_name[source].file)} -- workflow_run --> {_node(w.file)}")
                 linked |= {w.file, by_name[source].file}
     for file in sorted(linked):
-        lines.insert(3, f'  {_node(file)}["{file}"]')
+        lines.insert(2, f'  {_node(file)}["{file}"]')
     lines += ["```", "", "| Workflow | Tên | Kích hoạt | Kích hoạt tiếp | Ghi `main` | Triển khai Pages |",
               "| --- | --- | --- | --- | --- | --- |"]
     followers: dict[str, list[str]] = {}
@@ -129,9 +134,7 @@ def render(workflows: dict[str, Workflow]) -> str:
     for w in workflows.values():
         trigger = []
         if w.crons:
-            trigger.append("cron " + ", ".join(f"`{c}`" for c in w.crons))
-        if w.dispatch_types:
-            trigger.append("hẹn giờ ngoài " + ", ".join(f"`{t}`" for t in w.dispatch_types))
+            trigger.append(timers(w.crons))
         if w.follows:
             trigger.append("sau " + ", ".join(f"«{s}»" for s in w.follows))
         if "push" in w.events:

@@ -12,7 +12,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / ".github" / "workflows" / "repo-growth.yml"
+WORKFLOW = ROOT / ".github" / "workflows" / "weekly-checks.yml"
 SCRIPT = ROOT / "scripts" / "ops" / "repo_growth.py"
 
 _spec = importlib.util.spec_from_file_location("repo_growth", SCRIPT)
@@ -177,7 +177,8 @@ def test_the_weekly_workflow_measures_on_a_full_clone_and_can_turn_red() -> None
     on = document.get(True, document.get("on"))
     assert on["schedule"] and "workflow_dispatch" in on
     assert document["permissions"] == {"contents": "read"}
-    (job,) = document["jobs"].values()
+    job = document["jobs"]["measure"]
+    assert job["if"] == "github.event_name != 'push'"
     steps = job["steps"]
     checkout = next(step for step in steps if str(step.get("uses", "")).startswith("actions/checkout@"))
     assert checkout.get("with", {}).get("fetch-depth") == 0

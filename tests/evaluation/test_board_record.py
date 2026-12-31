@@ -190,6 +190,22 @@ def test_the_band_holds_the_level_on_every_draw_at_once() -> None:
     assert pointwise > 0.98
 
 
+@pytest.mark.parametrize("nudge", [0.0, 1.0, -1.0])
+def test_rounding_never_decides_which_paths_the_band_holds(nudge: float) -> None:
+    rng = np.random.default_rng(3)
+    per_draw = [rng.integers(0, 4, 5_000) for _ in range(30)]
+    bases = [float(base) for base in rng.uniform(1.0, 2.0, 30)]
+    picks = np.random.default_rng(4).integers(0, 5_000, size=(4_000, 30))
+    whole = np.cumsum(np.stack([d[picks[:, k]] for k, d in enumerate(per_draw)], axis=1), axis=1)
+    moved = [float(np.nextafter(base, nudge * np.inf)) if nudge else base for base in bases]
+    lower, upper, cover = board_record.chance_band(per_draw, moved, picks)
+    low, high = np.rint(lower + np.cumsum(bases)), np.rint(upper + np.cumsum(bases))
+    assert cover == ((whole >= low) & (whole <= high)).all(axis=1).mean()
+    plain = board_record.chance_band(per_draw, bases, picks)
+    assert cover == plain[2]
+    assert np.allclose(lower, plain[0], rtol=0, atol=1e-9) and np.allclose(upper, plain[1], rtol=0, atol=1e-9)
+
+
 def test_the_path_adds_up_to_the_table_and_a_list_that_saw_the_answer_leaves_the_band() -> None:
     rng = np.random.default_rng(100)
     boards, results = _history(rng, 8, {"loto": _random_loto, "touch": _random_touch}, cheat="biet-truoc")

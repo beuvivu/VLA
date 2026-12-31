@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 
 from core.time_policy import VIETNAM_TZ
-from ingest import fetch_results, live_sync, sources
+from ingest import live_sync, sources
 from ingest.lottery import Lottery, RepoPaths
 from ingest.sources import (
     BOARD_DATE_LINES,
@@ -190,13 +190,6 @@ def test_the_live_snapshot_follows_the_primary_from_its_first_number(monkeypatch
     assert payload["prizes"]["prize1"] == ["40417"]
     assert payload["received_values"] == 1
     assert payload["failover"]["fallback_activated"] is False
-
-
-def test_the_poller_reports_an_old_page_without_a_stored_draw(monkeypatch: pytest.MonkeyPatch) -> None:
-    pages = {"https://a.example/live": PAGES["thuc_mketqua_du_giai"]}
-    monkeypatch.setattr(fetch_results, "build_session", lambda: _Http(pages))
-    _, prize_map, error, _, _ = fetch_results._fetch_one(_source(pages), date(2026, 12, 24), 5.0)
-    assert (prize_map, error) == (EMPTY, STALE_PAGE_ERROR)
 
 
 def _lottery(tmp_path: Path, *found: _TextPageSource, http: _Http) -> Lottery:

@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import importlib.util
@@ -77,12 +78,31 @@ def test_remote_advance_after_accepted_push_retries_publication(tmp_path, monkey
     assert journal.read_text() == 'new local result\n'
 
 
-def test_workflows_require_persistence_before_site_or_cache_publication(workflow_files):
+def test_the_workflow_requires_persistence_before_cache_and_page_publication(workflow_files):
     yaml=pytest.importorskip('yaml')
-    for name,job in [('results.yml','results'),('update.yml','update')]:
-        wf=yaml.safe_load(workflow_files[name].read_text(encoding='utf-8'))
-        steps=wf['jobs'][job]['steps']; barrier=next(s for s in steps if s.get('id')=='persist')
-        assert 'persist_site.py persist' in barrier['run']
-        for step in steps:
-            if step.get('id')=='build' or 'actions/cache/save' in step.get('uses',''):
-                assert "steps.persist.outcome == 'success'" in step.get('if','')
+    steps=yaml.safe_load(workflow_files['results.yml'].read_text(encoding='utf-8'))['jobs']['results']['steps']
+    barrier=next(i for i,s in enumerate(steps) if s.get('id')=='persist')
+    assert 'persist_site.py persist' in steps[barrier]['run']
+    save,=[i for i,s in enumerate(steps) if 'actions/cache/save' in s.get('uses','')]
+    call,=[i for i,s in enumerate(steps) if '/dispatches' in s.get('run','')]
+    assert barrier<save<call
+    assert "steps.persist.outcome == 'success'" in steps[save]['if']
+    assert "steps.persist.outputs.committed == 'true'" in steps[call]['if']
+
+
+@pytest.mark.parametrize('mode,changed,rejected,want',[
+    ('persist',True,False,'committed=true\n'),('persist',False,False,'committed=false\n'),
+    ('persist',True,True,''),('sync',True,False,''),
+])
+def test_only_a_published_commit_is_reported_to_the_workflow(tmp_path,mode,changed,rejected,want):
+    remote,_,queued=remote_fixture(tmp_path)
+    if changed:
+        journal=queued/'data'/'results'/'results.jsonl';journal.parent.mkdir(parents=True);journal.write_text('new local result\n')
+    if rejected:
+        hook=remote/'hooks'/'pre-receive';hook.write_text('#!/bin/sh\nexit 1\n');hook.chmod(0o755)
+    output=tmp_path/'output';output.write_text('')
+    result=subprocess.run([sys.executable,str(SCRIPT),mode],cwd=queued,capture_output=True,text=True,
+                          env={**os.environ,'GITHUB_OUTPUT':str(output)})
+    assert (result.returncode!=0) is rejected,result.stderr
+    assert output.read_text()==want
+    assert (git(queued,'ls-tree','--name-only','-r','origin/main').count('results.jsonl')==1) is (want=='committed=true\n')

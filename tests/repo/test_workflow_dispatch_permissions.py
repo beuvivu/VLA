@@ -55,5 +55,5 @@ def test_every_workflow_dispatch_job_has_actions_write_permission() -> None:
         if "/actions/workflows/" in path.read_text(encoding="utf-8"):
             dispatch_workflows.add(path.name)
         offenders.extend(f"{path.name}:{job}" for job in _dispatch_permission_issues(document))
-    assert {"daily_update.yml", "live-results.yml", "update-data.yml", "watchdog.yml"} <= dispatch_workflows
+    assert dispatch_workflows == {"live-results.yml", "vlm-results.yml"}
     assert not offenders, "Thiếu actions: write ở job dispatch: " + ", ".join(offenders)

@@ -102,8 +102,8 @@ def band_picks(day: str, simulations: int, replicates: int, seed: int) -> np.nda
 def chance_band(per_draw: list[np.ndarray], bases: list[float], picks: np.ndarray, *,
                 level: float = BAND_LEVEL) -> tuple[np.ndarray, np.ndarray, float]:
     replicates = picks.shape[0]
-    steps = np.stack([per_draw[d][picks[:, d]] - bases[d] for d in range(len(per_draw))], axis=1)
-    paths = np.cumsum(steps, axis=1)
+    paths = np.cumsum(np.stack([per_draw[d][picks[:, d]] for d in range(len(per_draw))], axis=1), axis=1)
+    expected = np.cumsum(np.asarray(bases, dtype=float))
     ordered = np.sort(paths, axis=0, kind="stable")
 
     def cover(trim: int) -> float:
@@ -117,7 +117,7 @@ def chance_band(per_draw: list[np.ndarray], bases: list[float], picks: np.ndarra
             low = middle
         else:
             high = middle - 1
-    return ordered[low], ordered[replicates - 1 - low], cover(low)
+    return ordered[low] - expected, ordered[replicates - 1 - low] - expected, cover(low)
 
 
 def _path(at: list[int], observed: list[int], bases: list[float], per_draw: list[np.ndarray],

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -20,8 +21,8 @@ def sync() -> None:
     git('pull', '--rebase', '--autostash', 'origin', 'main')
 
 
-def persist() -> None:
-    changed = git('status', '--porcelain', '--', *FILES)
+def persist() -> bool:
+    changed = bool(git('status', '--porcelain', '--', *FILES))
     if changed:
         git('config', 'user.name', 'github-actions[bot]')
         git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
@@ -32,13 +33,13 @@ def persist() -> None:
     for attempt in range(3):
         sync()
         if git('rev-parse', 'HEAD') == git('rev-parse', 'origin/main'):
-            return
+            return changed
         try:
             git('push', 'origin', 'HEAD:main')
             git('fetch', 'origin', 'main')
             if git('rev-parse', 'HEAD') != git('rev-parse', 'origin/main'):
                 raise RuntimeError('Remote advanced during publication; retry required')
-            return
+            return changed
         except (subprocess.CalledProcessError, RuntimeError):
             if attempt == 2:
                 raise
@@ -50,11 +51,14 @@ def main() -> int:
     parser.add_argument('action', choices=('sync', 'persist'))
     action = parser.parse_args().action
     try:
-        sync() if action == 'sync' else persist()
+        committed = persist() if action == 'persist' else sync()
     except (subprocess.CalledProcessError, RuntimeError) as error:
         print('Publication stopped: ' + (error.stderr if isinstance(error, subprocess.CalledProcessError) else str(error)), file=sys.stderr)
         return 1
     print('Repository synchronized; publication barrier passed.')
+    if action == 'persist' and os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+            output.write(f'committed={str(committed).lower()}\n')
     return 0
 
 

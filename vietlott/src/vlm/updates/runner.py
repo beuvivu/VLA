@@ -11,10 +11,12 @@ from pathlib import Path
 
 from vietlott_engine.core.exceptions import SourceError
 from vietlott_engine.forecast.schedule import VN
-from vlm.updates.schedule import LIVE_PRODUCTS, freshness, poll_interval, slot_key, vietnam_time
+from vlm.updates.schedule import IDLE_POLL_S, LIVE_PRODUCTS, freshness, next_poll, poll_interval, slot_key, vietnam_time
 
 MIRROR_GRACE = timedelta(hours=13)
 BATCH_SOURCES = frozenset({'mirror', 'mirror_ordered', 'nhanaz_live'})
+RETRY_S = 300
+LATE = frozenset({'behind_schedule', 'publication_pending', 'not_advancing', 'invalid_schedule'})
 SOURCE_ERROR_CHARS = 2000
 
 
@@ -76,6 +78,16 @@ class UpdateRunner:
                 result.update(status='not_advancing', verified=False,
                               note=f'No observed draw-ID advance for {grace} during selling hours; check source delay.')
         return result
+
+    @staticmethod
+    def _delay(product: str, entry: dict, now: datetime) -> timedelta:
+        pause = poll_interval(product, now)
+        if product in ('keno', 'bingo18') and entry.get('last_advance_source') in BATCH_SOURCES:
+            pause = IDLE_POLL_S
+        elif entry['freshness']['status'] in LATE:
+            pause = min(pause, RETRY_S)
+        failures = entry.get('failures', 0)
+        return timedelta(seconds=min(max(pause, RETRY_S), 30 * 2 ** min(failures - 1, 8)) if failures else pause)
 
     def _save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -149,20 +161,17 @@ class UpdateRunner:
                 entry.update({key: result.get(key) for key in
                               ('last_draw_id', 'last_draw_date', 'draws_on_last_date', 'inserted', 'source', 'prize_error', 'learning')})
                 entry.update(last_success=vietnam_time(self.clock()).isoformat(), failures=0, error=None, fault=False)
-                entry['freshness'] = self._freshness(product, entry, vietnam_time(self.clock()))
                 if result.get('inserted', 0) > 0:
                     entry['last_new_result'] = entry['last_success']
-                delay = poll_interval(product, now)
-                if entry['freshness']['status'] in ('behind_schedule', 'publication_pending', 'not_advancing', 'invalid_schedule'):
-                    delay = min(delay, 300)
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
                 failures = int(entry.get('failures', 0)) + 1
                 entry.update(failures=failures, fault=not isinstance(exc, WAITING_ON_SOURCES),
                              error=str(exc) if isinstance(exc, SourceResultError) else type(exc).__name__)
-                delay = min(300, 30 * 2 ** min(failures - 1, 4))
-            entry['next_attempt'] = (vietnam_time(self.clock()) + timedelta(seconds=delay)).isoformat()
+            done = vietnam_time(self.clock())
+            entry['freshness'] = self._freshness(product, entry, done)
+            entry['next_attempt'] = next_poll(product, done, self._delay(product, entry, done)).isoformat()
             self._state['updated_at'] = vietnam_time(self.clock()).isoformat()
             self._save()
             if self.learn is not None and (grew or entry.get('error') is None):

@@ -1,18 +1,8 @@
 name: Trang Vietlott (dựng từ engine)
 
 on:
-  workflow_run:
-    workflows:
-      - "VLM · Tự cập nhật kết quả từng sản phẩm Vietlott"
-      - "VLM · Cập nhật dữ liệu, dự báo và trang Vietlott"
-    types: [completed]
-    branches: [main]
   schedule:
-    - cron: "25 6 * * *"
-    - cron: "40 11 * * *"
-    - cron: "30 12 * * *"
     - cron: "25 14 * * *"
-    - cron: "20 15 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -39,12 +29,6 @@ concurrency:
 
 jobs:
   build:
-    if: >-
-      github.event_name != 'workflow_run' ||
-      ((github.event.workflow_run.conclusion == 'success' ||
-        github.event.workflow_run.conclusion == 'failure') &&
-       github.event.workflow_run.head_branch == github.event.repository.default_branch &&
-       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -58,8 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 1
-          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref }}
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v7
         with:
