@@ -195,13 +195,13 @@ def test_packaging_and_the_deploy_follow_the_window_decision(workflow: str, depl
         expression = _step(name, workflow)["if"].replace("&&", " and ").replace("||", " or ")
         assert eval(expression, {"__builtins__": {}}, {"github": github, "steps": steps}) is packaged
     jobs = _document(workflow)["jobs"]
-    deploying = [(job, step.get("name")) for job, body in jobs.items() for step in body.get("steps", [])
+    deploying = [(job, step) for job, body in jobs.items() for step in body.get("steps", [])
                  if "actions/deploy-pages@" in step.get("uses", "") or "actions/upload-pages-artifact@" in step.get(
                      "uses", "")]
     assert deploying
-    for job, name in deploying:
+    for job, step in deploying:
         if job == DEPLOYERS[workflow][0]:
-            assert name in gated
+            assert step["name"] in gated or step["if"] == "steps.deployment.outcome == 'failure'"
         else:
             assert jobs[job]["if"] == f"needs.{DEPLOYERS[workflow][0]}.outputs.published == 'true'"
 

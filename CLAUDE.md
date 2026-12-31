@@ -605,7 +605,9 @@ Sau `update`, job `reconcile` chạy kiểm toán nghiêm ngặt rồi ghi ảnh
 quay nhánh ấy đang giữ kỳ hôm nay. Lượt `live_verified` gọi `sync.py --cutoff 00:00` (12-10-2026 quay khống 3 phút vì mốc
 18:35); khi kỳ hôm nay đã có dự báo kỳ sau (`finalized`) nó bỏ `publish-results` và `update` nhưng VẪN
 triển khai Pages và hậu kiểm lại. Đừng gộp lại thành một job: trang chủ khi ấy chờ ~5 phút
-pipeline. Điều kiện `if:` của các job được ĐÁNH GIÁ (kể cả `success()` ngầm định) trong
+pipeline. Job vừa đóng gói vừa triển khai Pages phải thử lại một lần sau 15 giây (31-12-2026): GitHub có khi chưa thấy gói vừa
+tải lên, tháng 12 hỏng 21/198 lần mà `continue-on-error` che hết. Chỉ `publish-results` được che, vì `deploy-pages` cùng lượt
+triển khai lại (`tests/repo/test_pages_deploy_retry.py`). Điều kiện `if:` của các job được ĐÁNH GIÁ (kể cả `success()` ngầm định) trong
 `tests/repo/test_finalization_timing.py`; xem `documentation/operations/scheduling.md`.
 Lưới an toàn của nó (31-12-2026) là tám mốc cách nhau 3 giờ, thay cho `daily_update.yml`, `watchdog.yml` và chín mốc dồn trong 96
 phút. Mỗi mốc hỏi `scripts/ops/finalization_due.py`: thiếu kỳ, thiếu dự báo kỳ sau hoặc nhánh `live` chưa đối soát thì chạy đủ,

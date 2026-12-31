@@ -225,7 +225,7 @@ jobs:
       pages: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.redeployment.outputs.page_url }}
     env:
       VN_LOTTERY_ROOT: ${{ github.workspace }}
       PYTHONPATH: ${{ github.workspace }}/src
@@ -267,6 +267,18 @@ jobs:
 
       - name: Triển khai lên GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-results-${{ github.run_attempt }}
+
+      - name: Chờ GitHub nhận gói vừa tải lên
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 15
+
+      - name: Triển khai lại
+        id: redeployment
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-results-${{ github.run_attempt }}
@@ -479,10 +491,9 @@ jobs:
           exit 1
 
   deploy-pages:
-    name: Triển khai bảng điều khiển đã làm mới (tùy chọn)
+    name: Triển khai bảng điều khiển đã làm mới
     needs: [canonical, update, publish-results]
     if: ${{ always() && github.event.repository.private == false && needs.canonical.outputs.canonical_ready == 'true' && (needs.update.result == 'success' || (needs.update.result == 'skipped' && needs.canonical.outputs.finalized == 'true')) }}
-    continue-on-error: true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -490,7 +501,7 @@ jobs:
       pages: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.redeployment.outputs.page_url }}
     env:
       PYTHONPATH: ${{ github.workspace }}/src
     steps:
@@ -513,6 +524,18 @@ jobs:
 
       - name: Triển khai lên GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Chờ GitHub nhận gói vừa tải lên
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 15
+
+      - name: Triển khai lại
+        id: redeployment
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}

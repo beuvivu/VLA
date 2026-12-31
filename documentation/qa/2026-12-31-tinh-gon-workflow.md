@@ -146,20 +146,22 @@ Kho công khai nên phút chạy không tốn tiền. Cái lợi là trang Actio
   xem được. Danh sách còn hai tên cũ, `prepare-vietlott-navigation.yml` và `ui-remediation-build.yml`: mỗi tên có hai lượt trên
   một nhánh cũ, tệp không còn ở nhánh ấy nên chúng không chạy được nữa.
 
-## Phần 3: CI còn khoảng nửa thời gian, đủ số phép kiểm
+## Phần 3: CI ngắn đi khoảng 40%, đủ số phép kiểm
 
-Job «Kiểm thử thống kê, AI/ML và quy trình nghiên cứu» của `ci.yml` mất 15–22 phút. 11–16 phút trong đó là `pytest` chạy tuần tự
-trên một lõi, trong khi máy của GitHub có bốn lõi.
+Job «Kiểm thử thống kê, AI/ML và quy trình nghiên cứu» của `ci.yml` dành phần lớn thời gian cho `pytest` chạy tuần tự trên một
+lõi, trong khi máy của GitHub có bốn lõi.
 
 `release_check.sh` nay chạy `python -m pytest -q -n auto --dist loadfile` (`pytest-xdist` ghim trong `requirements-dev.txt`). Mỗi
 tệp phép kiểm nằm trọn trong một tiến trình, nên dữ liệu dùng chung trong tệp chỉ dựng một lần và thứ tự trong tệp giữ nguyên.
 
 | Lượt | Máy | Phép kiểm | `pytest` | Cả job |
 |---|---|---:|---:|---:|
-| CI tuần tự, `main` sau PR #299 | GitHub, bốn lõi | 5 315 xanh | 942 s | 21 phút 39 giây |
-| CI bốn tiến trình, PR #300 | GitHub, bốn lõi | 5 317 xanh | 303 s | 9 phút 47 giây |
+| CI tuần tự, 23 lượt xanh 25 → 31-12 | GitHub, bốn lõi | 5 315–5 548 xanh | 10,6–18,6 phút, giữa 13,4 | 14,7–24,8 phút, giữa 18,6 |
+| CI bốn tiến trình, năm lượt đầu ngày 31-12 | GitHub, bốn lõi | 5 317–5 341 xanh | 4,6–8,9 phút, giữa 6,1 | 8,7–14,9 phút, giữa 11,1 |
 | Bốn tiến trình, bốn lượt | phiên làm việc, bốn lõi | xanh hết mỗi lượt | 244–266 s | |
 | Tám tiến trình trên bốn lõi, để ép máy bận gấp đôi | phiên làm việc | 5 315 xanh | 272 s | |
+
+Máy của GitHub nhanh chậm khác nhau gần hai lần, trước cũng như sau, nên so bằng số ở giữa của nhiều lượt chứ không bằng hai lượt lẻ.
 
 Ba rủi ro đã kiểm:
 
@@ -168,3 +170,50 @@ Ba rủi ro đã kiểm:
 - **Phép kiểm bị bỏ qua lọt lưới.** `test_a_skip_fails_the_run_only_where_ci_forbids_it` chạy cả tuần tự lẫn bằng đúng tham số
   đọc từ `release_check.sh`. Bốn chỗ hỏng có chủ ý đều đỏ: tách một tệp ra nhiều tiến trình, bỏ một nhóm phép kiểm, và gỡ từng
   móc cấm bỏ qua.
+
+## Vòng thật đầu tiên: tối 31-12-2026
+
+| Giờ VN | Việc |
+|---|---|
+| 15:01 | `live-results.yml` vào chỗ, chờ khung quay |
+| 18:32:35 | đủ 27 giải, gọi `update-data.yml` |
+| 18:33:24 | kết quả chuẩn vào `main` |
+| 18:34:36 | trang chủ và sổ kết quả lên trang thật |
+| 18:39:46 | phân tích và dự báo kỳ 01-01 vào `main` |
+| 18:40:20 | lần triển khai bản đầy đủ hỏng, lượt chạy vẫn báo xanh |
+| 18:41:58 | lượt `live_verified` thứ hai triển khai xong bản đầy đủ |
+| 18:42:03 | trang Miền Trung/Miền Nam có kỳ 31-12, đủ 3 đài mỗi miền, đọc bằng bộ đọc ngày mới |
+| 18:42:17 | nhánh `live` đối soát xong |
+| 19:15:33 | trang Vietlott có Power 6/55 #1444 và Max 3D Pro #825 |
+
+Cổng bỏ lượt chạy đúng: từ 14:28 tới 18:00, bốn lượt `vlm-results.yml` và ba lượt `regional-results.yml` không có việc dừng sau 5–6
+giây.
+
+### Lần triển khai hỏng bị che
+
+Job `deploy-pages` đặt `continue-on-error: true`, nên trang không lên mà lượt chạy vẫn xanh. Đếm lại từ 01-12:
+
+| Job của `update-data.yml` | Số lần triển khai | Hỏng |
+|---|---:|---:|
+| `deploy-pages`, bản đầy đủ | 123 | 16 |
+| `publish-results`, bản kết quả nhanh | 75 | 5 |
+
+7/27 buổi tối có ít nhất một lần hỏng trong khoảng 18–20 giờ. 20/21 lần cùng một lỗi: `No artifacts named "github-pages-1" were found`,
+dù gói vừa tải lên xong chưa đầy một giây. GitHub chưa kịp hiện gói mới trong danh sách. Trang Vietlott triển khai ở một job
+riêng, sớm nhất 6 giây sau khi đóng gói, và không hỏng lần nào trong 941 lần.
+
+Trước đây trang tự lành nhờ lần triển khai kế tiếp, nhiều nhất là của `vietlott-results.yml`: 18/21 lần có bản mới trong 12 phút, hai
+lần khoảng nửa giờ, riêng đêm 04-12 là 4 giờ 46 phút. Phần 2 đã giảm workflow ấy từ khoảng 60 còn nhiều nhất 17 lượt mỗi ngày, nên
+lỗi này để nguyên sẽ làm trang cũ nằm lâu hơn.
+
+Đã sửa ở cả bốn job vừa đóng gói vừa triển khai (`update-data.yml` hai job, `regional-results.yml`, `pages.yml`):
+
+- Lần đầu hỏng thì chờ 15 giây rồi triển khai lại đúng gói ấy.
+- Hỏng cả hai lần thì job đỏ, và `deploy-pages` không còn che lỗi. Chỉ `publish-results` vẫn được che, vì `deploy-pages` của cùng
+  lượt triển khai lại sau đó vài phút.
+
+`tests/repo/test_pages_deploy_retry.py` diễn lại từng job với kết quả hỏng hay xong của mỗi lần triển khai. Tám chỗ hỏng có chủ ý
+đều bị bắt: bỏ bước thử lại, che cả hai lần, thử lại ngay, luôn làm hai lần, dừng ở lần đầu, triển khai gói khác, che cả job, mất
+địa chỉ trang.
+
+Đọc nhật ký 70 job trong các lượt xanh của bảy workflow vận hành từ lúc gộp: đây là lỗi duy nhất bị giấu.
