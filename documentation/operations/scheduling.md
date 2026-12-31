@@ -110,6 +110,10 @@ Ba thay đổi (13-10-2026):
 5. **Nguồn dự phòng còn hiện kỳ trước không chặn nguồn sau.** `Lottery.fetch`
    bỏ nguồn trả kết quả trùng khít kỳ đã lưu và hỏi nguồn kế tiếp; chỉ kết
    luận "không quay" khi mọi nguồn có kết quả đều trùng khít.
+6. **Triển khai hỏng thì thử lại, hỏng nữa thì đỏ (31-12-2026).** GitHub có khi chưa thấy gói vừa tải lên: trong tháng 12,
+   21/198 lần triển khai của `update-data.yml` hỏng vì thế mà lượt vẫn xanh. Mỗi job vừa đóng gói vừa triển khai chờ 15 giây rồi
+   triển khai lại một lần. Chỉ `publish-results` được phép hỏng mà không làm đỏ lượt, vì `deploy-pages` theo sau nó
+   (`tests/repo/test_pages_deploy_retry.py`, `documentation/qa/2026-12-31-tinh-gon-workflow.md`).
 
 `tests/repo/test_finalization_timing.py` chạy nguyên các khối ấy lấy từ YAML.
 

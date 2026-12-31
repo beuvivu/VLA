@@ -112,7 +112,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.redeployment.outputs.page_url }}
     env:
       TZ: Asia/Ho_Chi_Minh
       PYTHONPATH: ${{ github.workspace }}/src
@@ -222,6 +222,18 @@ jobs:
       - name: Triển khai trang Miền Trung/Miền Nam
         id: deployment
         if: github.ref_name == github.event.repository.default_branch && steps.window.outputs.deploy == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: regional-pages-${{ github.run_attempt }}
+
+      - name: Chờ GitHub nhận gói vừa tải lên
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 15
+
+      - name: Triển khai lại
+        id: redeployment
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: regional-pages-${{ github.run_attempt }}
