@@ -639,13 +639,18 @@ Luật phải giữ:
   mọi nguồn engine đọc thì đăng ký vào `vietlott/data/seed/known_gaps.json` (mục `additions` ghi ngày và tệp đã kiểm):
   khoảng nằm TRỌN trong đó được vượt cả ở biên (`crossed_known_gaps`) lẫn trong lịch sử, chỉ trùng một phần thì vẫn chặn.
   Đến 17-12-2026 tệp ấy chỉ được đọc cho khoảng hở lịch sử, nên 48 phút thiếu đầu ngày 17-12 kẹt Keno/Bingo18 ở 16-12 và
-  workflow đỏ 27 lượt. Bản sao Bingo18 phải giữ THỨ TỰ QUAY (26-12-2026): từ kỳ 202547 bản sao xếp ba mặt tăng dần, nên 30 kỳ
-  mới nhất có ba mặt khác nhau cùng một thứ tự sắp xếp là bản sao bị từ chối (`product_store.draw_order_lost`; thứ tự thật
-  dài nhất 8 kỳ). Đừng nhập số đã sắp xếp: `bingo18_tests` kiểm từng vị trí
+  workflow đỏ 27 lượt. Bản sao Bingo18 phải giữ THỨ TỰ QUAY (26-12-2026): từ kỳ 202547 bản sao xếp ba mặt tăng dần. Đoạn ≥ 30 kỳ
+  có ba mặt khác nhau cùng một thứ tự sắp xếp là đoạn mất thứ tự (`product_store.order_lost_ids`; thứ tự thật dài nhất 8 kỳ),
+  không bao giờ nhập: `bingo18_tests` kiểm từng vị trí. Từ 31-12-2026 kỳ trong đoạn ấy chỉ vào kho qua `mirror_ordered`: ba mặt
+  phải trùng ở CẢ bản sao lẫn kho thứ hai, thứ tự lấy từ nhãn của kho thứ hai đã trùng thứ tự ≥ 2 000 kỳ, không lệch kỳ nào.
+  Kỳ không nơi nào còn thứ tự thì bỏ qua và ghi `continuity.order_lost_gaps`, đừng đăng ký nó vào `known_gaps.json`
   (`documentation/qa/2026-12-26-bingo18-mat-thu-tu-quay.md`). Keno có thêm nguồn trực tiếp `nhanaz_live` (chủ dự án duyệt nới luật 26-12-2026):
   sau bản sao, từng nhãn nguồn của kho thứ hai được nhận khi trùng ≥ `SECONDARY_TRACK_RECORD_MIN` = 2 000 kỳ đã xác minh
   (sổ chính thức + bản sao đã qua cổng), ≥ 50 kỳ trong 31 ngày gần nhất, không lệch, không trùng mâu thuẫn. Chỉ Keno. `vlm.updates.runner` ghi thông điệp của báo cáo đồng bộ (`SourceResultError`), chỉ ngoại lệ khác
   mới ghi tên lớp: bảng tóm tắt workflow phân loại lỗi theo chuỗi ấy (`documentation/qa/2026-12-17-khoang-ho-keno-bingo18.md`).
+- `vlm-update --once` thoát 0 khi mọi sản phẩm ổn, 3 khi còn chờ nguồn, 1 khi mã hỏng (31-12-2026). `vlm-results.yml` chỉ đỏ với mã
+  khác 0 và 3; sổ trễ thật thì `overdue-alarm.yml` đỏ sau 12 giờ. Đừng gộp lại thành một mã: 266 lượt đỏ liền vì một nguồn
+  Bingo18 che mất mọi lỗi khác (`documentation/qa/2026-12-31-tinh-gon-workflow.md`).
 - Nguồn KHÔNG được sửa kỳ đã lưu, ở cả ba đường đồng bộ (Mega/Power/Lotto, Keno/Bingo18, Max 3D/3D Pro/4D): chỉ
   `--full` từ vietlott.vn chính thức được sửa; `auto` bỏ nguồn mâu thuẫn (Mega/Power/Lotto bỏ KỲ mâu thuẫn, vì `auto`
   ghép kỳ của nhiều nguồn vào một lô; quyền sửa xét theo nhãn `source` của từng kỳ, `pipeline.conflicting_draws`). Đến

@@ -60,10 +60,33 @@ Luật `fast-secondary-track-record-v1` (nguồn `nhanaz_live`, đứng ngay sau
 - Một nguồn lệch kỳ nào với bản sao thì phép đối chiếu cũng làm bản sao bị từ chối, như trước.
 - Bản sao của Keno không còn kết thúc chuỗi: nó trễ cả ngày, nên lượt nào cũng hỏi thêm nguồn trực tiếp.
 
-Kỳ đến từ nguồn trực tiếp có `last_advance_source` = `nhanaz_live`. Vì thế trong giờ bán vé, Keno vẫn thành `not_advancing`
-nếu 20 phút không có kỳ mới, không được chờ 13 giờ như bản sao.
+Kỳ đến từ nguồn trực tiếp có `last_advance_source` = `nhanaz_live`. Đến 31-12-2026, trong giờ bán vé Keno thành
+`not_advancing` nếu 20 phút không có kỳ mới. Từ 31-12-2026 nguồn này được chờ 13 giờ như bản sao: kho thứ hai chỉ tải Keno
+2–7 lần mỗi ngày, nên hạn 20 phút lượt nào cũng trễ.
 
 Chạy thật trên sổ hạt giống: chỉ `xosovnm_net_api` được nhận (4 459 kỳ trùng, 3 040 kỳ trong 31 ngày, 0 lệch). Keno lên tới
 kỳ 307985, tức hết ngày 26-12, không thiếu khoảng nào. Phép kiểm trong `vietlott/tests/test_fast_mirror_gate.py` có bốn đột
 biến, mỗi đột biến bỏ một điều kiện (đủ kỳ, không trùng mâu thuẫn, kỳ gần đây, không dừng ở bản sao), và cả bốn đều làm phép
 kiểm đỏ.
+
+## Bổ sung 31-12-2026: Bingo18 lấy thứ tự quay từ kho thứ hai
+
+Bản sao vẫn xếp ba mặt tăng dần, nên từ 26 → 30-12 cả 266 lượt `vlm-results.yml` đều đỏ. Kho thứ hai có Bingo18 trở lại
+ngày 30-12 (nhãn `xemnhanh_vn`), từ kỳ 203370, và vẫn giữ thứ tự quay.
+
+Luật `fast-mirror-ordered-v1` (nguồn `mirror_ordered`, đứng ngay sau `mirror` trong chuỗi của Bingo18) ghép hai nơi ghi:
+
+- Ba mặt của một kỳ phải trùng ở CẢ bản sao lẫn kho thứ hai. Thứ tự lấy từ kho thứ hai. Kỳ chỉ có ở một nơi thì không nhập.
+- Bản sao phải trùng ≥ 10 000 kỳ chính thức, không lệch mặt hay ngày nào. Thứ tự chỉ được phép lệch trong đoạn đã xếp.
+- Mỗi nhãn của kho thứ hai phải trùng thứ tự ≥ 2 000 kỳ còn giữ thứ tự, có ≥ 50 kỳ chung trong 31 ngày gần nhất, không lệch
+  kỳ nào, không có dòng hỏng hay trùng mâu thuẫn, và chính nó không có đoạn bị xếp.
+- Kỳ nằm trong đoạn bản sao đã xếp mà không nơi nào còn thứ tự được bỏ qua và ghi vào `continuity.order_lost_gaps`. Kỳ thiếu
+  ở chỗ bản sao còn giữ thứ tự vẫn chặn như trước.
+
+Đo trên tệp thật ngày 31-12: 5 373/5 373 kỳ chung trùng mặt, 5 184/5 184 kỳ trùng thứ tự. Bingo18 đi từ kỳ 202546 lên
+203529 và thêm 189 kỳ. Các kỳ 202576 → 203369 (794 kỳ, 25 → 29-12) không nơi nào còn thứ tự quay nên không vào kho: kho thứ
+hai chỉ có 63 kỳ trong đó, dưới một nhãn khác cũng xếp ba mặt tăng dần, và luật loại nhãn ấy. Kho này chưa từng bù kỳ cũ
+(0/5 373 dòng), nên chờ thêm cũng không có. Nếu sau này có nguồn giữ thứ tự của các kỳ ấy, lượt đồng
+bộ kế tiếp tự nhập.
+
+Phép kiểm trong `vietlott/tests/test_fast_mirror_gate.py`; 20 đột biến trên luật này đều làm phép kiểm đỏ.

@@ -381,8 +381,9 @@ Chỉ nhánh chính thức của lượt đọc lại tường minh `--full` m�
 
 `VQE_ARCHIVE_TIMEOUT_S` mặc định 90 giây, tách khỏi `VQE_SOURCE_TIMEOUT_S` mặc định 20 giây. HTTP vẫn dùng retry
 hữu hạn; challenge Cloudflare (kể cả HTTP 200) dừng ngay. Workflow dùng HTTP thông thường, timeout request 10 giây,
-tối đa 2 lần retry và thời hạn sản phẩm 360 giây. `products sync` và `vlm-update --once` trả mã 1 khi còn lỗi nguồn/
-validation/continuity; xem artifact trạng thái trước khi kết luận dữ liệu đã được khôi phục.
+tối đa 2 lần retry và thời hạn sản phẩm 360 giây. Khi còn lỗi nguồn/validation/continuity, `products sync` trả mã 1 và
+`vlm-update --once` trả mã 3 (mã 1 của lệnh này chỉ dành cho lỗi của chính mã); xem artifact trạng thái trước khi kết luận
+dữ liệu đã được khôi phục.
 
 **Chuỗi dự phòng.** Mọi lệnh đồng bộ nhận `--source auto` (mặc định cho `products sync` và `prizes`): `sync` và `products sync` thử lần lượt theo `VQE_FALLBACK_ORDER`, `prizes` theo thứ tự vietlott → canonical → nhanaz → v130; dừng ở nguồn đầu tiên trả lời, và ghi lại từng lần thử (`attempts`, `source_used`) — người đọc báo cáo biết dữ liệu đến từ đâu.
 

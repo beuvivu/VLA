@@ -1,5 +1,21 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — Bingo18 có lại kỳ mới, khởi động nhanh, chỉ đỏ khi hỏng thật (31-12-2026)
+
+- **Bingo18.** Nguồn `mirror_ordered` ghép ba mặt của bản sao với thứ tự quay của kho thứ hai; kỳ chỉ có ở một nơi, hay hai
+  nơi khác nhau, thì không nhập. Kỳ không nơi nào còn thứ tự được bỏ qua và ghi vào `continuity.order_lost_gaps`
+  (`documentation/qa/2026-12-26-bingo18-mat-thu-tu-quay.md` ở gốc kho).
+- **Keno.** Lượt không có kỳ mới đọc bản sao một lần và chỉ đọc phần cuối của kho thứ hai (`nhanaz_live` từ 68 giây còn dưới
+  1 giây). Kỳ đến từ kho thứ hai được chờ 13 giờ như bản sao, vì kho ấy chỉ tải 2–7 lần mỗi ngày.
+- **Khởi động.** `replay_results` đọc bảng giải một lần cho mỗi trò thay vì một lần cho mỗi dòng nhật ký (khoảng 100 giây
+  mỗi lần chạy lệnh), và chỉ ghi bảng giải còn thiếu.
+- **Mã thoát của `vlm-update --once`.** 0 là mọi sản phẩm ổn, 3 là còn chờ nguồn (nguồn lỗi, chưa đăng, chậm lịch), 1 là mã
+  hỏng. Trước đó cả hai loại sau đều là 1, nên workflow đỏ cả khi chỉ có một nguồn trễ. Lượt vừa có kỳ mới vừa báo nguồn lỗi
+  nay vẫn học các kỳ mới ấy.
+- **Sổ dự báo.** Hai lần ghi cùng một dự báo chỉ khác nhiễu làm tròn giữa các CPU không còn thành hai dòng
+  (`engine._same_issue`). Trong 323 kỳ đích của sổ có 187 kỳ bị ghi lặp; dòng cũ giữ nguyên, bảng thành tích vốn đếm một phiếu
+  mỗi giờ quay.
+
 ## Chưa phát hành — lịch nghỉ Tết (24-12-2026)
 
 - **`draws_on`.** Mega, Power, Max 3D và Max 3D Pro nghỉ ngày cuối năm âm lịch và mùng 1 Tết, đúng như thế ở mọi Tết 2017–2026
