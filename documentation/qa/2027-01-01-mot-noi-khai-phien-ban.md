@@ -47,6 +47,43 @@ Không thư viện nào đổi phiên bản trong đợt này.
 - Danh sách gói mà `weekly-checks.yml` dò lỗ hổng không đổi.
 - Tệp cấu hình Dependabot hợp lệ theo lược đồ của `check-jsonschema` (`vendor.dependabot`).
 
+## Lượt thật sau khi gộp
+
+Dependabot chạy lại ngay khi tệp cấu hình đổi. Trong ba phút nó tự đóng #294 và #295 (thư viện không còn khai ở tệp chép), #296 và
+#297 (đã gom), rồi mở PR #305 gom năm gói. CI của #305 xanh mà không phải sửa gì.
+
+| Gói | Cũ | Mới | Dùng ở đâu |
+|---|---|---|---|
+| numpy | 2.5.4 | 2.6.0 (phát hành 28-12-2026) | pipeline hằng ngày |
+| lxml | 6.1.3 | 6.2.1 | đọc trang nguồn |
+| optuna, river | 5.0.0, 0.26.1 | 5.1.0, 0.27.0 | chỉ phòng nghiên cứu và CI |
+| ruff | 0.17.3 | 0.17.8 | chỉ CI |
+
+Năm lượt chạy trên `main` do lần gộp khởi động đều xanh. Lượt pipeline chạy lại trên cùng dữ liệu không sinh commit nào, nên job «Kiểm
+bất biến các trang vừa xuất bản» tự bỏ qua; lệnh cài mới của nó chạy thật lần đầu ở kỳ sau.
+
+## So đầu ra pipeline cho PR #305
+
+Hai bản kho tách rời của `main` 629690229, hai môi trường Python 3.15 chỉ khác đúng năm gói trên. Chạy `src/pipeline.py --skip-sync` với
+mọi tham số và biến môi trường như `update-data.yml`, và tắt bước trả tệp về bản đã commit để không khác biệt nào bị che. Hai lượt thoát
+0, mỗi lượt 95 bước, cùng một cảnh báo (không có mạng nên không hỏi được mã hiệu Đặc Biệt).
+
+| So sánh | Kết quả |
+|---|---:|
+| Tệp đầu ra | 1 443 / 1 443, không thiếu, không thừa |
+| Trùng từng byte | 1 401, gồm cả 752 tệp `predict_next_*` |
+| JSON chỉ khác giờ ghi | 33 |
+| xlsx trùng nội dung | 5 |
+| Khác vì mang lại giờ ghi ấy | 4: `model_registry/registry.json` (mã băm), `dashboard.html`, `index.html`, `release.json` |
+| Lệch số | 0 |
+
+Lượt ấy không đọc trang nguồn, nên phần `lxml` được so riêng: hai bản đọc 27 trang mẫu trong bộ kiểm và 48 trang đã xuất bản (mỗi trang
+một bản đủ, một bản cắt dở) ra cùng một cây, trên cùng `libxml2` 2.14.6. Hai lỗ hổng mà `lxml` 6.2 vá nằm ở `xmlfile` và `iterparse`;
+kho chỉ đọc trang qua BeautifulSoup nên không đi qua chúng. Workflow kết quả Vietlott khai khoảng `>=` nên đã chạy thật trên numpy 2.6.0
+từ trước.
+
+Kết luận: nâng lên các bản của #305 không đổi con số công bố nào.
+
 ## Giữ nguyên
 
 - Nâng thư viện tính toán (numpy, scipy, pandas, scikit-learn, lightgbm) vẫn cần so đầu ra pipeline cũ và mới trước khi gộp, như hai lần
