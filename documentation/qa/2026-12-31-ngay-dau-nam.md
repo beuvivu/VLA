@@ -49,6 +49,18 @@ Các phần còn lại của hệ thống cũng được chạy qua giao thừa:
 - **Bộ phép kiểm** với đồng hồ đặt 10:00 ngày 01-01-2027 và 12:00 ngày 06-02-2027 (đang nghỉ Tết): 5 341 phép kiểm của trang và cả
   bộ của engine Vietlott xanh ở hai mốc, nên CI không đỏ chỉ vì ngày đổi.
 
+## Ngày 01-01-2027 thật
+
+| Sổ | Kỳ 01-01-2027 |
+|---|---|
+| XSMB | đủ 27 giải lúc 18:32, không ô nào trùng kỳ 31-12; phân tích và dự báo kỳ 02-01 vào `main` lúc 18:41 |
+| Miền Trung | Gia Lai, Ninh Thuận: đúng đài thứ Sáu, mỗi đài 18 giải, không trùng bảng cũ nào |
+| Miền Nam | Bình Dương, Trà Vinh, Vĩnh Long: đúng đài thứ Sáu, mỗi đài 18 giải, không trùng bảng cũ nào |
+| Vietlott | Mega 6/45 #1609, Max 3D #1179, Lotto 5/35 #1103 (kỳ 13:00), Keno tới #308685 và Bingo18 tới #203816, đều vào sổ trước 19:43 |
+
+Cả 47 trang mở trên địa chỉ thật bằng Chromium: không lỗi JavaScript, không ngày sai khuôn. Bảng Đặc Biệt theo tuần giữ 31-12 và
+01-01 trên cùng một hàng, bảng theo năm có hàng 2027.
+
 ## Những chỗ khác đã soát cho ngày đổi năm
 
 | Chỗ | Kết quả |

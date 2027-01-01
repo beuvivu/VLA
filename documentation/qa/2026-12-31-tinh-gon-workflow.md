@@ -22,6 +22,7 @@ Chủ dự án yêu cầu ngày 31-12-2026: bỏ các workflow không cần, ch�
 | `overdue-alarm.yml` | 2 | 0 / 10 / 0 | 1,5 |
 
 Bốn lượt đỏ của `ci.yml` và `vlm-ci.yml` là lỗi của chính các PR Dependabot đang chạy, không phải của `main`.
+Phút ở bảng này tính từ lúc lượt bắt đầu tới lúc xong, bỏ các lượt bị huỷ.
 
 ## Phần 1: `vlm-results.yml` đỏ 266/266 lượt
 
@@ -120,15 +121,24 @@ bình 20 phút sau khi nguồn đăng, chậm nhất 48 phút; Lotto 5/35 chậm
 6. **Dự đoán hằng ngày khác nhau theo CPU.** Cùng dữ liệu trên ba kiểu lệnh CPU, `lift` lệch tới 3,2·10⁻⁸, trên mức 10⁻⁹ mà
    pipeline bỏ qua. Bước ấy nay giữ nguyên tệp khi kỳ đích và con số không đổi quá 10⁻⁸, đúng ngưỡng của workflow cũ.
 
-### Số lượt và số phút
+### Số lượt và số phút, đo thật
 
-| Workflow | Trước, lượt / phút mỗi ngày | Sau, ước tính |
+Lượt / phút mỗi ngày trên `main`. Phút là thời gian các job thật sự chạy cộng lại, đo cùng một cách cho cả hai cột.
+
+| Workflow | Trước, 26 → 30-12 | Sau, 20:00 31-12 → 20:00 01-01 |
 |---|---:|---:|
-| `vlm-results.yml` | 57 / 362 | 48 / ~60, trong đó ~16 lượt có việc |
-| `vietlott-results.yml` | 64 / 138 | ≤ 17 / ~37 |
-| `daily_update.yml`, `watchdog.yml`, `daily_prediction.yml`, `vlm-update.yml` | 32 / 310 | 0 |
-| `update-data.yml` | 13,4 / 34 | ~10 / ~15, trong đó một lượt chốt kỳ |
-| `live-results.yml` | 24 / 277 | không đổi: phần lớn là chờ khung quay, nhờ thế kỳ về đúng giờ |
+| `vlm-results.yml` | 57 / 336 | 47 / 40 |
+| `vietlott-results.yml` | 64,2 / 118 | 10 / 19 |
+| Năm workflow hằng ngày đã gỡ: `daily_update.yml`, `watchdog.yml`, `daily_prediction.yml`, `vlm-update.yml`, `post-finalization.yml` | 34,6 / 274 | 0 / 0 |
+| `update-data.yml` | 13,4 / 24 | 10 / 14 |
+| `regional-results.yml` | 23,6 / 6 | 23 / 4 |
+| `overdue-alarm.yml` | 2 / 1 | 2 / 1 |
+| Việc kiểm hằng tuần | 0,8 / 1 | 0 / 0 |
+| `live-results.yml`, gần hết là chờ khung quay | 23,8 / 235 | 24 / 263 |
+| **Cộng** | **219 / 995** | **116 / 341** |
+
+Bỏ `live-results.yml` ra, vì nó chờ sẵn để kỳ về đúng giờ, thì từ 196 lượt và 760 phút còn 92 lượt và 78 phút. Lượt đỏ: 276 trong
+năm ngày trước, không lượt nào trong 24 giờ sau. CI, CodeQL và Dependabot không tính ở đây vì chúng chạy theo số PR.
 
 Phép kiểm chính: `tests/repo/test_finalization_timing.py`, `tests/repo/test_workflow_shell_behaviour.py`,
 `tests/repo/test_vietlott_page_refresh.py`, `tests/repo/test_reference_workflow.py`, `tests/repo/test_workflow_map.py`,
@@ -217,3 +227,14 @@ lỗi này để nguyên sẽ làm trang cũ nằm lâu hơn.
 địa chỉ trang.
 
 Đọc nhật ký 70 job trong các lượt xanh của bảy workflow vận hành từ lúc gộp: đây là lỗi duy nhất bị giấu.
+
+### 24 giờ sau khi sửa
+
+Từ 20:00 ngày 31-12 tới 20:00 ngày 01-01, một ngày không gộp mã nào:
+
+- 14 lần triển khai trang đều xong ngay lần đầu, nên bước thử lại chưa phải dùng ngoài thật.
+- Bảy lượt hẹn giờ của `update-data.yml` không có việc dừng sau 7–14 giây. `vlm-results.yml` có 15 lượt có việc trong 47 lượt; mô
+  phỏng ở phần 2 cho 15,6.
+- `overdue-alarm.yml` xanh cả hai lượt.
+- Nhật ký của cả 150 job không có dòng lỗi hay cảnh báo nào.
+- Mười một trang chính so với `docs/` trên `main` tối 01-01: trùng từng byte.
