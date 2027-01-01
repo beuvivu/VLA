@@ -43,54 +43,54 @@
     "p_stable"
   ],
   "tier_maturity_days": {
-    "five_component": 88,
-    "four_with_cau": 88,
-    "four_with_stat": 122
+    "five_component": 89,
+    "four_with_cau": 89,
+    "four_with_stat": 123
   },
   "tier_trust_cap": 0.25,
   "selected_candidate": {
-    "name": "meta_balanced",
+    "name": "meta_interaction",
     "max_depth": 3,
-    "learning_rate": 0.035,
-    "max_iter": 220,
-    "l2_regularization": 1.2,
-    "min_samples_leaf": 30
+    "learning_rate": 0.05,
+    "max_iter": 170,
+    "l2_regularization": 1.5,
+    "min_samples_leaf": 40
   },
   "quality_pass": false,
   "meta_trust": 0.0,
   "holdout_gate": {
-    "logloss_skill": 0.0024659646876066255,
-    "brier_skill": 0.00024145577939760354,
-    "constant_logloss_skill": 0.0025493235501174993,
-    "constant_brier_skill": 0.00024938275181052294,
+    "logloss_skill": -0.0012126855854051044,
+    "brier_skill": -0.0002111286873340834,
+    "constant_logloss_skill": -0.0010725339866441974,
+    "constant_brier_skill": -0.00019795981351733438,
     "quality_pass": false,
-    "gate_skill": 0.0024659646876066255,
-    "blend_logloss_skill": 0.0007017747729634038,
-    "blend_brier_skill": 6.646739040538918e-05,
-    "blend_constant_logloss_skill": 0.0007852810598822924,
-    "blend_constant_brier_skill": 7.439575028145295e-05,
+    "gate_skill": -0.0012126855854051044,
+    "blend_logloss_skill": 0.0002637858385725611,
+    "blend_brier_skill": 1.7928341285444738e-05,
+    "blend_constant_logloss_skill": 0.0004037307581397087,
+    "blend_constant_brier_skill": 3.1094199315684357e-05,
     "blend_quality_pass": false,
-    "blend_gate_skill": 0.0007017747729634038,
-    "blend_logloss": 4.6015538330635,
-    "blend_brier": 0.9899263482072213,
+    "blend_gate_skill": 0.0002637858385725611,
+    "blend_logloss": 4.60331093713754,
+    "blend_brier": 0.9899692167426773,
     "holdout_days": 24,
-    "linear_delta_ci95_low": -0.01117447406346809,
-    "linear_delta_ci95_high": 0.0034445847201975315,
-    "constant_delta_ci95_low": -0.012514996000310074,
-    "constant_delta_ci95_high": 0.004040007738393479,
+    "linear_delta_ci95_low": -0.016283817084895593,
+    "linear_delta_ci95_high": 0.014990594073324768,
+    "constant_delta_ci95_low": -0.016262814868362653,
+    "constant_delta_ci95_high": 0.013170635916528929,
     "bootstrap_block_days": 3,
     "uncertainty_pass": false
   },
-  "validation_logloss": 4.593430117180652,
-  "validation_brier": 0.9897531110757075,
-  "baseline_validation_logloss": 4.604785355260733,
-  "baseline_validation_brier": 0.9899921504019803,
-  "logloss_skill": 0.0024659646876066255,
-  "brier_skill": 0.00024145577939760354,
+  "validation_logloss": 4.610109387526844,
+  "validation_brier": 0.9901959802153821,
+  "baseline_validation_logloss": 4.604525545769859,
+  "baseline_validation_brier": 0.9899869655668642,
+  "logloss_skill": -0.0012126855854051044,
+  "brier_skill": -0.0002111286873340834,
   "constant_validation_logloss": 4.605170185988091,
   "constant_validation_brier": 0.9899999999999999,
-  "constant_logloss_skill": 0.0025493235501174993,
-  "constant_brier_skill": 0.00024938275181052294,
+  "constant_logloss_skill": -0.0010725339866441974,
+  "constant_brier_skill": -0.00019795981351733438,
   "baseline_weights": {
     "p_ml": 0.25,
     "p_cau": 0.3,
@@ -104,9 +104,8 @@
     "b": 0.0,
     "temperature": 1.0
   },
-  "history_days": 122,
+  "history_days": 123,
   "selection_days": [
-    "2026-11-14",
     "2026-11-15",
     "2026-11-16",
     "2026-11-17",
@@ -129,10 +128,10 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
   ],
   "validation_days": [
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
@@ -155,8 +154,9 @@
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
-  "trained_through_target_date": "2026-12-31",
-  "trained_at_utc": "2026-12-31T11:38:02Z"
+  "trained_through_target_date": "2027-01-01",
+  "trained_at_utc": "2027-01-01T11:38:52Z"
 }
