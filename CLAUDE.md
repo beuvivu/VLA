@@ -154,8 +154,12 @@ liên kết tới chúng. Nếu cần phục vụ xlsx trên Pages thì phải d
 `.python-version` (3.15) là nguồn DUY NHẤT: mọi bước `setup-python` đọc `python-version-file`, ruff `py315`,
 Docker engine `python:3.15-slim`; ma trận `vlm-ci.yml` kiểm 3.11 (sàn `requires-python` của engine) và 3.15.
 `tests/repo/test_python_version.py` canh. Gói trực tiếp trong `requirements*.txt` ghim ĐÚNG bản (joblib của
-mô hình phụ thuộc scikit-learn), kể cả `requirements-ml-engine.txt`/`-dev.txt` và lệnh `pip install` viết thẳng trong
-workflow (khoảng `>=` cũng bị bắt). Dependabot không cập nhật pip cho Python 3.15 (`tool_version_not_supported`), nên
+mô hình phụ thuộc scikit-learn). Mỗi phiên bản khai MỘT nơi (01-01-2027): lệnh `pip install` của workflow chỉ nêu tên gói đã có trong
+`requirements*.txt`, kèm `-c` trỏ tệp khai nó; `-c` chỉ trỏ tệp phẳng (công cụ kiểm thử ở `requirements-tools.txt`), vì tệp lồng thì pip
+cài hết. Gói ngoài các tệp ấy (`playwright`, `pymupdf`, `pip-audit`) ghim `==` trong workflow, mọi nơi cùng bản. Engine chỉ khai ở
+`vietlott/pyproject.toml`; đừng thêm lại `vietlott/requirements*.txt`: Dependabot đọc cả tệp `.txt` trong thư mục con, chỉ sửa ở đó, nên
+11/13 PR của nó đỏ và không PR nào gộp được (`documentation/qa/2027-01-01-mot-noi-khai-phien-ban.md`). Bản nâng nhỏ của một tuần vào
+chung một PR; nâng thư viện tính toán vẫn phải so đầu ra pipeline cũ/mới trước khi gộp.
 `weekly-checks.yml` chạy `pip-audit` mỗi thứ Hai trên đúng các bản đã ghim của VLA và engine, cộng mọi gói và mọi phần tuỳ
 chọn engine mà workflow cài thẳng (`scripts/ops/audit_install_set.py` đọc từ chính các workflow): có lỗ hổng là đỏ, trừ lỗ hổng CHƯA có bản vá đã khai trong
 `.github/accepted-vulnerabilities.json` (lý do mã không đi qua chỗ hỏng, hạn xem lại ≤ 100 ngày); có bản vá, đổi bản hay quá hạn là đỏ lại

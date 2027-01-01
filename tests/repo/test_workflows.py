@@ -438,7 +438,7 @@ def _installed_by(run_text: str) -> set[str]:
         args = match.group(1)
         for req in re.findall(r"-r\s+(\S+)", args):
             installed |= _requirement_names(req)
-        for token in args.split():
+        for token in re.sub(r"(?<!\S)-[rc]\s+\S+", "", args).split():
             token = token.strip("\"'")
             if token.startswith("-") or "/" in token:
                 continue
@@ -501,6 +501,14 @@ def test_the_install_parser_reads_quoted_requirement_specs() -> None:
         "scipy",
         "pandas",
     }
+
+
+def test_a_constraints_file_installs_nothing_by_itself() -> None:
+    assert _installed_by("python -m pip install --no-cache-dir -c requirements.txt -c requirements-tools.txt numpy PyYAML") == {
+        "numpy",
+        "pyyaml",
+    }
+    assert {"pandas", "scipy", "pytest"} <= _installed_by("python -m pip install -r requirements-dev.txt")
 
 
 def test_local_projects_really_provide_the_packages_they_are_credited_with() -> None:

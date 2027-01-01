@@ -573,7 +573,7 @@ vietlott-quant-engine/
 │                        # keno_rules_official.json, OFFICIAL_DATA_REPORT.json, DATA_MERGE_REPORT.json
 ├── data/calibration/    # mô hình hành vi + thị trường đã hiệu chỉnh (behaviour_*.json, market_*.json, tickets_sold_*.jsonl)
 ├── reports/             # báo cáo sinh ra từ dữ liệu thật
-├── Dockerfile  docker-compose.yml  pyproject.toml  requirements.txt  Makefile  .env.example  CHANGELOG.md
+├── Dockerfile  docker-compose.yml  pyproject.toml  Makefile  .env.example  CHANGELOG.md
 ```
 
 Luồng dữ liệu: `Source → Pydantic validation → integrity check → DuckDB (upsert) → Parquet` → `DrawHistory` (NumPy, read-only) → mọi mô hình. Mỗi module chỉ nhận `DrawHistory`, không biết dữ liệu đến từ đâu.

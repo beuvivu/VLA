@@ -111,17 +111,13 @@ def test_audit_resolves_defaults_inside_the_project(tmp_path: Path, monkeypatch:
     assert seen["cwd"] == ROOT.resolve() and seen["seed"] == SEED.resolve()
 
 
-def _requirement_lines(path: Path) -> list[str]:
-    lines = [line.split("#", 1)[0].strip() for line in path.read_text(encoding="utf-8").splitlines()]
-    return [line for line in lines if line and not line.startswith("-r")]
-
-
-def test_requirements_files_say_the_same_as_pyproject() -> None:
+def test_dependencies_are_declared_only_in_pyproject() -> None:
     import tomllib
 
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    assert _requirement_lines(ROOT / "requirements.txt") == project["dependencies"]
-    assert _requirement_lines(ROOT / "requirements-dev.txt") == project["optional-dependencies"]["dev"]
+    assert {"numpy", "duckdb", "fastapi"} <= {re.split(r"[\[<>=~! ]", line)[0] for line in project["dependencies"]}
+    assert {"dev", "crawler"} <= set(project["optional-dependencies"])
+    assert sorted(path.name for path in ROOT.glob("*requirements*")) == []
 
 
 def test_license_is_an_spdx_expression_setuptools_keeps_building() -> None:

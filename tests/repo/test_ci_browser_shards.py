@@ -13,6 +13,7 @@ import yaml
 
 import browser_helpers
 import conftest
+from install_helpers import named_packages
 
 ROOT = Path(__file__).resolve().parents[2]
 CI = ROOT / ".github" / "workflows" / "ci.yml"
@@ -113,8 +114,7 @@ def test_the_full_suite_runs_every_browser_test_and_fails_without_chromium() -> 
     job = _jobs()["test"]
     assert job["env"][browser_helpers.REQUIRED] == "1"
     commands = "\n".join(step.get("run", "") for step in job["steps"])
-    installs = "\n".join(re.findall(r"pip install([^\n]*)", commands))
-    assert {"playwright", "pymupdf"} <= {name.lower() for name in re.findall(r"([A-Za-z0-9_.-]+)==", installs)}
+    assert {"playwright", "pymupdf"} <= named_packages(commands)
     assert "playwright install --with-deps chromium" in commands
     assert commands.index("playwright install") < commands.index("release_check.sh")
 

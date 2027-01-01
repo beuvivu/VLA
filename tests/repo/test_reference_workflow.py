@@ -11,6 +11,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from install_helpers import named_packages
+
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = yaml.safe_load((ROOT / ".github/workflows/inspect-reference.yml").read_text(encoding="utf-8"))
 INPUTS = WORKFLOW[True]["workflow_dispatch"]["inputs"]
@@ -28,8 +30,7 @@ def tools_of(condition: str) -> set[str]:
 
 
 def installed(tool: str) -> set[str]:
-    commands = "\n".join(step["run"] for step in STEPS if "if" in step and tool in tools_of(step["if"]))
-    return set(re.findall(r"([A-Za-z0-9_-]+)==", commands))
+    return named_packages("\n".join(step["run"] for step in STEPS if "if" in step and tool in tools_of(step["if"])))
 
 
 def third_party(tree: ast.AST) -> set[str]:

@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "ops"))
 
 import check_overdue as alarm
+from install_helpers import named_packages
 
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
 WORKFLOW = ROOT / ".github" / "workflows" / alarm.OWN_WORKFLOW
@@ -255,8 +256,7 @@ def test_the_workflow_can_read_runs_change_nothing_and_never_hide_a_red() -> Non
 
 def test_the_workflow_installs_every_package_the_script_loads() -> None:
     document = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    text = "\n".join(step.get("run", "") for step in document["jobs"]["check"]["steps"])
-    installed = {name.lower() for name in re.findall(r"([A-Za-z][\w-]*)==", text)}
+    installed = named_packages("\n".join(step.get("run", "") for step in document["jobs"]["check"]["steps"]))
     assert installed == {"numpy", "pyyaml"}
     probe = (
         "import runpy, sys\n"
