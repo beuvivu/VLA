@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — phụ thuộc chỉ khai ở `pyproject.toml` (01-01-2027)
+
+- **Đóng gói.** Bỏ `requirements.txt` và `requirements-dev.txt`, bản chép của `pyproject.toml` mà không lệnh cài nào dùng. Dependabot chỉ
+  sửa bản chép nên mọi PR nâng thư viện của engine đều đỏ. Cài như cũ: `pip install -e ".[dev,crawler]"`
+  (`documentation/qa/2027-01-01-mot-noi-khai-phien-ban.md` ở gốc kho).
+
 ## Chưa phát hành — Bingo18 có lại kỳ mới, khởi động nhanh, chỉ đỏ khi hỏng thật (31-12-2026)
 
 - **Bingo18.** Nguồn `mirror_ordered` ghép ba mặt của bản sao với thứ tự quay của kho thứ hai; kỳ chỉ có ở một nơi, hay hai

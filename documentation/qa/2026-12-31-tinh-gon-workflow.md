@@ -21,7 +21,8 @@ Chủ dự án yêu cầu ngày 31-12-2026: bỏ các workflow không cần, ch�
 | `watchdog.yml` | 10 | 50 / 0 / 0 | 8 |
 | `overdue-alarm.yml` | 2 | 0 / 10 / 0 | 1,5 |
 
-Bốn lượt đỏ của `ci.yml` và `vlm-ci.yml` là lỗi của chính các PR Dependabot đang chạy, không phải của `main`.
+Bốn lượt đỏ của `ci.yml` và `vlm-ci.yml` là lỗi của chính các PR Dependabot đang chạy, không phải của `main`; nguyên nhân đã sửa ngày
+01-01-2027 ([mỗi phiên bản khai ở một nơi](2027-01-01-mot-noi-khai-phien-ban.md)).
 Phút ở bảng này tính từ lúc lượt bắt đầu tới lúc xong, bỏ các lượt bị huỷ.
 
 ## Phần 1: `vlm-results.yml` đỏ 266/266 lượt
