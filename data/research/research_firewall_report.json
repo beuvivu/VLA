@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2027-01-01T11:36:30Z",
-  "anchor_date": "2027-01-01",
+  "generated_at_utc": "2027-01-02T11:37:04Z",
+  "anchor_date": "2027-01-02",
   "modes": {
     "loto": {
       "mode": "loto",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2587,
+      "train_days": 2588,
       "validation_days": 863,
       "holdout_days": 863,
       "fdr_significant_train": 0,
@@ -16,21 +16,21 @@
       "minimum_effect_gate": 0.004,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.04712123767248083,
-        "null_max_skill_mean": 0.04488250079755207,
-        "null_max_skill_p95": 0.052943187049133644,
-        "p_value": 0.328125,
+        "observed_max_skill": 0.04812855638620264,
+        "null_max_skill_mean": 0.04484037243185556,
+        "null_max_skill_p95": 0.053584258803121065,
+        "p_value": 0.28125,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },
       "gate_pass": false,
       "note": "No strategy is promoted automatically. gate_pass only means the searched family warrants further review; the production ensemble remains unchanged unless a separate validated promotion is implemented.",
-      "cut_rows": 192
+      "cut_rows": 190
     },
     "de": {
       "mode": "de",
       "calendar_daily_contiguous": true,
       "hypotheses": 1458,
-      "train_days": 2587,
+      "train_days": 2588,
       "validation_days": 863,
       "holdout_days": 863,
       "fdr_significant_train": 0,
@@ -39,10 +39,10 @@
       "minimum_effect_gate": 0.0005,
       "reality_check": {
         "permutations": 63,
-        "observed_max_skill": 0.010972294052456595,
-        "null_max_skill_mean": 0.011746623978984525,
-        "null_max_skill_p95": 0.014020982637606209,
-        "p_value": 0.75,
+        "observed_max_skill": 0.010971565731166913,
+        "null_max_skill_mean": 0.011720481348620195,
+        "null_max_skill_p95": 0.01402751107828656,
+        "p_value": 0.78125,
         "method": "max-statistic circular shift on explicitly contiguous daily outcomes"
       },
       "gate_pass": false,

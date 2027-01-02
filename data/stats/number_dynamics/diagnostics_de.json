@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "mode": "de",
-  "history_days": 4314,
+  "history_days": 4315,
   "calendar_contiguous": true,
   "calendar_start": "2015-01-01",
-  "calendar_end": "2027-01-01",
+  "calendar_end": "2027-01-02",
   "active_numbers_last_draw": 1,
   "transition_prior_strength": 1000000.0,
   "component_prior_strengths": {
@@ -15,9 +15,9 @@
       1000000.0,
       1000000.0
     ],
-    "hazard": 50883.34414557753,
+    "hazard": 50857.14863519093,
     "lag_median": 1000000.0,
-    "regime_recent": 662.4758183323057,
+    "regime_recent": 1000000.0,
     "regime_long": 1000000.0
   },
   "component_priors_learned": {
@@ -31,16 +31,16 @@
     "kind": "arithmetic",
     "t_statistic": 0.0,
     "holdout_days": 1079,
-    "brier_arithmetic": 0.009901884202721978,
-    "brier_logodds": 0.009901884202721978
+    "brier_arithmetic": 0.009902007702810738,
+    "brier_logodds": 0.009902007702810738
   },
-  "transition_active_mean_trials": 45.0,
-  "regime_js_divergence_30_vs_180": 0.05669494240163514,
-  "entropy_recent": 4.411719533165458,
-  "entropy_long": 4.4367259856419885,
-  "global_dynamics_reliability": 0.6125722257203504,
+  "transition_active_mean_trials": 48.0,
+  "regime_js_divergence_30_vs_180": 0.05641720675020427,
+  "entropy_recent": 4.42081650710397,
+  "entropy_long": 4.433561820793811,
+  "global_dynamics_reliability": 0.6133437051345,
   "hazard_nonzero_bins": 200,
-  "generated_at_utc": "2027-01-01T11:34:41Z",
+  "generated_at_utc": "2027-01-02T11:34:28Z",
   "interpretation": "Higher-order Bayesian dynamics are shrinkage-regularized statistical evidence computed only on a verified daily-contiguous calendar. They do not imply deterministic numerical laws.",
-  "anchor_date": "2027-01-01"
+  "anchor_date": "2027-01-02"
 }

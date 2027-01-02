@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "mode": "loto",
-  "history_days": 4314,
+  "history_days": 4315,
   "calendar_contiguous": true,
   "calendar_start": "2015-01-01",
-  "calendar_end": "2027-01-01",
-  "active_numbers_last_draw": 24,
+  "calendar_end": "2027-01-02",
+  "active_numbers_last_draw": 25,
   "transition_prior_strength": 1000000.0,
   "component_prior_strengths": {
     "transition_median": 1000000.0,
@@ -13,12 +13,12 @@
       1000000.0,
       1000000.0,
       1000000.0,
-      1000000.0
+      89744.51212889902
     ],
-    "hazard": 41.723967507156786,
+    "hazard": 41.724629573854315,
     "lag_median": 1000000.0,
-    "regime_recent": 1000000.0,
-    "regime_long": 2073.5506699298917
+    "regime_recent": 4548.35806351745,
+    "regime_long": 1802.965441320657
   },
   "component_priors_learned": {
     "transition": true,
@@ -29,18 +29,18 @@
   },
   "transition_pool": {
     "kind": "arithmetic",
-    "t_statistic": 4.9533365505194125,
+    "t_statistic": 4.923648223235879,
     "holdout_days": 1079,
-    "brier_arithmetic": 0.1814582846917457,
-    "brier_logodds": 0.18157383346507797
+    "brier_arithmetic": 0.1814631046652902,
+    "brier_logodds": 0.1815783256234265
   },
-  "transition_active_mean_trials": 1025.75,
-  "regime_js_divergence_30_vs_180": 0.010503654423012671,
-  "entropy_recent": 4.559401682705075,
-  "entropy_long": 4.595537141863947,
-  "global_dynamics_reliability": 0.760299875987759,
+  "transition_active_mean_trials": 1033.56,
+  "regime_js_divergence_30_vs_180": 0.010782838330782689,
+  "entropy_recent": 4.5585638037032625,
+  "entropy_long": 4.595414022280959,
+  "global_dynamics_reliability": 0.7592784163261689,
   "hazard_nonzero_bins": 44,
-  "generated_at_utc": "2027-01-01T11:34:37Z",
+  "generated_at_utc": "2027-01-02T11:34:23Z",
   "interpretation": "Higher-order Bayesian dynamics are shrinkage-regularized statistical evidence computed only on a verified daily-contiguous calendar. They do not imply deterministic numerical laws.",
-  "anchor_date": "2027-01-01"
+  "anchor_date": "2027-01-02"
 }
