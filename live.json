@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "draw_date": "2027-01-02",
+  "checked_at_utc": "2027-01-02T11:45:36Z",
+  "checked_at_local": "2027-01-02T18:45:36+07:00",
+  "status": "complete_verified",
+  "complete": true,
+  "verified_complete": true,
+  "received_values": 27,
+  "expected_values": 27,
+  "verified_values": 27,
+  "progress_percent": 100.0,
+  "verification_percent": 100.0,
+  "prizes": {
+    "special": [
+      "90086"
+    ],
+    "prize1": [
+      "87754"
+    ],
+    "prize2": [
+      "53358",
+      "01848"
+    ],
+    "prize3": [
+      "79308",
+      "34385",
+      "16792",
+      "70808",
+      "86300",
+      "28362"
+    ],
+    "prize4": [
+      "8074",
+      "7960",
+      "0467",
+      "2963"
+    ],
+    "prize5": [
+      "7323",
+      "4543",
+      "6270",
+      "4664",
+      "3549",
+      "9677"
+    ],
+    "prize6": [
+      "194",
+      "540",
+      "814"
+    ],
+    "prize7": [
+      "80",
+      "74",
+      "87",
+      "39"
+    ]
+  },
+  "conflicts": [],
+  "source_status": [
+    {
+      "priority": 1,
+      "tier": "primary",
+      "received_values": 27,
+      "complete": true,
+      "latency_ms": null,
+      "source_code": "P1",
+      "provider_code": "G1",
+      "failed": false
+    },
+    {
+      "priority": 2,
+      "tier": "fallback",
+      "received_values": 0,
+      "complete": false,
+      "latency_ms": null,
+      "source_code": "F1",
+      "provider_code": "G2",
+      "failed": false
+    },
+    {
+      "priority": 3,
+      "tier": "fallback",
+      "received_values": 0,
+      "complete": false,
+      "latency_ms": null,
+      "source_code": "F2",
+      "provider_code": "G3",
+      "failed": false
+    }
+  ],
+  "source_priority": [
+    "P1",
+    "F1",
+    "F2"
+  ],
+  "slot_meta": {},
+  "canonical_reconciled": true,
+  "consensus": {
+    "agreement": 1,
+    "source_agreement": 1,
+    "independent_groups": [
+      "G1"
+    ]
+  }
+}
